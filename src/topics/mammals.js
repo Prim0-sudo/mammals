@@ -174,7 +174,7 @@ export const topic = {
       { id: "games", label: "Mammal Games", image: menuArt("home-games") },
       { id: "phonics", label: "Phonics & Sight Words", image: menuArt("phonics") },
       { id: "arts", label: "Arts & Crafts", image: menuArt("create") },
-      { id: "more", label: "More Topics", image: `${base}generated/club-badge.webp` },
+      { id: "more", label: "More Topics", image: menuArt("home-more-topics") },
     ],
     activities: ["sort", "detective", "identify", "spelling", "flip", "wheel"],
     hubs: {

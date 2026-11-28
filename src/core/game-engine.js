@@ -73,8 +73,8 @@ const esc = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-// The Insects jar style waits for a Mammals container drawing; with one style the switch is hidden.
-const PICK_STYLES = [["reel", "Picture Reel"]];
+// Mammals container (owner, 28 Nov 2026): the wicker field basket stands in for the Insects bug jar.
+const PICK_STYLES = [["reel", "Picture Reel"], ["packet", "Field Basket"]];
 const button = (label, action, cls = "button", attrs = "") =>
   `<button class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
 
@@ -1582,7 +1582,7 @@ export class GameEngine {
   }
   // Picture Pick (SCREEN-SPEC section 7): a picture reel (or, once drawn, a container) picks the next word from
   // up to twelve on show, then a reading card opens. The mode id stays "wheel" so saved rounds
-  // keep working. The style is remembered on the device. The jar is Codex art: the open jar with its lid as a separate layer.
+  // keep working. The style is remembered on the device. The basket is Codex art: the open basket with its lid as a separate layer, both on the same canvas.
   pickStyle() {
     return PICK_STYLES.some(([id]) => id === "packet") && this.progress.data.prefs.pickStyle === "packet" ? "packet" : "reel";
   }
@@ -1614,7 +1614,7 @@ export class GameEngine {
     const switcher = PICK_STYLES.length < 2 ? "" : `<div class="pick-switch" role="group" aria-label="Picker style">${PICK_STYLES.map(([id, label]) => `<button type="button" data-pick-style="${id}" aria-pressed="${id === style}">${label}</button>`).join("")}</div>`;
     const stage = style === "reel"
       ? `<div class="reel-stage"><div class="reel-window"><div class="reel-strip" style="--reel-pos:${n}">${Array.from({ length: n * 6 }, (_, i) => `<span class="reel-card">${this.img(pool[i % n], "reel-art", "")}</span>`).join("")}</div><span class="reel-frame" aria-hidden="true"></span></div><p class="pick-label" aria-live="polite"></p>${button("Start", "spin", "button pick-go start-button")}</div>`
-      : `<div class="jar-stage"><div class="jar-scene">${button('<img class="bug-jar__glass" src="assets/menu/bug-jar-open-v1.webp" alt="" draggable="false"><img class="bug-jar__lid" src="assets/menu/bug-jar-lid-v1.webp" alt="" draggable="false">', "spin", "bug-jar", 'aria-label="Open the bug jar"')}<span class="jar-prize" aria-hidden="true"></span></div><div class="jar-chips" aria-hidden="true">${pool.map((x) => `<span class="jar-chip">${this.img(x, "chip-art", "")}</span>`).join("")}</div><p class="pick-label" aria-live="polite">Tap the jar</p></div>`;
+      : `<div class="jar-stage"><div class="jar-scene">${button('<img class="bug-jar__glass" src="assets/menu/pick-basket-open-v1.webp" alt="" draggable="false"><img class="bug-jar__lid" src="assets/menu/pick-basket-lid-v1.webp" alt="" draggable="false">', "spin", "bug-jar", 'aria-label="Open the basket"')}<span class="jar-prize" aria-hidden="true"></span></div><div class="jar-chips" aria-hidden="true">${pool.map((x) => `<span class="jar-chip">${this.img(x, "chip-art", "")}</span>`).join("")}</div><p class="pick-label" aria-live="polite">Tap the basket</p></div>`;
     this.shell("Picture Pick", "", `<div class="pick-play pick-play--${style}">${switcher}${stage}</div>`, s.score, s.items.length, { hiddenTitle: true, listen: false });
     this.app.querySelectorAll("[data-pick-style]").forEach((el) => (el.onclick = () => this.setPickStyle(el.dataset.pickStyle)));
     this.bind("spin", () => this.spin());
@@ -1668,7 +1668,7 @@ export class GameEngine {
       this.landPick();
     });
   }
-  // The jar shakes for about 1.3 seconds while the small pictures flicker, the lid comes off
+  // The basket shakes for about 1.3 seconds while the small pictures flicker, the lid comes off
   // (0.45 s) and the picked picture rises out (0.8 s, small overshoot).
   openJar(index) {
     const jar = this.app.querySelector(".bug-jar"), prize = this.app.querySelector(".jar-prize");

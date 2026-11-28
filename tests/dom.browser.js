@@ -336,7 +336,11 @@ await test("Picture Pick: Picture Reel, reading card, every word once", async ()
   assert(game.state.wheelPool.length === capacity, "Wrong capacity");
   assert(q("h1").classList.contains("sr-only") && q("#round-count").textContent === `Words 0/${total}`, "Picture Pick has no title and counts words");
     assert(qa(".reel-card").length === capacity * 6 && q(".reel-frame"), "Reel strip must be six sets with a frame");
-  assert(!q(".pick-switch") && !q(".bug-jar"), "Only the Picture Reel until a Mammals container style is drawn");
+  assert(qa(".pick-switch [data-pick-style]").length === 2 && !q(".bug-jar"), "Picture Reel by default, with a switch to the Field Basket");
+  click('[data-pick-style="packet"]');
+  assert(q(".bug-jar .bug-jar__glass")?.src.includes("pick-basket-open") && q(".bug-jar .bug-jar__lid")?.src.includes("pick-basket-lid") && !q(".reel-frame"), "Field Basket style shows the basket and its lid");
+  click('[data-pick-style="reel"]');
+  assert(q(".reel-frame") && !q(".bug-jar"), "Switching back shows the Picture Reel");
   const seen = new Set();
   for (let i = 0; i < total; i++) {
     click('[data-action="spin"]');
