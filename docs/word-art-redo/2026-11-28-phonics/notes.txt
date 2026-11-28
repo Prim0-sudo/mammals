@@ -1,0 +1,8 @@
+Mammal Discovery Club phonics gap pictures
+28 November 2026
+
+The 16 prompts in phonics-gaps-brief.md were sent verbatim to the built-in image generation tool, one picture at a time. Each final picture is a 1024 x 1024 RGBA PNG with a transparent background and about 85% fill along its longest dimension. Pictures were checked for the requested subject, animal counts and identifying features, visible text, and readability at 120 px on light and dark backgrounds.
+
+crept.png required a reference-assisted rerender to show the grass. The successful attempt used the earlier fox render and the existing grass picture as visual references with the unchanged prompt. The faint matte was cleared from the image's alpha.
+
+toy.png shows a calm puppy gently chewing the rope. Its mouth is slightly open and some lower teeth are visible, a departure from the shared closed-mouth rule. The exact-prompt rerenders retained a visible gap around the rope.

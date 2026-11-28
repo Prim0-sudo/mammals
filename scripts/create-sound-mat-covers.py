@@ -1,11 +1,10 @@
 # Letter-tile thumbnails for the sound mats and letter cards in Media > Printables (owner, 19 November 2026:
-# alphabet and letter pictures, not insects). Run: py -3 scripts/create-sound-mat-covers.py
-raise SystemExit("Insects template (21 November 2026): fit it to Mammals in the media stage before running (docs/UPGRADE-PLAN.md).")
+# alphabet and letter pictures, not insects; fitted to Mammals 28 November 2026). Run: py -3 scripts/create-sound-mat-covers.py
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'assets', 'topics', 'insects', 'sound-mat-covers')
+OUT = os.path.join(ROOT, 'assets', 'topics', 'mammals', 'sound-mat-covers')
 FONT = 'C:/Windows/Fonts/arialbd.ttf'
 W, H = 352, 288
 INK, TILE, EDGE = (31, 79, 57), (247, 248, 237), (132, 157, 108)

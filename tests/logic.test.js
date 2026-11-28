@@ -227,7 +227,8 @@ test("Phonics: every picture card names a real word and file, every shared recor
     }
   }
   for (const [key, [word, id]] of Object.entries({ ...letterSources, ...blendSources, ...familySources })) {
-    assert.ok(ids.has(id), `${key}: ${id} is not a Mammals word`);
+    const phonicsOnly = existsSync(new URL(`assets/topics/mammals/phonics-pictures/${id}.png`, root));
+    assert.ok(ids.has(id) || phonicsOnly, `${key}: ${id} is not a Mammals word or phonics picture`);
     assert.match(word, /\[.+\]/, `${key}: no taught letters marked`);
   }
   for (const s of PHONICS_SECTIONS) assert.ok(existsSync(new URL(s.image, root)), `${s.id}: tile image missing`);

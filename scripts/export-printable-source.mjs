@@ -1,5 +1,4 @@
 // Writes the words and groups the printable scripts read. usage: node scripts/export-printable-source.mjs <out.json>
-if (!process.env.MAMMALS_MEDIA_READY) { console.error("Insects template (21 November 2026): fit it to Mammals in the media stage before running (docs/UPGRADE-PLAN.md)."); process.exit(1); }
 import fs from "node:fs";
 import { topic } from "../src/topics/mammals.js";
 import { letterSources } from "../src/topics/letter-pictures.js";
@@ -13,5 +12,9 @@ const words = topic.items
 const categories = topic.categories
   .map(({ id, label, image }) => ({ id, label, image: original(image) }))
   .filter((c) => words.some((w) => w.categoryId === c.id));
-fs.writeFileSync(process.argv[2], JSON.stringify({ words, categories, letterSources, blendSources, familySources }, null, 1));
+// Phonics-only pictures (sounds with no fitting vocabulary word) live beside the word pictures.
+const phonicsImages = Object.fromEntries(
+  fs.readdirSync("assets/topics/mammals/phonics-pictures").filter((f) => f.endsWith(".png")).map((f) => [f.slice(0, -4), `assets/topics/mammals/phonics-pictures/${f}`]),
+);
+fs.writeFileSync(process.argv[2], JSON.stringify({ words, categories, letterSources, blendSources, familySources, phonicsImages }, null, 1));
 console.log(`${words.length} words, ${categories.length} groups`);
