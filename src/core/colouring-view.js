@@ -71,7 +71,7 @@ export class ColouringView {
       </div><div class="trace-picture-grid">${grid}</div>`;
   }
   renderWorksheets(tabs) {
-    // No worksheets yet (Mammals, 21 November 2026): the tab stays, with an honest note.
+    // A topic without worksheets keeps the tab, with an honest note (Mammals has seven, 28 November 2026).
     if (!worksheetsPack) { this.root.innerHTML = `<div class="trace-options">${tabs}</div><section class="printables-library arts-worksheets media-empty" aria-label="Worksheets"><p class="printables-hint media-soon">Worksheets are coming soon. Until then, try a blank colouring page.</p></section>`; return; }
     const size = bytes => bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
     // A4: one worksheet per page. A5: two copies side by side on landscape A4, cut in half.
