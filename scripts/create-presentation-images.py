@@ -1,5 +1,4 @@
-raise SystemExit("Insects template (21 November 2026): fit it to Mammals in the media stage before running (docs/UPGRADE-PLAN.md).")
-"""Slide pictures for the Little Bug Club presentation: one 640 px JPEG per word and group card.
+"""Slide pictures for the Mammal Discovery Club presentation: one 640 px JPEG per word and group card.
 
 node scripts/export-printable-source.mjs <source.json>
 python -I scripts/create-presentation-images.py --source <source.json>
