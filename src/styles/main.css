@@ -1600,13 +1600,14 @@ img {
 .layered-scene__cloud { position: absolute; left: 0; height: auto; max-width: none; opacity: .92; will-change: transform; }
 .background.is-layered { background-image: none; }
 
-/* Burrow Bank peeks (landing-peeks.js): planes line up with the layered planes; each window clips its
-   animal at the hole's lower edge. */
-.landing-peeks { position: absolute; inset: -3% -4%; will-change: transform; pointer-events: none; }
-.landing-peek { position: absolute; overflow: hidden; }
-.landing-peek__body { position: absolute; left: 0; right: 0; bottom: 0; will-change: transform; isolation: isolate; }
-.landing-peek__body img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.landing-peek__body img[hidden] { display: none; }
-/* Landscape screens narrower than the 16:9 painting (4:3 tablets) keep the burrow bank in view by
-   lining the planes up a little left of centre. landing-peeks.js reads this position back. */
-@media (min-aspect-ratio: 1/1) { .layered-scene--backdrop .layered-scene__plane { background-position: 10% 50%; } }
+/* Savanna waterhole animals (landing-savanna.js): one plane between the ground and the tree crowns. */
+.landing-savanna { position: absolute; inset: -3% -4%; will-change: transform; pointer-events: none; }
+.landing-animal { position: absolute; }
+.landing-animal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.landing-animal.is-flipped img { transform: scaleX(-1); }
+.landing-ripple { position: absolute; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.75); }
+/* Portrait screens show a narrow strip of the painting: line it up on the right so the zebras' track
+   and an acacia are in view instead of empty grass. landing-savanna.js reads this position back. */
+@media (max-aspect-ratio: 1/1) {
+  .layered-scene--backdrop .layered-scene__plane { background-position: 90% 50%; }
+}

@@ -41,7 +41,7 @@ import { mountScene } from "./layered-scene.js";
 import { installPictureZoom, zoomButton } from "./picture-zoom.js";
 import { ARTS_SECTIONS, ArtsSectionView } from "./arts-crafts-view.js";
 import { normaliseScope, isFiltered, inScope, questionInScope, scopeLabel } from "../topics/curriculum.js";
-import { mountLandingPeeks } from "./landing-peeks.js";
+import { mountLandingSavanna } from "./landing-savanna.js";
 
 // The More Topics tile goes back to Ludimi's games list: the app list inside the installed app,
 // the website list on ludimi.org, and the public site anywhere else.
@@ -227,6 +227,7 @@ export class GameEngine {
     this.paused = paused;
     this.view?.setPaused(paused);
     this.backdrop?.setHeld(paused);
+    this.peeks?.setHeld(paused);
     for (const a of this.motion || []) if (a.playState !== "finished") paused ? a.pause() : a.play();
     if (paused) {
       this.audio.stop();
@@ -361,8 +362,8 @@ export class GameEngine {
       esc(this.topic.text.launchHint || "Choose an activity") +
       "</span></button></section>";
     this.bind("launch", () => this.menu());
-    // Burrow Bank: one animal at a time peeks out of its hole (landing only, never under reduced motion).
-    if (this.backdrop && !this.reduced()) this.peeks = mountLandingPeeks(this.backdrop);
+    // Savanna waterhole: the animals idle and walk the track (landing only; they stand still under reduced motion).
+    if (this.backdrop) this.peeks = mountLandingSavanna(this.backdrop, { reduced: this.reduced() });
     if (this.topic.launch.flyingBugs) {
       // Once the landing spots are measured the fliers visit them, riding the plane the spots are on.
       const layer = LANDING_SPOTS.layer;
