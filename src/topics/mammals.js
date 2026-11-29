@@ -54,10 +54,16 @@ const readingRows = [
   ["seal", "We give the seal space.", "Watch from a safe distance with a grown-up and follow local guidance.", "care"],
   ["ocean-floor", "The walrus finds food on the ocean floor.", "The ocean floor is a feeding place, not somewhere a mammal can breathe.", "homes"],
   ["fur", "Mammals have hair at some time in their lives.", "Fur is a coat of hair. Whales may have only a few hairs.", "traits"],
+  // Say together and Talk together (29 Nov 2026). Talk-together lines are whole questions: the reading view skips "…" frames.
+  ["backbone", "A mammal has a backbone.", "Feel the bumps down the middle of your back. People are mammals too.", "traits", "Say together"],
+  ["hibernate", "A hedgehog sleeps all winter.", "This long winter sleep is called hibernating. Leave leaf piles alone in winter.", "homes", "Say together"],
+  ["fur", "Does it have fur or hair?", "Try a cat, a dog and a fish. A fish has scales, so it is not a mammal.", "traits", "Talk together"],
+  ["calf", "Who is the baby's mother?", "A calf has a cow, a lamb has a sheep and a foal has a horse. Mammal mothers feed their babies milk.", "young", "Talk together"],
+  ["warren", "Where does it live?", "A rabbit lives in a warren, a badger in a sett and a fox in a den.", "homes", "Talk together"],
 ];
 const readingPractice = readingRows
   .filter(([itemId]) => has(itemId))
-  .map(([itemId, text, note, objectiveId], i) => ({ id: `read-${i + 1}`, itemId, text, note, objectiveId, type: i > 8 ? "Read, draw & talk" : "Read together" }));
+  .map(([itemId, text, note, objectiveId, type], i) => ({ id: `read-${i + 1}`, itemId, text, note, objectiveId, type: type || (i > 8 ? "Read, draw & talk" : "Read together") }));
 
 const objectives = [
   { id: "traits", label: "Describe what makes an animal a mammal" },
