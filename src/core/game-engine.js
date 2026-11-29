@@ -319,7 +319,7 @@ export class GameEngine {
     // The painted Explore emblem from the landing brief replaces the bee badge once it is in.
     const paintedEmblem = painted("landing/emblem");
     const emblemMarkup = paintedEmblem
-      ? `<img class="launch-emblem-image" src="${esc(paintedEmblem)}" alt="${esc(emblem?.paintedAlt || emblem?.imageAlt || this.topic.launch.logoAlt || "")}">`
+      ? `<img class="launch-emblem-image" src="${esc(paintedEmblem)}" alt="${esc(emblem?.paintedAlt || this.topic.launch.paintedEmblemAlt || emblem?.imageAlt || this.topic.launch.logoAlt || "")}">`
       : emblem
       ? `<div class="launch-emblem" role="img" aria-label="${esc(emblem.imageAlt)}"><div class="launch-bee"><img class="launch-bee-base" src="${esc(emblem.baseImage)}" alt="">${emblem.wings.map((wing) => `<span class="launch-wing ${esc(wing.className)}"><img src="${esc(wing.image)}" alt=""></span>`).join("")}</div></div>`
       : `<img class="launch-emblem-image" src="${esc(this.topic.launch.logoImage)}" alt="${esc(this.topic.launch.logoAlt)}">`;

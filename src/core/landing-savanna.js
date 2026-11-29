@@ -2,6 +2,7 @@
 // The animals are cut-out sprites on their own plane between the ground and the tree crowns.
 // - The elephant, her calf, the giraffe and the hippo stay in place and swap painted poses.
 // - The zebras and the warthog walk the dusty track along a MotionPathPlugin curve.
+// - Two whole trees (trunk and crown in one picture) stand among them, sorted by depth like the animals.
 // Every spot is measured in ground-layer pixels (LANDING_SAVANNA) and fitted the way
 // background-size: cover fits the layer picture. Under reduced motion the animals stand still in
 // their first pose. The game holds them (setHeld) while the tab is hidden or a popout is open.
@@ -34,6 +35,7 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     return { ...a, el, imgs, shown: 0 };
   };
   const idlers = spec.idlers.map(sprite);
+  const trees = (spec.trees || []).map((t) => sprite({ ...t, frames: [t.src] }));
   const walkers = spec.walkers.map(sprite);
   // A ripple ring under the hippo spreads and fades on the water.
   const ripples = spec.idlers.filter((a) => a.ripple).map((a) => {
@@ -65,12 +67,12 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     const pos = ref ? getComputedStyle(ref).backgroundPosition.split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5)) : [0.5, 0.5];
     const s = Math.max(pw / spec.width, ph / spec.height);
     fit = { s, ox: (pw - spec.width * s) * pos[0], oy: (ph - spec.height * s) * (pos[1] ?? 0.5) };
-    for (const a of idlers) place(a, a.x, a.y);
+    for (const a of [...idlers, ...trees]) place(a, a.x, a.y);
     for (const { a, el } of ripples) {
       const w = a.width * fit.s * 1.3;
       Object.assign(el.style, { left: `${fit.ox + a.x * fit.s - w / 2}px`, top: `${fit.oy + a.y * fit.s - w * 0.14}px`, width: `${w}px`, height: `${w * 0.28}px` });
     }
-    for (const w of walkers) walk(w, w.progress ?? w.start);
+    for (const w of walkers) walk(w, w.progress ?? (reduced ? w.still : 0));
   };
   const walk = (a, p) => {
     a.progress = p;
@@ -116,16 +118,15 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     // Walkers loop the track: cycle the walk frames while moving, rest a little off screen between laps.
     for (const a of walkers) {
       const frames = gsap.timeline({ repeat: -1 });
-      a.imgs.forEach((_, i) => frames.add(show(a, (i + 1) % a.imgs.length, 0.06), i * a.step));
-      // One lap, then a fixed rest (a group keeps its spacing), then the next lap from the top.
-      // The first lap starts partway along so the track is never empty on arrival.
-      const lap = (from) => {
-        a.run = gsap.timeline({ onComplete: () => lap(0) })
-          .fromTo(a, { progress: from }, { progress: 1, duration: a.duration * (1 - from), ease: "none", onUpdate: () => walk(a, a.progress) })
+      a.imgs.forEach((_, i) => frames.add(show(a, (i + 1) % a.imgs.length, 0.03), i * a.step));
+      // Wait off screen, then one lap, a fixed rest (the group keeps its order) and the next lap.
+      const lap = (delay) => {
+        a.run = gsap.timeline({ delay, onComplete: () => lap(0) })
+          .fromTo(a, { progress: 0 }, { progress: 1, duration: a.duration, ease: "none", onUpdate: () => walk(a, a.progress) })
           .to({}, { duration: a.rest });
         if (held) a.run.pause();
       };
-      lap(a.start);
+      lap(a.delay || 0);
       live.push(frames);
     }
   }

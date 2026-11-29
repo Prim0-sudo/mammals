@@ -1,0 +1,2212 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22716-aee6-7af3-bbf0-1ab1be612bbe
+--------
+user
+Read BRIEF.md in this folder and do exactly what it says.
+2026-11-29T11:35:27.911891Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T11:35:28.120660Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T11:35:28.941885Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read `BRIEF.md` and check the files it refers to before starting.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath BRIEF.md
+Get-ChildItem -Force | Select-Object Mode,Name,Length' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 103ms:
+# Mammal Discovery Club: savanna landing, animal sprites round 2 (29 November 2026, Codex, images only)
+
+The owner says the animals in `../sprites/` move strangely in the game: there are too few frames, so each change is a jump. **Redraw every animal completely from scratch** with twice as many frames. Don't build the new frames from the old images. Also paint two whole trees.
+
+The background is `../layers/check.png`; the scene the owner chose is `../reference-waterhole.png`. Match it:
+- the same high three-quarter camera, looking down from about 60 degrees above the horizon (you see each animal's back and also some of its side and face);
+- the same warm midday light from the upper left, with shadows falling to the lower right;
+- the same hand-painted game-world style;
+- realistic, friendly proportions, not chibi;
+- calm and gentle, with mouths closed. Nothing scary.
+
+Save everything in this folder (`sprites-2/`). Edit no other file.
+
+## How to keep the frames of one animal matching (important)
+- Paint ALL the frames of one animal together in ONE image: a single horizontal strip, with the same animal repeated in a row of equal cells, so it is the same individual at the same size in every cell. Then cut the strip into the separate frame files.
+- In every frame of one animal, the body stays at exactly the same spot and scale on the canvas. The feet that are on the ground stay on the same baseline. Only the moving part changes.
+- Each frame differs from the next by a SMALL step, so playing them in order looks smooth. Walk and trot frames must loop: the last frame leads back into the first.
+- Keep the strips in the folder too (`<name>-strip.png`).
+
+## Shared rules (every frame)
+- PNG with genuine transparent alpha (RGBA). Clean soft edges, no halo, no fringe, no painted checkerboard. Check each one on black and on white.
+- Each animal has its own soft contact shadow to the lower right, painted as part of the sprite. There is no ground, grass or prop.
+- One animal per image. No text.
+
+## Animals (frames in playing order)
+1. **Elephant mother** (African elephant). Canvas 640 x 640, facing the viewer's left at three-quarters, feet near the bottom. Six frames `elephant-1.png` to `elephant-6.png`:
+   1 trunk hanging down; 2 trunk lifted halfway; 3 trunk curled up high; 4 trunk back down, ears starting to open; 5 ears spread wide; 6 ears half closed again.
+2. **Elephant calf** (about half her height). Canvas 400 x 400, same facing. Six frames `calf-1.png` to `calf-6.png`:
+   1 standing; 2 ears half out; 3 ears flapped right out; 4 standing, head starting to dip; 5 head dipped, trunk to the ground; 6 head coming back up.
+3. **Giraffe.** Canvas 640 x 800, facing the viewer's left at three-quarters, feet at the bottom. Four frames `giraffe-1.png` to `giraffe-4.png`:
+   1 standing tall, neck up; 2 front legs starting to spread, neck lowered halfway; 3 front legs splayed, head right down at ground level, drinking; 4 neck halfway back up, legs coming together.
+4. **Hippo in the water.** Canvas 480 x 360. Only what is above the water: head, ears, eyes, nostrils and the top of its back. The bottom edge is a soft, straight, horizontal waterline with no water painted. Facing the viewer's right at three-quarters. Six frames `hippo-1.png` to `hippo-6.png`:
+   1 ears up, eyes open; 2 ears flicked; 3 ears flicked, eyes closed; 4 eyes open, sinking a little; 5 sunk low, only eyes, ears and nostrils showing; 6 rising halfway back up.
+5. **Zebra walk cycle.** Canvas 420 x 420. One plains zebra walking towards the viewer's LEFT and slightly towards the viewer (a down-left diagonal), at a calm walk. Eight frames `zebra-walk-1.png` to `zebra-walk-8.png` making one smooth looping stride. The body stays in place; only the legs, a gentle head nod and the tail change.
+6. **Warthog trot cycle.** Canvas 360 x 360, same down-left direction, tail up, tusks small. Eight frames `warthog-trot-1.png` to `warthog-trot-8.png` making one smooth looping trot.
+
+## Trees
+Whole acacia trees, each a single image: trunk, crown and the shadow on the ground together, so the crown can never come apart from its trunk. The same camera, light and style as the four trees in `../layers/check.png`.
+- `tree-1.png`: canvas 1000 x 1000, a medium umbrella acacia, the trunk base near the bottom centre.
+- `tree-2.png`: canvas 700 x 700, a smaller young acacia.
+
+## Also deliver
+`contact-sheet.png`: every frame on a mid-green background, one animal per row, labelled with its file name, then the two trees.
+
+Afterwards, list anything you are unhappy with, especially any frame that does not line up with the others of its animal.
+
+Mode   Name          Length
+----   ----          ------
+-a---- BRIEF.md        4646
+-a---- codex-log.txt   1680
+
+
+
+codex
+I’ll use the imagegen skill to paint the animal strips and trees from the savanna references, then check the exported frames for alignment and transparency.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Item -LiteralPath ../layers/check.png,../reference-waterhole.png | Select-Object FullName,Length
+Get-Content -LiteralPath codex-log.txt
+Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 9ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+ exited 1 in 126ms:
+
+FullName                                                                                           Length
+--------                                                                                           ------
+E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\layers\check.png        2366089
+E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\reference-waterhole.png 3734148
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22716-aee6-7af3-bbf0-1ab1be612bbe
+--------
+user
+Read BRIEF.md in this folder and do exactly what it says.
+2026-11-29T11:35:27.911891Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T11:35:28.120660Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T11:35:28.941885Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+Iâ€™ll read `BRIEF.md` and check the files it refers to before starting.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath BRIEF.md
+Get-ChildItem -Force | Select-Object Mode,Name,Length' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 103ms:
+# Mammal Discovery Club: savanna landing, animal sprites round 2 (29 November 2026, Codex, images only)
+
+The owner says the animals in `../sprites/` move strangely in the game: there are too few frames, so each change is a jump. **Redraw every animal completely from scratch** with twice as many frames. Don't build the new frames from the old images. Also paint two whole trees.
+
+The background is `../layers/check.png`; the scene the owner chose is `../reference-waterhole.png`. Match it:
+- the same high three-quarter camera, looking down from about 60 degrees above the horizon (you see each animal's back and also some of its side and face);
+- the same warm midday light from the upper left, with shadows falling to the lower right;
+- the same hand-painted game-world style;
+- realistic, friendly proportions, not chibi;
+- calm and gentle, with mouths closed. Nothing scary.
+
+Save everything in this folder (`sprites-2/`). Edit no other file.
+
+## How to keep the frames of one animal matching (important)
+- Paint ALL the frames of one animal together in ONE image: a single horizontal strip, with the same animal repeated in a row of equal cells, so it is the same individual at the same size in every cell. Then cut the strip into the separate frame files.
+- In every frame of one animal, the body stays at exactly the same spot and scale on the canvas. The feet that are on the ground stay on the same baseline. Only the moving part changes.
+- Each frame differs from the next by a SMALL step, so playing them in order looks smooth. Walk and trot frames must loop: the last frame leads back into the first.
+- Keep the strips in the folder too (`<name>-strip.png`).
+
+## Shared rules (every frame)
+- PNG with genuine transparent alpha (RGBA). Clean soft edges, no halo, no fringe, no painted checkerboard. Check each one on black and on white.
+- Each animal has its own soft contact shadow to the lower right, painted as part of the sprite. There is no ground, grass or prop.
+- One animal per image. No text.
+
+## Animals (frames in playing order)
+1. **Elephant mother** (African elephant). Canvas 640 x 640, facing the viewer's left at three-quarters, feet near the bottom. Six frames `elephant-1.png` to `elephant-6.png`:
+   1 trunk hanging down; 2 trunk lifted halfway; 3 trunk curled up high; 4 trunk back down, ears starting to open; 5 ears spread wide; 6 ears half closed again.
+2. **Elephant calf** (about half her height). Canvas 400 x 400, same facing. Six frames `calf-1.png` to `calf-6.png`:
+   1 standing; 2 ears half out; 3 ears flapped right out; 4 standing, head starting to dip; 5 head dipped, trunk to the ground; 6 head coming back up.
+3. **Giraffe.** Canvas 640 x 800, facing the viewer's left at three-quarters, feet at the bottom. Four frames `giraffe-1.png` to `giraffe-4.png`:
+   1 standing tall, neck up; 2 front legs starting to spread, neck lowered halfway; 3 front legs splayed, head right down at ground level, drinking; 4 neck halfway back up, legs coming together.
+4. **Hippo in the water.** Canvas 480 x 360. Only what is above the water: head, ears, eyes, nostrils and the top of its back. The bottom edge is a soft, straight, horizontal waterline with no water painted. Facing the viewer's right at three-quarters. Six frames `hippo-1.png` to `hippo-6.png`:
+   1 ears up, eyes open; 2 ears flicked; 3 ears flicked, eyes closed; 4 eyes open, sinking a little; 5 sunk low, only eyes, ears and nostrils showing; 6 rising halfway back up.
+5. **Zebra walk cycle.** Canvas 420 x 420. One plains zebra walking towards the viewer's LEFT and slightly towards the viewer (a down-left diagonal), at a calm walk. Eight frames `zebra-walk-1.png` to `zebra-walk-8.png` making one smooth looping stride. The body stays in place; only the legs, a gentle head nod and the tail change.
+6. **Warthog trot cycle.** Canvas 360 x 360, same down-left direction, tail up, tusks small. Eight frames `warthog-trot-1.png` to `warthog-trot-8.png` making one smooth looping trot.
+
+## Trees
+Whole acacia trees, each a single image: trunk, crown and the shadow on the ground together, so the crown can never come apart from its trunk. The same camera, light and style as the four trees in `../layers/check.png`.
+- `tree-1.png`: canvas 1000 x 1000, a medium umbrella acacia, the trunk base near the bottom centre.
+- `tree-2.png`: canvas 700 x 700, a smaller young acacia.
+
+## Also deliver
+`contact-sheet.png`: every frame on a mid-green background, one animal per row, labelled with its file name, then the two trees.
+
+Afterwards, list anything you are unhappy with, especially any frame that does not line up with the others of its animal.
+
+Mode   Name          Length
+----   ----          ------
+-a---- BRIEF.md        4646
+-a---- codex-log.txt   1680
+
+
+
+codex
+Iâ€™ll use the imagegen skill to paint the animal strips and trees from the savanna references, then check the exported frames for alignment and transparency.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Item -LiteralPath ../layers/check.png,../reference-waterhole.png | Select-Object FullName,Length
+Get-Content -LiteralPath codex-log.txt
+Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 9ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural Ã¢â‚¬â€ candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup Ã¢â‚¬â€ product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup Ã¢â‚¬â€ app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram Ã¢â‚¬â€ diagrams/infographics with structured layout and text.
+- scientific-educational Ã¢â‚¬â€ classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing Ã¢â‚¬â€ campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual Ã¢â‚¬â€ slide, chart, workflow, and data-heavy business visuals.
+- logo-brand Ã¢â‚¬â€ logo/mark exploration, vector-friendly.
+- illustration-story Ã¢â‚¬â€ comics, childrenÃ¢â‚¬â„¢s book art, narrative scenes.
+- stylized-concept Ã¢â‚¬â€ style-driven concept art, 3D/stylized renders.
+- historical-scene Ã¢â‚¬â€ period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization Ã¢â‚¬â€ translate/replace in-image text, preserve layout.
+- identity-preserve Ã¢â‚¬â€ try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit Ã¢â‚¬â€ remove/replace a specific element (including interior swaps).
+- lighting-weather Ã¢â‚¬â€ time-of-day/season/atmosphere changes only.
+- background-extraction Ã¢â‚¬â€ transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer Ã¢â‚¬â€ apply reference style while changing subject/scene.
+- compositing Ã¢â‚¬â€ multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render Ã¢â‚¬â€ drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+                                                                                                         
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command python,py,magick,node,uv -ErrorAction SilentlyContinue | Select-Object Name,Source
+Get-ChildItem -LiteralPath 'C:/Users/Administrator/.codex/generated_images' -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 4 Name,LastWriteTime" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 119ms:
+
+Name                                 Source                                                                   
+----                                 ------                                                                   
+python.exe                           C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+py.exe                               C:\Users\Administrator\AppData\Local\Programs\Python\Launcher\py.exe     
+node.exe                             C:\Program Files\nodejs\node.exe                                         
+01a22711-b52d-7fb3-b60d-e89814439460                                                                          
+01a225d4-2c20-70c1-bd4d-75f63f484cc0                                                                          
+01a225d2-95dd-7723-a056-a8ccf8178b7c                                                                          
+01a225c8-ffd0-7de2-9d56-c8421f8d29f9                                                                          
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"import PIL,numpy; print(PIL.__version__,numpy.__version__); import scipy,cv2; print(scipy.__version__,cv2.__version__)\"
+Get-ChildItem -LiteralPath 'C:/Users/Administrator/.codex/generated_images/01a22716-aee6-7af3-bbf0-1ab1be612bbe' -File | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 315ms:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scipy'
+12.3.0 2.5.4
+
+Name                                           Length
+----                                           ------
+exec-323b7672-397a-4340-9392-f783aa3f376e.png 1362518
+exec-6f533f5e-acc3-45c0-8c59-164692911df8.png  762321
+exec-c06d4a3d-b4cf-4a3c-98db-d056e03a3e82.png 1088591
+exec-db578ee1-5715-4416-b66d-cb7d154971d9.png 1122574
+exec-ed147843-2719-4d28-b570-1a5fdaad3e3a.png 1440539
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+def groups(vals):
+    edges=np.where(np.diff(np.r_[False,vals,False].astype(int)))[0]
+    return list(zip(edges[::2],edges[1::2]))
+preview=Image.new('RGB',(1440,1100),(125,125,125))
+for row, p in enumerate(sorted(src.glob('*.png'))):
+    im=Image.open(p)
+    a=np.array(im.convert('RGBA'))
+    al=a[:,:,3]
+    print(p.name,im.mode,im.size, 'alpha01-20',int(((al>0)&(al<=20)).sum()),'half',int(((al>20)&(al<235)).sum()),'opaque',int((al>=235).sum()))
+    for level in (5,100,210,250):
+        print(level, groups((al>=level).any(axis=0)), np.where((al>=level).any(axis=1))[0][[0,-1]].tolist())
+    hues=((a[:,:,0]>125)&(a[:,:,1]<40)&(a[:,:,2]<40)&(al>5))|((a[:,:,0]>160)&(a[:,:,1]>160)&(a[:,:,2]<40)&(al>5))
+    print('extreme edge colors', int(hues.sum()))
+    cropped=im.crop((0,*[np.where((al>100).any(axis=1))[0][0]],im.width,np.where((al>100).any(axis=1))[0][-1]+1)).convert('RGBA')
+    cropped.thumbnail((710,202))
+    for i,c in enumerate(['black','white']):
+        bg=Image.new('RGBA',cropped.size,c)
+        bg.alpha_composite(cropped)
+        preview.paste(bg.convert('RGB'),(i*720,row*220+18))
+    ImageDraw.Draw(preview).text((8,row*220),p.name,fill='white')
+out=Path(tempfile.gettempdir())/'savanna-strip-source-qa.png'
+preview.save(out)
+print(out)
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 584ms:
+exec-323b7672-397a-4340-9392-f783aa3f376e.png RGBA (2172, 724) alpha01-20 42405 half 58703 opaque 460773
+5 [(np.int64(34), np.int64(346)), (np.int64(384), np.int64(712)), (np.int64(728), np.int64(1078)), (np.int64(1125), np.int64(1438)), (np.int64(1489), np.int64(1804)), (np.int64(1851), np.int64(2164))] [193, 577]
+100 [(np.int64(37), np.int64(341)), (np.int64(386), np.int64(706)), (np.int64(730), np.int64(1072)), (np.int64(1128), np.int64(1431)), (np.int64(1491), np.int64(1797)), (np.int64(1853), np.int64(2157))] [193, 574]
+210 [(np.int64(37), np.int64(339)), (np.int64(387), np.int64(705)), (np.int64(731), np.int64(1070)), (np.int64(1128), np.int64(1430)), (np.int64(1492), np.int64(1796)), (np.int64(1854), np.int64(2156))] [194, 572]
+250 [(np.int64(38), np.int64(336)), (np.int64(387), np.int64(703)), (np.int64(734), np.int64(1067)), (np.int64(1129), np.int64(1425)), (np.int64(1494), np.int64(1791)), (np.int64(1854), np.int64(1855)), (np.int64(1857), np.int64(2152))] [195, 571]
+extreme edge colors 1
+exec-6f533f5e-acc3-45c0-8c59-164692911df8.png RGBA (2172, 724) alpha01-20 60762 half 47288 opaque 215547
+5 [(np.int64(9), np.int64(731)), (np.int64(734), np.int64(1085)), (np.int64(1093), np.int64(1438)), (np.int64(1451), np.int64(1791)), (np.int64(1807), np.int64(2159))] [225, 456]
+100 [(np.int64(19), np.int64(371)), (np.int64(382), np.int64(726)), (np.int64(746), np.int64(1080)), (np.int64(1102), np.int64(1429)), (np.int64(1461), np.int64(1779)), (np.int64(1816), np.int64(2146))] [227, 441]
+210 [(np.int64(21), np.int64(370)), (np.int64(385), np.int64(724)), (np.int64(748), np.int64(1078)), (np.int64(1104), np.int64(1425)), (np.int64(1464), np.int64(1775)), (np.int64(1818), np.int64(2142))] [228, 433]
+250 [(np.int64(25), np.int64(368)), (np.int64(387), np.int64(720)), (np.int64(749), np.int64(1077)), (np.int64(1109), np.int64(1417)), (np.int64(1418), np.int64(1419)), (np.int64(1466), np.int64(1742)), (np.int64(1773), np.int64(1774)), (np.int64(1820), np.int64(2126)), (np.int64(2133), np.int64(2139))] [229, 423]
+extreme edge colors 1
+exec-c06d4a3d-b4cf-4a3c-98db-d056e03a3e82.png RGBA (2172, 724) alpha01-20 61015 half 42433 opaque 285710
+5 [(np.int64(18), np.int64(268)), (np.int64(293), np.int64(532)), (np.int64(562), np.int64(805)), (np.int64(833), np.int64(834)), (np.int64(835), np.int64(1082)), (np.int64(1107), np.int64(1345)), (np.int64(1376), np.int64(1615)), (np.int64(1647), np.int64(1648)), (np.int64(1649), np.int64(1888)), (np.int64(1920), np.int64(1921)), (np.int64(1922), np.int64(2158))] [210, 514]
+100 [(np.int64(20), np.int64(265)), (np.int64(294), np.int64(518)), (np.int64(563), np.int64(801)), (np.int64(836), np.int64(1079)), (np.int64(1109), np.int64(1339)), (np.int64(1378), np.int64(1612)), (np.int64(1649), np.int64(1885)), (np.int64(1923), np.int64(2154))] [212, 512]
+210 [(np.int64(21), np.int64(263)), (np.int64(294), np.int64(517)), (np.int64(563), np.int64(799)), (np.int64(837), np.int64(1077)), (np.int64(1109), np.int64(1337)), (np.int64(1379), np.int64(1609)), (np.int64(1650), np.int64(1882)), (np.int64(1923), np.int64(2151))] [212, 512]
+250 [(np.int64(24), np.int64(245)), (np.int64(260), np.int64(261)), (np.int64(295), np.int64(296)), (np.int64(297), np.int64(516)), (np.int64(564), np.int64(797)), (np.int64(837), np.int64(1051)), (np.int64(1062), np.int64(1072)), (np.int64(1073), np.int64(1075)), (np.int64(1110), np.int64(1334)), (np.int64(1379), np.int64(1381)), (np.int64(1382), np.int64(1601)), (np.int64(1602), np.int64(1608)), (np.int64(1655), np.int64(1874)), (np.int64(1875), np.int64(1878)), (np.int64(1879), np.int64(1880)), (np.int64(1924), np.int64(2148))] [213, 511]
+extreme edge colors 0
+exec-db578ee1-5715-4416-b66d-cb7d154971d9.png RGBA (2172, 724) alpha01-20 73298 half 53598 opaque 294940
+5 [(np.int64(59), np.int64(459)), (np.int64(543), np.int64(544)), (np.int64(545), np.int64(1018)), (np.int64(1140), np.int64(1561)), (np.int64(1648), np.int64(2106))] [19, 678]
+100 [(np.int64(61), np.int64(432)), (np.int64(545), np.int64(989)), (np.int64(1142), np.int64(1532)), (np.int64(1650), np.int64(2078))] [21, 676]
+210 [(np.int64(62), np.int64(430)), (np.int64(546), np.int64(987)), (np.int64(1143), np.int64(1530)), (np.int64(1651), np.int64(2076))] [23, 676]
+250 [(np.int64(63), np.int64(426)), (np.int64(549), np.int64(986)), (np.int64(1144), np.int64(1528)), (np.int64(1651), np.int64(1653)), (np.int64(1654), np.int64(2076))] [33, 675]
+extreme edge colors 14
+exec-ed147843-2719-4d28-b570-1a5fdaad3e3a.png RGBA (2172, 724) alpha01-20 51239 half 26453 opaque 518965
+5 [(np.int64(17), np.int64(350)), (np.int64(357), np.int64(712)), (np.int64(725), np.int64(1072)), (np.int64(1108), np.int64(1434)), (np.int64(1451), np.int64(1800)), (np.int64(1834), np.int64(2162))] [177, 565]
+100 [(np.int64(17), np.int64(345)), (np.int64(360), np.int64(705)), (np.int64(727), np.int64(1064)), (np.int64(1109), np.int64(1427)), (np.int64(1453), np.int64(1790)), (np.int64(1836), np.int64(2156))] [178, 564]
+210 [(np.int64(18), np.int64(344)), (np.int64(360), np.int64(704)), (np.int64(728), np.int64(1064)), (np.int64(1110), np.int64(1426)), (np.int64(1453), np.int64(1790)), (np.int64(1837), np.int64(2152))] [178, 563]
+250 [(np.int64(19), np.int64(20)), (np.int64(32), np.int64(33)), (np.int64(34), np.int64(42)), (np.int64(47), np.int64(343)), (np.int64(362), np.int64(703)), (np.int64(728), np.int64(1063)), (np.int64(1117), np.int64(1425)), (np.int64(1456), np.int64(1789)), (np.int64(1838), np.int64(2149))] [179, 563]
+extreme edge colors 2
+C:\Users\ADMINI~1\AppData\Local\Temp\savanna-strip-source-qa.png
+
+codex
+The first strips show the requested elephant and giraffe poses. I’m checking how well the bodies line up, and the hippo needs a clearer waterline and a deeper fifth pose.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+for name in bounds:
+    im=source(name)
+    print(name,im.size)
+    arr=np.array(im)
+    for cut in bounds[name][1:-1]:
+        print(cut, [int((arr[:,x,3]>=t).sum()) for x in (cut-1,cut) for t in (8,50,150)], end='; ')
+    print('\\n low / high bounds', [(extents(c,8),extents(c,230)) for c in cells(name)])
+    alpha=arr[:,:,3]
+    if name in ['elephant','calf','zebra-walk','warthog-trot']:
+        sample={'elephant':(270,530),'calf':(242,515),'zebra-walk':(177,455),'warthog-trot':(170,490)}[name]
+        print('shadow sample',arr[sample[1],sample[0]].tolist())
+leaf=Image.new('RGB',(1680,430),'#516c4b')
+for i,name in enumerate(['tree-1','tree-2']):
+    im=source(name)
+    print(name,im.size,extents(im,8),extents(im,150),np.asarray(im)[(840 if i==0 else 970),900].tolist())
+    for j,c in enumerate(['black','white']):
+        small=im.copy()
+        small.thumbnail((420,420))
+        leaf.paste(composite(small,c),((i*2+j)*420,0))
+path=Path(tempfile.gettempdir())/'savanna-tree-source-qa.png'
+leaf.save(path)
+print(path)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 954ms:
+elephant (2172, 724)
+354 [0, 0, 0, 0, 0, 0]; 718 [0, 0, 0, 0, 0, 0]; 1090 [0, 0, 0, 0, 0, 0]; 1442 [0, 0, 0, 0, 0, 0]; 1815 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(17), np.int64(177), np.int64(350), np.int64(565)), (np.int64(18), np.int64(179), np.int64(344), np.int64(564))), ((np.int64(5), np.int64(177), np.int64(358), np.int64(565)), (np.int64(6), np.int64(179), np.int64(350), np.int64(564))), ((np.int64(8), np.int64(177), np.int64(354), np.int64(565)), (np.int64(10), np.int64(179), np.int64(345), np.int64(564))), ((np.int64(18), np.int64(177), np.int64(343), np.int64(566)), (np.int64(21), np.int64(179), np.int64(335), np.int64(564))), ((np.int64(9), np.int64(177), np.int64(357), np.int64(565)), (np.int64(12), np.int64(179), np.int64(347), np.int64(564))), ((np.int64(21), np.int64(177), np.int64(346), np.int64(565)), (np.int64(22), np.int64(178), np.int64(335), np.int64(564)))]
+shadow sample [186, 162, 158, 163]
+calf (2172, 724)
+366 [0, 0, 0, 0, 0, 0]; 720 [0, 0, 0, 0, 0, 0]; 1100 [0, 0, 0, 0, 0, 0]; 1460 [0, 0, 0, 0, 0, 0]; 1827 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(35), np.int64(193), np.int64(344), np.int64(570)), (np.int64(37), np.int64(194), np.int64(339), np.int64(557))), ((np.int64(19), np.int64(193), np.int64(343), np.int64(569)), (np.int64(21), np.int64(195), np.int64(339), np.int64(557))), ((np.int64(10), np.int64(193), np.int64(356), np.int64(570)), (np.int64(11), np.int64(194), np.int64(350), np.int64(557))), ((np.int64(27), np.int64(193), np.int64(336), np.int64(573)), (np.int64(28), np.int64(194), np.int64(330), np.int64(557))), ((np.int64(29), np.int64(193), np.int64(342), np.int64(577)), (np.int64(32), np.int64(195), np.int64(335), np.int64(573))), ((np.int64(25), np.int64(193), np.int64(335), np.int64(571)), (np.int64(27), np.int64(194), np.int64(328), np.int64(557)))]
+shadow sample [126, 116, 112, 179]
+giraffe (2172, 724)
+500 [0, 0, 0, 0, 0, 0]; 1080 [0, 0, 0, 0, 0, 0]; 1600 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(60), np.int64(19), np.int64(456), np.int64(678)), (np.int64(62), np.int64(24), np.int64(429), np.int64(676))), ((np.int64(45), np.int64(202), np.int64(516), np.int64(678)), (np.int64(46), np.int64(207), np.int64(487), np.int64(676))), ((np.int64(60), np.int64(259), np.int64(477), np.int64(678)), (np.int64(63), np.int64(264), np.int64(450), np.int64(676))), ((np.int64(49), np.int64(228), np.int64(503), np.int64(679)), (np.int64(51), np.int64(235), np.int64(476), np.int64(676)))]
+hippo (2172, 724)
+367 [16, 14, 9, 10, 0, 0]; 730 [0, 0, 0, 0, 0, 0]; 1088 [0, 0, 0, 0, 0, 0]; 1443 [0, 0, 0, 0, 0, 0]; 1795 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(11), np.int64(224), np.int64(367), np.int64(416)), (np.int64(13), np.int64(226), np.int64(366), np.int64(414))), ((np.int64(0), np.int64(233), np.int64(359), np.int64(416)), (np.int64(9), np.int64(236), np.int64(357), np.int64(414))), ((np.int64(6), np.int64(251), np.int64(350), np.int64(416)), (np.int64(8), np.int64(253), np.int64(349), np.int64(414))), ((np.int64(10), np.int64(298), np.int64(347), np.int64(416)), (np.int64(13), np.int64(299), np.int64(345), np.int64(414))), ((np.int64(129), np.int64(342), np.int64(344), np.int64(416)), (np.int64(133), np.int64(344), np.int64(341), np.int64(414))), ((np.int64(12), np.int64(287), np.int64(365), np.int64(416)), (np.int64(13), np.int64(289), np.int64(364), np.int64(414)))]
+zebra-walk (2172, 724)
+280 [0, 0, 0, 0, 0, 0]; 545 [0, 0, 0, 0, 0, 0]; 820 [0, 0, 0, 0, 0, 0]; 1095 [0, 0, 0, 0, 0, 0]; 1360 [0, 0, 0, 0, 0, 0]; 1630 [0, 0, 0, 0, 0, 0]; 1905 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(20), np.int64(213), np.int64(268), np.int64(514)), (np.int64(21), np.int64(217), np.int64(263), np.int64(512))), ((np.int64(13), np.int64(216), np.int64(251), np.int64(510)), (np.int64(14), np.int64(218), np.int64(237), np.int64(507))), ((np.int64(17), np.int64(216), np.int64(259), np.int64(503)), (np.int64(18), np.int64(218), np.int64(253), np.int64(501))), ((np.int64(15), np.int64(210), np.int64(261), np.int64(503)), (np.int64(17), np.int64(213), np.int64(256), np.int64(501))), ((np.int64(13), np.int64(212), np.int64(248), np.int64(500)), (np.int64(15), np.int64(215), np.int64(241), np.int64(499))), ((np.int64(18), np.int64(217), np.int64(255), np.int64(503)), (np.int64(19), np.int64(219), np.int64(249), np.int64(501))), ((np.int64(19), np.int64(218), np.int64(258), np.int64(503)), (np.int64(20), np.int64(220), np.int64(252), np.int64(502))), ((np.int64(17), np.int64(219), np.int64(252), np.int64(512)), (np.int64(18), np.int64(221), np.int64(245), np.int64(510)))]
+shadow sample [182, 166, 151, 250]
+warthog-trot (2172, 724)
+277 [0, 0, 0, 0, 0, 0]; 550 [0, 0, 0, 0, 0, 0]; 820 [0, 0, 0, 0, 0, 0]; 1090 [0, 0, 0, 0, 0, 0]; 1350 [0, 0, 0, 0, 0, 0]; 1620 [0, 0, 0, 0, 0, 0]; 1895 [0, 0, 0, 0, 0, 0]; 
+ low / high bounds [((np.int64(12), np.int64(155), np.int64(272), np.int64(545)), (np.int64(14), np.int64(170), np.int64(258), np.int64(541))), ((np.int64(13), np.int64(158), np.int64(254), np.int64(531)), (np.int64(14), np.int64(174), np.int64(238), np.int64(528))), ((np.int64(15), np.int64(163), np.int64(243), np.int64(528)), (np.int64(17), np.int64(174), np.int64(237), np.int64(502))), ((np.int64(16), np.int64(163), np.int64(246), np.int64(536)), (np.int64(18), np.int64(174), np.int64(238), np.int64(534))), ((np.int64(18), np.int64(155), np.int64(241), np.int64(532)), (np.int64(21), np.int64(172), np.int64(233), np.int64(513))), ((np.int64(27), np.int64(166), np.int64(253), np.int64(535)), (np.int64(29), np.int64(182), np.int64(248), np.int64(510))), ((np.int64(31), np.int64(167), np.int64(255), np.int64(530)), (np.int64(34), np.int64(178), np.int64(252), np.int64(523))), ((np.int64(29), np.int64(162), np.int64(265), np.int64(546)), (np.int64(31), np.int64(174), np.int64(249), np.int64(533)))]
+shadow sample [154, 154, 152, 114]
+tree-1 (1254, 1254) (np.int64(14), np.int64(237), np.int64(1244), np.int64(965)) (np.int64(16), np.int64(239), np.int64(1243), np.int64(956)) [124, 112, 77, 129]
+tree-2 (1254, 1254) (np.int64(18), np.int64(28), np.int64(1236), np.int64(1153)) (np.int64(19), np.int64(30), np.int64(1234), np.int64(1150)) [197, 180, 166, 226]
+C:\Users\ADMINI~1\AppData\Local\Temp\savanna-tree-source-qa.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+regions={
+'elephant':[(235,200,294,256),(272,229,329,287),(241,299,292,354),(225,425,296,499)],
+'calf':[(205,218,275,268),(250,261,308,318),(258,322,302,373),(245,432,306,488)],
+'giraffe':[(295,274,379,326),(347,290,408,365),(307,340,403,412),(337,531,395,614)],
+'zebra-walk':[(152,220,209,276),(142,270,209,335),(176,276,230,352),(132,286,185,355)],
+'warthog-trot':[(136,250,204,288),(139,281,221,337),(157,321,223,372),(160,263,221,312)],
+}
+def grey(img):
+    return np.asarray(composite(img,(10,10,10))).astype(np.float32)@np.array([.258,.62,.122],dtype=np.float32)
+def compare(base,img,box,rx,ry,guess=0):
+    l,t,r,b=box
+    template=base[t:b:2,l:r:2]
+    template=template-template.mean()
+    template=template/np.linalg.norm(template)
+    window=img[t-ry:b+ry,l+guess-rx:r+guess+rx]
+    h,w=b-t,r-l
+    shape=(2*ry+1,2*rx+1,h//2+h%2,w//2+w%2)
+    dy,dx=window.strides
+    views=np.lib.stride_tricks.as_strided(window,shape=shape,strides=(dy,dx,dy*2,dx*2),writeable=False)
+    scores=(views*template).sum(axis=(-2,-1))/(views.var(axis=(-2,-1))*(template.size)+.001)**.5
+    y,x=np.unravel_index(scores.argmax(),scores.shape)
+    return (int(x-rx+guess),int(y-ry),round(float(scores[y,x]),3))
+for name,boxes in regions.items():
+    images=[grey(im) for im in cells(name)]
+    print(name)
+    for i,im in enumerate(images):
+        guess=round(i*2172/len(images))-bounds[name][i]
+        print(i+1,guess,[compare(images[0],im,box,27,12,guess) for box in boxes])
+im=np.asarray(source('hippo'))
+print('hippo alpha at boundary',[(i,int(im[:,i,3].sum()),int(im[:,i,3].max())) for i in range(359,377)])
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 1027ms:
+elephant
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 8 [(14, 7, 0.629), (5, 2, 0.828), (7, 0, 0.873), (7, 0, 0.969)]
+3 6 [(10, 9, 0.618), (2, 4, 0.818), (3, 0, 0.87), (4, 0, 0.97)]
+4 -4 [(8, 12, 0.568), (-12, -2, 0.742), (21, -4, 0.735), (-5, 0, 0.97)]
+5 6 [(4, -5, 0.45), (33, 12, 0.484), (-16, -12, 0.387), (8, 0, 0.957)]
+6 -5 [(0, 7, 0.597), (-10, 2, 0.804), (14, 0, 0.773), (-2, 0, 0.951)]
+calf
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -4 [(3, -7, 0.597), (15, -12, 0.416), (-6, 12, 0.502), (0, 0, 0.941)]
+3 4 [(11, -7, 0.568), (-23, 0, 0.414), (7, 12, 0.416), (12, 0, 0.934)]
+4 -14 [(-11, 1, 0.702), (-10, 0, 0.782), (-10, 0, 0.771), (-8, 0, 0.953)]
+5 -12 [(-5, 0, 0.688), (-5, -2, 0.762), (-4, 0, 0.782), (-3, 0, 0.949)]
+6 -17 [(-11, 0, 0.721), (-12, 0, 0.803), (-11, 0, 0.784), (-9, 0, 0.954)]
+giraffe
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 43 [(60, -1, 0.865), (61, -1, 0.9), (60, -1, 0.88), (61, -1, 0.973)]
+3 6 [(24, 0, 0.611), (25, 0, 0.899), (26, 1, 0.545), (24, -2, 0.858)]
+4 29 [(56, -1, 0.502), (53, -1, 0.788), (53, 0, 0.489), (48, -1, 0.977)]
+zebra-walk
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -8 [(-8, 1, 0.927), (-8, 0, 0.866), (-8, 1, 0.906), (-7, 0, 0.811)]
+3 -2 [(-4, 0, 0.913), (-2, 2, 0.803), (-4, -1, 0.912), (-2, 1, 0.784)]
+4 -6 [(-11, -5, 0.832), (-7, -2, 0.705), (-9, -4, 0.816), (-6, -1, 0.684)]
+5 -9 [(-12, -3, 0.913), (-11, -3, 0.6), (-12, -4, 0.797), (2, -4, 0.568)]
+6 -2 [(-3, 1, 0.905), (-2, 1, 0.658), (-4, -1, 0.84), (0, 3, 0.726)]
+7 -1 [(-1, 2, 0.901), (0, 3, 0.769), (-2, 0, 0.845), (1, 3, 0.811)]
+8 -5 [(-12, 4, 0.904), (-10, 5, 0.833), (-12, 2, 0.8), (-9, 6, 0.843)]
+warthog-trot
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -5 [(-7, 2, 0.924), (-5, 6, 0.76), (-6, 4, 0.743), (-6, 2, 0.862)]
+3 -7 [(-7, 3, 0.929), (-5, 4, 0.698), (15, 3, 0.655), (-6, 2, 0.859)]
+4 -6 [(-4, -3, 0.916), (-1, -1, 0.69), (-7, -1, 0.67), (-4, -2, 0.84)]
+5 -4 [(-8, 4, 0.903), (0, -5, 0.679), (-8, 4, 0.679), (-8, 4, 0.848)]
+6 8 [(4, 11, 0.928), (5, 12, 0.785), (4, 12, 0.678), (3, 11, 0.847)]
+7 9 [(10, 6, 0.917), (9, 3, 0.703), (27, 10, 0.65), (9, 6, 0.844)]
+8 5 [(5, 0, 0.94), (6, -1, 0.74), (0, 8, 0.697), (5, 0, 0.884)]
+hippo alpha at boundary [(359, 7648, 252), (360, 7134, 252), (361, 6583, 252), (362, 5953, 252), (363, 5328, 251), (364, 4646, 250), (365, 3846, 252), (366, 2334, 217), (367, 479, 48), (368, 99, 7), (369, 155, 5), (370, 122, 4), (371, 147, 5), (372, 154, 6), (373, 250, 11), (374, 333, 19), (375, 2685, 145), (376, 6285, 240)]
+
+codex
+The revised hippo strip has a straight waterline and a much lower fifth pose. I’ve measured the torso positions across the strips and will use those offsets when cutting the frames to size.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.40,(75,-201),[0,7,4,-5,8,-2],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0]*6),
+    'zebra-walk': ((420,420),1.19,(39,-220),[0,-8,-4,-9,-12,-3,-1,-11],[0,1,0,-4,-3,0,2,4]),
+    'warthog-trot': ((360,360),.827,(59,-119),[0,-6,-6,-4,-8,4,9,5],[0,2,3,-2,4,11,6,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.477,(91,91))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label):
+    thumb=img.copy()
+    thumb.thumbnail((cell_w-18,cell_h-35),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ exited 1 in 615ms:
+Traceback (most recent call last):
+elephant alpha bounds [(98, 47, 562, 590), (73, 47, 564, 589), (81, 47, 561, 590), (108, 47, 560, 591), (78, 47, 560, 590), (106, 47, 561, 591)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 62, 451, 280), (44, 82, 453, 279), (50, 138, 450, 278), (185, 191, 439, 280), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(62, 35, 357, 392), (64, 35, 345, 383), (65, 37, 351, 379), (68, 36, 361, 382), (69, 38, 347, 379), (63, 39, 344, 378), (62, 38, 346, 377), (72, 35, 352, 384)]
+  File "<stdin>", line 52, in <module>
+  File "<stdin>", line 46, in fit
+AssertionError: ((360, 360), 0.827, (63.962, -120.654), (np.int64(0), np.int64(140), np.int64(259), np.int64(532)), (64, -5), (214, 324))
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.40,(75,-201),[0,7,4,-5,8,-2],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0]*6),
+    'zebra-walk': ((420,420),1.19,(39,-220),[0,-8,-4,-9,-12,-3,-1,-11],[0,1,0,-4,-3,0,2,4]),
+    'warthog-trot': ((360,360),.827,(59,-107),[0,-6,-6,-4,-8,4,9,5],[0,2,3,-2,4,11,6,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.477,(91,91))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label):
+    thumb=img.copy()
+    thumb.thumbnail((cell_w-18,cell_h-35),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ exited 1 in 865ms:
+elephant alpha bounds [(98, 47, 562, 590), (73, 47, 564, 589), (81, 47, 561, 590), (108, 47, 560, 591), (78, 47, 560, 590), (106, 47, 561, 591)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 62, 451, 280), (44, 82, 453, 279), (50, 138, 450, 278), (185, 191, 439, 280), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(62, 35, 357, 392), (64, 35, 345, 383), (65, 37, 351, 379), (68, 36, 361, 382), (69, 38, 347, 379), (63, 39, 344, 378), (62, 38, 346, 377), (72, 35, 352, 384)]
+Traceback (most recent call last):
+  File "<stdin>", line 52, in <module>
+  File "<stdin>", line 46, in fit
+AssertionError: ((360, 360), 0.827, (54.865, -107.0), (np.int64(22), np.int64(161), np.int64(270), np.int64(571)), (73, 26), (205, 339))
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.40,(75,-201),[0,7,4,-5,8,-2],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0]*6),
+    'zebra-walk': ((420,420),1.19,(39,-220),[0,-8,-4,-9,-12,-3,-1,-11],[0,1,0,-4,-3,0,2,4]),
+    'warthog-trot': ((360,360),.800,(64,-102),[0,-6,-6,-4,-8,4,9,5],[0,2,3,-2,4,11,6,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.477,(91,91))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label):
+    thumb=img.copy()
+    thumb.thumbnail((cell_w-18,cell_h-35),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 2117ms:
+elephant alpha bounds [(98, 47, 562, 590), (73, 47, 564, 589), (81, 47, 561, 590), (108, 47, 560, 591), (78, 47, 560, 590), (106, 47, 561, 591)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 62, 451, 280), (44, 82, 453, 279), (50, 138, 450, 278), (185, 191, 439, 280), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(62, 35, 357, 392), (64, 35, 345, 383), (65, 37, 351, 379), (68, 36, 361, 382), (69, 38, 347, 379), (63, 39, 344, 378), (62, 38, 346, 377), (72, 35, 352, 384)]
+warthog-trot alpha bounds [(73, 23, 279, 334), (79, 24, 269, 321), (81, 26, 259, 315), (80, 30, 260, 329), (85, 20, 259, 319), (83, 25, 261, 315), (82, 27, 259, 315), (84, 29, 268, 334)]
+Saved 47 deliverables.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'60524b54','tree-1':'c6fd6bed','tree-2':'c73d5bb1'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+preview=Image.new('RGB',(1440,510),'#668451')
+draw=ImageDraw.Draw(preview)
+pairs={'zebra-walk':('c7f7ab39',(177,455)), 'warthog-trot':('b43071e2',(170,490)), 'tree-2':('2cc35b08',(900,970))}
+for row,(name,(alt,(x,y))) in enumerate(pairs.items()):
+    for j,tag in enumerate([stems[name],alt]):
+        stems[name]=tag
+        im=source(name)
+        arr=np.array(im)
+        print(name,tag,'sample',arr[y,x].tolist(),'bbox',tuple(map(int,extents(im,8))))
+        if name"'!='"'tree-2':
+            print('boundaries',[(c,int((arr[:,c,3]>30).sum())) for c in bounds[name][1:-1]])
+        im=im.crop(extents(im,8))
+        im.thumbnail((706,145))
+        draw.text((j*720+6,row*170+5),name+' '+tag,fill='white')
+        preview.paste(composite(im,'#668451'),(j*720+6,row*170+21))
+out=Path(tempfile.gettempdir())/'savanna-variant-shadow-qa.png'
+preview.save(out)
+print(out)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 685ms:
+zebra-walk c06d4a3d sample [182, 166, 151, 250] bbox (20, 210, 2157, 514)
+boundaries [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)]
+zebra-walk c7f7ab39 sample [175, 159, 150, 249] bbox (19, 209, 2160, 515)
+boundaries [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)]
+warthog-trot 60524b54 sample [154, 154, 152, 114] bbox (12, 155, 2160, 546)
+boundaries [(277, 0), (550, 0), (820, 0), (1090, 0), (1350, 0), (1620, 0), (1895, 0)]
+warthog-trot b43071e2 sample [122, 111, 106, 110] bbox (11, 155, 2164, 545)
+boundaries [(277, 0), (550, 0), (820, 0), (1090, 0), (1350, 0), (1620, 0), (1895, 0)]
+tree-2 c73d5bb1 sample [197, 180, 166, 226] bbox (18, 28, 1236, 1153)
+tree-2 2cc35b08 sample [81, 65, 42, 66] bbox (19, 26, 1235, 1157)
+C:\Users\ADMINI~1\AppData\Local\Temp\savanna-variant-shadow-qa.png
+
+codex
+All 47 PNGs are in the folder. The green contact sheet made two pale shadows stand out, so I’m checking darker versions before the final black and white review.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'ed147843','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'b43071e2','tree-1':'c6fd6bed','tree-2':'2cc35b08'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.40,(75,-201),[0,7,4,-5,8,-2],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0]*6),
+    'zebra-walk': ((420,420),1.19,(39,-220),[0,-8,-4,-9,-12,-3,-1,-11],[0,1,0,-4,-3,0,2,4]),
+    'warthog-trot': ((360,360),.800,(64,-102),[0,-6,-6,-4,-8,4,9,5],[0,2,3,-2,4,11,6,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.477,(91,91))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label):
+    thumb=img.copy()
+    thumb.thumbnail((cell_w-18,cell_h-35),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 2036ms:
+elephant alpha bounds [(98, 47, 562, 590), (73, 47, 564, 589), (81, 47, 561, 590), (108, 47, 560, 591), (78, 47, 560, 590), (106, 47, 561, 591)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 62, 451, 280), (44, 82, 453, 279), (50, 138, 450, 278), (185, 191, 439, 280), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(62, 35, 357, 392), (64, 35, 345, 383), (65, 37, 351, 379), (68, 36, 361, 382), (69, 38, 347, 379), (63, 39, 344, 378), (62, 38, 346, 377), (72, 35, 352, 384)]
+warthog-trot alpha bounds [(73, 22, 280, 332), (78, 25, 271, 321), (80, 26, 262, 315), (80, 29, 262, 328), (85, 20, 264, 318), (82, 25, 263, 314), (81, 27, 261, 317), (83, 28, 272, 332)]
+Saved 47 deliverables.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image
+import numpy as np
+def compare(name,n,body_px,activity_begin):
+    im=[np.asarray(Image.open(f'{name}-{i}.png'),dtype=np.float32) for i in range(1,n+1)]
+    def diff(x,y,part):
+        a=x[part]
+        b=y[part]
+        keep=(a[:,:,3]>40)|(b[:,:,3]>40)
+        x=a[:,:,:3]*(a[:,:,3:4]/255)
+        y=b[:,:,:3]*(b[:,:,3:4]/255)
+        return np.round(np.abs(x-y)[keep].mean(),1)
+    torso=np.s_[body_px[1]:body_px[3],body_px[0]:body_px[2]]
+    moving=np.s_[activity_begin:,:]
+    print(name,'torso', [float(diff(im[i-1],im[i%n],torso)) for i in range(1,n+1)])
+    print(name,'legs ', [float(diff(im[i-1],im[i%n],moving)) for i in range(1,n+1)])
+compare('zebra-walk',8,(214,93,265,140),238)
+compare('warthog-trot',8,(190,120,222,157),197)
+for idx in range(1,7):
+    a=np.asarray(Image.open(f'hippo-{idx}.png'))[:,:,3]
+    xs=np.where((a>120).any(axis=0))[0]
+    rows=np.max(np.where(a[:,xs]>120,np.arange(a.shape[0])[:,None],0),axis=0)
+    print('hippo',idx,'median and max waterline',np.median(rows),np.max(rows))
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 575ms:
+zebra-walk torso [34.099998474121094, 35.400001525878906, 19.299999237060547, 17.399999618530273, 28.700000762939453, 24.0, 22.100000381469727, 21.5]
+zebra-walk legs  [48.0, 51.79999923706055, 38.599998474121094, 38.900001525878906, 41.400001525878906, 29.200000762939453, 63.29999923706055, 40.20000076293945]
+warthog-trot torso [10.0, 8.600000381469727, 9.600000381469727, 10.600000381469727, 10.899999618530273, 12.199999809265137, 10.100000381469727, 11.300000190734863]
+warthog-trot legs  [33.29999923706055, 25.100000381469727, 22.600000381469727, 33.099998474121094, 25.0, 29.700000762939453, 27.700000762939453, 36.0]
+hippo 1 median and max waterline 276.0 276
+hippo 2 median and max waterline 277.0 277
+hippo 3 median and max waterline 276.0 276
+hippo 4 median and max waterline 276.0 276
+hippo 5 median and max waterline 277.0 278
+hippo 6 median and max waterline 276.0 276
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'a483562f','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'b43071e2','tree-1':'c6fd6bed','tree-2':'2cc35b08'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+original='ed147843'
+def run():
+    for tag in ['a483562f',original]:
+        stems['elephant']=tag
+        for im in cells('elephant'):
+            a=np.asarray(im)
+            print(tuple(map(int,extents(im,3))),tuple(map(int,extents(im,20))),tuple(map(int,extents(im,235))))
+        im=source('elephant')
+        pt=(260,484) if tag"'!=original else (270,530)
+        print('"'shadow',np.asarray(im)[pt[1],pt[0]].tolist())
+run()
+stems['elephant']='a483562f'
+
+regions={
+'elephant':[(235,200,294,256),(272,229,329,287),(241,299,292,354),(225,425,296,499)],
+'calf':[(205,218,275,268),(250,261,308,318),(258,322,302,373),(245,432,306,488)],
+'giraffe':[(295,274,379,326),(347,290,408,365),(307,340,403,412),(337,531,395,614)],
+'zebra-walk':[(152,220,209,276),(142,270,209,335),(176,276,230,352),(132,286,185,355)],
+'warthog-trot':[(136,250,204,288),(139,281,221,337),(157,321,223,372),(160,263,221,312)],
+}
+def grey(img):
+    return np.asarray(composite(img,(10,10,10))).astype(np.float32)@np.array([.258,.62,.122],dtype=np.float32)
+def compare(base,img,box,rx,ry,guess=0):
+    l,t,r,b=box
+    template=base[t:b:2,l:r:2]
+    template=template-template.mean()
+    template=template/np.linalg.norm(template)
+    window=img[t-ry:b+ry,l+guess-rx:r+guess+rx]
+    h,w=b-t,r-l
+    shape=(2*ry+1,2*rx+1,h//2+h%2,w//2+w%2)
+    dy,dx=window.strides
+    views=np.lib.stride_tricks.as_strided(window,shape=shape,strides=(dy,dx,dy*2,dx*2),writeable=False)
+    scores=(views*template).sum(axis=(-2,-1))/(views.var(axis=(-2,-1))*(template.size)+.001)**.5
+    y,x=np.unravel_index(scores.argmax(),scores.shape)
+    return (int(x-rx+guess),int(y-ry),round(float(scores[y,x]),3))
+regions['elephant']=[(201,226,259,263),(244,241,295,282),(218,316,269,359),(196,399,270,459)]
+for name,boxes in regions.items():
+    images=[grey(im) for im in cells(name)]
+    print(name)
+    for i,im in enumerate(images):
+        guess=round(i*2172/len(images))-bounds[name][i]
+        print(i+1,guess,[compare(images[0],im,box,27,12,guess) for box in boxes])
+im=np.asarray(source('hippo'))
+print('hippo alpha at boundary',[(i,int(im[:,i,3].sum()),int(im[:,i,3].max())) for i in range(359,377)])
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 878ms:
+(50, 204, 341, 526) (52, 207, 331, 522) (54, 209, 317, 516)
+(45, 204, 353, 527) (47, 207, 344, 522) (49, 208, 324, 516)
+(50, 205, 353, 527) (53, 207, 342, 522) (54, 208, 323, 516)
+(57, 204, 345, 527) (59, 207, 334, 522) (61, 209, 314, 516)
+(53, 205, 356, 526) (55, 207, 345, 522) (57, 209, 325, 516)
+(60, 205, 337, 526) (63, 207, 328, 521) (65, 209, 314, 516)
+shadow [102, 80, 69, 92]
+(15, 177, 351, 566) (17, 177, 348, 565) (18, 179, 343, 564)
+(3, 177, 359, 565) (5, 177, 356, 565) (6, 179, 350, 564)
+(6, 177, 355, 566) (8, 177, 351, 565) (10, 179, 345, 564)
+(17, 177, 344, 566) (19, 177, 342, 565) (21, 179, 335, 564)
+(8, 177, 359, 565) (10, 177, 355, 565) (12, 179, 347, 563)
+(19, 177, 347, 566) (21, 177, 345, 565) (22, 179, 335, 564)
+shadow [186, 162, 158, 163]
+elephant
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 8 [(9, 0, 0.807), (6, -1, 0.869), (9, 0, 0.942), (9, 0, 0.973)]
+3 6 [(6, -1, 0.826), (13, 12, 0.851), (8, 0, 0.946), (8, 1, 0.965)]
+4 -4 [(1, -5, 0.358), (-14, -2, 0.787), (21, -3, 0.835), (1, 0, 0.974)]
+5 6 [(-21, -4, 0.263), (9, -8, 0.55), (32, 12, 0.659), (13, 0, 0.963)]
+6 -5 [(2, -4, 0.538), (-5, -4, 0.826), (15, 1, 0.839), (3, 1, 0.954)]
+calf
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -4 [(3, -7, 0.597), (15, -12, 0.416), (-6, 12, 0.502), (0, 0, 0.941)]
+3 4 [(11, -7, 0.568), (-23, 0, 0.414), (7, 12, 0.416), (12, 0, 0.934)]
+4 -14 [(-11, 1, 0.702), (-10, 0, 0.782), (-10, 0, 0.771), (-8, 0, 0.953)]
+5 -12 [(-5, 0, 0.688), (-5, -2, 0.762), (-4, 0, 0.782), (-3, 0, 0.949)]
+6 -17 [(-11, 0, 0.721), (-12, 0, 0.803), (-11, 0, 0.784), (-9, 0, 0.954)]
+giraffe
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 43 [(60, -1, 0.865), (61, -1, 0.9), (60, -1, 0.88), (61, -1, 0.973)]
+3 6 [(24, 0, 0.611), (25, 0, 0.899), (26, 1, 0.545), (24, -2, 0.858)]
+4 29 [(56, -1, 0.502), (53, -1, 0.788), (53, 0, 0.489), (48, -1, 0.977)]
+zebra-walk
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -8 [(-8, 1, 0.927), (-8, 0, 0.866), (-8, 1, 0.906), (-7, 0, 0.811)]
+3 -2 [(-4, 0, 0.913), (-2, 2, 0.803), (-4, -1, 0.912), (-2, 1, 0.784)]
+4 -6 [(-11, -5, 0.832), (-7, -2, 0.705), (-9, -4, 0.816), (-6, -1, 0.684)]
+5 -9 [(-12, -3, 0.913), (-11, -3, 0.6), (-12, -4, 0.797), (2, -4, 0.568)]
+6 -2 [(-3, 1, 0.905), (-2, 1, 0.658), (-4, -1, 0.84), (0, 3, 0.726)]
+7 -1 [(-1, 2, 0.901), (0, 3, 0.769), (-2, 0, 0.845), (1, 3, 0.811)]
+8 -5 [(-12, 4, 0.904), (-10, 5, 0.833), (-12, 2, 0.8), (-9, 6, 0.843)]
+warthog-trot
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -5 [(-5, 1, 0.932), (-4, 5, 0.809), (-5, -1, 0.706), (-6, 1, 0.894)]
+3 -7 [(-5, 2, 0.933), (-4, 4, 0.729), (-6, -1, 0.65), (-5, 0, 0.895)]
+4 -6 [(-2, -4, 0.919), (-3, 0, 0.716), (-6, -7, 0.665), (-4, -1, 0.871)]
+5 -4 [(-8, 4, 0.909), (-4, -4, 0.692), (-7, -3, 0.641), (-9, 5, 0.878)]
+6 8 [(5, 11, 0.923), (5, 12, 0.807), (5, 9, 0.69), (4, 12, 0.872)]
+7 9 [(12, 6, 0.912), (11, 3, 0.744), (8, 3, 0.637), (10, 5, 0.873)]
+8 5 [(8, 0, 0.935), (8, -1, 0.769), (7, -7, 0.683), (7, 0, 0.903)]
+hippo alpha at boundary [(359, 7648, 252), (360, 7134, 252), (361, 6583, 252), (362, 5953, 252), (363, 5328, 251), (364, 4646, 250), (365, 3846, 252), (366, 2334, 217), (367, 479, 48), (368, 99, 7), (369, 155, 5), (370, 122, 4), (371, 147, 5), (372, 154, 6), (373, 250, 11), (374, 333, 19), (375, 2685, 145), (376, 6285, 240)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'a483562f','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'c06d4a3d','warthog-trot':'b43071e2','tree-1':'c6fd6bed','tree-2':'2cc35b08'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.753,(-11,-315),[0,9,8,1,13,3],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0,1,0,0,1,0]),
+    'zebra-walk': ((420,420),1.19,(39,-220),[0,-8,-4,-9,-12,-3,-1,-11],[0,1,0,-4,-3,0,2,4]),
+    'warthog-trot': ((360,360),.800,(64,-102),[0,-5,-5,-3,-8,5,11,8],[0,1,1,-2,4,11,5,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.422,(120,147))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label,preview_scale=1):
+    thumb=img.copy()
+    thumb.thumbnail((round((cell_w-18)*preview_scale),round((cell_h-35)*preview_scale)),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename,1-.3*idx)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename,1-.3*idx)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 2029ms:
+elephant alpha bounds [(81, 48, 570, 600), (56, 48, 576, 600), (67, 47, 575, 600), (90, 48, 574, 601), (62, 48, 570, 600), (94, 48, 558, 599)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 61, 451, 279), (44, 82, 453, 279), (50, 138, 450, 278), (185, 189, 439, 278), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(62, 35, 357, 392), (64, 35, 345, 383), (65, 37, 351, 379), (68, 36, 361, 382), (69, 38, 347, 379), (63, 39, 344, 378), (62, 38, 346, 377), (72, 35, 352, 384)]
+warthog-trot alpha bounds [(73, 22, 280, 332), (77, 26, 270, 322), (79, 28, 261, 317), (80, 29, 262, 328), (85, 20, 264, 318), (81, 25, 262, 314), (80, 28, 260, 318), (80, 28, 269, 332)]
+Saved 47 deliverables.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from hashlib import sha256
+from PIL import Image
+spec={
+ 'elephant':(640,640,6),'calf':(400,400,6),'giraffe':(640,800,4),
+ 'hippo':(480,360,6),'zebra-walk':(420,420,8),'warthog-trot':(360,360,8),
+}
+expected={'tree-1.png','tree-2.png','contact-sheet.png'}
+def alpha_ok(im,size):
+    assert im.mode=='RGBA' and im.size==size and im.format=='PNG', (im.filename,im.mode,im.size)
+    alpha=im.getchannel('A')
+    assert alpha.getextrema()==(0,255), im.filename
+    assert sum(alpha.histogram()[1:255])>0, im.filename
+    w,h=size
+    border=(alpha.crop((0,0,w,1)),alpha.crop((0,h-1,w,h)),alpha.crop((0,0,1,h)),alpha.crop((w-1,0,w,h)))
+    assert all(b.getextrema()[1]<=1 for b in border), im.filename
+for name,(w,h,n) in spec.items():
+    fname=f'{name}-strip.png'
+    expected.add(fname)
+    with Image.open(fname) as strip:
+        alpha_ok(strip,(w*n,h))
+        hashes=set()
+        for i in range(n):
+            fname=f'{name}-{i+1}.png'
+            expected.add(fname)
+            with Image.open(fname) as frame:
+                alpha_ok(frame,(w,h))
+                raw=frame.tobytes()
+                assert strip.crop((i*w,0,(i+1)*w,h)).tobytes()==raw,fname
+                hashes.add(sha256(raw).digest())
+        assert len(hashes)==n,name
+for i,sz in enumerate((1000,700),1):
+    with Image.open(f'tree-{i}.png') as tree:
+        alpha_ok(tree,(sz,sz))
+with Image.open('contact-sheet.png') as sheet:
+    assert sheet.format=='PNG' and sheet.size==(2048,1886)
+found={p.name for p in Path().glob('*.png')}
+assert found==expected,(found-expected,expected-found)
+print(f'Checked {len(found)} PNGs. All 38 frames have distinct pixels, exact requested sizes, soft RGBA, and pixel-identical strip cells. Both trees passed RGBA and size checks.')
+
+'@ | python -
+Get-ChildItem -Filter *.png | Measure-Object Length -Sum | Select-Object Count,Sum" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 782ms:
+Checked 47 PNGs. All 38 frames have distinct pixels, exact requested sizes, soft RGBA, and pixel-identical strip cells. Both trees passed RGBA and size checks.
+
+Count      Sum
+-----      ---
+   47 16687660
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'a483562f','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'e014eed4','warthog-trot':'b43071e2','tree-1':'c6fd6bed','tree-2':'2cc35b08'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+im=source('zebra-walk')
+a=np.asarray(im)[:,:,3]
+def runs(b):
+    f=np.diff(np.r_[False,b,False].astype(int))
+    return [(int(x),int(y)) for x,y in zip(np.where(f==1)[0],np.where(f==-1)[0])]
+for threshold in [6,40,110,215]:
+    print(threshold,runs((a>=threshold).any(axis=0)),[(c,int((a[:,c]>=threshold).sum())) for c in bounds['zebra-walk'][1:-1]],int((a[:,-1]>=threshold).sum()))
+for i,im in enumerate(cells('zebra-walk'),1):
+    print(i,[tuple(map(int,extents(im,t))) for t in (2,20,235)])
+
+regions={
+'elephant':[(235,200,294,256),(272,229,329,287),(241,299,292,354),(225,425,296,499)],
+'calf':[(205,218,275,268),(250,261,308,318),(258,322,302,373),(245,432,306,488)],
+'giraffe':[(295,274,379,326),(347,290,408,365),(307,340,403,412),(337,531,395,614)],
+'zebra-walk':[(152,220,209,276),(142,270,209,335),(176,276,230,352),(132,286,185,355)],
+'warthog-trot':[(136,250,204,288),(139,281,221,337),(157,321,223,372),(160,263,221,312)],
+}
+def grey(img):
+    return np.asarray(composite(img,(10,10,10))).astype(np.float32)@np.array([.258,.62,.122],dtype=np.float32)
+def compare(base,img,box,rx,ry,guess=0):
+    l,t,r,b=box
+    template=base[t:b:2,l:r:2]
+    template=template-template.mean()
+    template=template/np.linalg.norm(template)
+    window=img[t-ry:b+ry,l+guess-rx:r+guess+rx]
+    h,w=b-t,r-l
+    shape=(2*ry+1,2*rx+1,h//2+h%2,w//2+w%2)
+    dy,dx=window.strides
+    views=np.lib.stride_tricks.as_strided(window,shape=shape,strides=(dy,dx,dy*2,dx*2),writeable=False)
+    scores=(views*template).sum(axis=(-2,-1))/(views.var(axis=(-2,-1))*(template.size)+.001)**.5
+    y,x=np.unravel_index(scores.argmax(),scores.shape)
+    return (int(x-rx+guess),int(y-ry),round(float(scores[y,x]),3))
+filtered={'zebra-walk':[(151,150,207,217),(149,192,217,259),(132,262,214,340),(164,239,225,306)]}
+regions['zebra-walk']=[(151,150,207,217),(149,192,217,259),(132,262,214,340),(164,239,225,306)]
+for name,boxes in filtered.items():
+    images=[grey(im) for im in cells(name)]
+    print(name)
+    for i,im in enumerate(images):
+        guess=round(i*2172/len(images))-bounds[name][i]
+        print(i+1,guess,[compare(images[0],im,box,27,12,guess) for box in boxes])
+im=np.asarray(source('hippo'))
+print('hippo alpha at boundary',[(i,int(im[:,i,3].sum()),int(im[:,i,3].max())) for i in range(359,377)])
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 515ms:
+6 [(26, 274), (298, 536), (568, 808), (840, 1077), (1111, 1348), (1383, 1619), (1652, 1889), (1924, 2172)] [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)] 8
+40 [(27, 273), (298, 535), (570, 806), (841, 1076), (1112, 1346), (1383, 1617), (1653, 1888), (1925, 2165)] [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)] 0
+110 [(28, 271), (299, 533), (571, 805), (842, 1074), (1112, 1344), (1384, 1616), (1654, 1887), (1926, 2163)] [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)] 0
+215 [(29, 268), (300, 532), (572, 803), (843, 1073), (1113, 1343), (1384, 1615), (1655, 1886), (1926, 2162)] [(280, 0), (545, 0), (820, 0), (1095, 0), (1360, 0), (1630, 0), (1905, 0)] 0
+1 [(25, 138, 276, 546), (27, 140, 273, 543), (30, 142, 267, 538)]
+2 [(13, 142, 257, 534), (18, 144, 255, 532), (20, 145, 251, 527)]
+3 [(20, 141, 265, 526), (25, 143, 262, 522), (27, 145, 257, 517)]
+4 [(19, 141, 258, 515), (21, 144, 256, 511), (23, 145, 252, 506)]
+5 [(14, 141, 254, 509), (17, 144, 252, 506), (19, 145, 247, 501)]
+6 [(20, 143, 263, 519), (23, 145, 258, 516), (25, 146, 254, 512)]
+7 [(20, 147, 263, 539), (23, 149, 259, 536), (25, 151, 255, 531)]
+8 [(16, 147, 267, 550), (20, 150, 261, 548), (22, 152, 256, 544)]
+zebra-walk
+1 0 [(0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0), (0, 0, 1.0)]
+2 -8 [(-9, 3, 0.9), (-9, 3, 0.779), (-8, 5, 0.845), (-9, 4, 0.855)]
+3 -2 [(-2, 3, 0.907), (-2, 3, 0.842), (-2, 3, 0.788), (-2, 3, 0.864)]
+4 -6 [(-7, 3, 0.909), (-7, 3, 0.841), (-5, 5, 0.784), (-6, 4, 0.854)]
+5 -9 [(-9, 3, 0.918), (-9, 4, 0.813), (-9, 5, 0.835), (-10, 3, 0.864)]
+6 -2 [(-3, 4, 0.892), (-4, 4, 0.829), (-3, 6, 0.815), (-3, 6, 0.8)]
+7 -1 [(-3, 8, 0.859), (-3, 8, 0.779), (-3, 9, 0.88), (-4, 7, 0.851)]
+8 -5 [(-6, 10, 0.864), (-8, 11, 0.799), (-9, 9, 0.801), (-8, 12, 0.876)]
+hippo alpha at boundary [(359, 7648, 252), (360, 7134, 252), (361, 6583, 252), (362, 5953, 252), (363, 5328, 251), (364, 4646, 250), (365, 3846, 252), (366, 2334, 217), (367, 479, 48), (368, 99, 7), (369, 155, 5), (370, 122, 4), (371, 147, 5), (372, 154, 6), (373, 250, 11), (374, 333, 19), (375, 2685, 145), (376, 6285, 240)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np, tempfile
+src=Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22716-aee6-7af3-bbf0-1ab1be612bbe')
+stems={'elephant':'a483562f','calf':'323b7672','giraffe':'db578ee1','hippo':'ce68aafc','zebra-walk':'e014eed4','warthog-trot':'b43071e2','tree-1':'c6fd6bed','tree-2':'2cc35b08'}
+bounds={
+'elephant':[0,354,718,1090,1442,1815,2172],
+'calf':[0,366,720,1100,1460,1827,2172],
+'giraffe':[0,500,1080,1600,2172],
+'hippo':[0,367,730,1088,1443,1795,2172],
+'zebra-walk':[0,280,545,820,1095,1360,1630,1905,2172],
+'warthog-trot':[0,277,550,820,1090,1350,1620,1895,2172],
+}
+def source(name):
+    return Image.open(next(src.glob('exec-'+stems[name]+'-*.png'))).convert('RGBA')
+def extents(im,min_alpha):
+    arr=np.asarray(im)
+    y,x=np.where(arr[:,:,3]>=min_alpha)
+    return x.min(),y.min(),x.max()+1,y.max()+1
+def cells(name):
+    im=source(name)
+    return [im.crop((left,0,right,im.height)) for left,right in zip(bounds[name],bounds[name][1:])]
+def composite(im,c):
+    bg=Image.new('RGBA',im.size,c)
+    bg.alpha_composite(im)
+    return bg.convert('RGB')
+
+from PIL import ImageFont
+bounds['hippo'][1]=370
+layout={
+    'elephant': ((640,640),1.753,(-11,-315),[0,9,8,1,13,3],[0]*6),
+    'calf': ((400,400),.745,(61,-58),[0,0,12,-8,-3,-9],[0]*6),
+    'giraffe': ((640,800),1.105,(70,6),[0,60,24,51],[0]*4),
+    'hippo': ((480,360),1.19,(20,-216),[0,-7,-14,-15,-9,0],[0,1,0,0,1,0]),
+    'zebra-walk': ((420,420),.875,(77,-82),[0,-9,-2,-7,-9,-3,-3,-8],[0,3,3,3,4,5,8,10]),
+    'warthog-trot': ((360,360),.800,(64,-102),[0,-5,-5,-3,-8,5,11,8],[0,1,1,-2,4,11,5,0]),
+}
+tree_layout={'tree-1':((1000,1000),.73,(53,155)),'tree-2':((700,700),.422,(120,147))}
+def fit(img,size,scale,origin):
+    crop=extents(img,2)
+    left,top,right,bottom=crop
+    img=img.crop(crop).resize((round((right-left)*scale),round((bottom-top)*scale)),Image.Resampling.LANCZOS)
+    x=round(origin[0]+scale*left)
+    y=round(origin[1]+scale*top)
+    assert 0<=x and 0<=y and x+img.width<=size[0] and y+img.height<=size[1], (size,scale,origin,crop,(x,y),img.size)
+    out=Image.new('RGBA',size)
+    out.paste(img,(x,y))
+    return out
+delivery={}
+for name,(size,scale,(x,y),xd,yd) in layout.items():
+    frames= [fit(im,size,scale,(x-scale*dx,y-scale*dy)) for im,dx,dy in zip(cells(name),xd,yd,strict=True)]
+    strip=Image.new('RGBA',(size[0]*len(frames),size[1]))
+    for idx,frame in enumerate(frames):
+        filename=f'{name}-{idx+1}.png'
+        delivery[filename]=frame
+        strip.paste(frame,(idx*size[0],0))
+    delivery[f'{name}-strip.png']=strip
+    print(name, 'alpha bounds', [tuple(map(int,extents(frame,20))) for frame in frames])
+for name,(size,scale,origin) in tree_layout.items():
+    delivery[f'{name}.png']=fit(source(name),size,scale,origin)
+font_dir=Path(r'C:\\Windows\\Fonts')
+font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),21)
+small_font=ImageFont.truetype(str(font_dir/'seguisb.ttf'),16)
+def add_preview(sheet,img,col,row,cell_w,cell_h,tone,font,label,preview_scale=1):
+    thumb=img.copy()
+    thumb.thumbnail((round((cell_w-18)*preview_scale),round((cell_h-35)*preview_scale)),Image.Resampling.LANCZOS)
+    x=col+(cell_w-thumb.width)//2
+    y=row+cell_h-32-thumb.height
+    sheet.paste(composite(thumb,tone),(x,y))
+    ImageDraw.Draw(sheet).text((col+cell_w//2,row+cell_h-8),label,font=font,anchor='ms',fill='white' if tone"'!='"'white' else (35,35,35))
+sheet_w,sheet_h=2048,1886
+green=(102,132,81)
+sheet=Image.new('RGB',(sheet_w,sheet_h),green)
+for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+    for idx in range(len(xd)):
+        filename=f'{name}-{idx+1}.png'
+        add_preview(sheet,delivery[filename],20+251*idx,10+248*row,251,247,green,font,filename)
+for idx,name in enumerate(tree_layout):
+    filename=f'{name}.png'
+    add_preview(sheet,delivery[filename],20+400*idx,1498,400,370,green,font,filename,1-.3*idx)
+delivery['contact-sheet.png']=sheet
+qa_dir=Path(tempfile.gettempdir())
+for tone in ('black','white'):
+    proof=Image.new('RGB',(1600,1500),tone)
+    for row,(name,(_,_,_,xd,_)) in enumerate(layout.items()):
+        for idx in range(len(xd)):
+            filename=f'{name}-{idx+1}.png'
+            add_preview(proof,delivery[filename],200*idx,193*row,200,193,tone,small_font,filename)
+    for idx,name in enumerate(tree_layout):
+        filename=f'{name}.png'
+        add_preview(proof,delivery[filename],350*idx,1158,350,320,tone,small_font,filename,1-.3*idx)
+    proof.save(qa_dir/f'savanna-final-{tone}.png')
+for filename,img in delivery.items():
+    img.save(filename)
+print('Saved',len(delivery),'deliverables.')
+
+for color in ('black','white'):
+    with Image.open(qa_dir/f'savanna-final-{color}.png') as proof:
+        proof.crop((0,4*193,1600,5*193)).save(qa_dir/f'savanna-final-zebra-{color}.png')
+
+'@ | python -
+@'
+
+from pathlib import Path
+from hashlib import sha256
+from PIL import Image
+spec={
+ 'elephant':(640,640,6),'calf':(400,400,6),'giraffe':(640,800,4),
+ 'hippo':(480,360,6),'zebra-walk':(420,420,8),'warthog-trot':(360,360,8),
+}
+expected={'tree-1.png','tree-2.png','contact-sheet.png'}
+def alpha_ok(im,size):
+    assert im.mode=='RGBA' and im.size==size and im.format=='PNG', (im.filename,im.mode,im.size)
+    alpha=im.getchannel('A')
+    assert alpha.getextrema()==(0,255), im.filename
+    assert sum(alpha.histogram()[1:255])>0, im.filename
+    w,h=size
+    border=(alpha.crop((0,0,w,1)),alpha.crop((0,h-1,w,h)),alpha.crop((0,0,1,h)),alpha.crop((w-1,0,w,h)))
+    assert all(b.getextrema()[1]<=1 for b in border), im.filename
+for name,(w,h,n) in spec.items():
+    fname=f'{name}-strip.png'
+    expected.add(fname)
+    with Image.open(fname) as strip:
+        alpha_ok(strip,(w*n,h))
+        hashes=set()
+        for i in range(n):
+            fname=f'{name}-{i+1}.png'
+            expected.add(fname)
+            with Image.open(fname) as frame:
+                alpha_ok(frame,(w,h))
+                raw=frame.tobytes()
+                assert strip.crop((i*w,0,(i+1)*w,h)).tobytes()==raw,fname
+                hashes.add(sha256(raw).digest())
+        assert len(hashes)==n,name
+for i,sz in enumerate((1000,700),1):
+    with Image.open(f'tree-{i}.png') as tree:
+        alpha_ok(tree,(sz,sz))
+with Image.open('contact-sheet.png') as sheet:
+    assert sheet.format=='PNG' and sheet.size==(2048,1886)
+found={p.name for p in Path().glob('*.png')}
+assert found==expected,(found-expected,expected-found)
+print(f'Checked {len(found)} PNGs. All 38 frames have distinct pixels, exact requested sizes, soft RGBA, and pixel-identical strip cells. Both trees passed RGBA and size checks.')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-savanna\sprites-2
+ succeeded in 2783ms:
+elephant alpha bounds [(81, 48, 570, 600), (56, 48, 576, 600), (67, 47, 575, 600), (90, 48, 574, 601), (62, 48, 570, 600), (94, 48, 558, 599)]
+calf alpha bounds [(87, 85, 315, 364), (76, 86, 315, 364), (59, 85, 315, 364), (87, 86, 314, 366), (86, 86, 315, 371), (87, 86, 315, 364)]
+giraffe alpha bounds [(137, 28, 563, 755), (53, 230, 559, 755), (112, 293, 561, 755), (69, 259, 561, 756)]
+hippo alpha bounds [(34, 51, 458, 278), (33, 61, 451, 279), (44, 82, 453, 279), (50, 138, 450, 278), (185, 189, 439, 278), (34, 126, 455, 279)]
+zebra-walk alpha bounds [(101, 41, 317, 393), (101, 42, 308, 381), (100, 41, 308, 373), (102, 41, 307, 363), (99, 40, 305, 357), (100, 41, 305, 365), (100, 42, 306, 381), (101, 41, 313, 389)]
+warthog-trot alpha bounds [(73, 22, 280, 332), (77, 26, 270, 322), (79, 28, 261, 317), (80, 29, 262, 328), (85, 20, 264, 318), (81, 25, 262, 314), (80, 28, 260, 318), (80, 28, 269, 332)]
+Saved 47 deliverables.
+Checked 47 PNGs. All 38 frames have distinct pixels, exact requested sizes, soft RGBA, and pixel-identical strip cells. Both trees passed RGBA and size checks.
+
+codex
+Saved 38 animation frames, six horizontal strips, two acacia trees, and the [labelled green contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-savanna/sprites-2/contact-sheet.png) in `sprites-2`. I used built-in ImageGen with the brief’s pose order, steep three-quarter camera, and warm upper-left light.
+
+I verified the requested canvas sizes and RGBA transparency, checked every sprite against black and white, and confirmed that every frame exactly matches its cell in the saved strip.
+
+**Remaining issues**
+
+- The elephant’s trunk drops abruptly from frame 3 to frame 4.
+- The giraffe’s rear hoof sits a few pixels farther left in frame 4.
+- The zebra’s flank stripes shift slightly in frames 7 and 8.
+tokens used
+147,534
+Saved 38 animation frames, six horizontal strips, two acacia trees, and the [labelled green contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-savanna/sprites-2/contact-sheet.png) in `sprites-2`. I used built-in ImageGen with the brief’s pose order, steep three-quarter camera, and warm upper-left light.
+
+I verified the requested canvas sizes and RGBA transparency, checked every sprite against black and white, and confirmed that every frame exactly matches its cell in the saved strip.
+
+**Remaining issues**
+
+- The elephant’s trunk drops abruptly from frame 3 to frame 4.
+- The giraffe’s rear hoof sits a few pixels farther left in frame 4.
+- The zebra’s flank stripes shift slightly in frames 7 and 8.

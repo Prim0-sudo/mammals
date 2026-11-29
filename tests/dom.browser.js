@@ -50,8 +50,8 @@ game.reduced = () => true;
 await getSkin("homeward-trail").prepare(topic.modeSkins.spelling);
 await test("Launch, v6.1 Home, Activities folder and Home button", () => {
   assert(qa(".home-tile").length === 0, "Menu shown on launch");
-  // Mammals launch (21 November 2026): the rabbit badge is the emblem until the layered landing is painted.
-  assert(q(".launch-emblem-image")?.src.includes("club-badge-rabbit"), "Rabbit badge emblem missing");
+  // Savanna landing (29 November 2026): the painted meerkat badge fills the Explore button.
+  assert(q(".launch-emblem-image")?.src.includes("landing/emblem"), "Meerkat badge emblem missing");
   const launchButton = q(".launch-explore");
   assert(launchButton?.tagName === "BUTTON", "Explore is not a real button");
   assert(launchButton.querySelector(".launch-emblem, .launch-emblem-image") && launchButton.querySelector("strong").textContent === "Explore", "Explore label or emblem missing");

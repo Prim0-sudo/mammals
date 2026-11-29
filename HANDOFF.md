@@ -35,7 +35,9 @@ Owner picked idea 1, The waterhole, seen from about 60 degrees above (concepts i
 - Layers: assets/painted/landing/ground.webp and canopy.webp (3344 x 1882; the tree crowns sit in front of the animals). They are also the backdrop behind every screen.
 - Animals: sprites in assets/painted/landing/savanna/, mounted by src/core/landing-savanna.js from LANDING_SAVANNA in src/topics/painted-art.js. Spots and the track are in ground-layer pixels. The elephant, calf, giraffe and hippo swap poses (GSAP crossfades, hippo ripple); three zebras and a warthog walk the track with MotionPathPlugin (points measured from the painted track). Reduced motion: still first poses. The game's setPaused holds them.
 - Upright screens line the planes up at 90% across (main.css) so the track and zebras are in view; the module reads the position back.
-- Known nits: on 4:3 tablets the calf is half off the left edge; the Explore button still has the rabbit badge; the elephant's head sits just behind the start of the title on PC.
+- Round 2 (owner notes, 29 Nov): every animal redrawn from scratch with twice the frames (docs/landing-art/2026-11-29-savanna/sprites-2/, painted as one strip per animal so frames match); two whole trees (trunk and crown in one picture) stand mid-scene on the animal plane; the canopy layer now moves with the ground so crowns stay on their trunks; walkers enter from off screen in order zebra, warthog, two zebras (60 s cycle each); the idlers sit below the title so nothing hides behind it or off the edge at 4:3; hippo in the pond's lower right.
+- Explore badge: a meerkat (assets/painted/landing/emblem.webp, brief in .../emblem/). Owner rule: the badge never shows an animal that is in the landing scene.
+- Clips for the owner: .../landing-clip-pc.mp4 and landing-clip-phone.mp4 (frame-stepped recorder in the scratchpad, not kept).
 - The Burrow Bank layers, peeks, landing-peeks.js and build-bank-lip.py are removed.
 
 ## Next

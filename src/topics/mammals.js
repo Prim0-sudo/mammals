@@ -113,6 +113,8 @@ export const topic = {
     logoImage: badge,
     logoAlt: "The Mammal Discovery Club badge with a rabbit",
     buttonImage: badge,
+    // The Explore button on the savanna landing: a meerkat, an animal the landing scene does not show.
+    paintedEmblemAlt: "A meerkat standing up on a sandy mound in the savanna",
     backgroundImage: `${base}generated/woodland-clearing-rocks.webp`,
     backgroundAlt: "A sunny woodland clearing with rocks, ferns and trees",
   },
