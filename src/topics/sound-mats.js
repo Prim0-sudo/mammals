@@ -28,10 +28,10 @@ export const soundMats = [
     "detail": "49 sounds \u00b7 1 page",
     "cover": "assets/topics/mammals/sound-mat-covers/families.webp",
     "path": "assets/printables/sound-mats/mammals-families-mat-a4-v1.pdf",
-    "bytes": 2805105,
+    "bytes": 2857931,
     "a5Detail": "49 sounds \u00b7 2 mats per page",
     "a5Path": "assets/printables/sound-mats/mammals-families-mat-a5-v1.pdf",
-    "a5Bytes": 2814189
+    "a5Bytes": 2866999
   },
   {
     "id": "letter-cards",

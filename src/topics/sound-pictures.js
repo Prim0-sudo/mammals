@@ -23,8 +23,8 @@ export const blendSources = {
 export const familySources = {
   "short-a": ["c[a]t", "cat"], "short-e": ["[e]lephant", "elephant"], "short-i": ["p[i]g", "pig"],
   "short-o": ["d[o]g", "dog"], "short-u": ["c[u]b", "cub"], ay: ["wh[a]l[e]", "whale"], ee: ["sh[ee]p", "sheep"],
-  eye: ["t[i]ger", "tiger"], oh: ["g[oa]t", "goat"], oo: ["h[oo]f", "hoof"], "short-oo": ["w[o]lf", "wolf"],
-  ar: ["gr[a]ss", "grass"], or: ["h[or]se", "horse"], er: ["f[ur]", "fur"], ow: ["c[ow]", "cow"], oy: ["t[oy]", "toy"],
+  eye: ["t[i]ger", "tiger"], oh: ["g[oa]t", "goat"], oo: ["m[oo]se", "moose"], "short-oo": ["w[o]lf", "wolf"],
+  ar: ["b[ar]n", "barn"], or: ["h[or]se", "horse"], er: ["f[ur]", "fur"], ow: ["c[ow]", "cow"], oy: ["t[oy]", "toy"],
   ear: ["d[eer]", "deer"], air: ["b[ear]", "bear"], ure: ["man[ure]", "manure"], yoo: ["h[u]man", "human"],
   b: ["[b]at", "bat"], k: ["[c]at", "cat"], ch: ["[ch]ew", "chew"], d: ["[d]og", "dog"],
   f: ["[f]ur", "fur"], g: ["[g]oat", "goat"], h: ["[h]op", "hop"], j: ["[j]ump", "jump"], l: ["[l]ion", "lion"],

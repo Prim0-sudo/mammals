@@ -65,7 +65,6 @@ export const kindOfLabel = {
   gibbon: "A kind of ape",
   wallaby: "A small cousin of the kangaroo",
   hare: "A cousin of the rabbit",
-  llama: "A cousin of the camel",
   toad: "A cousin of the frog",
   salamander: "A cousin of the newt",
   piglet: "A young pig",

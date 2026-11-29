@@ -56,7 +56,7 @@ polar bear|A bear with thick fur that hunts on Arctic sea ice.|A polar bear walk
  bodies: `fur|The thick coat of hair on many mammals.|A close view of thick soft grey-brown rabbit fur.|The rabbit has soft fur.
 whiskers|Long stiff hairs near the face that help an animal sense nearby things.|A cat's face with long white whiskers fanning out from its muzzle.|The cat has long whiskers.
 skin|The outer covering of an animal's body.|A close view of wrinkled grey elephant skin.|The elephant has wrinkled skin.
-paw|The foot of an animal such as a cat or bear.|A dog's paw seen from below, showing four toe pads and a big middle pad.|The cat lifts one paw.
+paw|The foot of an animal such as a cat or bear.|A dog's paw seen from below, showing four toe pads and a big middle pad.|The dog lifts one paw.
 hoof|A hard covering on the foot of a horse and some other mammals.|A horse's lower leg and hoof.|The horse has a hard hoof.
 claw|A hard curved point on an animal's toe.|A bear's front paw with long curved claws.|The bear has a sharp claw.
 tail|A body part that sticks out from the back end of many animals.|A red squirrel with its big bushy tail curled up behind it.|The squirrel has a long tail.
@@ -65,7 +65,7 @@ eye|A body part used for seeing.|A horse's head in side view, with one large dar
 nose|A body part used for smelling and breathing.|A golden dog's face from the front, its wet black nose in the middle.|The dog sniffs with its nose.
 mouth|The opening through which an animal takes in food.|A goat's head with its mouth closed round a blade of grass.|The goat opens its mouth.
 tooth|A hard part in the mouth used to bite or chew.|A horse nibbling grass, its lips parted to show its flat front teeth.|The horse uses a tooth to chew.
-tongue|A soft part inside the mouth that helps with tasting and eating.|A giraffe's head and neck, its long dark tongue curling round a leafy twig.|The cat laps with its tongue.
+tongue|A soft part inside the mouth that helps with tasting and eating.|A giraffe's head and neck, its long dark tongue curling round a leafy twig.|The giraffe curls its long tongue.
 trunk|An elephant's long nose and upper lip joined together.|An elephant reaching its long trunk out to a leafy twig.|The elephant uses its trunk.
 tusk|A long tooth that sticks out of an animal's mouth.|A walrus's head with two long ivory tusks and whiskers.|The walrus has a long tusk.
 horn|A hard growth on the head of some animals.|A goat's head with two curved horns.|The goat has a curved horn.
@@ -100,10 +100,10 @@ sea ice|Frozen seawater floating on the ocean.|A flat piece of white sea ice flo
 seagrass|Flowering plants that grow underwater in shallow seas.|Ribbon-like seagrass rooted in sandy seabed, with bubbles rising.|The dugong eats seagrass.`,
  actions: `walk|To move by taking steps.|A brown bear walking on all four paws.|The bear can walk.
 run|To move quickly using the legs.|A brown horse running at full gallop.|The horse can run.
-hop|To move with small jumps, often using the back legs.|A hare in mid-hop, pushing off with its long back legs.|The rabbit can hop.
+hop|To move with small jumps, often using the back legs.|A hare in mid-hop, pushing off with its long back legs.|The hare can hop.
 jump|To push off and leave the ground.|A tabby cat leaping through the air onto a small wooden block.|The cat can jump.
 climb|To move upward using feet or hands.|A red squirrel climbing up a tree trunk.|The squirrel can climb.
-swim|To move through water.|A river otter swimming with its head above the water.|The dolphin can swim.
+swim|To move through water.|A river otter swimming with its head above the water.|The otter can swim.
 dive|To go down below the surface of water.|A spotted seal diving head-first down through the water.|The seal can dive.
 float|To stay at the surface of water.|A sea otter floating on its back in the water.|The sea otter can float.
 fly|To move through the air using wings.|A small brown bat flying with its skin wings spread.|The bat can fly.
@@ -111,10 +111,10 @@ dig|To move soil aside to make a hole.|A wombat digging in loose earth with its 
 sniff|To draw air into the nose to smell something.|A beagle sniffing the grass with its nose down.|The dog can sniff.
 chew|To break food into smaller pieces with the teeth.|A horse's head chewing a mouthful of hay.|The horse can chew.
 drink|To take liquid into the mouth.|A tabby cat lapping water from a bowl.|The cat can drink.
-feed|To give food to a baby or another animal.|A mother pig lying on her side feeding a row of piglets with her milk.|The mother can feed her calf.
+feed|To give food to a baby or another animal.|A mother pig lying on her side feeding a row of piglets with her milk.|The mother pig can feed her piglets.
 breathe|To take air into the body and let it out.|A whale at the surface blowing a spout of air and spray from its blowhole.|The whale comes up to breathe.
-sleep|To rest with the body and mind less active.|A red fox curled up asleep, its tail wrapped round it.|The cat can sleep.
-stretch|To reach out and lengthen the body or a limb.|A golden dog stretching, front legs forward and back end up.|The cat can stretch.
+sleep|To rest with the body and mind less active.|A red fox curled up asleep, its tail wrapped round it.|The fox can sleep.
+stretch|To reach out and lengthen the body or a limb.|A golden dog stretching, front legs forward and back end up.|The dog can stretch.
 groom|To clean or care for fur or skin.|A tabby cat licking its paw to clean itself.|The cat can groom its fur.
 carry|To hold and move something from one place to another.|A monkey walking on all fours, carrying a banana in one hand.|The monkey can carry fruit.
 hide|To move or stay where it is hard to be seen.|A mouse peeking out from behind a mossy log.|The mouse can hide.`,
@@ -206,7 +206,7 @@ hare|A fast mammal like a big rabbit, with very long ears and long back legs.|A 
 harvest mouse|A tiny mouse that climbs grass stems, holding on with its tail.|A tiny orange harvest mouse climbing a wheat stalk, its tail wrapped round the stem.|The harvest mouse climbs a stem.
 human|A person. People are mammals too.|A smiling girl standing and waving, in jeans and a cardigan.|I am a human.
 jaguar|A strong wild cat from South and Central America with spotty rings on its coat.|A jaguar standing side-on, its golden coat covered in spotty rings.|The jaguar can swim.
-llama|A woolly South American mammal with a long neck; a cousin of the camel.|A woolly light brown llama standing side-on, with a long neck.|The llama has a long neck.
+llama|A woolly South American mammal with a long neck.|A woolly light brown llama standing side-on, with a long neck.|The llama has a long neck.
 lynx|A wild cat with a short tail and black tufts on its ears.|A spotted lynx standing, with black tufts on its ears and a short tail.|The lynx has tufts on its ears.
 meerkat|A small African mammal that lives in groups and digs burrows.|A meerkat standing up tall on its back legs.|The meerkat stands up tall.
 mole|A small mammal with velvety fur and big digging paws that lives under the ground.|A black mole on a pile of soil, with pink digging paws.|The mole digs a tunnel.
@@ -225,7 +225,7 @@ sugar glider|A small pouched mammal that glides from tree to tree on flaps of sk
 vole|A small, round mammal like a mouse, with a short tail and small ears.|A small round brown vole with short ears and a short tail.|The vole hides in the grass.
 wallaby|A pouched mammal like a small kangaroo.|A wallaby standing up on its big back feet, with its long tail behind.|The wallaby hops away.`,
  batch8: `bill|The wide, flat mouth of a platypus, a bit like a duck's beak.|A platypus head, with its flat grey bill.|The platypus has a flat bill.
-snout|The long nose and mouth of an animal such as a pig.|A pink pig's face, with its round pink snout in the middle.|The pig has a pink snout.
+snout|The nose and mouth that stick out at the front of an animal's face, such as a pig's.|A pink pig's face, with its round pink snout in the middle.|The pig has a pink snout.
 wool|The thick, curly hair of a sheep.|A sheep covered in thick, curly cream wool.|The sheep has thick wool.
 stripes|Long bands of colour on an animal's coat.|A zebra looking round, its black and white stripes filling the picture.|The zebra has stripes.
 spots|Small round marks on an animal's coat.|A cheetah sitting, its golden coat covered in black spots.|The cheetah has black spots.

@@ -25,9 +25,9 @@ export const lessons = [
 
 export const collections = [
   { id: "pets", label: "Pets", description: "Mammals many people keep at home.",
-    words: "cat dog rabbit hamster guinea-pig mouse rat kitten puppy fur whiskers paw tail feed drink sleep groom ferret hutch kennel goldfish gentle wash-hands" },
+    words: "cat dog rabbit hamster guinea-pig mouse rat kitten puppy fur whiskers paw tail feed drink sleep groom ferret hutch kennel gentle wash-hands" },
   { id: "farm", label: "On the farm", description: "Mammals that live on farms, and their young.",
-    words: "horse donkey cow sheep goat pig calf lamb kid foal milk grass hoof horn chew pony llama piglet hay wool snout graze stable barn farm chicken duck" },
+    words: "horse donkey cow sheep goat pig calf lamb kid foal milk grass hoof horn chew pony llama piglet hay wool snout graze stable barn farm" },
   { id: "sea", label: "Sea mammals", description: "Mammals that live in the sea but breathe air.",
     words: "whale dolphin porpoise seal sea-lion walrus sea-otter manatee dugong flipper blowhole tusk swim dive float breathe ocean ocean-floor sea-ice seagrass blue-whale orca narwhal pup fin krill beach" },
   { id: "wild-world", label: "Wild mammals of the world", description: "Big wild mammals from grasslands, forests and deserts.",

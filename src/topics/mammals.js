@@ -42,7 +42,7 @@ const modeRows = [
 const readingRows = [
   ["cat", "The cat has fur.", "Read the sentence, then name what covers the cat.", "sentences"],
   ["dog", "A big dog ran.", "Find the action word; ran means run in the past.", "sentences"],
-  ["whale", "Whales are mammals because they breathe air.", "This gives one clue, not a full definition: birds breathe air too. Add milk, hair at some time in life, and a backbone.", "traits"],
+  ["whale", "Whales are mammals. They breathe air and feed their calves milk.", "This gives one clue, not a full definition: birds breathe air too. Add milk, hair at some time in life, and a backbone.", "traits"],
   ["fur", "Mammals have warm bodies.", "Warm-blooded means the body makes its own heat; it does not mean every mammal feels hot to touch.", "traits"],
   ["lion", "This is a lion.", "Use the frame \"This is a…\" with other mammal names. Say \"an elephant\".", "sentences"],
   ["dolphin", "A dolphin lives in water.", "Use \"A … lives on/in …\". Compare a horse on land.", "homes"],
@@ -56,7 +56,7 @@ const readingRows = [
   ["fur", "Mammals have hair at some time in their lives.", "Fur is a coat of hair. Whales may have only a few hairs.", "traits"],
   // Say together and Talk together (29 Nov 2026). Talk-together lines are whole questions: the reading view skips "…" frames.
   ["backbone", "A mammal has a backbone.", "Feel the bumps down the middle of your back. People are mammals too.", "traits", "Say together"],
-  ["hibernate", "A hedgehog sleeps all winter.", "This long winter sleep is called hibernating. Leave leaf piles alone in winter.", "homes", "Say together"],
+  ["hibernate", "A hedgehog sleeps all winter.", "This long winter sleep is called hibernating. Leave leaf piles alone in winter.", "traits", "Say together"],
   ["fur", "Does it have fur or hair?", "Try a cat, a dog and a fish. A fish has scales, so it is not a mammal.", "traits", "Talk together"],
   ["calf", "Who is the baby's mother?", "A calf has a cow, a lamb has a sheep and a foal has a horse. Mammal mothers feed their babies milk.", "young", "Talk together"],
   ["warren", "Where does it live?", "A rabbit lives in a warren, a badger in a sett and a fox in a den.", "homes", "Talk together"],

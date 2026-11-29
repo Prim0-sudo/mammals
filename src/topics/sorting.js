@@ -8,9 +8,10 @@ import { wordOrder } from "./word-order.js";
 import { families } from "./families.js";
 
 const ids = (text) => text.split(" ");
-const water = ids("whale blue-whale dolphin orca porpoise narwhal seal sea-lion walrus sea-otter manatee dugong");
-// Mammals that live on land and in water, so they are left out of Land or water?
-const both = ids("hippopotamus polar-bear platypus otter beaver");
+const water = ids("whale blue-whale dolphin orca porpoise narwhal sea-otter manatee dugong");
+// Mammals that live on land and in water, so they are left out of Land or water? Seals, sea lions and
+// walruses rest and have their pups on land, so they count as both (final check, 29 November 2026).
+const both = ids("hippopotamus polar-bear platypus otter beaver seal sea-lion walrus");
 
 export const sortingRules = [
   {
@@ -18,7 +19,7 @@ export const sortingRules = [
     question: "Mammal or not?",
     note: "A mammal has hair or fur at some time in its life, breathes air and feeds its babies on milk. Birds, reptiles, amphibians and fish are animals too, but they are not mammals.",
     groups: [
-      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: wordOrder.mammals, explanation: "It is a mammal. It has hair or fur and feeds its babies on milk." },
+      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: wordOrder.mammals, explanation: "It is a mammal. It has hair at some time in its life, breathes air and feeds its babies on milk." },
       { id: "not-mammal", icon: "cross", label: "Not a mammal", imageId: "robin", members: wordOrder.neighbours, explanation: "It is an animal, but not a mammal. It does not feed its babies on milk." },
     ],
   },
@@ -46,7 +47,7 @@ export const sortingRules = [
     note: "Sort by what the word names: a part of the body you can point to, or a way of moving.",
     groups: [
       { id: "body-part", icon: "body", label: "Body part", imageId: "paw", members: wordOrder.body.filter((id) => !["lungs", "stripes", "spots"].includes(id)), explanation: "This word names a part of a mammal's body." },
-      { id: "movement", icon: "move", label: "Movement", imageId: "hop", members: wordOrder.movement.filter((id) => id !== "carry"), explanation: "This word names a way mammals move." },
+      { id: "movement", icon: "move", label: "Movement", imageId: "hop", members: wordOrder.movement.filter((id) => !["carry", "hang", "stretch"].includes(id)), explanation: "This word names a way mammals move." },
     ],
   },
   {
