@@ -323,29 +323,8 @@ export class GameEngine {
       : emblem
       ? `<div class="launch-emblem" role="img" aria-label="${esc(emblem.imageAlt)}"><div class="launch-bee"><img class="launch-bee-base" src="${esc(emblem.baseImage)}" alt="">${emblem.wings.map((wing) => `<span class="launch-wing ${esc(wing.className)}"><img src="${esc(wing.image)}" alt=""></span>`).join("")}</div></div>`
       : `<img class="launch-emblem-image" src="${esc(this.topic.launch.logoImage)}" alt="${esc(this.topic.launch.logoAlt)}">`;
-    // User's four preview markers, relative to the launch area at 1330 × 902.
-    const markedSparkles = [
-      [68.365, 71.307, 0],
-      [75.437, 66.586, -1.6],
-      [88.441, 64.528, -3.2],
-      [78.175, 53.874, -4.8],
-    ].map(([left, top, delay]) =>
-      `<svg class="marked-sparkle water-stars" viewBox="-10 -10 20 20" style="left:${left}%;top:${top}%"><g class="water-star" style="animation-delay:${delay}s"><path d="M0-8 C1-2.5 2.5-1 8 0 C2.5 1 1 2.5 0 8 C-1 2.5-2.5 1-8 0 C-2.5-1-1-2.5 0-8Z"/><circle r="1.7"/></g></svg>`
-    ).join("");
     this.app.innerHTML =
       renderScene(this.topic.launch.scene, esc) +
-      '<div class="launch-atmosphere" aria-hidden="true">' +
-      '<i class="firefly firefly--one"></i><i class="firefly firefly--two"></i>' +
-      '<i class="firefly firefly--three"></i><i class="firefly firefly--four"></i>' +
-      '<svg class="water-reflections" viewBox="0 0 540 250" preserveAspectRatio="none">' +
-      '<defs><linearGradient id="water-light"><stop stop-color="#e9ffff" stop-opacity="0"/><stop offset=".38" stop-color="#f3fff3" stop-opacity=".78"/><stop offset=".58" stop-color="#fff8df" stop-opacity=".88"/><stop offset="1" stop-color="#efffff" stop-opacity="0"/></linearGradient></defs>' +
-      '<g class="water-waves"><path d="M88 55 Q138 47 181 55 T276 53"/><path d="M222 88 Q275 80 326 88 T434 84"/><path d="M121 123 Q169 116 212 123 T306 120"/><path d="M260 157 Q310 149 357 156 T464 153"/><path d="M155 193 Q203 185 249 192 T346 190"/></g>' +
-      '<g class="water-glints"><path d="M88 55 Q138 47 181 55 T276 53"/><path d="M222 88 Q275 80 326 88 T434 84"/><path d="M121 123 Q169 116 212 123 T306 120"/><path d="M260 157 Q310 149 357 156 T464 153"/><path d="M155 193 Q203 185 249 192 T346 190"/></g>' +
-      '<g class="water-points"><circle cx="425" cy="62" r="1.8"/><circle cx="475" cy="130" r="1.4"/><circle cx="390" cy="203" r="1.6"/></g>' +
-      '<g class="water-stars"><g transform="translate(500 54)" class="water-star"><path d="M0-8 C1-2.5 2.5-1 8 0 C2.5 1 1 2.5 0 8 C-1 2.5-2.5 1-8 0 C-2.5-1-1-2.5 0-8Z"/><circle r="1.7"/></g>' +
-      '<g transform="translate(492 150)" class="water-star"><path d="M0-6 C.8-2 2-1 6 0 C2 1 .8 2 0 6 C-.8 2-2 1-6 0 C-2-1-.8-2 0-6Z"/><circle r="1.3"/></g>' +
-      '<g transform="translate(423 218)" class="water-star"><path d="M0-7 C.9-2.2 2.2-.9 7 0 C2.2 .9 .9 2.2 0 7 C-.9 2.2-2.2 .9-7 0 C-2.2-.9-.9-2.2 0-7Z"/><circle r="1.5"/></g></g></svg>' +
-      markedSparkles + '</div>' +
       // Spec section 3: title, tagline pill, one round Explore button holding the emblem.
       '<section class="launch-composition" aria-labelledby="launch-title">' +
       '<h1 class="launch-title" id="launch-title">' +
