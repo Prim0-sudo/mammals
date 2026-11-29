@@ -11,6 +11,7 @@ import {
   eligible as eligibleAll,
   supportedCounts,
   takeSession,
+  spreadTwoSides,
   restoreSession,
 } from "./logic.js";
 import { AudioManager } from "./audio.js";
@@ -880,6 +881,7 @@ export class GameEngine {
     }
     const all = count === "all" || count >= pool.length;
     const session = all ? { items: shuffle(pool) } : takeSession(pool, count, this.queues[s.queueKey]);
+    if (s.mode === "sort") { const rule = sortingRule(s.category); session.items = spreadTwoSides(session.items, (item) => sortingGroup(rule, item)?.id); }
     if (!all) this.queues[s.queueKey] = session.remaining;
     this.saveCycles();
     s.items = session.items;

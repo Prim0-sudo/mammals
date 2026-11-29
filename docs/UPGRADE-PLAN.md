@@ -17,7 +17,7 @@
 | Knowledge questions | 134 (13 safety; 77 with a word picture; 16 teaching scenes) | 52 (6 safety; 38 with a picture; 0 scenes) | **82 questions short.** Fix: the vocabulary plan drafts them per group, then 15 teaching scenes (ks-<id>-v1.webp). |
 | Reading practice | 16 cards, 13 narrated | 14 lines, kept from the first Mammals app | Add 2 Say-together and 3 Talk-together cards. |
 | Sort It | 5 rules, all playable | 5 rules; **Mammal or not? can't be played yet** (no not-a-mammal words); Home or food is small (3/6) | Fixed by the Other Animals words. Two-way sorts should use symbols (Insects has done this since 19 November); Mammals still uses pictures. |
-| Teacher scope | Levels 47/164/74; six lessons; five collections | Levels 52/50/21; six lessons (Mammal or not? 8 words, Watcher 9); five collections | Rebalance once the words are in. |
+| Teacher scope | Levels 47/164/74; six lessons; five collections | Levels 111/104/53; six lessons (115/51/50/45/43/29); five collections (23 to 42 words) | Done 29 Nov 2026: Level 3 has enough words for every game in each lesson; Sort It spreads both sides through each round. |
 
 ## 2. Screens and layout
 

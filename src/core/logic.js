@@ -44,6 +44,25 @@ export function takeSession(pool, count, queue) {
   const current = retained?.length ? retained : shuffle(pool);
   return { items: current.slice(0, count), remaining: current.slice(count) };
 }
+// A two-sided sort (Mammal or not?, 82 against 32) plays its whole pool, so a plain shuffle can bunch
+// the smaller side at the end. Each block of ten cards gets its fair share of both sides, shuffled
+// within the block, so a child who stops early still meets both (29 November 2026). Sorts with more
+// than two sides are left as dealt.
+export function spreadTwoSides(items, sideOf, block = 10, random = Math.random) {
+  const sides = new Map();
+  for (const x of items) sides.set(sideOf(x), [...(sides.get(sideOf(x)) || []), x]);
+  if (sides.size !== 2) return items;
+  const [small, big] = [...sides.values()].sort((a, b) => a.length - b.length).map((list) => shuffle(list, random));
+  const total = small.length, out = [];
+  let used = 0;
+  for (let start = 0; start < items.length; start += block) {
+    const end = Math.min(items.length, start + block);
+    const target = Math.round((end * total) / items.length);
+    out.push(...shuffle([...small.splice(0, target - used), ...big.splice(0, end - start - (target - used))], random));
+    used = target;
+  }
+  return out;
+}
 export function restoreSession(unplayed, remaining) {
   return [
     ...new Map(

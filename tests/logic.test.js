@@ -8,6 +8,7 @@ import {
   makeChoices,
   makeFlipDeck,
   takeSession,
+  spreadTwoSides,
   restoreSession,
   mistakeStage,
   removeWheelItem,
@@ -272,4 +273,19 @@ test("Mammal Games: six games, three education then three arcade, each with rule
   assert.equal(topic.menu.featured.target, "otter");
   const ids = new Set(topic.items.map((x) => x.id));
   for (const g of TOPIC_GAMES) assert.ok(ids.has(g.image), `${g.id}: picture ${g.image} is not a word`);
+});
+
+test("Sort It: Mammal or not? spreads the other animals through the whole round", () => {
+  const rule = sortingRules.find((r) => r.id === "mammal-or-not");
+  const pool = sortingPool(rule, topic.items.filter((i) => i.kind === "word"));
+  const side = (item) => rule.groups.find((g) => g.members.includes(item.id)).id;
+  // Worst case: every mammal first, so a plain order would show no other animal for 82 cards.
+  const ordered = [...pool.filter((x) => side(x) === "mammal"), ...pool.filter((x) => side(x) !== "mammal")];
+  const spread = spreadTwoSides(ordered, side);
+  assert.equal(new Set(spread.map((x) => x.id)).size, pool.length, "no card lost or doubled");
+  for (let i = 0; i + 10 <= spread.length; i += 10)
+    assert.ok(spread.slice(i, i + 10).filter((x) => side(x) === "not-mammal").length >= 2, `cards ${i + 1}-${i + 10} include other animals`);
+  // Sorts with more than two sides are left as dealt.
+  const many = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  assert.equal(spreadTwoSides(many, (x) => x.id), many);
 });

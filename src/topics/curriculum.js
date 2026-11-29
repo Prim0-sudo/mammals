@@ -2,7 +2,8 @@
 // (the Insects pattern, 21 November 2026). Provisional teaching organisation (teacher review
 // pending). Lessons follow the word groups in word-order.js, so a word joins its lessons as soon
 // as its picture lands. Lessons and collections may overlap; levels describe how demanding a word
-// is, not a child's age.
+// is, not a child's age. Rebalanced with all 268 words (29 November 2026): Level 3 gets enough words
+// for every game in Be an animal watcher and Staying safe.
 import { groupRows, wordOrder } from "./word-order.js";
 
 const split = (text) => text.trim().split(/\s+/);
@@ -19,7 +20,7 @@ export const lessons = [
   { id: "homes", label: "3. Homes and habitats", description: "Visit burrows, dens and caves, and the places mammals live.", groups: ["homes", "habitats"], extra: "rabbit fox wombat bear polar-bear camel walrus badger otter beaver squirrel bat" },
   { id: "moving", label: "4. Moving and staying safe", description: "Discover how mammals move, sense the world and hide.", groups: ["movement", "survival"], extra: "paw hoof flipper tail whiskers nose ear hedgehog meerkat wolf" },
   { id: "neighbours", label: "5. Mammal or not?", description: "Compare mammals with birds, fish, reptiles and other animals.", groups: ["neighbours"], extra: "fur milk lungs backbone whale dolphin bat platypus egg fin blowhole" },
-  { id: "watching", label: "6. Be an animal watcher", description: "Watch animals carefully and kindly, and stay safe near them.", groups: ["watching"], extra: "cat dog rabbit guinea-pig seal sea-lion deer fox badger hedgehog squirrel bat owl" },
+  { id: "watching", label: "6. Be an animal watcher", description: "Watch animals carefully and kindly, and stay safe near them.", groups: ["watching"], extra: "cat dog rabbit guinea-pig seal sea-lion deer fox badger hedgehog squirrel bat owl nocturnal camouflage habitat hibernate" },
 ];
 
 export const collections = [
@@ -32,7 +33,7 @@ export const collections = [
   { id: "wild-world", label: "Wild mammals of the world", description: "Big wild mammals from grasslands, forests and deserts.",
     words: "lion tiger cheetah leopard elephant giraffe zebra rhinoceros hippopotamus camel monkey chimpanzee gorilla sloth bear polar-bear wolf moose kangaroo koala wombat platypus echidna grassland desert forest snow trunk mane snow-leopard jaguar arctic-fox reindeer giant-panda meerkat orangutan wallaby rainforest mountain bamboo roar herd" },
   { id: "staying-safe", label: "Staying safe", description: "Watching mammals kindly and keeping safe near them.",
-    words: "seal dog cat fox bear wolf claw tooth tusk horn hide sniff grown-up quiet stay-back gentle wash-hands binoculars droppings spines hedgehog bee jellyfish crab" },
+    words: "seal dog cat fox bear wolf claw tooth tusk horn hide sniff grown-up quiet stay-back gentle wash-hands binoculars droppings spines hedgehog bee jellyfish crab predator walrus wildlife-hide" },
 ];
 
 const level1 = split(`cat dog rabbit mouse horse cow sheep goat pig fox bear lion tiger elephant giraffe zebra monkey
