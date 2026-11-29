@@ -1,149 +1,256 @@
-// Savanna waterhole landing (29 November 2026, owner's pick: idea 1, high three-quarter view).
-// The animals are cut-out sprites on their own plane between the ground and the tree crowns.
-// - The elephant, her calf, the giraffe and the hippo stay in place and swap painted poses.
-// - The zebras and the warthog walk the dusty track along a MotionPathPlugin curve.
-// - Two whole trees (trunk and crown in one picture) stand among them, sorted by depth like the animals.
-// Every spot is measured in ground-layer pixels (LANDING_SAVANNA) and fitted the way
-// background-size: cover fits the layer picture. Under reduced motion the animals stand still in
-// their first pose. The game holds them (setHeld) while the tab is hidden or a popout is open.
+// Savanna safari landing (29 November 2026, owner's pick: idea 1, "safari stop").
+// Small sprites on their own plane above the painted ground:
+// - the elephant, her calf, two giraffes and the rhino stand in place and play their idle strips;
+// - three zebras and a warthog walk the road right to left;
+// - the jeep follows them, stops with a little bounce, the child takes a photo, and it drives on.
+// Smoothness rules (docs/landing-art/2026-11-29-scene-ideas/ANIMATION-PLAN.md):
+// - each sprite is one strip, and frames switch with hard steps (no fades);
+// - walkers and the jeep pick their frame from the distance travelled, so feet and wheels never slide;
+// - everything moves with transforms only, and sizes are set only when the screen resizes.
+// Every spot is in ground-layer pixels (LANDING_SAVANNA), fitted the way background-size: cover fits
+// the layer picture. Under reduced motion everything stands still. The game holds it all (setHeld)
+// while the tab is hidden or a popout is open.
 import { LANDING_SAVANNA } from "../topics/painted-art.js";
+
+const GROUND = 6; // the ground line sits this many cell pixels above each cell's bottom
+const GLINTS = [[230, 390, 1], [450, 455, 0.8], [610, 405, 0.7], [330, 505, 0.9]];
 
 export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_SAVANNA, reduced = false } = {}) {
   const MP = window.MotionPathPlugin;
   if (!scene || !gsap || !MP) return null;
   gsap.registerPlugin(MP);
   const root = scene.root;
-  const front = root.querySelector(`[data-layer="${spec.front}"]`);
   const plane = document.createElement("div");
   plane.className = "landing-savanna";
-  root.insertBefore(plane, front);
+  root.append(plane);
   const letGo = scene.attach(plane, spec.depth);
 
+  // One sprite: a soft shadow, and a clipping box that shows one cell of the strip.
   const sprite = (a) => {
     const el = document.createElement("div");
     el.className = `landing-animal landing-animal--${a.name}`;
-    const imgs = a.frames.map((src, i) => {
+    const shadow = document.createElement("div");
+    shadow.className = "landing-animal__shadow";
+    const body = document.createElement("div");
+    body.className = "landing-animal__body";
+    // Every strip a sprite can show is loaded up front (the jeep has two), so swapping never decodes.
+    const strips = (a.strips || [[a.src, a.frames]]).map(([src, frames], k) => {
       const img = document.createElement("img");
       img.src = src;
       img.alt = "";
       img.draggable = false;
-      img.style.opacity = i === 0 ? "1" : "0";
-      el.append(img);
-      return img;
+      img.style.width = `${frames * 100}%`;
+      if (k) img.style.visibility = "hidden";
+      // Decode now, not on the first frame it is seen (that cost a visible hitch on slow tablets).
+      img.decode?.().catch(() => {});
+      body.append(img);
+      return { img, frames };
     });
+    el.append(shadow, body);
     plane.append(el);
-    return { ...a, el, imgs, shown: 0 };
+    return { scale: 1, ...a, el, body, strips, img: strips[0].img, frames: strips[0].frames, strip: 0, frame: -1, w: 0, h: 0 };
   };
-  const idlers = spec.idlers.map(sprite);
-  const trees = (spec.trees || []).map((t) => sprite({ ...t, frames: [t.src] }));
-  const walkers = spec.walkers.map(sprite);
-  // A ripple ring under the hippo spreads and fades on the water.
-  const ripples = spec.idlers.filter((a) => a.ripple).map((a) => {
-    const el = document.createElement("div");
-    el.className = "landing-ripple";
-    plane.insertBefore(el, plane.firstChild);
-    return { a, el };
-  });
+  const setFrame = (s, i) => {
+    if (s.frame === i) return;
+    s.frame = i;
+    s.img.style.transform = `translate3d(${(-100 * i) / s.frames}%,0,0)`;
+  };
+  // Swap the jeep between its driving and photo strips (pixel-aligned with each other).
+  const setStrip = (s, k) => {
+    if (s.strip === k) return;
+    s.img.style.visibility = "hidden";
+    Object.assign(s, { strip: k, img: s.strips[k].img, frames: s.strips[k].frames, frame: -1 });
+    s.img.style.visibility = "";
+  };
 
-  // The track, in layer pixels. Positions along it come from MotionPathPlugin, so a resize only
-  // changes the scale, never the walk.
-  const track = MP.arrayToRawPath(spec.track.map(([x, y]) => ({ x, y })), { curviness: 1.2 });
-  MP.cacheRawPathMeasurements(track);
+  // Idle scripts become a flat list of [frame, seconds] steps.
+  const idlers = spec.idlers.map((a) => {
+    const s = sprite(a);
+    s.steps = [];
+    for (const [from, to, fps, hold] of a.script) {
+      for (let f = from; f <= to; f++) s.steps.push([f, 1 / fps + (f === to ? hold : 0)]);
+    }
+    s.period = s.steps.reduce((t, [, d]) => t + d, 0);
+    return s;
+  });
+  const walkers = spec.walkers.map((a) => sprite({ phase: 0, ...a }));
+  const jeep = sprite({ name: "jeep", ...spec.jeep, strips: [[spec.jeep.drive, spec.jeep.driveFrames], [spec.jeep.photo, spec.jeep.photoFrames]] });
+  jeep.el.classList.add("landing-animal--vehicle");
+  const glints = GLINTS.map(([x, y, size]) => {
+    const el = document.createElement("div");
+    el.className = "landing-glint";
+    plane.append(el);
+    return { x, y, size, el };
+  });
+  const flash = document.createElement("div");
+  flash.className = "landing-flash";
+  plane.append(flash);
+
+  // The road, in layer pixels, right to left. Distances along it come from MotionPathPlugin, so a
+  // resize only changes the scale, never the walk.
+  const road = MP.arrayToRawPath(spec.road.map(([x, y]) => ({ x, y })), { curviness: 1 });
+  MP.cacheRawPathMeasurements(road);
+  const roadLength = road.totalLength;
+  const onRoad = (d) => MP.getPositionOnPath(road, Math.min(Math.max(d / roadLength, 0), 1), false);
 
   let fit = { s: 1, ox: 0, oy: 0 };
-  const place = (a, x, y, flip = false) => {
-    // Nearer the bottom of the map means nearer the camera, so a touch bigger.
-    const depthScale = 0.88 + 0.12 * (y / spec.height);
-    const w = a.width * fit.s * depthScale, h = w * a.aspect;
-    // Set each property on its own: cssText would wipe the transforms GSAP keeps inline.
-    Object.assign(a.el.style, { left: `${fit.ox + x * fit.s - w / 2}px`, top: `${fit.oy + y * fit.s - h}px`, width: `${w}px`, height: `${h}px`, zIndex: String(Math.round(y)) });
-    // Lower on the map draws in front (zIndex above), so a passing warthog walks in front of a zebra.
-    a.el.classList.toggle("is-flipped", flip);
+  // Sizes change only on resize; every move after that is a transform.
+  const size = (s) => {
+    s.w = s.cell[0] * fit.s;
+    s.h = s.cell[1] * fit.s;
+    Object.assign(s.el.style, { width: `${s.w}px`, height: `${s.h}px` });
   };
+  const put = (s, x, y, lift = 0) => {
+    // Nearer the bottom of the map means nearer the camera, so a touch bigger.
+    const k = (0.9 + 0.1 * (y / spec.height)) * s.scale;
+    const px = fit.ox + x * fit.s - s.w / 2;
+    const py = fit.oy + y * fit.s - s.h + GROUND * fit.s;
+    s.el.style.transform = `translate3d(${px.toFixed(1)}px,${(py + lift).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
+  };
+  const toScreen = (x, y) => [fit.ox + x * fit.s, fit.oy + y * fit.s];
+
+  // State that GSAP animates; render() turns it into transforms and frames.
+  const lastGap = Math.max(...walkers.map((w) => w.gap));
+  const group = { d: reduced ? spec.still.group : 0 };
+  const car = { d: reduced ? spec.still.jeep : -400, lift: 0, photo: reduced ? 0 : -1, lastD: 0 };
+  // One long GSAP tween is the scene's clock, so pausing GSAP (or stepping it) moves everything together.
+  const time = { t: 0 };
+  let clock = 0;
+
+  const render = () => {
+    const dt = Math.min(Math.max(time.t - clock, 0), 0.1);
+    clock = time.t;
+    for (const s of idlers) {
+      let t = reduced ? 0 : (((clock - (s.delay || 0)) % s.period) + s.period) % s.period;
+      let i = 0;
+      while (i < s.steps.length - 1 && t >= s.steps[i][1]) t -= s.steps[i++][1];
+      setFrame(s, s.steps[i][0]);
+    }
+    for (const w of walkers) {
+      const d = group.d - w.gap;
+      const at = onRoad(d);
+      put(w, at.x, at.y + (w.lane || 0));
+      setFrame(w, Math.floor((d / (w.stride * w.scale)) * w.frames + w.phase + w.frames * 1000) % w.frames);
+    }
+    // The jeep never comes closer than keepBack to the last animal in the group.
+    const d = Math.min(car.d, group.d - lastGap - spec.jeep.keepBack);
+    const at = onRoad(d);
+    const moving = Math.abs(d - car.lastD) > 0.05;
+    const bob = moving ? Math.sin(d / 23) * 0.6 * fit.s : 0;
+    put(jeep, at.x, at.y + spec.jeep.lane, car.lift * fit.s + bob);
+    if (car.photo >= 0) {
+      setStrip(jeep, 1);
+      setFrame(jeep, Math.round(car.photo));
+    } else {
+      setStrip(jeep, 0);
+      setFrame(jeep, Math.floor(d / spec.jeep.wheel + 4000) % jeep.frames);
+    }
+    if (moving && dt > 0) dust(at, (d - car.lastD) / dt, dt);
+    car.lastD = d;
+    car.at = at;
+  };
+
+  // A small puff of road dust behind the jeep's back wheel, made for this scene.
+  let dustWait = 0;
+  const puffs = new Set();
+  const dust = (at, speed, dt) => {
+    dustWait -= dt;
+    if (speed < 60 || dustWait > 0) return;
+    dustWait = 0.14;
+    const el = document.createElement("div");
+    el.className = "landing-dust";
+    const r = 26 * fit.s;
+    const [x, y] = toScreen(at.x + 92, at.y + spec.jeep.lane - 4);
+    Object.assign(el.style, { width: `${r * 2}px`, height: `${r}px`, transform: `translate3d(${x - r}px,${y - r / 2}px,0)` });
+    plane.append(el);
+    puffs.add(el);
+    gsap.fromTo(el, { scale: 0.4, opacity: 0.55 }, {
+      scale: 1.7, opacity: 0, x: `+=${18 * fit.s}`, y: `-=${10 * fit.s}`, duration: 1.1, ease: "sine.out",
+      onComplete: () => { puffs.delete(el); el.remove(); },
+    });
+  };
+
   const layout = () => {
     const pw = plane.offsetWidth, ph = plane.offsetHeight;
     if (!pw || !ph) return;
-    const ref = front || root.querySelector(".layered-scene__plane");
+    const ref = root.querySelector(".layered-scene__plane");
     const pos = ref ? getComputedStyle(ref).backgroundPosition.split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5)) : [0.5, 0.5];
     const s = Math.max(pw / spec.width, ph / spec.height);
     fit = { s, ox: (pw - spec.width * s) * pos[0], oy: (ph - spec.height * s) * (pos[1] ?? 0.5) };
-    for (const a of [...idlers, ...trees]) place(a, a.x, a.y);
-    for (const { a, el } of ripples) {
-      const w = a.width * fit.s * 1.3;
-      Object.assign(el.style, { left: `${fit.ox + a.x * fit.s - w / 2}px`, top: `${fit.oy + a.y * fit.s - w * 0.14}px`, width: `${w}px`, height: `${w * 0.28}px` });
+    for (const a of [...idlers, ...walkers, jeep]) size(a);
+    for (const a of idlers) {
+      put(a, a.x, a.y);
+      a.el.style.zIndex = String(Math.round(a.y));
     }
-    for (const w of walkers) walk(w, w.progress ?? (reduced ? w.still : 0));
-  };
-  const walk = (a, p) => {
-    a.progress = p;
-    const at = MP.getPositionOnPath(track, Math.min(Math.max(p, 0), 1), true);
-    // The sprites face down-left; heading right (on the track's wiggles) mirrors them.
-    const heading = ((at.angle % 360) + 360) % 360;
-    place(a, at.x, at.y, heading < 80 || heading > 280);
+    for (const a of [...walkers, jeep]) a.el.style.zIndex = "1600";
+    for (const g of glints) {
+      const w = 46 * g.size * s, [x, y] = toScreen(g.x, g.y);
+      Object.assign(g.el.style, { width: `${w}px`, height: `${w * 0.22}px`, left: `${x - w / 2}px`, top: `${y}px` });
+    }
+    const f = 70 * s;
+    Object.assign(flash.style, { width: `${f}px`, height: `${f}px` });
+    render();
   };
   layout();
   const resize = new ResizeObserver(layout);
   resize.observe(root);
 
-  // Poses have no in-between frames: fade the next one in on top, then drop the last one.
-  const show = (a, to, d = 0.25) => {
-    const from = a.shown;
-    if (from === to) return gsap.timeline();
-    a.shown = to;
-    return gsap.timeline()
-      .set(a.imgs[to], { zIndex: 2, opacity: 0 }).set(a.imgs[from], { zIndex: 1 })
-      .to(a.imgs[to], { opacity: 1, duration: d, ease: "sine.inOut" })
-      .set(a.imgs[from], { opacity: 0, zIndex: 0 });
-  };
   const live = [];
   let held = false;
   if (!reduced) {
-    for (const a of idlers) {
-      // Each idler plays its own pose loop: [pose index, seconds held].
-      const tl = gsap.timeline({ repeat: -1, delay: a.delay || 0 });
-      for (const [pose, hold] of a.loop) {
-        tl.add(show(a, pose, a.fade ?? 0.3));
-        tl.to({}, { duration: hold });
-      }
-      tl.add(show(a, 0, a.fade ?? 0.3));
-      live.push(tl);
-      // A slow breath, or a bob for the hippo.
-      live.push(a.ripple
-        ? gsap.to(a.el, { y: "-3%", duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1 })
-        : gsap.to(a.el, { scaleY: 1.012, transformOrigin: "50% 100%", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1, delay: Math.random() }));
+    const speed = spec.walkSpeed;
+    // The group walks until even the jeep, held back behind it, is off the left edge.
+    const groupEnd = roadLength + lastGap + spec.jeep.keepBack + 500;
+    const walkTime = groupEnd / speed;
+    // The jeep sets off so that it reaches its stop just as the last animal is keepBack ahead of it.
+    const J = Math.max(4, (spec.jeep.stop + spec.jeep.keepBack + lastGap) / speed - 4.6 + 0.6);
+    const tl = gsap.timeline({ repeat: -1 });
+    tl.fromTo(group, { d: 0 }, { d: groupEnd, duration: walkTime, ease: "none" }, 0)
+      .set(car, { d: -400, photo: -1, lift: 0 }, 0)
+      // Drive in fast, slow down, and stop at the photo spot with a small bounce on the springs.
+      .to(car, { d: spec.jeep.stop, duration: 4.6, ease: "power2.out" }, J)
+      .to(car, { keyframes: [{ lift: 2.4, duration: 0.14, ease: "power1.out" }, { lift: -1, duration: 0.18, ease: "sine.inOut" }, { lift: 0, duration: 0.3, ease: "sine.out" }] }, J + 4.45)
+      // The child lifts the camera, the flash goes off, and the camera comes down again.
+      .set(car, { photo: 0 }, J + 5.2)
+      .to(car, { photo: 3, duration: 0.42, ease: "none" }, J + 5.3)
+      .call(snap, null, J + 6)
+      .to(car, { photo: 5, duration: 0.9, ease: "none" }, J + 6.1)
+      .to(car, { photo: 7, duration: 0.3, ease: "none" }, J + 7.2)
+      .set(car, { photo: -1 }, J + 7.8)
+      // Then it drives on after the animals (render() keeps it behind them).
+      .to(car, { d: roadLength + 600, duration: 14, ease: "power1.in" }, J + 8.8)
+      .to({}, { duration: 5 }, walkTime);
+    live.push(tl);
+    for (const g of glints) {
+      live.push(gsap.timeline({ repeat: -1, delay: Math.random() * 3 })
+        .fromTo(g.el, { opacity: 0, scaleX: 0.6 }, { opacity: 0.85, scaleX: 1, duration: 1.1, ease: "sine.inOut" })
+        .to(g.el, { opacity: 0, scaleX: 1.2, duration: 1.4, ease: "sine.inOut" })
+        .to({}, { duration: 1.5 + Math.random() * 2.5 }));
     }
-    for (const { el } of ripples) {
-      live.push(gsap.fromTo(el, { scale: 0.55, opacity: 0.55 }, { scale: 1.15, opacity: 0, duration: 2.6, ease: "sine.out", repeat: -1, repeatDelay: 0.6 }));
-    }
-    // Walkers loop the track: cycle the walk frames while moving, rest a little off screen between laps.
-    for (const a of walkers) {
-      const frames = gsap.timeline({ repeat: -1 });
-      a.imgs.forEach((_, i) => frames.add(show(a, (i + 1) % a.imgs.length, 0.03), i * a.step));
-      // Wait off screen, then one lap, a fixed rest (the group keeps its order) and the next lap.
-      const lap = (delay) => {
-        a.run = gsap.timeline({ delay, onComplete: () => lap(0) })
-          .fromTo(a, { progress: 0 }, { progress: 1, duration: a.duration, ease: "none", onUpdate: () => walk(a, a.progress) })
-          .to({}, { duration: a.rest });
-        if (held) a.run.pause();
-      };
-      lap(a.delay || 0);
-      live.push(frames);
-    }
+    live.push(gsap.to(time, { t: 1e6, duration: 1e6, ease: "none", onUpdate: render }));
+  }
+  function snap() {
+    if (!car.at) return;
+    const [x, y] = toScreen(car.at.x + spec.jeep.camera[0], car.at.y + spec.jeep.lane + spec.jeep.camera[1]);
+    const f = flash.offsetWidth;
+    gsap.set(flash, { left: x - f / 2, top: y - f / 2 });
+    live.push(gsap.fromTo(flash, { opacity: 0, scale: 0.3 }, { keyframes: [{ opacity: 1, scale: 1, duration: 0.08 }, { opacity: 0, scale: 1.4, duration: 0.35, ease: "sine.out" }] }));
   }
   const hold = (value) => {
+    if (reduced || held === value) return;
     held = value;
-    for (const t of [...live, ...walkers.map((a) => a.run).filter(Boolean)]) value ? t.pause() : t.resume();
+    for (const t of live) value ? t.pause() : t.resume();
   };
 
   return {
     idlers,
     walkers,
+    jeep,
     setHeld: hold,
     destroy() {
       resize.disconnect();
-      for (const t of [...live, ...walkers.map((a) => a.run).filter(Boolean)]) t.kill();
-      for (const a of [...idlers, ...walkers]) gsap.killTweensOf([a, a.el, ...a.imgs]);
-      for (const { el } of ripples) gsap.killTweensOf(el);
+      for (const t of live) t.kill();
+      gsap.killTweensOf([time, group, car, flash, ...glints.map((g) => g.el), ...puffs]);
       letGo();
       plane.remove();
     },

@@ -29,16 +29,16 @@ Mammals is being rebuilt to the Insects benchmark (blueprint v7.0); the gap tabl
 - **Word art:** all 268 words have pictures; nothing waits.
 - **Checks (24 Nov):** npm test 73/73 including narration, check and build pass. The menu cards lost their light corner lines on hover (a7246cb).
 
-## Landing: savanna waterhole (done 29 Nov 2026, owner approved)
+## Landing: savanna safari (29 Nov 2026, in progress, committed locally, not pushed)
 
-Owner picked idea 1, The waterhole, seen from about 60 degrees above (concepts in docs/landing-concepts-2026-11-29/; art briefs and source PNGs in docs/landing-art/2026-11-29-savanna/).
-- Layers: assets/painted/landing/ground.webp and canopy.webp (3344 x 1882; the tree crowns sit in front of the animals). They are also the backdrop behind every screen.
-- Animals: sprites in assets/painted/landing/savanna/, mounted by src/core/landing-savanna.js from LANDING_SAVANNA in src/topics/painted-art.js. Spots and the track are in ground-layer pixels. The elephant, calf, giraffe and hippo swap poses (GSAP crossfades, hippo ripple); three zebras and a warthog walk the track with MotionPathPlugin (points measured from the painted track). Reduced motion: still first poses. The game's setPaused holds them.
-- Upright screens line the planes up at 90% across (main.css) so the track and zebras are in view; the module reads the position back.
-- Round 2 (owner notes, 29 Nov): every animal redrawn from scratch with twice the frames (docs/landing-art/2026-11-29-savanna/sprites-2/, painted as one strip per animal so frames match); two whole trees (trunk and crown in one picture) stand mid-scene on the animal plane; the canopy layer now moves with the ground so crowns stay on their trunks; walkers enter from off screen in order zebra, warthog, two zebras (60 s cycle each); the idlers sit below the title so nothing hides behind it or off the edge at 4:3; hippo in the pond's lower right.
-- Explore badge: a meerkat (assets/painted/landing/emblem.webp, brief in .../emblem/). Owner rule: the badge never shows an animal that is in the landing scene.
-- Clips for the owner: .../landing-clip-pc.mp4 and landing-clip-phone.mp4 (frame-stepped recorder in the scratchpad, not kept).
-- The Burrow Bank layers, peeks, landing-peeks.js and build-bank-lip.py are removed.
+History: the waterhole (round 2, commit 284a244) was replaced. The owner found round 3 laggy and empty; it is saved on branch `landing/savanna-round3-alt` (commit d10e644, local only). The Little Bug Club template's fireflies, pond glints and pinned sparkles were removed (1a12673). The owner then picked mock-up 1, "safari stop" (docs/landing-art/2026-11-29-scene-ideas/; plan in ANIMATION-PLAN.md there).
+- Layer: assets/painted/landing/ground.webp only (3344 x 1882, no canopy). Briefs and sources: docs/landing-art/2026-11-29-safari/ (BRIEF*.md, ground.png, sprites/). It is also the backdrop behind every screen.
+- Sprites: one strip per animal in assets/painted/landing/safari/, mounted by src/core/landing-savanna.js from LANDING_SAVANNA in src/topics/painted-art.js. Frames switch with hard steps (no fades). Idlers (elephant, calf, two giraffes, rhino) play scripts of [first, last, fps, hold]. Three zebras and a warthog walk the road right to left; their frame comes from the distance walked (stride), so feet should not slide. The jeep follows, stops with a bounce at `stop`, takes a photo (flash), and drives on, never closer than keepBack to the last animal. Transforms only; sizes change only on resize. One long GSAP tween is the clock, so setHeld and the frame-stepped recorder move everything together. Reduced motion: everything still (group and jeep at `still`).
+- Effects made for this scene: dust behind the jeep, water glints, the camera flash (main.css, .landing-dust/.landing-glint/.landing-flash).
+- Walk legs: Codex's first zebra and warthog strips barely moved their planted hooves (skating). make-hoof-guide.py draws a per-frame hoof chart; BRIEF-walks.md asks Codex to repaint the legs to it (old strips in sprites/old-walks/).
+- Slow-tablet test (headless 1024 x 768, CPU 6x slower): median frame 4.2 ms, p99 4.3 ms, layout 3 ms a second. One long frame (about 160 ms throttled, about 26 ms real) once a loop, when the jeep first comes on screen.
+- Upright screens line the plane up at 90% across (main.css); the module reads the position back.
+- Explore badge: a meerkat (emblem.webp). Owner rule: the badge never shows an animal that is in the landing scene.
 
 ## Next
 Finish item 2, Topic Games:
@@ -73,7 +73,7 @@ Finish item 2, Topic Games:
 
 ## What's left (build order from docs/UPGRADE-PLAN.md section 6)
 
-1. **Landing:** redone as the savanna waterhole in item 11 (see the top).
+1. **Landing:** redone as the savanna safari in item 11 (see the top).
 2. **Topic Games:** six games, in progress (see the top). The Home banner is Otter Dive.
 3. **Teaching scenes: done (28 Nov).** The owner picked realistic over painted (pilot in docs/teaching-scenes/); Codex made all 15 (brief docs/teaching-scenes/codex-scenes.md), the owner approved the contact sheet, and they are wired in: each of the 14 questions shows the scene named by its id, and the Staying Safe tile uses ks-staying-safe. On upright screens the question and scene stay whole (phones scroll to the answers; tablets put the three answers side by side).
 4. **Part pointers: done (28 Nov).** 29 arrows on the Bodies pictures (all 32 words except fur, skin and paw, which fill their pictures), measured on the final art with a gridded preview, in `partPointers` in src/topics/mammals.js. They show in Meet the Words and the magnifier.
@@ -83,7 +83,7 @@ Finish item 2, Topic Games:
 8. **Teacher scope:** **Done (29 Nov 2026, owner approved):** with all 268 words, levels are 111/104/53, every word is in a lesson, and lessons and collections match the Insects shape. Be an animal watcher gains nocturnal, camouflage, habitat and hibernate (Level 3 now 6 words) and Staying safe gains predator, walrus and wildlife-hide (Level 3 now 3), in src/topics/curriculum.js. "Mammal or not?" plays with the 32 Other Animals words (82 against 32); Sort It always plays the whole pool, so `spreadTwoSides()` in logic.js now gives each block of ten cards in a two-sided sort its fair share of both sides, shuffled within the block (unit test); a child who stops early still meets the other animals. Level 3 with Pets or On the farm stays at 1 word (easy-word collections; the empty-selection note covers it).
 9. **Narration:** **Done (checked 29 Nov 2026):** the owner picked Heart (af_heart); all 2,283 lines have a clip in assets/audio/heart and the manifest is complete (the dry run finds 0 pending, the narration tests pass, a clip plays in Listen & Read). When spoken text changes, run `node tools/voice/build.mjs --make`; it records only new lines. **"live" fix (29 Nov 2026, owner approved):** Kokoro said the verb "live"/"lives" like "live show"; tools/voice/pronunciation-fixes.json now has word rules (live → liv, lives → livs, except "have live young" and "their lives"), only what is spoken changes. 170 clips re-recorded; the 173 unused old clips were removed. The builder does not delete replaced clips, so remove unused ones after a re-record.
 10. **Final pass:** the five edu checkers, two at a time, with every flag confirmed at real sizes. Then push. **Done 29 Nov 2026 (owner approved), not yet pushed.** Media was clean. Twelve confirmed Mammals fixes: non-mammals out of the Pets/Farm collections; seven word sentences now name the animal in the picture; whale reading line; shark gills answer; llama no longer points at the camel; snout definition; hibernate counts under survival; baby-animal questions show the adult; stretch/hang out of Body part or movement; Mammal explanation says "hair at some time"; seal, sea lion and walrus count as both (out of Land or water); oo and ar sound cards are now moose and barn. Sri Lanka (sr) and bushland (shl) stay because of the no-gaps phonics rule (28 Nov). Ten narration lines re-recorded and 14 replaced clips removed (2,279 clips). Sound mats, flashcards and slides rebuilt. Left for a later all-apps pass because Insects has the same: More Topics leaves the app in the same window, slide text too small on phones, count badges on menus, the Staying Safe photo tile, "grown-up" breaking across lines, mixed KB units.
-11. **Landing redo: done 29 Nov 2026 (owner approved), not yet pushed.** The savanna waterhole (see the top).
+11. **Landing redo: the savanna safari, in progress 29 Nov 2026, committed locally, not pushed** (see the top).
 
 **Owner decisions pending:** the game art contact sheets.
 

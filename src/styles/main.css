@@ -1497,14 +1497,20 @@ img {
 .layered-scene__cloud { position: absolute; left: 0; height: auto; max-width: none; opacity: .92; will-change: transform; }
 .background.is-layered { background-image: none; }
 
-/* Savanna waterhole animals (landing-savanna.js): one plane between the ground and the tree crowns. */
-.landing-savanna { position: absolute; inset: -3% -4%; will-change: transform; pointer-events: none; }
-.landing-animal { position: absolute; }
-.landing-animal img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.landing-animal.is-flipped img { transform: scaleX(-1); }
-.landing-ripple { position: absolute; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.75); }
-/* Portrait screens show a narrow strip of the painting: line it up on the right so the zebras' track
-   and an acacia are in view instead of empty grass. landing-savanna.js reads this position back. */
+/* Savanna safari sprites (landing-savanna.js): one plane above the ground. Sprites move by transform
+   only; each shows one cell of its strip. The dust, glints and flash are this scene's own effects. */
+.landing-savanna { position: absolute; inset: -3% -4%; will-change: transform; pointer-events: none; overflow: hidden; }
+.landing-animal { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform; }
+.landing-animal__body { position: absolute; inset: 0; overflow: hidden; }
+.landing-animal__body img { position: absolute; left: 0; top: 0; height: 100%; max-width: none; }
+.landing-animal__shadow { position: absolute; left: 22%; right: 14%; bottom: 0; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 45, 10, 0.32), rgba(70, 45, 10, 0)); }
+.landing-animal--vehicle .landing-animal__shadow { left: 12%; right: 10%; height: 12%; }
+.landing-animal--giraffe .landing-animal__shadow { left: 25%; right: 18%; height: 5%; }
+.landing-dust { position: absolute; left: 0; top: 0; z-index: 1599; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 170, 120, 0.7), rgba(214, 170, 120, 0)); }
+.landing-glint { position: absolute; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); }
+.landing-flash { position: absolute; z-index: 1601; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #fff, rgba(255, 255, 240, 0.6) 40%, rgba(255, 255, 240, 0)); }
+/* Portrait screens show a narrow strip of the painting: line it up on the right so the jeep's photo
+   stop, the rhino and an acacia are in view instead of empty grass. landing-savanna.js reads this position back. */
 @media (max-aspect-ratio: 1/1) {
   .layered-scene--backdrop .layered-scene__plane { background-position: 90% 50%; }
 }

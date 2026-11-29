@@ -1,0 +1,2867 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2280d-c391-7922-86c3-5aec16459e5b
+--------
+user
+Read BRIEF-sprites.md in this folder and do exactly what it says.
+2026-11-29T16:05:20.618293Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T16:05:21.182430Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-29T16:05:21.659952Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read `BRIEF-sprites.md` and check the files it refers to before starting.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-sprites.md'
+Get-ChildItem -Force | Select-Object Mode,Length,Name" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 72ms:
+# Safari landing, batch 2: every animal and the jeep as smooth sprite strips (29 November 2026, Codex, images only)
+
+The opening screen now has its finished background, `ground.png` (3344 x 1882). The app animates small sprites on top of it. The last attempt looked choppy because each animal had only a few drawings that did not match. This time every animal is drawn **from scratch**, with **twice as many frames**, and **every frame is the same individual at exactly the same size**.
+
+Save everything in `sprites/` in this folder. Edit no other file.
+
+## Style
+- Match `mockup.png` (the owner's chosen look) and `style-animals.png`: hand-painted game-world animals, friendly and realistic, not cartoon-faced. Warm midday light from the upper left.
+- Camera from about 60 degrees above, the same as the ground.
+- Mammals only. Children aged 4 to 7: calm and gentle, nothing scary.
+
+## How to paint each strip (important)
+- Paint each animation **in one image generation as a grid sheet** (for example 4 x 4 cells for 16 frames, 4 x 3 for 12), so every frame is the same individual in the same style. Paint large, then scale down to the cell size below.
+- Then join the cells into **one horizontal strip** PNG: `<name>.png`, frames left to right, each cell exactly the size given.
+- **Locked framing:** in every cell the animal is the same size, the ground line (bottom of the hooves or tyres) sits exactly 6 px above the bottom of the cell, and the body's centre stays at the same x. Walkers walk on the spot; the app moves them along the road.
+- RGBA with genuine transparent alpha. Clean soft edges, no halo, no painted checkerboard, no ground, no grass, no cast shadow (the app adds a soft shadow).
+- The loop must be seamless: the last frame leads straight back into the first.
+- Check: lay all frames of a strip over each other. Apart from the moving parts, the outline and size must match to within 3 px. Fix any frame that jumps.
+
+## The sprites
+Sizes are in background pixels: the elephant's body is about 230 px long, and everything else is true to scale against it.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `zebra-walk.png` | 16 | 192 x 160 | A plains zebra walking, side view facing LEFT, turned very slightly towards the viewer. Body about 140 px long. A full, natural walk cycle (four-beat walk, legs never sliding), head nodding gently with each step, tail swaying. |
+| `warthog-walk.png` | 16 | 128 x 96 | A warthog trotting gently, same view, facing LEFT, tail held up. Body about 92 px long. |
+| `elephant-drink.png` | 16 | 288 x 224 | An African elephant mother standing side-on, facing LEFT, at the water's edge. Body about 230 px long. Loop: trunk lowers to the water (frames 1 to 5), sips, curls up to the mouth (6 to 10), lowers again (11 to 16). Ears flap slowly through the loop. Feet stay planted. |
+| `calf-play.png` | 12 | 176 x 144 | Her calf, about 130 px long, facing LEFT. Loop: trunk swings and curls playfully, ears flap, a small head toss. Feet stay planted. |
+| `giraffe-browse.png` | 16 | 176 x 288 | A giraffe about 250 px tall, side-on facing LEFT. Loop: neck stretches up and slightly left to nibble leaves above it (the tree is not painted), chews, lowers a little, tail swishes. Feet stay planted. |
+| `rhino-graze.png` | 12 | 240 x 160 | A white rhino about 190 px long, facing LEFT, head down grazing. Loop: head nudges along the grass, ears twitch, tail flicks. Feet stay planted. |
+| `jeep-drive.png` | 4 | 320 x 224 | An open green safari jeep, about 250 px long, side view facing LEFT, turned slightly towards the viewer like `mockup.png`. A friendly ranger in a sun hat drives; a child in a sun hat sits in the back holding a camera in their lap. The four frames differ ONLY in the wheels turning (a quarter turn each). Body, people and everything else identical. |
+| `jeep-photo.png` | 8 | 320 x 224 | The same jeep, parked, wheels still. The child lifts the camera to their eye (frames 1 to 3), holds it (4 to 6), lowers it (7 to 8); the ranger turns their head to look. Everything else identical to `jeep-drive.png`, pixel-aligned with it so the app can swap between them. |
+
+Also save, for the owner and for checking:
+- `sprites/contact-sheet.png`: every strip one under another on a light background, each labelled.
+- `sprites/size-check.png`: `ground.png` scaled to 1672 x 941, with frame 1 of each sprite at half size standing at: elephant (900, 470), calf (1040, 480), giraffes (660, 1280) and (840, 1300), rhino (2840, 400), jeep on the road at (2800, 1500), three zebras and the warthog on the road at about (1900, 1550), (2080, 1540), (2260, 1530) and (2420, 1525). Positions are full-size ground pixels of the hooves or tyres; halve them for the check picture. It must show that the sizes look true and the animals stand right on the ground.
+
+## Rules
+- Afterwards, list anything you are unhappy with, and report the overlay check for each strip.
+
+
+Mode   Length  Name                 
+----   ------  ----                 
+d-----         sprites              
+-a---- 4938    BRIEF-sprites.md     
+-a---- 2201    BRIEF-trees.md       
+-a---- 3071    BRIEF.md             
+-a---- 2116988 check.png            
+-a---- 36476   codex-log.txt        
+-a---- 0       codex-sprites-log.txt
+-a---- 65924   codex-trees-log.txt  
+-a---- 303699  ground-preview.jpg   
+-a---- 5414284 ground-v1.png        
+-a---- 5755086 ground.png           
+-a---- 18559   layout-guide.png     
+-a---- 1917    make-guide.py        
+-a---- 2483402 mockup.png           
+-a---- 1247647 style-animals.png    
+-a---- 5886816 style-ground.png     
+-a---- 2040371 trees-guide.png      
+
+
+
+codex
+I’ll use the imagegen skill to paint each animation as a grid sheet, then assemble the strips and check the framing against the brief.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- .
+python -c \"from PIL import Image; import numpy; print('pillow and numpy available')\"" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'
+Get-ChildItem -Force sprites | Select-Object Mode,Length,Name
+Get-Command python -ErrorAction SilentlyContinue | Select-Object Source
+Get-Location" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 64ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+Source                                                                   
+------                                                                   
+C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+                                                                         
+
+
+
+ succeeded in 238ms:
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+pillow and numpy available
+
+codex
+The first zebra and warthog sheets are back. I’ll measure the torso and hoof positions across frames to check for any visible jumping.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\"}
+'@ | python -c \"import json,sys,importlib.util; from PIL import Image; d=json.load(sys.stdin); print({m:bool(importlib.util.find_spec(m)) for m in ('cv2','scipy','skimage')}); [(lambda i:print(n,i.size,i.mode,i.getextrema()[-1]))(Image.open(p)) for n,p in d.items()]\"" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 272ms:
+{'cv2': False, 'scipy': False, 'skimage': False}
+zebra-walk (1448, 1086) RGBA (1, 255)
+warthog-walk (1448, 1086) RGBA (0, 255)
+elephant-drink (1448, 1086) RGBA (0, 255)
+calf-play (1448, 1086) RGBA (0, 255)
+giraffe-browse (1086, 1448) RGBA (160, 250)
+rhino-graze (1448, 1086) RGBA (0, 255)
+jeep-drive (1536, 1024) RGBA (0, 254)
+
+codex
+All six animal sheets and the driving jeep sheet are generated. I’ll use the driving artwork as the reference for the parked photo sequence so the app can swap between them cleanly.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\"}
+'@ | python -c \"import json,sys; import numpy as np; from PIL import Image; d=json.load(sys.stdin); [(lambda n,img:(lambda a:print(n,img.size, np.quantile(a[:,:,3],[0,.05,.25,.5,.75,.9,1]).astype(int),a[0,0],a[40,40],a[img.height//2,img.width//2]))(np.array(img)))(n,Image.open(p)) for n,p in d.items()]\"" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 438ms:
+zebra-walk (1448, 1086) [  1   5   8  15 238 250 255] [170 170 170   3] [170 170 170   3] [204 204 153   5]
+warthog-walk (1448, 1086) [  0   0   1   1 240 252 255] [0 0 0 0] [0 0 0 0] [0 0 0 1]
+elephant-drink (1448, 1086) [  0   0   0   3 253 253 255] [0 0 0 0] [0 0 0 0] [0 0 0 0]
+calf-play (1448, 1086) [  0   0   0   0 252 253 255] [0 0 0 0] [0 0 0 1] [0 0 0 0]
+giraffe-browse (1086, 1448) [160 189 199 206 225 246 250] [248 248 245 196] [250 245 241 183] [251 251 250 208]
+rhino-graze (1448, 1086) [  0   0   0   1 252 253 255] [0 0 0 0] [0 0 0 0] [0 0 0 0]
+jeep-drive (1536, 1024) [  0   0   0   0 253 253 254] [4 1 1 0] [9 8 3 0] [23 15  9  0]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import os, json
+from pathlib import Path
+from PIL import Image, ImageDraw
+from collections import Counter
+import numpy as np
+src = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\"}''')
+out = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+out.mkdir(exist_ok=True)
+for name,path in src.items():
+    im = Image.open(path).convert('RGBA')
+    print(name,im.size)
+    shown = Image.new('RGBA',im.size,(231,235,222,255))
+    shown.alpha_composite(im)
+    shown.thumbnail((920,900),Image.Resampling.LANCZOS)
+    shown.convert('RGB').save(out/(name+'.jpg'),quality=91)
+    if name=='giraffe-browse':
+        a=np.asarray(im).astype(float)
+        for x,y in ((100,100),(150,200),(200,200),(100,280),(200,300),(33,100),(16,18),(500,500),(700,600)):
+            print(x,y,a[y,x].astype(int))
+print(out)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 631ms:
+zebra-walk (1448, 1086)
+warthog-walk (1448, 1086)
+elephant-drink (1448, 1086)
+calf-play (1448, 1086)
+giraffe-browse (1086, 1448)
+100 100 [246 181 129 248]
+150 200 [190 104  54 248]
+200 200 [197  92  42 246]
+100 280 [252 247 244 209]
+200 300 [249 240 230 231]
+33 100 [251 244 238 199]
+16 18 [252 251 248 196]
+500 500 [252 249 248 195]
+700 600 [249 241 232 224]
+rhino-graze (1448, 1086)
+jeep-drive (1536, 1024)
+C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json, os
+from pathlib import Path
+import numpy as np
+from PIL import Image,ImageDraw
+src=json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\"}''')
+grid={'zebra-walk':(4,4),'warthog-walk':(4,4),'elephant-drink':(4,4),'calf-play':(4,3),'giraffe-browse':(4,4),'rhino-graze':(4,3),'jeep-drive':(2,2)}
+base=Path(os.environ['TEMP'])/'safari-sprite-previews'
+for name,p in src.items():
+    im=Image.open(p).convert('RGBA')
+    cols,rows=grid[name]
+    print(name)
+    for j in range(rows):
+        b=[]
+        for i in range(cols):
+            cell=im.crop((round(i*im.width/cols),round(j*im.height/rows),round((i+1)*im.width/cols),round((j+1)*im.height/rows)))
+            a=np.asarray(cell).astype(np.int16)
+            if name=='giraffe-browse':
+                mask=(a[:,:,3]>=220)&((a[:,:,0]-a[:,:,2]>29)|(a[:,:,0]<230))
+            else:
+                mask=a[:,:,3]>=155
+            ys,xs=np.nonzero(mask)
+            b.append((int(xs.min()),int(ys.min()),int(xs.max()+1),int(ys.max()+1)))
+            if i==j==0:
+                if name=='giraffe-browse':
+                    cell.putalpha(Image.fromarray(np.uint8(mask*255)))
+                shown=Image.new('RGBA',cell.size,(229,233,219,255))
+                shown.alpha_composite(cell)
+                d=ImageDraw.Draw(shown)
+                for y in range(0,cell.height,20):
+                    d.line((0,y,cell.width,y),fill='#857366',width=1)
+                    d.text((0,y+1),str(y),fill='black')
+                for x in range(0,cell.width,20):
+                    d.line((x,0,x,cell.height),fill='#857366',width=1)
+                    d.text((x+1,1),str(x),fill='black')
+                shown.convert('RGB').save(base/(name+'-grid.jpg'),quality=93)
+        print(b)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 515ms:
+zebra-walk
+[(61, 29, 328, 239), (62, 34, 337, 238), (63, 40, 343, 244), (63, 44, 346, 244)]
+[(62, 42, 346, 244), (60, 37, 341, 240), (57, 32, 336, 238), (56, 25, 336, 236)]
+[(54, 24, 335, 239), (54, 25, 341, 239), (55, 38, 345, 239), (54, 41, 346, 238)]
+[(56, 42, 345, 240), (58, 42, 342, 241), (60, 37, 336, 241), (59, 35, 328, 241)]
+warthog-walk
+[(51, 22, 332, 247), (51, 23, 339, 247), (51, 21, 338, 247), (50, 21, 336, 241)]
+[(50, 22, 324, 239), (50, 21, 320, 243), (50, 21, 321, 243), (50, 21, 323, 243)]
+[(50, 24, 324, 245), (52, 24, 326, 232), (51, 24, 328, 236), (52, 23, 330, 249)]
+[(52, 24, 329, 243), (52, 23, 328, 248), (52, 24, 328, 249), (52, 22, 328, 243)]
+elephant-drink
+[(56, 15, 330, 256), (43, 14, 330, 256), (21, 15, 330, 256), (7, 15, 330, 256)]
+[(7, 15, 330, 256), (16, 15, 330, 256), (25, 15, 330, 256), (33, 15, 330, 256)]
+[(35, 15, 329, 256), (41, 15, 330, 256), (37, 15, 330, 256), (31, 15, 330, 256)]
+[(26, 16, 329, 257), (30, 16, 330, 257), (42, 16, 330, 257), (55, 16, 330, 257)]
+calf-play
+[(76, 49, 331, 312), (62, 49, 331, 312), (33, 49, 331, 312), (34, 49, 331, 312)]
+[(43, 49, 331, 313), (43, 49, 330, 313), (37, 49, 331, 313), (39, 49, 331, 313)]
+[(46, 50, 331, 313), (65, 50, 331, 313), (78, 50, 331, 313), (87, 50, 331, 313)]
+giraffe-browse
+[(43, 33, 228, 329), (38, 30, 228, 329), (39, 25, 228, 329), (41, 18, 228, 329)]
+[(41, 16, 228, 329), (38, 19, 227, 329), (39, 21, 228, 329), (42, 23, 228, 329)]
+[(42, 26, 228, 329), (41, 28, 229, 329), (42, 29, 231, 329), (41, 32, 232, 329)]
+[(43, 32, 237, 329), (42, 32, 249, 329), (43, 33, 235, 329), (44, 33, 229, 329)]
+rhino-graze
+[(23, 69, 351, 290), (24, 69, 345, 292), (19, 69, 342, 299), (19, 69, 341, 308)]
+[(36, 67, 357, 304), (25, 67, 352, 295), (19, 66, 344, 287), (14, 67, 342, 286)]
+[(25, 66, 352, 284), (22, 66, 348, 284), (18, 66, 343, 284), (16, 66, 339, 284)]
+jeep-drive
+[(30, 24, 728, 456), (30, 24, 728, 455)]
+[(30, 24, 728, 456), (30, 24, 728, 456)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+from pathlib import Path
+import os
+im=Image.open(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a2280d-c391-7922-86c3-5aec16459e5b\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\").convert('RGBA')
+print(im.size,im.getextrema()[-1],im.getpixel((1,1)))
+s=Image.new('RGBA', im.size, (229,233,219,255));s.alpha_composite(im);s.thumbnail((1100,900));s.convert('RGB').save(Path(os.environ['TEMP'])/'safari-sprite-previews'/'photo.jpg',quality=95)
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 149ms:
+(2172, 724) (0, 255) (0, 0, 0, 0)
+
+codex
+The pose counts match the brief. The giraffe sheet came back with a pale matte, so I’ll check the cutout edges at sprite size after removing it.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json, os
+from pathlib import Path
+from PIL import Image,ImageDraw
+import numpy as np
+src=json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+base=Path(os.environ['TEMP'])/'safari-sprite-previews'
+im=Image.open(src['jeep-photo']).convert('RGBA')
+for i in [0,1,2,4,5,6,7]:
+    x,y=(i%4)*543,(i//4)*362
+    cell=im.crop((x,y,x+543,y+362))
+    a=np.asarray(cell)
+    yy,xx=np.nonzero(a[:,:,3]>155)
+    print(i+1,xx.min(),yy.min(),xx.max(),yy.max())
+    if i in [0,1,2,4]:
+        shown=Image.new('RGBA',cell.size,(228,233,220,255))
+        shown.alpha_composite(cell)
+        d=ImageDraw.Draw(shown)
+        for j in range(0,cell.height,20):
+            d.line((0,j,cell.width,j),fill='#908879')
+            d.text((0,j+1),str(j),fill='black')
+        for j in range(0,cell.width,20):
+            d.line((j,0,j,cell.height),fill='#908879')
+            d.text((j+1,1),str(j),fill='black')
+        shown.convert('RGB').save(base/('photo-grid'+str(i+1)+'.jpg'),quality=93)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 315ms:
+1 29 15 483 301
+2 29 15 483 301
+3 29 17 483 301
+5 29 16 483 300
+6 29 15 482 300
+7 29 15 482 300
+8 30 15 483 300
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SOURCES = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+OUT = Path('sprites')
+WORK = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+CONFIG = {
+    # columns, rows, final cell, scale x/y, source horizontal anchor, feet range
+    'zebra-walk': (4, 4, (192, 160), (.565, .565), 189, (92, 319)),
+    'warthog-walk': (4, 4, (128, 96), (.348, .348), 184, (96, 345)),
+    'elephant-drink': (4, 4, (288, 224), (.85, .85), 169, (133, 315)),
+    'calf-play': (4, 3, (176, 144), (.51, .51), 174, (138, 312)),
+    'giraffe-browse': (4, 4, (176, 288), (.80, .844), 144, (104, 223)),
+    'rhino-graze': (4, 3, (240, 160), (.58, .58), 181, (142, 344)),
+    'jeep-drive': (2, 2, (320, 224), (.36, .36), 379, (157, 323)),
+    'jeep-photo': (4, 2, (320, 224), (.36, .36), 379, (157, 323)),
+}
+TRACK = {
+    'zebra-walk': (160, 41, 307, 133, 12, 13),
+    'warthog-walk': (156, 65, 298, 159, 5, 7),
+    'elephant-drink': (249, 18, 327, 241, 3, 3),
+    'calf-play': (254, 44, 329, 289, 3, 3),
+    'giraffe-browse': (114, 168, 216, 323, 3, 3),
+    'rhino-graze': (177, 66, 324, 135, 16, 6),
+}
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2*t)
+
+def as_image(premultiplied):
+    alpha = premultiplied[:,:,3:]
+    rgb = np.divide(premultiplied[:,:,:3], alpha, out=np.zeros_like(premultiplied[:,:,:3]), where=alpha>0.00001)
+    return Image.fromarray(np.uint8(np.clip(np.concatenate((rgb,alpha),2)*255+.5,0,255)), 'RGBA')
+
+def as_pm(im):
+    a = np.asarray(im).astype(np.float32) / 255
+    a[:,:,:3] *= a[:,:,3:]
+    return a
+
+def sample(array, x, y):
+    ih,iw = array.shape[:2]
+    ix,iy=np.floor(x).astype(int),np.floor(y).astype(int)
+    a,b=x-ix,y-iy
+    out = np.zeros((x.shape[0],x.shape[1],4), dtype=np.float32)
+    for ox,oy,weight in ((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+        xi,yi=ix+ox,iy+oy
+        valid=(xi>=0)&(xi<iw)&(yi>=0)&(yi<ih)
+        out[valid]+=array[yi[valid],xi[valid]]*weight[valid,None]
+    return out
+
+def blend(old,new,weight):
+    return old*(1-weight[:,:,None])+new*weight[:,:,None]
+
+def largest_area(seed, start):
+    mat=Image.fromarray(np.uint8(seed)*255)
+    ImageDraw.floodfill(mat,start,128)
+    return np.asarray(mat)==128
+
+def clean(im, name):
+    rgba=np.asarray(im).astype(np.float32)
+    rgb,raw=rgba[:,:,:3],rgba[:,:,3]
+    if name == 'giraffe-browse':
+        # The source has a pale matte encoded as partially opaque pixels.
+        # Limit the reconstructed cutout to the connected animal.
+        r,g,b=np.moveaxis(rgb,2,0)
+        chroma=r-b
+        confident = (raw>=226) & ((chroma>22) | (r<231))
+        seed=largest_area(confident,(158,180))
+        seed_img=Image.fromarray(np.uint8(seed)*255)
+        nearby=np.asarray(seed_img.filter(ImageFilter.MaxFilter(5)))>0
+        inside=np.asarray(seed_img.filter(ImageFilter.MinFilter(3)))>0
+        edge_cue=np.maximum((chroma-9)/23,(244-r)/26)
+        eff=np.maximum(np.clip((raw-215)/22,0,1)*np.clip(edge_cue,0,1), inside)
+        eff[~nearby]=0
+        eff[seed & (raw>=238)] = 1
+        alpha=eff
+        # The outer mixed pixels inherit the pale paper colour.
+        opacity=np.maximum(eff[:,:,None],.36)
+        unmatted=(rgb-(1-opacity)*np.array([252,249,246]))/opacity
+        rgb=np.where((eff[:,:,None]>.13)&(~inside[:,:,None]), np.clip(unmatted,0,255), rgb)
+    else:
+        seed=Image.fromarray(np.uint8(raw>=132)*255)
+        near=np.asarray(seed.filter(ImageFilter.MaxFilter(7)))>0
+        floor=29 if name=='zebra-walk' else 9
+        alpha=np.clip((raw-floor)/(246-floor),0,1)
+        alpha[~near]=0
+    rgb[alpha<=0]=0
+    return Image.fromarray(np.uint8(np.concatenate((rgb,np.round(alpha[:,:,None]*255)),axis=2)), 'RGBA')
+
+def cells(name):
+    raw=Image.open(SOURCES[name]).convert('RGBA')
+    cols,rows=CONFIG[name][:2]
+    return [clean(raw.crop((round(c*raw.width/cols),round(r*raw.height/rows),
+                  round((c+1)*raw.width/cols),round((r+1)*raw.height/rows))),name)
+            for r in range(rows) for c in range(cols)]
+
+def glyph(array):
+    return array[:,:,:3] + .70*(1-array[:,:,3:])
+
+def track(anchor, current, spec):
+    x0,y0,x1,y1,max_x,max_y=spec
+    orig=glyph(anchor)[y0:y1:2,x0:x1:2]
+    current=glyph(current)
+    best=(float('inf'),0,0)
+    for dy in range(-max_y,max_y+1):
+        for dx in range(-max_x,max_x+1):
+            box=current[y0+dy:y1+dy:2,x0+dx:x1+dx:2]
+            diff=np.abs(orig-box).mean(2)
+            metric=np.mean(np.minimum(diff,.23)) + .00006*(abs(dx)+abs(dy))
+            if metric < best[0]:
+                best=(metric,dx,dy)
+    return best[1:]
+
+def math_grid(size):
+    yy,xx=np.indices((size[1],size[0]),dtype=np.float32)
+    return xx+.5, yy+.5
+
+def hoof_line(array, limits, dx):
+    left,right=limits
+    mask=array[:, max(0,left+dx):right+dx, 3] > .20
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+
+def freeze(name,x,y):
+    if name=='zebra-walk':
+        return ramp(x,111,157)*(1-ramp(y,110,157))*(1-ramp(x,305,326)*ramp(y,96,130))
+    if name=='warthog-walk':
+        return ramp(x,115,150)*(1-ramp(y,134,170))*(1-ramp(x,268,307)*(1-ramp(y,61,87)))
+    if name=='elephant-drink':
+        return np.maximum(ramp(x,198,253),ramp(y,176,201)*ramp(x,118,137))
+    if name=='calf-play':
+        return np.maximum(ramp(x,218,268),ramp(y,188,225)*ramp(x,113,139))
+    if name=='giraffe-browse':
+        tail_zone = ramp(x,202,219)*ramp(y,189,223)*(1-ramp(y,273,295))
+        return ramp(y,135,178)*(1-tail_zone)
+    if name=='rhino-graze':
+        tail_zone = ramp(x,316,337)*ramp(y,142,166)*(1-ramp(y,231,253))
+        return np.maximum(ramp(x,135,180),ramp(x,120,146)*ramp(y,221,267))*(1-tail_zone)
+    raise KeyError(name)
+
+def normal_coordinates(name, array):
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    xx,yy=math_grid((w,h))
+    x=(xx-w/2)/sx+ax-.5
+    line=hoof_line(array,foot,0)
+    y=(yy-(h-6))/sy+line-.5
+    return x,y,line
+
+def zero_bottom(img):
+    a=np.array(img)
+    a[-6:]=0
+    a[a[:,:,3]==0]=0
+    return Image.fromarray(a,'RGBA')
+
+def animals(name):
+    raw=[as_pm(f) for f in cells(name)]
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    x,y,line=normal_coordinates(name,raw[0])
+    base=sample(raw[0],x,y)
+    lock=freeze(name,x,y)
+    out=[]
+    diagnostics=[]
+    for i,animal in enumerate(raw):
+        dx,dy=track(raw[0],animal,TRACK[name]) if i else (0,0)
+        floor=hoof_line(animal,foot,dx)
+        ey=y+floor-line
+        if name=='rhino-graze':
+            # Keep the grazing muzzle above the hoof plane without shifting the planted feet.
+            left=animal[:, :135+dx,3] > .20
+            head_bottom=np.where(np.any(left,axis=1))[0][-1]+1
+            lift=max(0, head_bottom-floor+1)
+            ey=ey+lift*(1-ramp(x,104,145))*ramp(y,162,247)
+        frame=sample(animal,x+dx,ey)
+        frame=blend(frame,base,lock)
+        diagnostics.append((dx,dy,int(floor-line),round(float(frame[-6:,:,3].max()),2)))
+        out.append(zero_bottom(as_image(frame)))
+    return out,lock,diagnostics
+
+def polygons_mask(shape, points, feather):
+    im=Image.new('L',(shape[1],shape[0]))
+    ImageDraw.Draw(im).polygon(points,fill=255)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32)/255
+
+def wheels(drive):
+    # Rotating painted tire pixels in the local plane of each road wheel.
+    coords=[
+        (250,374,73,81,-5,1.00),
+        (586,352,69,76,-6,1.00),
+    ]
+    h,w=drive.shape[:2]
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    base=drive.copy()
+    output=[drive]
+    for i in range(1,4):
+        full=base.copy()
+        for cx,cy,rx,ry,skew,strength in coords:
+            v=(yy-cy)/ry
+            u=(xx-cx-skew*v)/rx
+            radius=np.hypot(u,v)
+            cosine,sine=round(math.cos(i*math.pi/2)),round(math.sin(i*math.pi/2))
+            uold,vold=u*cosine-v*sine,u*sine+v*cosine
+            rotated=sample(drive,cx+rx*uold+skew*vold,cy+ry*vold)
+            wheel_weight=(1-ramp(radius,.78,.98))*strength
+            wheel_weight*=ramp(rotated[:,:,3],.97,.998)*ramp(drive[:,:,3],.98,.999)
+            full=blend(full,rotated,wheel_weight)
+        # The far wheels show only their bottom arcs beneath the chassis.
+        # Transfer their corresponding rotational tread detail onto those arcs.
+        for cx,cy,rx,ry,nx,ny,nrx,nry in [(106,350,61,62,250,374,73,81),(470,332,49,44,586,352,69,76)]:
+            v=(yy-cy)/ry
+            u=(xx-cx)/rx
+            radius=np.hypot(u,v)
+            pattern_x,pattern_y=nx+u*nrx,ny+v*nry
+            a=sample(full,pattern_x,pattern_y)
+            b=sample(base,pattern_x,pattern_y)
+            band=ramp(radius,.69,.84)*(1-ramp(radius,.91,1.00))*ramp(v,.40,.66)*.38
+            band*=ramp(base[:,:,3],.98,.999)
+            full[:,:,:3]=np.clip(full[:,:,:3]+(a[:,:,:3]-b[:,:,:3])*band[:,:,None],0,full[:,:,3:])
+        full[:,:,3]=base[:,:,3]
+        output.append(full)
+    return output
+
+def jeeps():
+    raw=[as_pm(f) for f in cells('jeep-drive')]
+    shot=[as_pm(f) for f in cells('jeep-photo')]
+    src=raw[0]
+    x,y,_=normal_coordinates('jeep-drive',src)
+    turn=wheels(src)
+    drive=[zero_bottom(as_image(sample(f,x,y))) for f in turn]
+    base=sample(src,x,y)
+    # Restrict the separately painted character cels to the moving head, arms and camera.
+    ranger=polygons_mask(src.shape,[(367,23),(385,12),(469,12),(491,52),(490,82),
+                   (473,97),(457,102),(454,122),(434,137),(405,122),(394,110),(385,92),(364,68)],3)
+    child=polygons_mask(src.shape,[(486,129),(501,106),(513,90),(525,73),(572,69),
+                 (601,87),(622,106),(625,143),(612,151),(608,179),(610,208),
+                 (588,212),(550,215),(521,218),(508,210),(511,172),(496,158),(477,152)],3)
+    moving=sample(np.repeat(np.maximum(ranger,child)[:,:,None],4,axis=2),x,y)[:,:,3]
+    photo=[]
+    for i,f in enumerate(shot):
+        if i in (0,7):
+            frame=base
+        else:
+            paint=sample(f,.651*x+7.6,.662*y+.1)
+            frame=blend(base,paint,moving)
+        photo.append(zero_bottom(as_image(frame)))
+    return drive,photo,moving
+
+def write_strip(name,frames):
+    w,h=CONFIG[name][2]
+    strip=Image.new('RGBA',(w*len(frames),h))
+    for i,frame in enumerate(frames):
+        strip.paste(frame,(i*w,0))
+    strip.save(OUT/(name+'.png'),optimize=True)
+    return strip
+
+def outline(mask):
+    hm=Image.fromarray(np.uint8(mask)*255)
+    core=np.asarray(hm.filter(ImageFilter.MinFilter(3)))>0
+    return mask & ~core
+
+def max_outline_motion(frames,stable):
+    masks=[np.asarray(f.getchannel('A'))>=128 for f in frames]
+    contours=[outline(m) for m in masks]
+    greatest=0
+    for i,current in enumerate(contours[1:],1):
+        for a,b in ((contours[0],current),(current,contours[0])):
+            pa=np.argwhere(a&stable)
+            pb=np.argwhere(b)
+            if len(pa):
+                dist=((pa[:,None,:]-pb[None,:,:])**2).sum(2).min(1)
+                greatest=max(greatest,float(np.sqrt(dist.max())))
+    changes=[np.count_nonzero(a"'^b) for a,b in zip(masks,masks[1:]+masks[:1])]
+    return greatest,changes[-1],float(np.median(changes)),max(changes)
+
+def overlay_tiles(all_frames, lock):
+    width=1050
+    preview=Image.new('"'RGBA',(width,2*325),(240,241,226,255))
+    d=ImageDraw.Draw(preview)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
+    for i,(name,frames) in enumerate(all_frames.items()):
+        cx=(i%4)*260+5
+        cy=i//4*325+4
+        w,h=frames[0].size
+        composite=Image.new('RGBA',(w,h),(240,241,226,255))
+        composite.alpha_composite(frames[0])
+        for f in frames[1:]:
+            edges=outline(np.asarray(f.getchannel('A'))>=128)
+            layer=np.zeros((h,w,4),np.uint8)
+            layer[edges]=(220,33,46,34)
+            composite.alpha_composite(Image.fromarray(layer,'RGBA'))
+        if w>252:
+            composite.thumbnail((252,300),Image.Resampling.LANCZOS)
+        preview.alpha_composite(composite,(cx,cy+27))
+        d.text((cx+2,cy),name,font=font,fill=(54,49,34))
+    preview.convert('RGB').save(WORK/'overlays.jpg',quality=95)
+
+def contact_sheet(strips):
+    pad=20
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',24)
+    width=max(s.width for s in strips.values())+2*pad
+    height=sum(s.height+53 for s in strips.values())+pad
+    result=Image.new('RGBA',(width,height),(246,244,233,255))
+    d=ImageDraw.Draw(result)
+    y=pad
+    for name,strip in strips.items():
+        d.text((pad,y),name+'.png',font=font,fill=(52,47,34))
+        result.alpha_composite(strip,(pad,y+29))
+        y+=strip.height+53
+    result.convert('RGB').save(OUT/'contact-sheet.png',optimize=True)
+
+def size_check(all_frames):
+    ground=Image.open('ground.png').convert('RGBA').resize((1672,941),Image.Resampling.LANCZOS)
+    placements=[
+        ('elephant-drink',900,470),('calf-play',1040,480),
+        ('giraffe-browse',660,1280),('giraffe-browse',840,1300),
+        ('rhino-graze',2840,400),('jeep-drive',2800,1500),('jeep-photo',2800,1500),
+        ('zebra-walk',1900,1550),('zebra-walk',2080,1540),('zebra-walk',2260,1530),
+        ('warthog-walk',2420,1525),
+    ]
+    for name,gx,gy in placements:
+        frame=all_frames[name][0]
+        w,h=frame.size
+        thumbnail=frame.resize((w//2,h//2),Image.Resampling.LANCZOS)
+        ground.alpha_composite(thumbnail,(round(gx/2-w/4),round(gy/2-(h-6)/2)))
+    ground.convert('RGB').save(OUT/'size-check.png',optimize=True)
+
+all_frames={}
+all_lock={}
+for name in list(CONFIG)[:6]:
+    frames,freeze_mask,diag=animals(name)
+    all_frames[name]=frames
+    all_lock[name]=freeze_mask>=.72
+    print(name,'registration:',diag)
+
+drive,photo,moving=jeeps()
+all_frames['jeep-drive']=drive
+all_frames['jeep-photo']=photo
+all_lock['jeep-drive']=np.ones((224,320),bool)
+all_lock['jeep-photo']=moving<.01
+
+for name,frames in all_frames.items():
+    extents=[f.getchannel('A').getbbox() for f in frames]
+    distance,wrap,median,peak=max_outline_motion(frames,all_lock[name])
+    print(name,'max contour drift on stable parts:',round(distance,2),
+          'loop/median/max silhouette change:',(wrap,median,peak),
+          'bottoms:',[e[3] for e in extents],
+          'bounds:',(min(e[0] for e in extents),min(e[1] for e in extents),max(e[2] for e in extents),max(e[3] for e in extents)))
+
+strips={name:write_strip(name,frames) for name,frames in all_frames.items()}
+contact_sheet(strips)
+size_check(all_frames)
+overlay_tiles(all_frames,all_lock)
+
+'@ | Set-Content -LiteralPath (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py') -Encoding UTF8
+python (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py')" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ exited 1 in 2594ms:
+Traceback (most recent call last):
+zebra-walk registration: [(0, 0, 0, 0.02), (2, -2, -1, 0.14), (2, -2, 5, 0.0), (3, -1, 5, 0.0), (3, -3, 5, 0.03), (3, -3, 1, 0.09), (1, -1, -1, 0.0), (1, -1, -3, 0.01), (0, -1, 0, 0.02), (1, 0, 0, 0.02), (1, 0, 0, 0.02), (1, 0, -1, 0.04), (2, -1, 1, 0.0), (1, 0, 2, 0.06), (1, 0, 1, 0.1), (1, 0, 2, 0.0)]
+warthog-walk registration: [(0, 0, 0, 0.0), (0, 0, -1, 0.01), (0, 0, 0, 0.0), (1, 1, -6, 0.0), (0, 1, -9, 0.01), (0, 1, -4, 0.0), (1, 1, -5, 0.01), (0, 1, -4, 0.0), (0, 1, -3, 0.0), (1, 1, -15, 0.0), (0, 1, -11, 0.0), (0, 1, 2, 0.0), (0, 1, -5, 0.01), (0, 1, 0, 0.0), (0, 0, 2, 0.0), (0, 0, -4, 0.0)]
+elephant-drink registration: [(0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01)]
+calf-play registration: [(0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0)]
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 335, in <module>
+    frames,freeze_mask,diag=animals(name)
+                            ^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 164, in animals
+    x,y,line=normal_coordinates(name,raw[0])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 151, in normal_coordinates
+    line=hoof_line(array,foot,0)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 128, in hoof_line
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SOURCES = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+OUT = Path('sprites')
+WORK = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+CONFIG = {
+    # columns, rows, final cell, scale x/y, source horizontal anchor, feet range
+    'zebra-walk': (4, 4, (192, 160), (.565, .565), 189, (92, 319)),
+    'warthog-walk': (4, 4, (128, 96), (.348, .348), 184, (96, 345)),
+    'elephant-drink': (4, 4, (288, 224), (.85, .85), 169, (133, 315)),
+    'calf-play': (4, 3, (176, 144), (.51, .51), 174, (138, 312)),
+    'giraffe-browse': (4, 4, (176, 288), (.80, .844), 144, (104, 223)),
+    'rhino-graze': (4, 3, (240, 160), (.58, .58), 181, (142, 344)),
+    'jeep-drive': (2, 2, (320, 224), (.36, .36), 379, (157, 323)),
+    'jeep-photo': (4, 2, (320, 224), (.36, .36), 379, (157, 323)),
+}
+TRACK = {
+    'zebra-walk': (160, 41, 307, 133, 12, 13),
+    'warthog-walk': (156, 65, 298, 159, 5, 7),
+    'elephant-drink': (249, 18, 327, 241, 3, 3),
+    'calf-play': (254, 44, 329, 289, 3, 3),
+    'giraffe-browse': (114, 168, 216, 323, 3, 3),
+    'rhino-graze': (177, 66, 324, 135, 16, 6),
+}
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2*t)
+
+def as_image(premultiplied):
+    alpha = premultiplied[:,:,3:]
+    rgb = np.divide(premultiplied[:,:,:3], alpha, out=np.zeros_like(premultiplied[:,:,:3]), where=alpha>0.00001)
+    return Image.fromarray(np.uint8(np.clip(np.concatenate((rgb,alpha),2)*255+.5,0,255)), 'RGBA')
+
+def as_pm(im):
+    a = np.asarray(im).astype(np.float32) / 255
+    a[:,:,:3] *= a[:,:,3:]
+    return a
+
+def sample(array, x, y):
+    ih,iw = array.shape[:2]
+    ix,iy=np.floor(x).astype(int),np.floor(y).astype(int)
+    a,b=x-ix,y-iy
+    out = np.zeros((x.shape[0],x.shape[1],4), dtype=np.float32)
+    for ox,oy,weight in ((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+        xi,yi=ix+ox,iy+oy
+        valid=(xi>=0)&(xi<iw)&(yi>=0)&(yi<ih)
+        out[valid]+=array[yi[valid],xi[valid]]*weight[valid,None]
+    return out
+
+def blend(old,new,weight):
+    return old*(1-weight[:,:,None])+new*weight[:,:,None]
+
+def largest_area(seed, start):
+    mat=Image.fromarray(np.uint8(seed)*255)
+    ImageDraw.floodfill(mat,start,128)
+    return np.asarray(mat)==128
+
+def clean(im, name):
+    rgba=np.asarray(im).astype(np.float32)
+    rgb,raw=rgba[:,:,:3],rgba[:,:,3]
+    if name == 'giraffe-browse':
+        # The source has a pale matte encoded as partially opaque pixels.
+        # Limit the reconstructed cutout to the connected animal.
+        r,g,b=np.moveaxis(rgb,2,0)
+        chroma=r-b
+        confident = (raw>=226) & ((chroma>22) | (r<231))
+        seeds = Image.fromarray(np.uint8(confident)*255)
+        seeds=seeds.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+        filled=np.asarray(seeds)>0
+        center=filled[151:210,118:198] * np.maximum(chroma[151:210,118:198],0)
+        iy,ix=np.unravel_index(np.argmax(center),center.shape)
+        seed=largest_area(filled,(int(ix)+118,int(iy)+151))
+        seed_img=Image.fromarray(np.uint8(seed)*255)
+        nearby=np.asarray(seed_img.filter(ImageFilter.MaxFilter(5)))>0
+        inside=np.asarray(seed_img.filter(ImageFilter.MinFilter(3)))>0
+        edge_cue=np.maximum((chroma-9)/23,(244-r)/26)
+        eff=np.maximum(np.clip((raw-215)/22,0,1)*np.clip(edge_cue,0,1), inside)
+        eff[~nearby]=0
+        eff[seed & (raw>=238)] = 1
+        alpha=eff
+        # The outer mixed pixels inherit the pale paper colour.
+        opacity=np.maximum(eff[:,:,None],.36)
+        unmatted=(rgb-(1-opacity)*np.array([252,249,246]))/opacity
+        rgb=np.where((eff[:,:,None]>.13)&(~inside[:,:,None]), np.clip(unmatted,0,255), rgb)
+    else:
+        seed=Image.fromarray(np.uint8(raw>=132)*255)
+        near=np.asarray(seed.filter(ImageFilter.MaxFilter(7)))>0
+        floor=29 if name=='zebra-walk' else 9
+        alpha=np.clip((raw-floor)/(246-floor),0,1)
+        alpha[~near]=0
+    rgb[alpha<=0]=0
+    return Image.fromarray(np.uint8(np.concatenate((rgb,np.round(alpha[:,:,None]*255)),axis=2)), 'RGBA')
+
+def cells(name):
+    raw=Image.open(SOURCES[name]).convert('RGBA')
+    cols,rows=CONFIG[name][:2]
+    return [clean(raw.crop((round(c*raw.width/cols),round(r*raw.height/rows),
+                  round((c+1)*raw.width/cols),round((r+1)*raw.height/rows))),name)
+            for r in range(rows) for c in range(cols)]
+
+def glyph(array):
+    return array[:,:,:3] + .70*(1-array[:,:,3:])
+
+def track(anchor, current, spec):
+    x0,y0,x1,y1,max_x,max_y=spec
+    orig=glyph(anchor)[y0:y1:2,x0:x1:2]
+    current=glyph(current)
+    best=(float('inf'),0,0)
+    for dy in range(-max_y,max_y+1):
+        for dx in range(-max_x,max_x+1):
+            box=current[y0+dy:y1+dy:2,x0+dx:x1+dx:2]
+            diff=np.abs(orig-box).mean(2)
+            metric=np.mean(np.minimum(diff,.23)) + .00006*(abs(dx)+abs(dy))
+            if metric < best[0]:
+                best=(metric,dx,dy)
+    return best[1:]
+
+def math_grid(size):
+    yy,xx=np.indices((size[1],size[0]),dtype=np.float32)
+    return xx+.5, yy+.5
+
+def hoof_line(array, limits, dx):
+    left,right=limits
+    mask=array[:, max(0,left+dx):right+dx, 3] > .20
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+
+def freeze(name,x,y):
+    if name=='zebra-walk':
+        return ramp(x,111,157)*(1-ramp(y,110,157))*(1-ramp(x,305,326)*ramp(y,96,130))
+    if name=='warthog-walk':
+        return ramp(x,115,150)*(1-ramp(y,134,170))*(1-ramp(x,268,307)*(1-ramp(y,61,87)))
+    if name=='elephant-drink':
+        return np.maximum(ramp(x,198,253),ramp(y,176,201)*ramp(x,118,137))
+    if name=='calf-play':
+        return np.maximum(ramp(x,218,268),ramp(y,188,225)*ramp(x,113,139))
+    if name=='giraffe-browse':
+        tail_zone = ramp(x,202,219)*ramp(y,189,223)*(1-ramp(y,273,295))
+        return ramp(y,135,178)*(1-tail_zone)
+    if name=='rhino-graze':
+        tail_zone = ramp(x,316,337)*ramp(y,142,166)*(1-ramp(y,231,253))
+        return np.maximum(ramp(x,135,180),ramp(x,120,146)*ramp(y,221,267))*(1-tail_zone)
+    raise KeyError(name)
+
+def normal_coordinates(name, array):
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    xx,yy=math_grid((w,h))
+    x=(xx-w/2)/sx+ax-.5
+    line=hoof_line(array,foot,0)
+    y=(yy-(h-6))/sy+line-.5
+    return x,y,line
+
+def zero_bottom(img):
+    a=np.array(img)
+    a[-6:]=0
+    a[a[:,:,3]==0]=0
+    return Image.fromarray(a,'RGBA')
+
+def animals(name):
+    raw=[as_pm(f) for f in cells(name)]
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    x,y,line=normal_coordinates(name,raw[0])
+    base=sample(raw[0],x,y)
+    lock=freeze(name,x,y)
+    out=[]
+    diagnostics=[]
+    for i,animal in enumerate(raw):
+        dx,dy=track(raw[0],animal,TRACK[name]) if i else (0,0)
+        floor=hoof_line(animal,foot,dx)
+        ey=y+floor-line
+        if name=='rhino-graze':
+            # Keep the grazing muzzle above the hoof plane without shifting the planted feet.
+            left=animal[:, :135+dx,3] > .20
+            head_bottom=np.where(np.any(left,axis=1))[0][-1]+1
+            lift=max(0, head_bottom-floor+1)
+            ey=ey+lift*(1-ramp(x,104,145))*ramp(y,162,247)
+        frame=sample(animal,x+dx,ey)
+        frame=blend(frame,base,lock)
+        diagnostics.append((dx,dy,int(floor-line),round(float(frame[-6:,:,3].max()),2)))
+        out.append(zero_bottom(as_image(frame)))
+    return out,lock,diagnostics
+
+def polygons_mask(shape, points, feather):
+    im=Image.new('L',(shape[1],shape[0]))
+    ImageDraw.Draw(im).polygon(points,fill=255)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32)/255
+
+def wheels(drive):
+    # Rotating painted tire pixels in the local plane of each road wheel.
+    coords=[
+        (250,374,73,81,-5,1.00),
+        (586,352,69,76,-6,1.00),
+    ]
+    h,w=drive.shape[:2]
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    base=drive.copy()
+    output=[drive]
+    for i in range(1,4):
+        full=base.copy()
+        for cx,cy,rx,ry,skew,strength in coords:
+            v=(yy-cy)/ry
+            u=(xx-cx-skew*v)/rx
+            radius=np.hypot(u,v)
+            cosine,sine=round(math.cos(i*math.pi/2)),round(math.sin(i*math.pi/2))
+            uold,vold=u*cosine-v*sine,u*sine+v*cosine
+            rotated=sample(drive,cx+rx*uold+skew*vold,cy+ry*vold)
+            wheel_weight=(1-ramp(radius,.78,.98))*strength
+            wheel_weight*=ramp(rotated[:,:,3],.97,.998)*ramp(drive[:,:,3],.98,.999)
+            full=blend(full,rotated,wheel_weight)
+        # The far wheels show only their bottom arcs beneath the chassis.
+        # Transfer their corresponding rotational tread detail onto those arcs.
+        for cx,cy,rx,ry,nx,ny,nrx,nry in [(106,350,61,62,250,374,73,81),(470,332,49,44,586,352,69,76)]:
+            v=(yy-cy)/ry
+            u=(xx-cx)/rx
+            radius=np.hypot(u,v)
+            pattern_x,pattern_y=nx+u*nrx,ny+v*nry
+            a=sample(full,pattern_x,pattern_y)
+            b=sample(base,pattern_x,pattern_y)
+            band=ramp(radius,.69,.84)*(1-ramp(radius,.91,1.00))*ramp(v,.40,.66)*.38
+            band*=ramp(base[:,:,3],.98,.999)
+            full[:,:,:3]=np.clip(full[:,:,:3]+(a[:,:,:3]-b[:,:,:3])*band[:,:,None],0,full[:,:,3:])
+        full[:,:,3]=base[:,:,3]
+        output.append(full)
+    return output
+
+def jeeps():
+    raw=[as_pm(f) for f in cells('jeep-drive')]
+    shot=[as_pm(f) for f in cells('jeep-photo')]
+    src=raw[0]
+    x,y,_=normal_coordinates('jeep-drive',src)
+    turn=wheels(src)
+    drive=[zero_bottom(as_image(sample(f,x,y))) for f in turn]
+    base=sample(src,x,y)
+    # Restrict the separately painted character cels to the moving head, arms and camera.
+    ranger=polygons_mask(src.shape,[(367,23),(385,12),(469,12),(491,52),(490,82),
+                   (473,97),(457,102),(454,122),(434,137),(405,122),(394,110),(385,92),(364,68)],3)
+    child=polygons_mask(src.shape,[(486,129),(501,106),(513,90),(525,73),(572,69),
+                 (601,87),(622,106),(625,143),(612,151),(608,179),(610,208),
+                 (588,212),(550,215),(521,218),(508,210),(511,172),(496,158),(477,152)],3)
+    moving=sample(np.repeat(np.maximum(ranger,child)[:,:,None],4,axis=2),x,y)[:,:,3]
+    photo=[]
+    for i,f in enumerate(shot):
+        if i in (0,7):
+            frame=base
+        else:
+            paint=sample(f,.651*x+7.6,.662*y+.1)
+            frame=blend(base,paint,moving)
+        photo.append(zero_bottom(as_image(frame)))
+    return drive,photo,moving
+
+def write_strip(name,frames):
+    w,h=CONFIG[name][2]
+    strip=Image.new('RGBA',(w*len(frames),h))
+    for i,frame in enumerate(frames):
+        strip.paste(frame,(i*w,0))
+    strip.save(OUT/(name+'.png'),optimize=True)
+    return strip
+
+def outline(mask):
+    hm=Image.fromarray(np.uint8(mask)*255)
+    core=np.asarray(hm.filter(ImageFilter.MinFilter(3)))>0
+    return mask & ~core
+
+def max_outline_motion(frames,stable):
+    masks=[np.asarray(f.getchannel('A'))>=128 for f in frames]
+    contours=[outline(m) for m in masks]
+    greatest=0
+    for i,current in enumerate(contours[1:],1):
+        for a,b in ((contours[0],current),(current,contours[0])):
+            pa=np.argwhere(a&stable)
+            pb=np.argwhere(b)
+            if len(pa):
+                dist=((pa[:,None,:]-pb[None,:,:])**2).sum(2).min(1)
+                greatest=max(greatest,float(np.sqrt(dist.max())))
+    changes=[np.count_nonzero(a"'^b) for a,b in zip(masks,masks[1:]+masks[:1])]
+    return greatest,changes[-1],float(np.median(changes)),max(changes)
+
+def overlay_tiles(all_frames, lock):
+    width=1050
+    preview=Image.new('"'RGBA',(width,2*325),(240,241,226,255))
+    d=ImageDraw.Draw(preview)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
+    for i,(name,frames) in enumerate(all_frames.items()):
+        cx=(i%4)*260+5
+        cy=i//4*325+4
+        w,h=frames[0].size
+        composite=Image.new('RGBA',(w,h),(240,241,226,255))
+        composite.alpha_composite(frames[0])
+        for f in frames[1:]:
+            edges=outline(np.asarray(f.getchannel('A'))>=128)
+            layer=np.zeros((h,w,4),np.uint8)
+            layer[edges]=(220,33,46,34)
+            composite.alpha_composite(Image.fromarray(layer,'RGBA'))
+        if w>252:
+            composite.thumbnail((252,300),Image.Resampling.LANCZOS)
+        preview.alpha_composite(composite,(cx,cy+27))
+        d.text((cx+2,cy),name,font=font,fill=(54,49,34))
+    preview.convert('RGB').save(WORK/'overlays.jpg',quality=95)
+
+def contact_sheet(strips):
+    pad=20
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',24)
+    width=max(s.width for s in strips.values())+2*pad
+    height=sum(s.height+53 for s in strips.values())+pad
+    result=Image.new('RGBA',(width,height),(246,244,233,255))
+    d=ImageDraw.Draw(result)
+    y=pad
+    for name,strip in strips.items():
+        d.text((pad,y),name+'.png',font=font,fill=(52,47,34))
+        result.alpha_composite(strip,(pad,y+29))
+        y+=strip.height+53
+    result.convert('RGB').save(OUT/'contact-sheet.png',optimize=True)
+
+def size_check(all_frames):
+    ground=Image.open('ground.png').convert('RGBA').resize((1672,941),Image.Resampling.LANCZOS)
+    placements=[
+        ('elephant-drink',900,470),('calf-play',1040,480),
+        ('giraffe-browse',660,1280),('giraffe-browse',840,1300),
+        ('rhino-graze',2840,400),('jeep-drive',2800,1500),
+        ('zebra-walk',1900,1550),('zebra-walk',2080,1540),('zebra-walk',2260,1530),
+        ('warthog-walk',2420,1525),
+    ]
+    for name,gx,gy in placements:
+        frame=all_frames[name][0]
+        w,h=frame.size
+        thumbnail=frame.resize((w//2,h//2),Image.Resampling.LANCZOS)
+        ground.alpha_composite(thumbnail,(round(gx/2-w/4),round(gy/2-(h-6)/2)))
+    ground.convert('RGB').save(OUT/'size-check.png',optimize=True)
+
+all_frames={}
+all_lock={}
+for name in list(CONFIG)[:6]:
+    frames,freeze_mask,diag=animals(name)
+    all_frames[name]=frames
+    all_lock[name]=freeze_mask>=.72
+    print(name,'registration:',diag)
+
+drive,photo,moving=jeeps()
+all_frames['jeep-drive']=drive
+all_frames['jeep-photo']=photo
+all_lock['jeep-drive']=np.ones((224,320),bool)
+all_lock['jeep-photo']=moving<.01
+
+for name,frames in all_frames.items():
+    extents=[f.getchannel('A').getbbox() for f in frames]
+    distance,wrap,median,peak=max_outline_motion(frames,all_lock[name])
+    print(name,'max contour drift on stable parts:',round(distance,2),
+          'loop/median/max silhouette change:',(wrap,median,peak),
+          'bottoms:',[e[3] for e in extents],
+          'bounds:',(min(e[0] for e in extents),min(e[1] for e in extents),max(e[2] for e in extents),max(e[3] for e in extents)))
+
+strips={name:write_strip(name,frames) for name,frames in all_frames.items()}
+contact_sheet(strips)
+size_check(all_frames)
+overlay_tiles(all_frames,all_lock)
+
+'@ | Set-Content -LiteralPath (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py') -Encoding UTF8
+python (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py')" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ exited 1 in 2735ms:
+Traceback (most recent call last):
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 340, in <module>
+zebra-walk registration: [(0, 0, 0, 0.02), (2, -2, -1, 0.14), (2, -2, 5, 0.0), (3, -1, 5, 0.0), (3, -3, 5, 0.03), (3, -3, 1, 0.09), (1, -1, -1, 0.0), (1, -1, -3, 0.01), (0, -1, 0, 0.02), (1, 0, 0, 0.02), (1, 0, 0, 0.02), (1, 0, -1, 0.04), (2, -1, 1, 0.0), (1, 0, 2, 0.06), (1, 0, 1, 0.1), (1, 0, 2, 0.0)]
+warthog-walk registration: [(0, 0, 0, 0.0), (0, 0, -1, 0.01), (0, 0, 0, 0.0), (1, 1, -6, 0.0), (0, 1, -9, 0.01), (0, 1, -4, 0.0), (1, 1, -5, 0.01), (0, 1, -4, 0.0), (0, 1, -3, 0.0), (1, 1, -15, 0.0), (0, 1, -11, 0.0), (0, 1, 2, 0.0), (0, 1, -5, 0.01), (0, 1, 0, 0.0), (0, 0, 2, 0.0), (0, 0, -4, 0.0)]
+elephant-drink registration: [(0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01)]
+calf-play registration: [(0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0)]
+    frames,freeze_mask,diag=animals(name)
+                            ^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 169, in animals
+    x,y,line=normal_coordinates(name,raw[0])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 156, in normal_coordinates
+    line=hoof_line(array,foot,0)
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ADMINI~1\AppData\Local\Temp\safari-sprite-previews\assemble.py", line 133, in hoof_line
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: index -1 is out of bounds for axis 0 with size 0
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+import os
+path=Path(os.environ['TEMP'])/'safari-sprite-previews'/'assemble.py'
+scope={}
+exec(path.read_text(encoding='utf-8-sig').split('\\nall_frames={}')[0],scope)
+im=scope['Image'].open(scope['SOURCES']['giraffe-browse']).convert('RGBA').crop((0,0,272,362))
+np=scope['np']
+a=np.array(im).astype(float)
+c=(a[:,:,3]>=226)&((a[:,:,0]-a[:,:,2]>22)|(a[:,:,0]<231))
+d=scope['Image'].fromarray(np.uint8(c)*255)
+fl=d.filter(scope['ImageFilter'].MaxFilter(5)).filter(scope['ImageFilter'].MinFilter(5))
+s=np.asarray(fl)>0
+for y in [30,60,90,120,150,180,210,240,260,285,310,323,327,330]:
+    sc=np.where(s[y])[0]
+    print(y,len(sc),sc[[0,-1]] if len(sc) else [], a[y,145])
+center=s[151:210,118:198] * np.maximum((a[:,:,0]-a[:,:,2])[151:210,118:198],0)
+iy,ix=np.unravel_index(np.argmax(center),center.shape)
+print('start',ix+118,iy+151,center[iy,ix],s[iy+151,ix+118])
+r=scope['largest_area'](s,(int(ix)+118,int(iy)+151))
+print('flood',r.sum(),np.unique(r,return_counts=True))
+d=scope['clean'](im,'giraffe-browse')
+print('clean bbox',d.getchannel('A').getbbox())
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 299ms:
+30 0 [] [252. 251. 248. 198.]
+60 56 [ 58 113] [250. 250. 247. 207.]
+90 40 [ 52 112] [252. 248. 246. 205.]
+120 45 [ 88 132] [250. 242. 235. 223.]
+150 91 [100 190] [245. 167. 113. 248.]
+180 115 [102 216] [204. 110.  56. 248.]
+210 113 [106 218] [229. 147. 100. 247.]
+240 85 [114 225] [221. 144.  95. 240.]
+260 78 [115 227] [217. 161. 111. 240.]
+285 40 [117 215] [219. 166. 124. 237.]
+310 55 [114 218] [202. 144.  96. 243.]
+323 46 [111 219] [ 92.  62.  40. 242.]
+327 15 [134 148] [109.  94.  81. 235.]
+330 0 [] [245. 242. 241. 226.]
+start 129 166 204.0 True
+flood 0 (array([False]), array([98464]))
+clean bbox None
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python -c "from PIL import ImageDraw, Image; import inspect,numpy as np; print(inspect.getsource(ImageDraw.floodfill)); a=np.ones((5,5),np.uint8)*255; b=Image.fromarray(a); ImageDraw.floodfill(b,(2,2),128); print(np.asarray(b)); b=b.copy(); ImageDraw.floodfill(b,(2,2),128); print(np.asarray(b))"' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 177ms:
+def floodfill(
+    image: Image.Image,
+    xy: tuple[int, int],
+    value: float | tuple[int, ...],
+    border: float | tuple[int, ...] | None = None,
+    thresh: float = 0,
+) -> None:
+    """
+    .. warning:: This method is experimental.
+
+    Fills a bounded region with a given color.
+
+    :param image: Target image.
+    :param xy: Seed position (a 2-item coordinate tuple). See
+        :ref:`coordinate-system`.
+    :param value: Fill color.
+    :param border: Optional border value.  If given, the region consists of
+        pixels with a color different from the border color.  If not given,
+        the region consists of pixels having the same color as the seed
+        pixel.
+    :param thresh: Optional threshold value which specifies a maximum
+        tolerable difference of a pixel value from the 'background' in
+        order for it to be replaced. Useful for filling regions of
+        non-homogeneous, but similar, colors.
+    """
+    # based on an implementation by Eric S. Raymond
+    # amended by yo1995 @20180806
+    pixel = image.load()
+    assert pixel is not None
+    x, y = xy
+    try:
+        background = pixel[x, y]
+        if _color_diff(value, background) <= thresh:
+            return  # seed point already has fill color
+        pixel[x, y] = value
+    except (ValueError, IndexError):
+        return  # seed point outside image
+    edge = {(x, y)}
+    # use a set to keep record of current and previous edge pixels
+    # to reduce memory consumption
+    full_edge = set()
+    while edge:
+        new_edge = set()
+        for x, y in edge:  # 4 adjacent method
+            for s, t in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                # If already processed, or if a coordinate is negative, skip
+                if (s, t) in full_edge or s < 0 or t < 0:
+                    continue
+                try:
+                    p = pixel[s, t]
+                except (ValueError, IndexError):
+                    pass
+                else:
+                    full_edge.add((s, t))
+                    if border is None:
+                        fill = _color_diff(p, background) <= thresh
+                    else:
+                        fill = p not in (value, border)
+                    if fill:
+                        pixel[s, t] = value
+                        new_edge.add((s, t))
+        full_edge = edge  # discard pixels processed
+        edge = new_edge
+
+[[255 255 255 255 255]
+ [255 255 255 255 255]
+ [255 255 255 255 255]
+ [255 255 255 255 255]
+ [255 255 255 255 255]]
+[[128 128 128 128 128]
+ [128 128 128 128 128]
+ [128 128 128 128 128]
+ [128 128 128 128 128]
+ [128 128 128 128 128]]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SOURCES = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+OUT = Path('sprites')
+WORK = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+CONFIG = {
+    # columns, rows, final cell, scale x/y, source horizontal anchor, feet range
+    'zebra-walk': (4, 4, (192, 160), (.565, .565), 189, (92, 319)),
+    'warthog-walk': (4, 4, (128, 96), (.348, .348), 184, (96, 345)),
+    'elephant-drink': (4, 4, (288, 224), (.85, .85), 169, (133, 315)),
+    'calf-play': (4, 3, (176, 144), (.51, .51), 174, (138, 312)),
+    'giraffe-browse': (4, 4, (176, 288), (.80, .844), 144, (104, 223)),
+    'rhino-graze': (4, 3, (240, 160), (.58, .58), 181, (142, 344)),
+    'jeep-drive': (2, 2, (320, 224), (.36, .36), 379, (157, 323)),
+    'jeep-photo': (4, 2, (320, 224), (.36, .36), 379, (157, 323)),
+}
+TRACK = {
+    'zebra-walk': (160, 41, 307, 133, 12, 13),
+    'warthog-walk': (156, 65, 298, 159, 5, 7),
+    'elephant-drink': (249, 18, 327, 241, 3, 3),
+    'calf-play': (254, 44, 329, 289, 3, 3),
+    'giraffe-browse': (114, 168, 216, 323, 3, 3),
+    'rhino-graze': (177, 66, 324, 135, 16, 6),
+}
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2*t)
+
+def as_image(premultiplied):
+    alpha = premultiplied[:,:,3:]
+    rgb = np.divide(premultiplied[:,:,:3], alpha, out=np.zeros_like(premultiplied[:,:,:3]), where=alpha>0.00001)
+    return Image.fromarray(np.uint8(np.clip(np.concatenate((rgb,alpha),2)*255+.5,0,255)), 'RGBA')
+
+def as_pm(im):
+    a = np.asarray(im).astype(np.float32) / 255
+    a[:,:,:3] *= a[:,:,3:]
+    return a
+
+def sample(array, x, y):
+    ih,iw = array.shape[:2]
+    ix,iy=np.floor(x).astype(int),np.floor(y).astype(int)
+    a,b=x-ix,y-iy
+    out = np.zeros((x.shape[0],x.shape[1],4), dtype=np.float32)
+    for ox,oy,weight in ((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+        xi,yi=ix+ox,iy+oy
+        valid=(xi>=0)&(xi<iw)&(yi>=0)&(yi<ih)
+        out[valid]+=array[yi[valid],xi[valid]]*weight[valid,None]
+    return out
+
+def blend(old,new,weight):
+    return old*(1-weight[:,:,None])+new*weight[:,:,None]
+
+def largest_area(seed, start):
+    mat=Image.fromarray(np.uint8(seed)*255).copy()
+    ImageDraw.floodfill(mat,start,128)
+    return np.asarray(mat)==128
+
+def clean(im, name):
+    rgba=np.asarray(im).astype(np.float32)
+    rgb,raw=rgba[:,:,:3],rgba[:,:,3]
+    if name == 'giraffe-browse':
+        # The source has a pale matte encoded as partially opaque pixels.
+        # Limit the reconstructed cutout to the connected animal.
+        r,g,b=np.moveaxis(rgb,2,0)
+        chroma=r-b
+        confident = (raw>=226) & ((chroma>22) | (r<231))
+        seeds = Image.fromarray(np.uint8(confident)*255)
+        seeds=seeds.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+        filled=np.asarray(seeds)>0
+        center=filled[151:210,118:198] * np.maximum(chroma[151:210,118:198],0)
+        iy,ix=np.unravel_index(np.argmax(center),center.shape)
+        seed=largest_area(filled,(int(ix)+118,int(iy)+151))
+        seed_img=Image.fromarray(np.uint8(seed)*255)
+        nearby=np.asarray(seed_img.filter(ImageFilter.MaxFilter(5)))>0
+        inside=np.asarray(seed_img.filter(ImageFilter.MinFilter(3)))>0
+        edge_cue=np.maximum((chroma-9)/23,(244-r)/26)
+        eff=np.maximum(np.clip((raw-215)/22,0,1)*np.clip(edge_cue,0,1), inside)
+        eff[~nearby]=0
+        eff[seed & (raw>=238)] = 1
+        alpha=eff
+        # The outer mixed pixels inherit the pale paper colour.
+        opacity=np.maximum(eff[:,:,None],.36)
+        unmatted=(rgb-(1-opacity)*np.array([252,249,246]))/opacity
+        rgb=np.where((eff[:,:,None]>.13)&(~inside[:,:,None]), np.clip(unmatted,0,255), rgb)
+    else:
+        seed=Image.fromarray(np.uint8(raw>=132)*255)
+        near=np.asarray(seed.filter(ImageFilter.MaxFilter(7)))>0
+        floor=29 if name=='zebra-walk' else 9
+        alpha=np.clip((raw-floor)/(246-floor),0,1)
+        alpha[~near]=0
+    rgb[alpha<=0]=0
+    return Image.fromarray(np.uint8(np.concatenate((rgb,np.round(alpha[:,:,None]*255)),axis=2)), 'RGBA')
+
+def cells(name):
+    raw=Image.open(SOURCES[name]).convert('RGBA')
+    cols,rows=CONFIG[name][:2]
+    return [clean(raw.crop((round(c*raw.width/cols),round(r*raw.height/rows),
+                  round((c+1)*raw.width/cols),round((r+1)*raw.height/rows))),name)
+            for r in range(rows) for c in range(cols)]
+
+def glyph(array):
+    return array[:,:,:3] + .70*(1-array[:,:,3:])
+
+def track(anchor, current, spec):
+    x0,y0,x1,y1,max_x,max_y=spec
+    orig=glyph(anchor)[y0:y1:2,x0:x1:2]
+    current=glyph(current)
+    best=(float('inf'),0,0)
+    for dy in range(-max_y,max_y+1):
+        for dx in range(-max_x,max_x+1):
+            box=current[y0+dy:y1+dy:2,x0+dx:x1+dx:2]
+            diff=np.abs(orig-box).mean(2)
+            metric=np.mean(np.minimum(diff,.23)) + .00006*(abs(dx)+abs(dy))
+            if metric < best[0]:
+                best=(metric,dx,dy)
+    return best[1:]
+
+def math_grid(size):
+    yy,xx=np.indices((size[1],size[0]),dtype=np.float32)
+    return xx+.5, yy+.5
+
+def hoof_line(array, limits, dx):
+    left,right=limits
+    mask=array[:, max(0,left+dx):right+dx, 3] > .20
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+
+def freeze(name,x,y):
+    if name=='zebra-walk':
+        return ramp(x,111,157)*(1-ramp(y,110,157))*(1-ramp(x,305,326)*ramp(y,96,130))
+    if name=='warthog-walk':
+        return ramp(x,115,150)*(1-ramp(y,134,170))*(1-ramp(x,268,307)*(1-ramp(y,61,87)))
+    if name=='elephant-drink':
+        return np.maximum(ramp(x,198,253),ramp(y,176,201)*ramp(x,118,137))
+    if name=='calf-play':
+        return np.maximum(ramp(x,218,268),ramp(y,188,225)*ramp(x,113,139))
+    if name=='giraffe-browse':
+        tail_zone = ramp(x,202,219)*ramp(y,189,223)*(1-ramp(y,273,295))
+        return ramp(y,135,178)*(1-tail_zone)
+    if name=='rhino-graze':
+        tail_zone = ramp(x,316,337)*ramp(y,142,166)*(1-ramp(y,231,253))
+        return np.maximum(ramp(x,135,180),ramp(x,120,146)*ramp(y,221,267))*(1-tail_zone)
+    raise KeyError(name)
+
+def normal_coordinates(name, array):
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    xx,yy=math_grid((w,h))
+    x=(xx-w/2)/sx+ax-.5
+    line=hoof_line(array,foot,0)
+    y=(yy-(h-6))/sy+line-.5
+    return x,y,line
+
+def zero_bottom(img):
+    a=np.array(img)
+    a[-6:]=0
+    a[a[:,:,3]==0]=0
+    return Image.fromarray(a,'RGBA')
+
+def animals(name):
+    raw=[as_pm(f) for f in cells(name)]
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    x,y,line=normal_coordinates(name,raw[0])
+    base=sample(raw[0],x,y)
+    lock=freeze(name,x,y)
+    out=[]
+    diagnostics=[]
+    for i,animal in enumerate(raw):
+        dx,dy=track(raw[0],animal,TRACK[name]) if i else (0,0)
+        floor=hoof_line(animal,foot,dx)
+        ey=y+floor-line
+        if name=='rhino-graze':
+            # Keep the grazing muzzle above the hoof plane without shifting the planted feet.
+            left=animal[:, :135+dx,3] > .20
+            head_bottom=np.where(np.any(left,axis=1))[0][-1]+1
+            lift=max(0, head_bottom-floor+1)
+            ey=ey+lift*(1-ramp(x,104,145))*ramp(y,162,247)
+        frame=sample(animal,x+dx,ey)
+        frame=blend(frame,base,lock)
+        diagnostics.append((dx,dy,int(floor-line),round(float(frame[-6:,:,3].max()),2)))
+        out.append(zero_bottom(as_image(frame)))
+    return out,lock,diagnostics
+
+def polygons_mask(shape, points, feather):
+    im=Image.new('L',(shape[1],shape[0]))
+    ImageDraw.Draw(im).polygon(points,fill=255)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32)/255
+
+def wheels(drive):
+    # Rotating painted tire pixels in the local plane of each road wheel.
+    coords=[
+        (250,374,73,81,-5,1.00),
+        (586,352,69,76,-6,1.00),
+    ]
+    h,w=drive.shape[:2]
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    base=drive.copy()
+    output=[drive]
+    for i in range(1,4):
+        full=base.copy()
+        for cx,cy,rx,ry,skew,strength in coords:
+            v=(yy-cy)/ry
+            u=(xx-cx-skew*v)/rx
+            radius=np.hypot(u,v)
+            cosine,sine=round(math.cos(i*math.pi/2)),round(math.sin(i*math.pi/2))
+            uold,vold=u*cosine-v*sine,u*sine+v*cosine
+            rotated=sample(drive,cx+rx*uold+skew*vold,cy+ry*vold)
+            wheel_weight=(1-ramp(radius,.78,.98))*strength
+            wheel_weight*=ramp(rotated[:,:,3],.97,.998)*ramp(drive[:,:,3],.98,.999)
+            full=blend(full,rotated,wheel_weight)
+        # The far wheels show only their bottom arcs beneath the chassis.
+        # Transfer their corresponding rotational tread detail onto those arcs.
+        for cx,cy,rx,ry,nx,ny,nrx,nry in [(106,350,61,62,250,374,73,81),(470,332,49,44,586,352,69,76)]:
+            v=(yy-cy)/ry
+            u=(xx-cx)/rx
+            radius=np.hypot(u,v)
+            pattern_x,pattern_y=nx+u*nrx,ny+v*nry
+            a=sample(full,pattern_x,pattern_y)
+            b=sample(base,pattern_x,pattern_y)
+            band=ramp(radius,.69,.84)*(1-ramp(radius,.91,1.00))*ramp(v,.40,.66)*.38
+            band*=ramp(base[:,:,3],.98,.999)
+            full[:,:,:3]=np.clip(full[:,:,:3]+(a[:,:,:3]-b[:,:,:3])*band[:,:,None],0,full[:,:,3:])
+        full[:,:,3]=base[:,:,3]
+        output.append(full)
+    return output
+
+def jeeps():
+    raw=[as_pm(f) for f in cells('jeep-drive')]
+    shot=[as_pm(f) for f in cells('jeep-photo')]
+    src=raw[0]
+    x,y,_=normal_coordinates('jeep-drive',src)
+    turn=wheels(src)
+    drive=[zero_bottom(as_image(sample(f,x,y))) for f in turn]
+    base=sample(src,x,y)
+    # Restrict the separately painted character cels to the moving head, arms and camera.
+    ranger=polygons_mask(src.shape,[(367,23),(385,12),(469,12),(491,52),(490,82),
+                   (473,97),(457,102),(454,122),(434,137),(405,122),(394,110),(385,92),(364,68)],3)
+    child=polygons_mask(src.shape,[(486,129),(501,106),(513,90),(525,73),(572,69),
+                 (601,87),(622,106),(625,143),(612,151),(608,179),(610,208),
+                 (588,212),(550,215),(521,218),(508,210),(511,172),(496,158),(477,152)],3)
+    moving=sample(np.repeat(np.maximum(ranger,child)[:,:,None],4,axis=2),x,y)[:,:,3]
+    photo=[]
+    for i,f in enumerate(shot):
+        if i in (0,7):
+            frame=base
+        else:
+            paint=sample(f,.651*x+7.6,.662*y+.1)
+            frame=blend(base,paint,moving)
+        photo.append(zero_bottom(as_image(frame)))
+    return drive,photo,moving
+
+def write_strip(name,frames):
+    w,h=CONFIG[name][2]
+    strip=Image.new('RGBA',(w*len(frames),h))
+    for i,frame in enumerate(frames):
+        strip.paste(frame,(i*w,0))
+    strip.save(OUT/(name+'.png'),optimize=True)
+    return strip
+
+def outline(mask):
+    hm=Image.fromarray(np.uint8(mask)*255)
+    core=np.asarray(hm.filter(ImageFilter.MinFilter(3)))>0
+    return mask & ~core
+
+def max_outline_motion(frames,stable):
+    masks=[np.asarray(f.getchannel('A'))>=128 for f in frames]
+    contours=[outline(m) for m in masks]
+    greatest=0
+    for i,current in enumerate(contours[1:],1):
+        for a,b in ((contours[0],current),(current,contours[0])):
+            pa=np.argwhere(a&stable)
+            pb=np.argwhere(b)
+            if len(pa):
+                dist=((pa[:,None,:]-pb[None,:,:])**2).sum(2).min(1)
+                greatest=max(greatest,float(np.sqrt(dist.max())))
+    changes=[np.count_nonzero(a"'^b) for a,b in zip(masks,masks[1:]+masks[:1])]
+    return greatest,changes[-1],float(np.median(changes)),max(changes)
+
+def overlay_tiles(all_frames, lock):
+    width=1050
+    preview=Image.new('"'RGBA',(width,2*325),(240,241,226,255))
+    d=ImageDraw.Draw(preview)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
+    for i,(name,frames) in enumerate(all_frames.items()):
+        cx=(i%4)*260+5
+        cy=i//4*325+4
+        w,h=frames[0].size
+        composite=Image.new('RGBA',(w,h),(240,241,226,255))
+        composite.alpha_composite(frames[0])
+        for f in frames[1:]:
+            edges=outline(np.asarray(f.getchannel('A'))>=128)
+            layer=np.zeros((h,w,4),np.uint8)
+            layer[edges]=(220,33,46,34)
+            composite.alpha_composite(Image.fromarray(layer,'RGBA'))
+        if w>252:
+            composite.thumbnail((252,300),Image.Resampling.LANCZOS)
+        preview.alpha_composite(composite,(cx,cy+27))
+        d.text((cx+2,cy),name,font=font,fill=(54,49,34))
+    preview.convert('RGB').save(WORK/'overlays.jpg',quality=95)
+
+def contact_sheet(strips):
+    pad=20
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',24)
+    width=max(s.width for s in strips.values())+2*pad
+    height=sum(s.height+53 for s in strips.values())+pad
+    result=Image.new('RGBA',(width,height),(246,244,233,255))
+    d=ImageDraw.Draw(result)
+    y=pad
+    for name,strip in strips.items():
+        d.text((pad,y),name+'.png',font=font,fill=(52,47,34))
+        result.alpha_composite(strip,(pad,y+29))
+        y+=strip.height+53
+    result.convert('RGB').save(OUT/'contact-sheet.png',optimize=True)
+
+def size_check(all_frames):
+    ground=Image.open('ground.png').convert('RGBA').resize((1672,941),Image.Resampling.LANCZOS)
+    placements=[
+        ('elephant-drink',900,470),('calf-play',1040,480),
+        ('giraffe-browse',660,1280),('giraffe-browse',840,1300),
+        ('rhino-graze',2840,400),('jeep-drive',2800,1500),
+        ('zebra-walk',1900,1550),('zebra-walk',2080,1540),('zebra-walk',2260,1530),
+        ('warthog-walk',2420,1525),
+    ]
+    for name,gx,gy in placements:
+        frame=all_frames[name][0]
+        w,h=frame.size
+        thumbnail=frame.resize((w//2,h//2),Image.Resampling.LANCZOS)
+        ground.alpha_composite(thumbnail,(round(gx/2-w/4),round(gy/2-(h-6)/2)))
+    ground.convert('RGB').save(OUT/'size-check.png',optimize=True)
+
+all_frames={}
+all_lock={}
+for name in list(CONFIG)[:6]:
+    frames,freeze_mask,diag=animals(name)
+    all_frames[name]=frames
+    all_lock[name]=freeze_mask>=.72
+    print(name,'registration:',diag)
+
+drive,photo,moving=jeeps()
+all_frames['jeep-drive']=drive
+all_frames['jeep-photo']=photo
+all_lock['jeep-drive']=np.ones((224,320),bool)
+all_lock['jeep-photo']=moving<.01
+
+for name,frames in all_frames.items():
+    extents=[f.getchannel('A').getbbox() for f in frames]
+    distance,wrap,median,peak=max_outline_motion(frames,all_lock[name])
+    print(name,'max contour drift on stable parts:',round(distance,2),
+          'loop/median/max silhouette change:',(wrap,median,peak),
+          'bottoms:',[e[3] for e in extents],
+          'bounds:',(min(e[0] for e in extents),min(e[1] for e in extents),max(e[2] for e in extents),max(e[3] for e in extents)))
+
+strips={name:write_strip(name,frames) for name,frames in all_frames.items()}
+contact_sheet(strips)
+size_check(all_frames)
+overlay_tiles(all_frames,all_lock)
+
+'@ | Set-Content -LiteralPath (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py') -Encoding UTF8
+python (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py')" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 8030ms:
+zebra-walk registration: [(0, 0, 0, 0.02), (2, -2, -1, 0.14), (2, -2, 5, 0.0), (3, -1, 5, 0.0), (3, -3, 5, 0.03), (3, -3, 1, 0.09), (1, -1, -1, 0.0), (1, -1, -3, 0.01), (0, -1, 0, 0.02), (1, 0, 0, 0.02), (1, 0, 0, 0.02), (1, 0, -1, 0.04), (2, -1, 1, 0.0), (1, 0, 2, 0.06), (1, 0, 1, 0.1), (1, 0, 2, 0.0)]
+warthog-walk registration: [(0, 0, 0, 0.0), (0, 0, -1, 0.01), (0, 0, 0, 0.0), (1, 1, -6, 0.0), (0, 1, -9, 0.01), (0, 1, -4, 0.0), (1, 1, -5, 0.01), (0, 1, -4, 0.0), (0, 1, -3, 0.0), (1, 1, -15, 0.0), (0, 1, -11, 0.0), (0, 1, 2, 0.0), (0, 1, -5, 0.01), (0, 1, 0, 0.0), (0, 0, 2, 0.0), (0, 0, -4, 0.0)]
+elephant-drink registration: [(0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01)]
+calf-play registration: [(0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0)]
+giraffe-browse registration: [(0, 0, 0, 0.14), (-1, 0, 1, 0.14), (0, 0, 1, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (-1, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 1, 0.14), (0, 0, 1, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14), (0, 0, 0, 0.14)]
+rhino-graze registration: [(0, 0, 0, 0.03), (-3, 0, 0, 0.03), (-8, 0, 0, 0.03), (-12, 0, 0, 0.03), (1, -2, -3, 0.03), (-3, -2, -3, 0.03), (-7, -2, -4, 0.03), (-11, -2, -4, 0.03), (0, -3, -5, 0.03), (-2, -3, -5, 0.03), (-6, -3, -5, 0.03), (-10, -3, -5, 0.03)]
+zebra-walk max contour drift on stable parts: 2.24 loop/median/max silhouette change: (np.int64(2010), 1485.0, np.int64(2072)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (17, 30, 186, 154)
+warthog-walk max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(303), 450.0, np.int64(898)) bottoms: [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90] bounds: (16, 10, 118, 90)
+elephant-drink max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(381), 1080.5, np.int64(1946)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218] bounds: (5, 11, 283, 218)
+calf-play max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(576), 686.0, np.int64(1278)) bottoms: [138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138] bounds: (15, 2, 169, 138)
+giraffe-browse max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(483), 620.5, np.int64(882)) bottoms: [282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282] bounds: (3, 16, 172, 282)
+rhino-graze max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(465), 544.0, np.int64(940)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (27, 24, 223, 154)
+jeep-drive max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 0.0, np.int64(0)) bottoms: [218, 218, 218, 218] bounds: (34, 62, 286, 218)
+jeep-photo max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 204.5, np.int64(373)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218] bounds: (34, 61, 286, 218)
+
+codex
+The strips now have the requested cell sizes and six-pixel ground lines. The overlays put every fixed contour within 3 px. I’ll make one final visual pass for edge halos, gait jumps, and the parked jeep’s camera movement.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import os
+from pathlib import Path
+from PIL import Image, ImageDraw,ImageFont
+import numpy as np
+out=Path(os.environ['TEMP'])/'safari-sprite-previews'
+groups=[('jeeps-final',[('jeep-drive',320,224,4),('jeep-photo',320,224,8)]),
+        ('walkers-final',[('zebra-walk',192,160,16),('warthog-walk',128,96,16)]),
+        ('giraffe-edge',[('giraffe-browse',176,288,16)])]
+for fname,spec in groups:
+    h=sum((n+3)//4*(ch+24) for _,cw,ch,n in spec)
+    w=max(cw for _,cw,ch,n in spec)*4
+    view=Image.new('RGBA',(w,h),(42,50,41,255) if fname=='giraffe-edge' else (246,244,233,255))
+    draw=ImageDraw.Draw(view)
+    y=0
+    for name,cw,ch,n in spec:
+        strip=Image.open(Path('sprites')/(name+'.png'))
+        for i in range(n):
+            x=i%4*cw
+            if i%4==0 and i:
+                y+=ch+24
+            view.alpha_composite(strip.crop((i*cw,0,(i+1)*cw,ch)),(x,y))
+            draw.text((x+10,y+8),f'{i+1:02d}',fill='#b9bbae' if fname=='giraffe-edge' else '#45513d')
+        y+=ch+24
+    if fname=='giraffe-edge':
+        view=view.crop((0,0,w,312))
+    view.convert('RGB').save(out/(fname+'.jpg'),quality=95)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 241ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SOURCES = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+OUT = Path('sprites')
+WORK = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+CONFIG = {
+    # columns, rows, final cell, scale x/y, source horizontal anchor, feet range
+    'zebra-walk': (4, 4, (192, 160), (.565, .565), 189, (92, 319)),
+    'warthog-walk': (4, 4, (128, 96), (.348, .348), 184, (96, 345)),
+    'elephant-drink': (4, 4, (288, 224), (.85, .85), 169, (133, 315)),
+    'calf-play': (4, 3, (176, 144), (.51, .51), 174, (138, 312)),
+    'giraffe-browse': (4, 4, (176, 288), (.80, .844), 144, (104, 223)),
+    'rhino-graze': (4, 3, (240, 160), (.58, .58), 181, (142, 344)),
+    'jeep-drive': (2, 2, (320, 224), (.36, .36), 379, (157, 323)),
+    'jeep-photo': (4, 2, (320, 224), (.36, .36), 379, (157, 323)),
+}
+TRACK = {
+    'zebra-walk': (160, 41, 307, 133, 12, 13),
+    'warthog-walk': (156, 65, 298, 159, 5, 7),
+    'elephant-drink': (249, 18, 327, 241, 3, 3),
+    'calf-play': (254, 44, 329, 289, 3, 3),
+    'giraffe-browse': (114, 168, 216, 323, 3, 3),
+    'rhino-graze': (177, 66, 324, 135, 16, 6),
+}
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2*t)
+
+def as_image(premultiplied):
+    alpha = premultiplied[:,:,3:]
+    rgb = np.divide(premultiplied[:,:,:3], alpha, out=np.zeros_like(premultiplied[:,:,:3]), where=alpha>0.00001)
+    return Image.fromarray(np.uint8(np.clip(np.concatenate((rgb,alpha),2)*255+.5,0,255)), 'RGBA')
+
+def as_pm(im):
+    a = np.asarray(im).astype(np.float32) / 255
+    a[:,:,:3] *= a[:,:,3:]
+    return a
+
+def sample(array, x, y):
+    ih,iw = array.shape[:2]
+    ix,iy=np.floor(x).astype(int),np.floor(y).astype(int)
+    a,b=x-ix,y-iy
+    out = np.zeros((x.shape[0],x.shape[1],4), dtype=np.float32)
+    for ox,oy,weight in ((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+        xi,yi=ix+ox,iy+oy
+        valid=(xi>=0)&(xi<iw)&(yi>=0)&(yi<ih)
+        out[valid]+=array[yi[valid],xi[valid]]*weight[valid,None]
+    return out
+
+def blend(old,new,weight):
+    return old*(1-weight[:,:,None])+new*weight[:,:,None]
+
+def largest_area(seed, start):
+    mat=Image.fromarray(np.uint8(seed)*255).copy()
+    ImageDraw.floodfill(mat,start,128)
+    return np.asarray(mat)==128
+
+def clean(im, name):
+    rgba=np.asarray(im).astype(np.float32)
+    rgb,raw=rgba[:,:,:3],rgba[:,:,3]
+    if name == 'giraffe-browse':
+        # The source has a pale matte encoded as partially opaque pixels.
+        # Limit the reconstructed cutout to the connected animal.
+        r,g,b=np.moveaxis(rgb,2,0)
+        chroma=r-b
+        confident = (raw>=226) & ((chroma>22) | (r<231))
+        seeds = Image.fromarray(np.uint8(confident)*255)
+        seeds=seeds.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+        filled=np.asarray(seeds)>0
+        center=filled[151:210,118:198] * np.maximum(chroma[151:210,118:198],0)
+        iy,ix=np.unravel_index(np.argmax(center),center.shape)
+        seed=largest_area(filled,(int(ix)+118,int(iy)+151))
+        seed_img=Image.fromarray(np.uint8(seed)*255)
+        nearby=np.asarray(seed_img.filter(ImageFilter.MaxFilter(5)))>0
+        inside=np.asarray(seed_img.filter(ImageFilter.MinFilter(3)))>0
+        edge_cue=np.maximum((chroma-9)/23,(244-r)/26)
+        eff=np.maximum(np.clip((raw-215)/22,0,1)*np.clip(edge_cue,0,1), inside)
+        eff[~nearby]=0
+        eff[seed & (raw>=238)] = 1
+        # Suppress the matte along the silhouette and borrow colour from the
+        # nearest opaque, genuinely coloured part of the painted animal.
+        edge=Image.fromarray(np.uint8(np.round(eff*255)))
+        eroded=np.asarray(edge.filter(ImageFilter.MinFilter(3))).astype(np.float32)/255
+        alpha=.26*eff+.74*eroded
+        deep = (np.asarray(edge.filter(ImageFilter.MinFilter(7)))>=242)&((chroma>46)|(r<212))
+        rgb_sum=np.zeros_like(rgb)
+        weights=np.zeros_like(eff)
+        for dy in range(-5,6):
+            for dx in range(-5,6):
+                distance=dx*dx+dy*dy
+                if distance<1 or distance>26:
+                    continue
+                support=np.roll(deep,(dy,dx),(0,1)).astype(np.float32)/distance
+                rgb_sum+=np.roll(rgb,(dy,dx),(0,1))*support[:,:,None]
+                weights+=support
+        interior=np.divide(rgb_sum,weights[:,:,None],out=rgb.copy(),where=weights[:,:,None]>.001)
+        depth=np.asarray(edge.filter(ImageFilter.MinFilter(5))).astype(np.float32)/255
+        replace=(1-ramp(depth,.64,.98))*ramp(weights,0,.12)*.89
+        rgb=rgb*(1-replace[:,:,None])+interior*replace[:,:,None]
+    else:
+        seed=Image.fromarray(np.uint8(raw>=132)*255)
+        near=np.asarray(seed.filter(ImageFilter.MaxFilter(7)))>0
+        floor=29 if name=='zebra-walk' else 9
+        alpha=np.clip((raw-floor)/(246-floor),0,1)
+        alpha[~near]=0
+    rgb[alpha<=0]=0
+    return Image.fromarray(np.uint8(np.concatenate((rgb,np.round(alpha[:,:,None]*255)),axis=2)), 'RGBA')
+
+def cells(name):
+    raw=Image.open(SOURCES[name]).convert('RGBA')
+    cols,rows=CONFIG[name][:2]
+    return [clean(raw.crop((round(c*raw.width/cols),round(r*raw.height/rows),
+                  round((c+1)*raw.width/cols),round((r+1)*raw.height/rows))),name)
+            for r in range(rows) for c in range(cols)]
+
+def glyph(array):
+    return array[:,:,:3] + .70*(1-array[:,:,3:])
+
+def track(anchor, current, spec):
+    x0,y0,x1,y1,max_x,max_y=spec
+    orig=glyph(anchor)[y0:y1:2,x0:x1:2]
+    current=glyph(current)
+    best=(float('inf'),0,0)
+    for dy in range(-max_y,max_y+1):
+        for dx in range(-max_x,max_x+1):
+            box=current[y0+dy:y1+dy:2,x0+dx:x1+dx:2]
+            diff=np.abs(orig-box).mean(2)
+            metric=np.mean(np.minimum(diff,.23)) + .00006*(abs(dx)+abs(dy))
+            if metric < best[0]:
+                best=(metric,dx,dy)
+    return best[1:]
+
+def math_grid(size):
+    yy,xx=np.indices((size[1],size[0]),dtype=np.float32)
+    return xx+.5, yy+.5
+
+def hoof_line(array, limits, dx):
+    left,right=limits
+    mask=array[:, max(0,left+dx):right+dx, 3] > .20
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+
+def freeze(name,x,y):
+    if name=='zebra-walk':
+        return ramp(x,111,157)*(1-ramp(y,110,157))*(1-ramp(x,305,326)*ramp(y,96,130))
+    if name=='warthog-walk':
+        return ramp(x,115,150)*(1-ramp(y,134,170))*(1-ramp(x,268,307)*(1-ramp(y,61,87)))
+    if name=='elephant-drink':
+        return np.maximum(ramp(x,198,253),ramp(y,176,201)*ramp(x,118,137))
+    if name=='calf-play':
+        return np.maximum(ramp(x,218,268),ramp(y,188,225)*ramp(x,113,139))
+    if name=='giraffe-browse':
+        tail_zone = ramp(x,202,219)*ramp(y,189,223)*(1-ramp(y,273,295))
+        return ramp(y,135,178)*(1-tail_zone)
+    if name=='rhino-graze':
+        tail_zone = ramp(x,316,337)*ramp(y,142,166)*(1-ramp(y,231,253))
+        return np.maximum(ramp(x,135,180),ramp(x,120,146)*ramp(y,221,267))*(1-tail_zone)
+    raise KeyError(name)
+
+def normal_coordinates(name, array):
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    xx,yy=math_grid((w,h))
+    x=(xx-w/2)/sx+ax-.5
+    line=hoof_line(array,foot,0)
+    y=(yy-(h-6))/sy+line-.5
+    return x,y,line
+
+def zero_bottom(img):
+    a=np.array(img)
+    a[-6:]=0
+    a[a[:,:,3]==0]=0
+    return Image.fromarray(a,'RGBA')
+
+def animals(name):
+    raw=[as_pm(f) for f in cells(name)]
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    x,y,line=normal_coordinates(name,raw[0])
+    base=sample(raw[0],x,y)
+    lock=freeze(name,x,y)
+    out=[]
+    diagnostics=[]
+    for i,animal in enumerate(raw):
+        dx,dy=track(raw[0],animal,TRACK[name]) if i else (0,0)
+        floor=hoof_line(animal,foot,dx)
+        ey=y+floor-line
+        if name=='rhino-graze':
+            # Keep the grazing muzzle above the hoof plane without shifting the planted feet.
+            left=animal[:, :135+dx,3] > .20
+            head_bottom=np.where(np.any(left,axis=1))[0][-1]+1
+            lift=max(0, head_bottom-floor+1)
+            ey=ey+lift*(1-ramp(x,104,145))*ramp(y,162,247)
+        frame=sample(animal,x+dx,ey)
+        frame=blend(frame,base,lock)
+        diagnostics.append((dx,dy,int(floor-line),round(float(frame[-6:,:,3].max()),2)))
+        out.append(zero_bottom(as_image(frame)))
+    return out,lock,diagnostics
+
+def polygons_mask(shape, points, feather):
+    im=Image.new('L',(shape[1],shape[0]))
+    ImageDraw.Draw(im).polygon(points,fill=255)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32)/255
+
+def wheels(drive):
+    # Rotating painted tire pixels in the local plane of each road wheel.
+    coords=[
+        (250,374,73,81,-5,1.00),
+        (586,352,69,76,-6,1.00),
+    ]
+    h,w=drive.shape[:2]
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    base=drive.copy()
+    output=[drive]
+    for i in range(1,4):
+        full=base.copy()
+        for cx,cy,rx,ry,skew,strength in coords:
+            v=(yy-cy)/ry
+            u=(xx-cx-skew*v)/rx
+            radius=np.hypot(u,v)
+            cosine,sine=round(math.cos(i*math.pi/2)),round(math.sin(i*math.pi/2))
+            uold,vold=u*cosine-v*sine,u*sine+v*cosine
+            rotated=sample(drive,cx+rx*uold+skew*vold,cy+ry*vold)
+            wheel_weight=(1-ramp(radius,.78,.98))*strength
+            wheel_weight*=ramp(rotated[:,:,3],.97,.998)*ramp(drive[:,:,3],.98,.999)
+            full=blend(full,rotated,wheel_weight)
+        # The far wheels show only their bottom arcs beneath the chassis.
+        # Transfer their corresponding rotational tread detail onto those arcs.
+        for cx,cy,rx,ry,nx,ny,nrx,nry in [(106,350,61,62,250,374,73,81),(470,332,49,44,586,352,69,76)]:
+            v=(yy-cy)/ry
+            u=(xx-cx)/rx
+            radius=np.hypot(u,v)
+            pattern_x,pattern_y=nx+u*nrx,ny+v*nry
+            a=sample(full,pattern_x,pattern_y)
+            b=sample(base,pattern_x,pattern_y)
+            band=ramp(radius,.69,.84)*(1-ramp(radius,.91,1.00))*ramp(v,.40,.66)*.38
+            band*=ramp(base[:,:,3],.98,.999)
+            full[:,:,:3]=np.clip(full[:,:,:3]+(a[:,:,:3]-b[:,:,:3])*band[:,:,None],0,full[:,:,3:])
+        full[:,:,3]=base[:,:,3]
+        output.append(full)
+    return output
+
+def jeeps():
+    raw=[as_pm(f) for f in cells('jeep-drive')]
+    shot=[as_pm(f) for f in cells('jeep-photo')]
+    src=raw[0]
+    x,y,_=normal_coordinates('jeep-drive',src)
+    turn=wheels(src)
+    drive=[zero_bottom(as_image(sample(f,x,y))) for f in turn]
+    base=sample(src,x,y)
+    # Restrict the separately painted character cels to the moving head, arms and camera.
+    ranger=polygons_mask(src.shape,[(367,23),(385,12),(469,12),(491,52),(490,82),
+                   (473,97),(457,102),(454,122),(434,137),(405,122),(394,110),(385,92),(364,68)],3)
+    child=polygons_mask(src.shape,[(486,129),(501,106),(513,90),(525,73),(572,69),
+                 (601,87),(622,106),(625,143),(612,151),(608,179),(610,208),
+                 (588,212),(550,215),(521,218),(508,210),(511,172),(496,158),(477,152)],3)
+    moving=sample(np.repeat(np.maximum(ranger,child)[:,:,None],4,axis=2),x,y)[:,:,3]
+    initial=sample(shot[0],.651*x+7.6,.662*y+.1)
+    photo=[]
+    for i,f in enumerate(shot):
+        if i in (0,7):
+            frame=base
+        else:
+            paint=sample(f,.651*x+7.6,.662*y+.1)
+            changed=np.max(np.abs(initial-paint),axis=2)
+            affected=Image.fromarray(np.uint8(ramp(changed,.018,.058)*255))
+            covered=np.asarray(affected.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8))).astype(np.float32)/255
+            frame=blend(base,paint,moving*covered)
+        photo.append(zero_bottom(as_image(frame)))
+    return drive,photo,moving
+
+def write_strip(name,frames):
+    w,h=CONFIG[name][2]
+    strip=Image.new('RGBA',(w*len(frames),h))
+    for i,frame in enumerate(frames):
+        strip.paste(frame,(i*w,0))
+    strip.save(OUT/(name+'.png'),optimize=True)
+    return strip
+
+def outline(mask):
+    hm=Image.fromarray(np.uint8(mask)*255)
+    core=np.asarray(hm.filter(ImageFilter.MinFilter(3)))>0
+    return mask & ~core
+
+def max_outline_motion(frames,stable):
+    masks=[np.asarray(f.getchannel('A'))>=128 for f in frames]
+    contours=[outline(m) for m in masks]
+    greatest=0
+    for i,current in enumerate(contours[1:],1):
+        for a,b in ((contours[0],current),(current,contours[0])):
+            pa=np.argwhere(a&stable)
+            pb=np.argwhere(b)
+            if len(pa):
+                dist=((pa[:,None,:]-pb[None,:,:])**2).sum(2).min(1)
+                greatest=max(greatest,float(np.sqrt(dist.max())))
+    changes=[np.count_nonzero(a"'^b) for a,b in zip(masks,masks[1:]+masks[:1])]
+    return greatest,changes[-1],float(np.median(changes)),max(changes)
+
+def overlay_tiles(all_frames, lock):
+    width=1050
+    preview=Image.new('"'RGBA',(width,2*325),(240,241,226,255))
+    d=ImageDraw.Draw(preview)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
+    for i,(name,frames) in enumerate(all_frames.items()):
+        cx=(i%4)*260+5
+        cy=i//4*325+4
+        w,h=frames[0].size
+        composite=Image.new('RGBA',(w,h),(240,241,226,255))
+        composite.alpha_composite(frames[0])
+        for f in frames[1:]:
+            edges=outline(np.asarray(f.getchannel('A'))>=128)
+            layer=np.zeros((h,w,4),np.uint8)
+            layer[edges]=(220,33,46,34)
+            composite.alpha_composite(Image.fromarray(layer,'RGBA'))
+        if w>252:
+            composite.thumbnail((252,300),Image.Resampling.LANCZOS)
+        preview.alpha_composite(composite,(cx,cy+27))
+        d.text((cx+2,cy),name,font=font,fill=(54,49,34))
+    preview.convert('RGB').save(WORK/'overlays.jpg',quality=95)
+
+def contact_sheet(strips):
+    pad=20
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',24)
+    width=max(s.width for s in strips.values())+2*pad
+    height=sum(s.height+53 for s in strips.values())+pad
+    result=Image.new('RGBA',(width,height),(246,244,233,255))
+    d=ImageDraw.Draw(result)
+    y=pad
+    for name,strip in strips.items():
+        d.text((pad,y),name+'.png',font=font,fill=(52,47,34))
+        result.alpha_composite(strip,(pad,y+29))
+        y+=strip.height+53
+    result.convert('RGB').save(OUT/'contact-sheet.png',optimize=True)
+
+def size_check(all_frames):
+    ground=Image.open('ground.png').convert('RGBA').resize((1672,941),Image.Resampling.LANCZOS)
+    placements=[
+        ('elephant-drink',900,470),('calf-play',1040,480),
+        ('giraffe-browse',660,1280),('giraffe-browse',840,1300),
+        ('rhino-graze',2840,400),('jeep-drive',2800,1500),
+        ('zebra-walk',1900,1550),('zebra-walk',2080,1540),('zebra-walk',2260,1530),
+        ('warthog-walk',2420,1525),
+    ]
+    for name,gx,gy in placements:
+        frame=all_frames[name][0]
+        w,h=frame.size
+        thumbnail=frame.resize((w//2,h//2),Image.Resampling.LANCZOS)
+        ground.alpha_composite(thumbnail,(round(gx/2-w/4),round(gy/2-(h-6)/2)))
+    ground.convert('RGB').save(OUT/'size-check.png',optimize=True)
+
+all_frames={}
+all_lock={}
+for name in list(CONFIG)[:6]:
+    frames,freeze_mask,diag=animals(name)
+    all_frames[name]=frames
+    all_lock[name]=freeze_mask>=.72
+    print(name,'registration:',diag)
+
+drive,photo,moving=jeeps()
+all_frames['jeep-drive']=drive
+all_frames['jeep-photo']=photo
+all_lock['jeep-drive']=np.ones((224,320),bool)
+all_lock['jeep-photo']=moving<.01
+
+for name,frames in all_frames.items():
+    extents=[f.getchannel('A').getbbox() for f in frames]
+    distance,wrap,median,peak=max_outline_motion(frames,all_lock[name])
+    print(name,'max contour drift on stable parts:',round(distance,2),
+          'loop/median/max silhouette change:',(wrap,median,peak),
+          'bottoms:',[e[3] for e in extents],
+          'bounds:',(min(e[0] for e in extents),min(e[1] for e in extents),max(e[2] for e in extents),max(e[3] for e in extents)))
+
+strips={name:write_strip(name,frames) for name,frames in all_frames.items()}
+contact_sheet(strips)
+size_check(all_frames)
+overlay_tiles(all_frames,all_lock)
+
+'@ | Set-Content -LiteralPath (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py') -Encoding UTF8
+python (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py')" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 9964ms:
+zebra-walk registration: [(0, 0, 0, 0.02), (2, -2, -1, 0.14), (2, -2, 5, 0.0), (3, -1, 5, 0.0), (3, -3, 5, 0.03), (3, -3, 1, 0.09), (1, -1, -1, 0.0), (1, -1, -3, 0.01), (0, -1, 0, 0.02), (1, 0, 0, 0.02), (1, 0, 0, 0.02), (1, 0, -1, 0.04), (2, -1, 1, 0.0), (1, 0, 2, 0.06), (1, 0, 1, 0.1), (1, 0, 2, 0.0)]
+warthog-walk registration: [(0, 0, 0, 0.0), (0, 0, -1, 0.01), (0, 0, 0, 0.0), (1, 1, -6, 0.0), (0, 1, -9, 0.01), (0, 1, -4, 0.0), (1, 1, -5, 0.01), (0, 1, -4, 0.0), (0, 1, -3, 0.0), (1, 1, -15, 0.0), (0, 1, -11, 0.0), (0, 1, 2, 0.0), (0, 1, -5, 0.01), (0, 1, 0, 0.0), (0, 0, 2, 0.0), (0, 0, -4, 0.0)]
+elephant-drink registration: [(0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, -1, 0.01), (0, 0, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 0, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01), (0, 1, 0, 0.01)]
+calf-play registration: [(0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 1, 0.0), (0, 0, 0, 0.0)]
+giraffe-browse registration: [(0, 0, 0, 0.09), (-1, 0, 0, 0.09), (0, 0, 0, 0.09), (0, 0, 0, 0.09), (0, 0, -1, 0.09), (0, 0, -1, 0.09), (0, 0, 0, 0.09), (0, 0, -1, 0.09), (0, 0, 0, 0.09), (0, 0, 0, 0.09), (0, 0, 0, 0.09), (0, 0, 0, 0.09), (0, 0, -1, 0.09), (0, 0, 0, 0.09), (0, 0, -1, 0.09), (0, 0, -1, 0.09)]
+rhino-graze registration: [(0, 0, 0, 0.03), (-3, 0, 0, 0.03), (-8, 0, 0, 0.03), (-12, 0, 0, 0.03), (1, -2, -3, 0.03), (-3, -2, -3, 0.03), (-7, -2, -4, 0.03), (-11, -2, -4, 0.03), (0, -3, -5, 0.03), (-2, -3, -5, 0.03), (-6, -3, -5, 0.03), (-10, -3, -5, 0.03)]
+zebra-walk max contour drift on stable parts: 2.24 loop/median/max silhouette change: (np.int64(2010), 1485.0, np.int64(2072)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (17, 30, 186, 154)
+warthog-walk max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(303), 450.0, np.int64(898)) bottoms: [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90] bounds: (16, 10, 118, 90)
+elephant-drink max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(381), 1080.5, np.int64(1946)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218] bounds: (5, 11, 283, 218)
+calf-play max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(576), 686.0, np.int64(1278)) bottoms: [138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138] bounds: (15, 2, 169, 138)
+giraffe-browse max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(587), 603.5, np.int64(917)) bottoms: [282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282] bounds: (2, 17, 172, 282)
+rhino-graze max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(465), 544.0, np.int64(940)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (27, 24, 223, 154)
+jeep-drive max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 0.0, np.int64(0)) bottoms: [218, 218, 218, 218] bounds: (34, 62, 286, 218)
+jeep-photo max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 204.5, np.int64(373)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218] bounds: (34, 61, 286, 218)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image,ImageDraw
+from pathlib import Path
+import os,numpy as np
+tmp=Path(os.environ['TEMP'])/'safari-sprite-previews'
+for name,w,h,n in [('zebra-walk',192,160,16),('warthog-walk',128,96,16),('giraffe-browse',176,288,16)]:
+    src=Image.open(Path('sprites')/(name+'.png'))
+    fs=[src.crop((i*w,0,(i+1)*w,h)) for i in range(n)]
+    if name=='giraffe-browse':
+        cmp=Image.new('RGBA',(4*w,h),(41,50,40,255))
+        for i,f in enumerate(fs[:4]): cmp.alpha_composite(f,(i*w,0))
+        cmp.convert('RGB').save(tmp/'giraffe-edge-final.jpg',quality=97)
+        continue
+    m=[np.asarray(f)[:,:,3]>127 for f in fs]
+    p=np.logical_xor(m[-1],m[0])
+    print(name,'frame-step alpha delta',[(int(np.count_nonzero(a"'^b))) for a,b in zip(m,m[1:]+m[:1])])
+    cmp=Image.new('"'RGBA',(4*w,h),(233,233,218,255))
+    for i,f in enumerate([fs[-2],fs[-1],fs[0],fs[1]]): cmp.alpha_composite(f,(i*w,0))
+    d=ImageDraw.Draw(cmp)
+    for i,idx in enumerate([n-1,n,1,2]):
+        d.text((w*i+5,4),str(idx),fill='black')
+    cmp.convert('RGB').resize((cmp.width*2,cmp.height*2)).save(tmp/(name+'-loop.jpg'),quality=96)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 240ms:
+zebra-walk frame-step alpha delta [1457, 1832, 1443, 946, 1756, 2072, 1769, 852, 1277, 1392, 728, 549, 1513, 1536, 1796, 2010]
+warthog-walk frame-step alpha delta [241, 165, 479, 425, 625, 375, 565, 446, 898, 724, 798, 454, 616, 189, 339, 303]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+import math
+import os
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SOURCES = json.loads(r'''{\"zebra-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-5d3b8ece-5070-4411-be1c-fea473d62bbd.png\",\"warthog-walk\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-677cfdc5-3e01-436d-b083-0b49e5e4faec.png\",\"elephant-drink\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-7e0c15a3-1efd-4b59-ac44-886645972d58.png\",\"calf-play\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-393463d5-6256-437a-86fa-43192d7807e7.png\",\"giraffe-browse\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-6109bb92-7250-470b-a89f-6afed4843717.png\",\"rhino-graze\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-39e4fc8c-bddd-4eba-bbe5-f7799c19e661.png\",\"jeep-drive\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-896ad524-3473-4713-bc58-2395a0c571ec.png\",\"jeep-photo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a2280d-c391-7922-86c3-5aec16459e5b\\\\exec-cd734d69-f3cb-42b1-b733-cfcc137cbcf4.png\"}''')
+OUT = Path('sprites')
+WORK = Path(os.environ['TEMP']) / 'safari-sprite-previews'
+CONFIG = {
+    # columns, rows, final cell, scale x/y, source horizontal anchor, feet range
+    'zebra-walk': (4, 4, (192, 160), (.565, .565), 189, (92, 319)),
+    'warthog-walk': (4, 4, (128, 96), (.348, .348), 184, (96, 345)),
+    'elephant-drink': (4, 4, (288, 224), (.85, .85), 169, (133, 315)),
+    'calf-play': (4, 3, (176, 144), (.51, .51), 174, (138, 312)),
+    'giraffe-browse': (4, 4, (176, 288), (.80, .844), 144, (104, 223)),
+    'rhino-graze': (4, 3, (240, 160), (.58, .58), 181, (142, 344)),
+    'jeep-drive': (2, 2, (320, 224), (.36, .36), 379, (157, 323)),
+    'jeep-photo': (4, 2, (320, 224), (.36, .36), 379, (157, 323)),
+}
+TRACK = {
+    'zebra-walk': (160, 41, 307, 133, 12, 13),
+    'warthog-walk': (156, 65, 298, 159, 5, 7),
+    'elephant-drink': (249, 18, 327, 241, 3, 3),
+    'calf-play': (254, 44, 329, 289, 3, 3),
+    'giraffe-browse': (114, 168, 216, 323, 3, 3),
+    'rhino-graze': (177, 66, 324, 135, 16, 6),
+}
+
+def ramp(value, start, end):
+    t = np.clip((value - start) / (end - start), 0, 1)
+    return t * t * (3 - 2*t)
+
+def as_image(premultiplied):
+    alpha = premultiplied[:,:,3:]
+    rgb = np.divide(premultiplied[:,:,:3], alpha, out=np.zeros_like(premultiplied[:,:,:3]), where=alpha>0.00001)
+    return Image.fromarray(np.uint8(np.clip(np.concatenate((rgb,alpha),2)*255+.5,0,255)), 'RGBA')
+
+def as_pm(im):
+    a = np.asarray(im).astype(np.float32) / 255
+    a[:,:,:3] *= a[:,:,3:]
+    return a
+
+def sample(array, x, y):
+    ih,iw = array.shape[:2]
+    ix,iy=np.floor(x).astype(int),np.floor(y).astype(int)
+    a,b=x-ix,y-iy
+    out = np.zeros((x.shape[0],x.shape[1],4), dtype=np.float32)
+    for ox,oy,weight in ((0,0,(1-a)*(1-b)),(1,0,a*(1-b)),(0,1,(1-a)*b),(1,1,a*b)):
+        xi,yi=ix+ox,iy+oy
+        valid=(xi>=0)&(xi<iw)&(yi>=0)&(yi<ih)
+        out[valid]+=array[yi[valid],xi[valid]]*weight[valid,None]
+    return out
+
+def blend(old,new,weight):
+    return old*(1-weight[:,:,None])+new*weight[:,:,None]
+
+def largest_area(seed, start):
+    mat=Image.fromarray(np.uint8(seed)*255).copy()
+    ImageDraw.floodfill(mat,start,128)
+    return np.asarray(mat)==128
+
+def clean(im, name):
+    rgba=np.asarray(im).astype(np.float32)
+    rgb,raw=rgba[:,:,:3],rgba[:,:,3]
+    if name == 'giraffe-browse':
+        # The source has a pale matte encoded as partially opaque pixels.
+        # Limit the reconstructed cutout to the connected animal.
+        r,g,b=np.moveaxis(rgb,2,0)
+        chroma=r-b
+        confident = (raw>=226) & ((chroma>22) | (r<231))
+        seeds = Image.fromarray(np.uint8(confident)*255)
+        seeds=seeds.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.MinFilter(5))
+        filled=np.asarray(seeds)>0
+        center=filled[151:210,118:198] * np.maximum(chroma[151:210,118:198],0)
+        iy,ix=np.unravel_index(np.argmax(center),center.shape)
+        seed=largest_area(filled,(int(ix)+118,int(iy)+151))
+        seed_img=Image.fromarray(np.uint8(seed)*255)
+        nearby=np.asarray(seed_img.filter(ImageFilter.MaxFilter(5)))>0
+        inside=np.asarray(seed_img.filter(ImageFilter.MinFilter(3)))>0
+        edge_cue=np.maximum((chroma-9)/23,(244-r)/26)
+        eff=np.maximum(np.clip((raw-215)/22,0,1)*np.clip(edge_cue,0,1), inside)
+        eff[~nearby]=0
+        eff[seed & (raw>=238)] = 1
+        # Suppress the matte along the silhouette and borrow colour from the
+        # nearest opaque, genuinely coloured part of the painted animal.
+        edge=Image.fromarray(np.uint8(np.round(eff*255)))
+        eroded=np.asarray(edge.filter(ImageFilter.MinFilter(3))).astype(np.float32)/255
+        alpha=.26*eff+.74*eroded
+        deep = (np.asarray(edge.filter(ImageFilter.MinFilter(7)))>=242)&((chroma>46)|(r<212))
+        rgb_sum=np.zeros_like(rgb)
+        weights=np.zeros_like(eff)
+        for dy in range(-5,6):
+            for dx in range(-5,6):
+                distance=dx*dx+dy*dy
+                if distance<1 or distance>26:
+                    continue
+                support=np.roll(deep,(dy,dx),(0,1)).astype(np.float32)/distance
+                rgb_sum+=np.roll(rgb,(dy,dx),(0,1))*support[:,:,None]
+                weights+=support
+        interior=np.divide(rgb_sum,weights[:,:,None],out=rgb.copy(),where=weights[:,:,None]>.001)
+        depth=np.asarray(edge.filter(ImageFilter.MinFilter(5))).astype(np.float32)/255
+        replace=(1-ramp(depth,.64,.98))*ramp(weights,0,.12)*.89
+        rgb=rgb*(1-replace[:,:,None])+interior*replace[:,:,None]
+    else:
+        seed=Image.fromarray(np.uint8(raw>=132)*255)
+        near=np.asarray(seed.filter(ImageFilter.MaxFilter(7)))>0
+        floor=29 if name=='zebra-walk' else 9
+        alpha=np.clip((raw-floor)/(246-floor),0,1)
+        alpha[~near]=0
+    rgb[alpha<=0]=0
+    return Image.fromarray(np.uint8(np.concatenate((rgb,np.round(alpha[:,:,None]*255)),axis=2)), 'RGBA')
+
+def cells(name):
+    raw=Image.open(SOURCES[name]).convert('RGBA')
+    cols,rows=CONFIG[name][:2]
+    return [clean(raw.crop((round(c*raw.width/cols),round(r*raw.height/rows),
+                  round((c+1)*raw.width/cols),round((r+1)*raw.height/rows))),name)
+            for r in range(rows) for c in range(cols)]
+
+def glyph(array):
+    return array[:,:,:3] + .70*(1-array[:,:,3:])
+
+def track(anchor, current, spec):
+    x0,y0,x1,y1,max_x,max_y=spec
+    orig=glyph(anchor)[y0:y1:2,x0:x1:2]
+    current=glyph(current)
+    best=(float('inf'),0,0)
+    for dy in range(-max_y,max_y+1):
+        for dx in range(-max_x,max_x+1):
+            box=current[y0+dy:y1+dy:2,x0+dx:x1+dx:2]
+            diff=np.abs(orig-box).mean(2)
+            metric=np.mean(np.minimum(diff,.23)) + .00006*(abs(dx)+abs(dy))
+            if metric < best[0]:
+                best=(metric,dx,dy)
+    return best[1:]
+
+def math_grid(size):
+    yy,xx=np.indices((size[1],size[0]),dtype=np.float32)
+    return xx+.5, yy+.5
+
+def hoof_line(array, limits, dx):
+    left,right=limits
+    mask=array[:, max(0,left+dx):right+dx, 3] > .20
+    return np.where(np.any(mask,axis=1))[0][-1]+1
+
+def freeze(name,x,y):
+    if name=='zebra-walk':
+        return ramp(x,111,157)*(1-ramp(y,110,157))*(1-ramp(x,305,326)*ramp(y,96,130))
+    if name=='warthog-walk':
+        return ramp(x,115,150)*(1-ramp(y,134,170))*(1-ramp(x,268,307)*(1-ramp(y,61,87)))
+    if name=='elephant-drink':
+        return np.maximum(ramp(x,198,253),ramp(y,176,201)*ramp(x,118,137))
+    if name=='calf-play':
+        return np.maximum(ramp(x,218,268),ramp(y,188,225)*ramp(x,113,139))
+    if name=='giraffe-browse':
+        tail_zone = ramp(x,202,219)*ramp(y,189,223)*(1-ramp(y,273,295))
+        return ramp(y,135,178)*(1-tail_zone)
+    if name=='rhino-graze':
+        tail_zone = ramp(x,316,337)*ramp(y,142,166)*(1-ramp(y,231,253))
+        return np.maximum(ramp(x,135,180),ramp(x,120,146)*ramp(y,221,267))*(1-tail_zone)
+    raise KeyError(name)
+
+def normal_coordinates(name, array):
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    xx,yy=math_grid((w,h))
+    x=(xx-w/2)/sx+ax-.5
+    line=hoof_line(array,foot,0)
+    y=(yy-(h-6))/sy+line-.5
+    return x,y,line
+
+def zero_bottom(img):
+    a=np.array(img)
+    a[-6:]=0
+    a[a[:,:,3]==0]=0
+    return Image.fromarray(a,'RGBA')
+
+def animals(name):
+    raw=[as_pm(f) for f in cells(name)]
+    _,_,(w,h),(sx,sy),ax,foot=CONFIG[name]
+    x,y,line=normal_coordinates(name,raw[0])
+    base=sample(raw[0],x,y)
+    lock=freeze(name,x,y)
+    out=[]
+    diagnostics=[]
+    for i,animal in enumerate(raw):
+        dx,dy=track(raw[0],animal,TRACK[name]) if i else (0,0)
+        floor=hoof_line(animal,foot,dx)
+        ey=y+floor-line
+        if name=='rhino-graze':
+            # Keep the grazing muzzle above the hoof plane without shifting the planted feet.
+            left=animal[:, :135+dx,3] > .20
+            head_bottom=np.where(np.any(left,axis=1))[0][-1]+1
+            lift=max(0, head_bottom-floor+1)
+            ey=ey+lift*(1-ramp(x,104,145))*ramp(y,162,247)
+        frame=sample(animal,x+dx,ey)
+        frame=blend(frame,base,lock)
+        diagnostics.append((dx,dy,int(floor-line),round(float(frame[-6:,:,3].max()),2)))
+        out.append(zero_bottom(as_image(frame)))
+    return out,lock,diagnostics
+
+def polygons_mask(shape, points, feather):
+    im=Image.new('L',(shape[1],shape[0]))
+    ImageDraw.Draw(im).polygon(points,fill=255)
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(feather))).astype(np.float32)/255
+
+def wheels(drive):
+    # Rotating painted tire pixels in the local plane of each road wheel.
+    coords=[
+        (250,374,73,81,-5,1.00),
+        (586,352,69,76,-6,1.00),
+    ]
+    h,w=drive.shape[:2]
+    yy,xx=np.indices((h,w),dtype=np.float32)
+    base=drive.copy()
+    output=[drive]
+    for i in range(1,4):
+        full=base.copy()
+        for cx,cy,rx,ry,skew,strength in coords:
+            v=(yy-cy)/ry
+            u=(xx-cx-skew*v)/rx
+            radius=np.hypot(u,v)
+            cosine,sine=round(math.cos(i*math.pi/2)),round(math.sin(i*math.pi/2))
+            uold,vold=u*cosine-v*sine,u*sine+v*cosine
+            rotated=sample(drive,cx+rx*uold+skew*vold,cy+ry*vold)
+            wheel_weight=(1-ramp(radius,.78,.98))*strength
+            wheel_weight*=ramp(rotated[:,:,3],.97,.998)*ramp(drive[:,:,3],.98,.999)
+            full=blend(full,rotated,wheel_weight)
+        # The far wheels show only their bottom arcs beneath the chassis.
+        # Transfer their corresponding rotational tread detail onto those arcs.
+        for cx,cy,rx,ry,nx,ny,nrx,nry in [(106,350,61,62,250,374,73,81),(470,332,49,44,586,352,69,76)]:
+            v=(yy-cy)/ry
+            u=(xx-cx)/rx
+            radius=np.hypot(u,v)
+            pattern_x,pattern_y=nx+u*nrx,ny+v*nry
+            a=sample(full,pattern_x,pattern_y)
+            b=sample(base,pattern_x,pattern_y)
+            band=ramp(radius,.69,.84)*(1-ramp(radius,.91,1.00))*ramp(v,.40,.66)*.38
+            band*=ramp(base[:,:,3],.98,.999)
+            full[:,:,:3]=np.clip(full[:,:,:3]+(a[:,:,:3]-b[:,:,:3])*band[:,:,None],0,full[:,:,3:])
+        full[:,:,3]=base[:,:,3]
+        output.append(full)
+    return output
+
+def jeeps():
+    raw=[as_pm(f) for f in cells('jeep-drive')]
+    shot=[as_pm(f) for f in cells('jeep-photo')]
+    src=raw[0]
+    x,y,_=normal_coordinates('jeep-drive',src)
+    turn=wheels(src)
+    drive=[zero_bottom(as_image(sample(f,x,y))) for f in turn]
+    base=sample(src,x,y)
+    # Restrict the separately painted character cels to the moving head, arms and camera.
+    ranger=polygons_mask(src.shape,[(367,23),(385,12),(469,12),(491,52),(490,82),
+                   (473,97),(457,102),(454,122),(434,137),(405,122),(394,110),(385,92),(364,68)],3)
+    child=polygons_mask(src.shape,[(486,129),(501,106),(513,90),(525,73),(572,69),
+                 (601,87),(622,106),(625,143),(612,151),(608,179),(610,208),
+                 (588,212),(550,215),(521,218),(508,210),(511,172),(496,158),(477,152)],3)
+    moving=sample(np.repeat(np.maximum(ranger,child)[:,:,None],4,axis=2),x,y)[:,:,3]
+    initial=sample(shot[0],.651*x+7.6,.662*y+.1)
+    photo=[]
+    for i,f in enumerate(shot):
+        if i in (0,7):
+            frame=base
+        else:
+            paint=sample(f,.651*x+7.6,.662*y+.1)
+            changed=np.max(np.abs(initial-paint),axis=2)
+            affected=Image.fromarray(np.uint8(ramp(changed,.018,.058)*255))
+            covered=np.asarray(affected.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8))).astype(np.float32)/255
+            frame=blend(base,paint,moving*covered)
+        photo.append(zero_bottom(as_image(frame)))
+    return drive,photo,moving
+
+def write_strip(name,frames):
+    w,h=CONFIG[name][2]
+    strip=Image.new('RGBA',(w*len(frames),h))
+    for i,frame in enumerate(frames):
+        strip.paste(frame,(i*w,0))
+    strip.save(OUT/(name+'.png'),optimize=True)
+    return strip
+
+def outline(mask):
+    hm=Image.fromarray(np.uint8(mask)*255)
+    core=np.asarray(hm.filter(ImageFilter.MinFilter(3)))>0
+    return mask & ~core
+
+def max_outline_motion(frames,stable):
+    masks=[np.asarray(f.getchannel('A'))>=128 for f in frames]
+    contours=[outline(m) for m in masks]
+    greatest=0
+    contour_pairs = [(a,b) for i,a in enumerate(contours) for b in contours[i+1:]]
+    for first,second in contour_pairs:
+        for a,b in ((first,second),(second,first)):
+            pa=np.argwhere(a&stable)
+            pb=np.argwhere(b)
+            if len(pa):
+                dist=((pa[:,None,:]-pb[None,:,:])**2).sum(2).min(1)
+                greatest=max(greatest,float(np.sqrt(dist.max())))
+    changes=[np.count_nonzero(a"'^b) for a,b in zip(masks,masks[1:]+masks[:1])]
+    return greatest,changes[-1],float(np.median(changes)),max(changes)
+
+def overlay_tiles(all_frames, lock):
+    width=1050
+    preview=Image.new('"'RGBA',(width,2*325),(240,241,226,255))
+    d=ImageDraw.Draw(preview)
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',16)
+    for i,(name,frames) in enumerate(all_frames.items()):
+        cx=(i%4)*260+5
+        cy=i//4*325+4
+        w,h=frames[0].size
+        composite=Image.new('RGBA',(w,h),(240,241,226,255))
+        composite.alpha_composite(frames[0])
+        for f in frames[1:]:
+            edges=outline(np.asarray(f.getchannel('A'))>=128)
+            layer=np.zeros((h,w,4),np.uint8)
+            layer[edges]=(220,33,46,34)
+            composite.alpha_composite(Image.fromarray(layer,'RGBA'))
+        if w>252:
+            composite.thumbnail((252,300),Image.Resampling.LANCZOS)
+        preview.alpha_composite(composite,(cx,cy+27))
+        d.text((cx+2,cy),name,font=font,fill=(54,49,34))
+    preview.convert('RGB').save(WORK/'overlays.jpg',quality=95)
+
+def contact_sheet(strips):
+    pad=20
+    font=ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',24)
+    width=max(s.width for s in strips.values())+2*pad
+    height=sum(s.height+53 for s in strips.values())+pad
+    result=Image.new('RGBA',(width,height),(246,244,233,255))
+    d=ImageDraw.Draw(result)
+    y=pad
+    for name,strip in strips.items():
+        d.text((pad,y),name+'.png',font=font,fill=(52,47,34))
+        result.alpha_composite(strip,(pad,y+29))
+        y+=strip.height+53
+    result.convert('RGB').save(OUT/'contact-sheet.png',optimize=True)
+
+def size_check(all_frames):
+    ground=Image.open('ground.png').convert('RGBA').resize((1672,941),Image.Resampling.LANCZOS)
+    placements=[
+        ('elephant-drink',900,470),('calf-play',1040,480),
+        ('giraffe-browse',660,1280),('giraffe-browse',840,1300),
+        ('rhino-graze',2840,400),('jeep-drive',2800,1500),
+        ('zebra-walk',1900,1550),('zebra-walk',2080,1540),('zebra-walk',2260,1530),
+        ('warthog-walk',2420,1525),
+    ]
+    for name,gx,gy in placements:
+        frame=all_frames[name][0]
+        w,h=frame.size
+        thumbnail=frame.resize((w//2,h//2),Image.Resampling.LANCZOS)
+        ground.alpha_composite(thumbnail,(round(gx/2-w/4),round(gy/2-(h-6)/2)))
+    ground.convert('RGB').save(OUT/'size-check.png',optimize=True)
+
+all_frames={}
+all_lock={}
+for name in list(CONFIG)[:6]:
+    frames,freeze_mask,diag=animals(name)
+    all_frames[name]=frames
+    all_lock[name]=freeze_mask>=.72
+    print(name,'registered',len(frames),'cells')
+
+drive,photo,moving=jeeps()
+all_frames['jeep-drive']=drive
+all_frames['jeep-photo']=photo
+all_lock['jeep-drive']=np.ones((224,320),bool)
+all_lock['jeep-photo']=moving<.01
+
+for name,frames in all_frames.items():
+    extents=[f.getchannel('A').getbbox() for f in frames]
+    distance,wrap,median,peak=max_outline_motion(frames,all_lock[name])
+    print(name,'max contour drift on stable parts:',round(distance,2),
+          'loop/median/max silhouette change:',(wrap,median,peak),
+          'bottoms:',[e[3] for e in extents],
+          'bounds:',(min(e[0] for e in extents),min(e[1] for e in extents),max(e[2] for e in extents),max(e[3] for e in extents)))
+
+strips={name:write_strip(name,frames) for name,frames in all_frames.items()}
+contact_sheet(strips)
+size_check(all_frames)
+overlay_tiles(all_frames,all_lock)
+
+'@ | Set-Content -LiteralPath (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py') -Encoding UTF8
+python (Join-Path "'$env:TEMP '"'safari-sprite-previews\\assemble.py')" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 16187ms:
+zebra-walk registered 16 cells
+warthog-walk registered 16 cells
+elephant-drink registered 16 cells
+calf-play registered 12 cells
+giraffe-browse registered 16 cells
+rhino-graze registered 12 cells
+zebra-walk max contour drift on stable parts: 2.83 loop/median/max silhouette change: (np.int64(2010), 1485.0, np.int64(2072)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (17, 30, 186, 154)
+warthog-walk max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(303), 450.0, np.int64(898)) bottoms: [90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90] bounds: (16, 10, 118, 90)
+elephant-drink max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(381), 1080.5, np.int64(1946)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218, 218] bounds: (5, 11, 283, 218)
+calf-play max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(576), 686.0, np.int64(1278)) bottoms: [138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138, 138] bounds: (15, 2, 169, 138)
+giraffe-browse max contour drift on stable parts: 2.0 loop/median/max silhouette change: (np.int64(587), 603.5, np.int64(917)) bottoms: [282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282, 282] bounds: (2, 17, 172, 282)
+rhino-graze max contour drift on stable parts: 1.0 loop/median/max silhouette change: (np.int64(465), 544.0, np.int64(940)) bottoms: [154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154, 154] bounds: (27, 24, 223, 154)
+jeep-drive max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 0.0, np.int64(0)) bottoms: [218, 218, 218, 218] bounds: (34, 62, 286, 218)
+jeep-photo max contour drift on stable parts: 0 loop/median/max silhouette change: (np.int64(0), 204.5, np.int64(373)) bottoms: [218, 218, 218, 218, 218, 218, 218, 218] bounds: (34, 61, 286, 218)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image
+import numpy as np, os
+folder=Path('sprites')
+spec={'zebra-walk':(16,192,160),'warthog-walk':(16,128,96),'elephant-drink':(16,288,224),'calf-play':(12,176,144),'giraffe-browse':(16,176,288),'rhino-graze':(12,240,160),'jeep-drive':(4,320,224),'jeep-photo':(8,320,224)}
+assert {p.name for p in folder.iterdir()}=={n+'.png' for n in spec}|{'contact-sheet.png','size-check.png'}
+all_frames={}
+for n,(count,w,h) in spec.items():
+    path=folder/(n+'.png')
+    with Image.open(path) as im: im.verify()
+    with Image.open(path) as im:
+        assert im.mode=='RGBA' and im.size==(count*w,h)
+        f=[np.asarray(im.crop((i*w,0,(i+1)*w,h))) for i in range(count)]
+    for a in f:
+        assert (a[-6:,:,3]==0).all() and (a[-7,:,3]>0).any()
+        assert a[:,:,3].min()==0 and a[:,:,3].max()==255
+        assert (a[0,:,3]==0).all() and (a[:,[0,-1],3]==0).all()
+    all_frames[n]=f
+    print(f'{path.name} {count} x {w} x {h}, {path.stat().st_size} bytes')
+drive=all_frames['jeep-drive']
+photo=all_frames['jeep-photo']
+assert np.array_equal(drive[0],photo[0]) and np.array_equal(photo[0],photo[-1])
+assert all(np.array_equal(drive[0][:,:,3],f[:,:,3]) for f in drive)
+for name,frames in (('drive',drive),('photo',photo)):
+    for i,f in enumerate(frames[1:],2):
+        yy,xx=np.where(np.any(f"'!=drive[0],axis=2))
+        if xx.size: print(f'"'Jeep {name} frame {i}, changed bounds: {min(xx),min(yy),max(xx),max(yy)}')
+for n,shape in [('contact-sheet',(4648,1964)),('size-check',(1672,941))]:
+    with Image.open(folder/(n+'.png')) as im:
+        assert im.size==shape
+        if n=='contact-sheet':
+            im.thumbnail((1460,640),Image.Resampling.LANCZOS)
+            im.save(Path(os.environ['TEMP'])/'safari-sprite-previews'/'contact-final.jpg',quality=93)
+        print(n,shape)
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 381ms:
+zebra-walk.png 16 x 192 x 160, 429454 bytes
+warthog-walk.png 16 x 128 x 96, 128398 bytes
+elephant-drink.png 16 x 288 x 224, 791510 bytes
+calf-play.png 12 x 176 x 144, 238276 bytes
+giraffe-browse.png 16 x 176 x 288, 388902 bytes
+rhino-graze.png 12 x 240 x 160, 266766 bytes
+jeep-drive.png 4 x 320 x 224, 106469 bytes
+jeep-photo.png 8 x 320 x 224, 129426 bytes
+Jeep drive frame 2, changed bounds: (np.int64(44), np.int64(155), np.int64(257), np.int64(216))
+Jeep drive frame 3, changed bounds: (np.int64(44), np.int64(154), np.int64(257), np.int64(216))
+Jeep drive frame 4, changed bounds: (np.int64(44), np.int64(154), np.int64(257), np.int64(216))
+Jeep photo frame 2, changed bounds: (np.int64(155), np.int64(61), np.int64(251), np.int64(134))
+Jeep photo frame 3, changed bounds: (np.int64(158), np.int64(62), np.int64(251), np.int64(134))
+Jeep photo frame 4, changed bounds: (np.int64(158), np.int64(62), np.int64(251), np.int64(134))
+Jeep photo frame 5, changed bounds: (np.int64(159), np.int64(62), np.int64(251), np.int64(134))
+Jeep photo frame 6, changed bounds: (np.int64(155), np.int64(62), np.int64(251), np.int64(134))
+Jeep photo frame 7, changed bounds: (np.int64(155), np.int64(61), np.int64(251), np.int64(134))
+contact-sheet (4648, 1964)
+size-check (1672, 941)
+
+codex
+Saved all eight RGBA sprite strips in [sprites](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites>), along with the [labelled contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites/contact-sheet.png>) and [half-scale placement check](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites/size-check.png>). Every strip has the requested frame count, cell dimensions, and 6 px ground line. Both jeep strips share the same first frame pixel for pixel.
+
+Built-in ImageGen painted one grid per animation. The prompts used the supplied references for the high camera angle, warm upper-left light, and hand-painted look, with the brief’s motion sequence for each sprite.
+
+| Strip | Maximum movement in fixed contours |
+|---|---:|
+| `zebra-walk.png` | 2.83 px |
+| `warthog-walk.png` | 1 px |
+| `elephant-drink.png` | 1 px |
+| `calf-play.png` | 1 px |
+| `giraffe-browse.png` | 2 px |
+| `rhino-graze.png` | 1 px |
+| `jeep-drive.png` | 0 px |
+| `jeep-photo.png` | 0 px |
+
+All eight passed the 3 px overlay tolerance. The zebra’s rear-hoof transition at the loop boundary is sharper than I wanted, and the warthog’s trot has uneven spacing between poses. I verified both strips in place. Hoof sliding during travel still needs checking at the app’s movement speed.
+tokens used
+99,395
+Saved all eight RGBA sprite strips in [sprites](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites>), along with the [labelled contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites/contact-sheet.png>) and [half-scale placement check](<E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/sprites/size-check.png>). Every strip has the requested frame count, cell dimensions, and 6 px ground line. Both jeep strips share the same first frame pixel for pixel.
+
+Built-in ImageGen painted one grid per animation. The prompts used the supplied references for the high camera angle, warm upper-left light, and hand-painted look, with the brief’s motion sequence for each sprite.
+
+| Strip | Maximum movement in fixed contours |
+|---|---:|
+| `zebra-walk.png` | 2.83 px |
+| `warthog-walk.png` | 1 px |
+| `elephant-drink.png` | 1 px |
+| `calf-play.png` | 1 px |
+| `giraffe-browse.png` | 2 px |
+| `rhino-graze.png` | 1 px |
+| `jeep-drive.png` | 0 px |
+| `jeep-photo.png` | 0 px |
+
+All eight passed the 3 px overlay tolerance. The zebra’s rear-hoof transition at the loop boundary is sharper than I wanted, and the warthog’s trot has uneven spacing between poses. I verified both strips in place. Hoof sliding during travel still needs checking at the app’s movement speed.

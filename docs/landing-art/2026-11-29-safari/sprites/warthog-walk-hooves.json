@@ -1,0 +1,354 @@
+[
+ {
+  "near hind": [
+   71.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   63.0,
+   84.3,
+   "lifted"
+  ],
+  "far hind": [
+   103.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   45.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   75.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   52.3,
+   83.0,
+   "lifted"
+  ],
+  "far hind": [
+   107.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   49.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   79.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   41.0,
+   83.6,
+   "lifted"
+  ],
+  "far hind": [
+   111.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   53.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   83.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   32.4,
+   85.8,
+   "lifted"
+  ],
+  "far hind": [
+   111.6,
+   87.0,
+   "lifted"
+  ],
+  "far front": [
+   57.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   87.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   29.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   105.0,
+   84.3,
+   "lifted"
+  ],
+  "far front": [
+   61.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   91.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   33.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   94.3,
+   83.0,
+   "lifted"
+  ],
+  "far front": [
+   65.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   95.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   37.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   83.0,
+   83.6,
+   "lifted"
+  ],
+  "far front": [
+   69.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   99.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   41.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   74.4,
+   85.8,
+   "lifted"
+  ],
+  "far front": [
+   69.6,
+   87.0,
+   "lifted"
+  ]
+ },
+ {
+  "near hind": [
+   103.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   45.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   71.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   63.0,
+   84.3,
+   "lifted"
+  ]
+ },
+ {
+  "near hind": [
+   107.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   49.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   75.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   52.3,
+   83.0,
+   "lifted"
+  ]
+ },
+ {
+  "near hind": [
+   111.2,
+   89,
+   "ground"
+  ],
+  "near front": [
+   53.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   79.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   41.0,
+   83.6,
+   "lifted"
+  ]
+ },
+ {
+  "near hind": [
+   111.6,
+   87.0,
+   "lifted"
+  ],
+  "near front": [
+   57.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   83.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   32.4,
+   85.8,
+   "lifted"
+  ]
+ },
+ {
+  "near hind": [
+   105.0,
+   84.3,
+   "lifted"
+  ],
+  "near front": [
+   61.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   87.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   29.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   94.3,
+   83.0,
+   "lifted"
+  ],
+  "near front": [
+   65.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   91.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   33.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   83.0,
+   83.6,
+   "lifted"
+  ],
+  "near front": [
+   69.2,
+   89,
+   "ground"
+  ],
+  "far hind": [
+   95.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   37.2,
+   89,
+   "ground"
+  ]
+ },
+ {
+  "near hind": [
+   74.4,
+   85.8,
+   "lifted"
+  ],
+  "near front": [
+   69.6,
+   87.0,
+   "lifted"
+  ],
+  "far hind": [
+   99.2,
+   89,
+   "ground"
+  ],
+  "far front": [
+   41.2,
+   89,
+   "ground"
+  ]
+ }
+]

@@ -1,0 +1,1091 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22808-afa0-7833-9e3c-e8580d98c024
+--------
+user
+Read BRIEF-trees.md in this folder and do exactly what it says.
+2026-11-29T15:59:48.853656Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+2026-11-29T15:59:49.905799Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+codex
+I’ll read `BRIEF-trees.md` first, then follow its deliverable and verification instructions.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath BRIEF-trees.md' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 4ms:
+# Safari landing: add more trees (29 November 2026, Codex, images only)
+
+The owner likes `ground.png` but wants **more trees**. Save the current picture's look exactly and add trees to it.
+
+Save everything in this folder. Edit no other file. `ground-v1.png` is a backup of the current `ground.png`; do not touch it.
+
+## What to change in `ground.png`
+Read `trees-guide.png`: it is `check.png` (half size) with seven new tree spots in blue, T1 to T7. Each blue line runs from the trunk base up to the crown. Full-size positions are twice the guide:
+
+| Tree | Trunk base (full size) | Crown width | Notes |
+|---|---|---|---|
+| T1 | (1120, 350) | about 300 px | medium acacia, top middle |
+| T2 | (2250, 420) | about 240 px | smaller acacia |
+| T3 | (150, 1050) | about 340 px | large acacia at the left edge, crown may run off the edge |
+| T4 | (2650, 1150) | about 260 px | acacia right of the middle |
+| T5 | (1150, 1300) | about 220 px | small acacia left of the button area |
+| T6 | (900, 1870) | about 300 px | a LOW wide thorn bush or very short acacia below the road; its top must stay below y 1730 so it never touches the road |
+| T7 | (2300, 1870) | about 260 px | the same kind of low bush; top below y 1690 |
+
+- Same flat-topped umbrella acacia style, colours and light as the two trees already there (light from the upper left, shadows to the lower right). Vary their shapes and sizes a little so they don't look copied.
+- Add a few small bushes and tufts at some tree bases.
+- **Keep everything else as it is:** the road, the waterhole, the two existing trees, the rocks and the grass. The best way is to paint each tree on a copy and blend it into the current picture only around that tree, rather than repainting the whole scene.
+- **Keep clear:** the road surface, the white quiet rectangles, and every red animal spot (no crown or trunk covering them).
+
+Then remake `check.png` from the new `ground.png` exactly as before (scaled to 1672 x 941 with `layout-guide.png`'s outlines on top).
+
+## Rules
+- `ground.png` stays exactly 3344 x 1882 px, opaque RGB.
+- No animals, birds, people, vehicles, text or UI.
+- Afterwards, list anything you are unhappy with.
+
+codex
+I’m using the imagegen skill to create the acacias, then I’ll check their placement against the guide and verify that the surrounding artwork stays intact.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,magick,py | Select-Object Name,Source' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Name,Length; rg --files --hidden -g AGENTS.md -g '"'!**/.git/**'"'" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 21ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+ exited 1 in 181ms:
+
+Name                 Length
+----                 ------
+BRIEF-trees.md         2201
+BRIEF.md               3071
+check.png           2039622
+codex-log.txt         36476
+codex-trees-log.txt    3790
+ground-preview.jpg   279691
+ground-v1.png       5414284
+ground.png          5414284
+layout-guide.png      18559
+make-guide.py          1917
+mockup.png          2483402
+style-ground.png    5886816
+trees-guide.png     2040371
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:51
++ Get-ChildItem -Force | Select-Object Name,Length; rg --files --hidden ...
++                                                   ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+
+
+ exited 1 in 265ms:
+Get-Command : The term 'magick' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ Get-Command python,magick,py | Select-Object Name,Source
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (magick:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+py.exe     C:\Users\Administrator\AppData\Local\Programs\Python\Launcher\py.exe     
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath make-guide.py; Select-String -LiteralPath codex-log.txt -Pattern 'alpha_composite|LANCZOS|check.png' | Select-Object -Last 15; python -c 'import PIL, numpy; print(PIL.__version__,numpy.__version__)'; Get-Item ..\\AGENTS.md, ..\\..\\AGENTS.md, ..\\..\\..\\AGENTS.md -ErrorAction SilentlyContinue | Select-Object FullName" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ exited 1 in 221ms:
+# Layout guide for the safari landing, half size (1672 x 941). Layer coordinates are twice these.
+from PIL import Image, ImageDraw
+W, H = 1672, 941
+im = Image.new("RGB", (W, H), (214, 178, 70))
+d = ImageDraw.Draw(im)
+# Road centre line (half-size), about 90 px wide here (180 in the layer).
+road = [(-20, 862), (300, 822), (700, 792), (1100, 772), (1400, 750), (1700, 705)]
+d.line(road, fill=(176, 120, 70), width=90, joint="curve")
+d.line(road, fill=(120, 70, 30), width=2)
+# Waterhole, upper left, running off the left edge.
+d.polygon([(0, 150), (180, 140), (330, 170), (390, 225), (330, 268), (200, 278), (0, 272)], fill=(60, 140, 220))
+# Quiet zones: title and button.
+d.rectangle([337, 282, 1337, 386], outline=(255, 255, 255), width=3)
+d.rectangle([718, 464, 950, 717], outline=(255, 255, 255), width=3)
+d.text((345, 288), "QUIET: title", fill=(255, 255, 255))
+d.text((724, 470), "QUIET: button", fill=(255, 255, 255))
+# Painted acacia trees (green): trunk base dots, crown circles.
+for (x, y, r) in [(280, 620, 95), (1530, 450, 80)]:
+    d.ellipse([x - r, y - 150 - r * 0.45, x + r, y - 150 + r * 0.45], outline=(30, 120, 40), width=3)
+    d.line([(x, y), (x, y - 150)], fill=(90, 60, 30), width=4)
+    d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(30, 120, 40))
+# Animal and jeep spots (red): leave plain grass or bank there; the app adds them later.
+spots = {"elephant": (450, 235), "calf": (520, 240), "giraffe A": (330, 640), "giraffe B": (420, 650),
+         "rhino": (1420, 200), "jeep stop": (1400, 760), "zebras/warthog walk the road": (600, 805)}
+for name, (x, y) in spots.items():
+    d.ellipse([x - 6, y - 6, x + 6, y + 6], outline=(220, 30, 30), width=3)
+    d.text((x + 9, y - 6), name, fill=(150, 0, 0))
+# Portrait screens show only this strip.
+d.rectangle([1106, 0, 1548, H - 1], outline=(80, 80, 255), width=2)
+d.text((1112, 6), "portrait view", fill=(40, 40, 200))
+im.save("layout-guide.png")
+
+codex-log.txt:454:ground = art.resize((3344, 1882), Image.Resampling.LANCZOS)
+codex-log.txt:456:base = ground.resize((1672, 941), Image.Resampling.LANCZOS).convert(\"RGBA\")
+codex-log.txt:493:overlay = overlay.resize(base.size, Image.Resampling.LANCZOS)
+codex-log.txt:494:Image.alpha_composite(base, overlay).convert(\"RGB\").save(\"check.png\")
+codex-log.txt:496:for name, size in [(\"ground.png\", (3344, 1882)), (\"check.png\", (1672, 941))]:
+codex-log.txt:505:check.png 1672x941 RGB verified
+codex-log.txt:516:ground = art.resize((3344, 1882), Image.Resampling.LANCZOS)
+codex-log.txt:518:base = ground.resize((1672, 941), Image.Resampling.LANCZOS).convert(\"RGBA\")
+codex-log.txt:555:overlay = overlay.resize(base.size, Image.Resampling.LANCZOS)
+codex-log.txt:556:Image.alpha_composite(base, overlay).convert(\"RGB\").save(\"check.png\")
+codex-log.txt:558:for name, size in [(\"ground.png\", (3344, 1882)), (\"check.png\", (1672, 941))]:
+codex-log.txt:568:check.png 1672x941 RGB verified
+codex-log.txt:573:check.png        2039622 29/11/2026 22:22:09
+codex-log.txt:587:- [check.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/check.png) — 
+1672 × 941, with the guide outlines and placement dots over the artwork.
+codex-log.txt:597:- [check.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/check.png) — 
+1672 × 941, with the guide outlines and placement dots over the artwork.
+12.3.0 2.5.4
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+import numpy as np
+im=Image.open(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22808-afa0-7833-9e3c-e8580d98c024\\exec-90678641-e39a-43a8-9ca2-1b674a9f0110.png')
+a=np.array(im)
+print(im.mode,im.size,im.getextrema())
+for x,y in [(0,0),(64,80),(502,224),(120,243),(230,240),(260,245),(800,800),(1500,400),(1250,180),(248,300),(215,192),(275,191),(560,800),(1230,540),(85,86)]:
+ print(x,y,a[y,x])
+print(np.quantile(a[:,:,3], [0,.25,.5,.75,.9,.95,.99,1]))
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 0ms:
+RGBA (1536, 1024) ((0, 255), (0, 255), (0, 183), (0, 254))
+0 0 [72 67  3  0]
+64 80 [118 112   4   0]
+502 224 [23 24  0  0]
+120 243 [67 58  7  1]
+230 240 [156 113  48   0]
+260 245 [249 180 104 252]
+800 800 [4 4 0 0]
+1500 400 [22 23  1  0]
+1250 180 [119  74  31  23]
+248 300 [123  69  11 245]
+215 192 [131  88  36   0]
+275 191 [138  81  28 249]
+560 800 [11 11  0  0]
+1230 540 [ 59  67  11 252]
+85 86 [144 136   5   0]
+[  0.   0.   0.   1. 241. 251. 252. 254.]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath codex-log.txt | Select-Object -Skip 514 -First 50; $p = Get-Item .; while ($p) { $f = Join-Path $p.FullName '"'AGENTS.md'; if (Test-Path -LiteralPath "'$f) { $f; Get-Content -LiteralPath $f }; $p = $p.Parent }' in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 44ms:
+art = Image.open(sys.argv[1]).convert(\"RGB\")
+ground = art.resize((3344, 1882), Image.Resampling.LANCZOS)
+ground.save(\"ground.png\")
+base = ground.resize((1672, 941), Image.Resampling.LANCZOS).convert(\"RGBA\")
+scale = 3
+overlay = Image.new(\"RGBA\", (base.width * scale, base.height * scale))
+draw = ImageDraw.Draw(overlay)
+
+def line(points, color, width=1):
+    draw.line([(round(x * scale), round(y * scale)) for x, y in points], fill=color, width=round(width * scale), joint=\"curve\")
+
+def outline(shape, box, color, width=1):
+    shape(tuple(round(v * scale) for v in box), outline=color, width=round(width * scale))
+
+warmpath = (106, 52, 23, 215)
+road = [(-20, 862), (300, 822), (700, 792), (1100, 772), (1400, 750), (1700, 705)]
+for a, b in zip(road, road[1:]):
+    for x in range(a[0], b[0], 12):
+        x2 = min(x + 6, b[0])
+        slope = (b[1] - a[1]) / (b[0] - a[0])
+        line([(x, a[1] + (x - a[0]) * slope), (x2, a[1] + (x2 - a[0]) * slope)], warmpath)
+for delta in (-45, 45):
+    line([(x, y + delta) for x, y in road], warmpath)
+
+water = [(0, 150), (180, 140), (330, 170), (390, 225), (330, 268), (200, 278), (0, 272)]
+line(water, (121, 230, 255, 255), 1.35)
+white = (255, 255, 255, 248)
+outline(draw.rectangle, (337, 282, 1337, 386), white, 1.3)
+outline(draw.rectangle, (718, 464, 950, 717), white, 1.3)
+outline(draw.rectangle, (1106, 0, 1548, 940), (66, 89, 254, 250), 1.3)
+
+green = (18, 110, 39, 255)
+for x, y, r in [(280, 620, 95), (1530, 450, 80)]:
+    cy = y - 150
+    outline(draw.ellipse, (x - r, cy - r * 0.45, x + r, cy + r * 0.45), green, 1.4)
+    line([(x, cy), (x, y)], green, 1.2)
+    draw.ellipse(((x - 3) * scale, (y - 3) * scale, (x + 3) * scale, (y + 3) * scale), fill=green)
+for x, y in [(450, 235), (520, 240), (330, 640), (420, 650), (1420, 200), (1400, 760), (600, 805)]:
+    outline(draw.ellipse, (x - 6, y - 6, x + 6, y + 6), (213, 30, 38, 255), 1.5)
+
+overlay = overlay.resize(base.size, Image.Resampling.LANCZOS)
+Image.alpha_composite(base, overlay).convert(\"RGB\").save(\"check.png\")
+
+for name, size in [(\"ground.png\", (3344, 1882)), (\"check.png\", (1672, 941))]:
+    with Image.open(name) as output:
+        assert output.size == size and output.mode == \"RGB\"
+        output.verify()
+        print(f\"{name} {size[0]}x{size[1]} RGB verified\")
+
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a227e1-7b89-77e3-b91d-5655c60c8e0c/exec-3688a40c-521c-4628-97c3-3bc797cbe8c6.png'
+E:\Projects\AGENTS.md
+# Shared game direction
+
+User instruction, 5 November 2026: do not include a visible Pause button in games going forward. Keep automatic hidden-tab suspension and any temporary internal hold needed by Teacher/settings dialogs. Do not edit unrelated repositories just to apply this rule; apply it when a game is being worked on.
+
+Use GSAP for coordinated animations, MotionPathPlugin for curved movement, reduced-motion support, responsive paths and animation cleanup. Simple hover/focus effects can remain CSS.
+
+When the user explicitly invokes /graphify, read the installed graphify skill first.
+
+Game naming migration, 8 November 2026: the twenty curriculum GitHub repositories and Cloudflare Pages project identifiers now use plain topic slugs. Consult E:/Projects/GAME-NAMING-REGISTRY.json before cloning or deploying. Existing local folder names, content IDs, public pages.dev hostnames and Ludimi routes are preserved; do not infer a new hostname from a renamed project. Plants project/repo is plants; Transport is transport. Shared Ludimi Workers remain shared services. Use current project names for Wrangler and update old Git origins with the registry rather than renaming folders or rewriting historical assets.
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+import numpy as np
+img = Image.open(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22808-afa0-7833-9e3c-e8580d98c024\\exec-90678641-e39a-43a8-9ca2-1b674a9f0110.png')
+cells = [(36,8,474,330),(608,25,912,330),(1008,5,1534,333),(88,342,458,671),(627,385,895,661),(1020,418,1520,645),(24,755,497,976)]
+for id,(l,t,r,b) in enumerate(cells,1):
+ a=np.array(img.crop((l,t,r,b)).getchannel('A'))
+ print(id)
+ for threshold in [4,24,100,200]:
+  y,x=np.where(a>=threshold)
+  print(threshold, (min(x)+l,min(y)+t,max(x)+l,max(y)+t))
+ for start in range(t,b,20):
+  ya,xa=np.where(a[start-t:start-t+20]>=120)
+  if len(xa): print(start, (min(xa)+l,max(xa)+l), end='; ')
+ print()
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 297ms:
+1
+4 (np.int64(68), np.int64(31), np.int64(440), np.int64(311))
+24 (np.int64(73), np.int64(33), np.int64(439), np.int64(307))
+100 (np.int64(73), np.int64(34), np.int64(438), np.int64(307))
+200 (np.int64(74), np.int64(34), np.int64(436), np.int64(306))
+28 (np.int64(207), np.int64(301)); 48 (np.int64(174), np.int64(366)); 68 (np.int64(127), np.int64(399)); 88 (np.int64(111), np.int64(412)); 108 (np.int64(87), np.int64(437)); 128 (np.int64(75), np.int64(438)); 148 (np.int64(73), np.int64(420)); 168 (np.int64(130), np.int64(310)); 188 (np.int64(236), np.int64(290)); 208 (np.int64(250), np.int64(276)); 228 (np.int64(251), np.int64(278)); 248 (np.int64(252), np.int64(281)); 268 (np.int64(235), np.int64(301)); 288 (np.int64(221), np.int64(312)); 
+2
+4 (np.int64(645), np.int64(48), np.int64(876), np.int64(315))
+24 (np.int64(646), np.int64(50), np.int64(874), np.int64(311))
+100 (np.int64(647), np.int64(50), np.int64(873), np.int64(310))
+200 (np.int64(648), np.int64(51), np.int64(873), np.int64(309))
+45 (np.int64(720), np.int64(808)); 65 (np.int64(684), np.int64(839)); 85 (np.int64(664), np.int64(856)); 105 (np.int64(650), np.int64(873)); 125 (np.int64(647), np.int64(873)); 145 (np.int64(660), np.int64(821)); 165 (np.int64(737), np.int64(783)); 185 (np.int64(746), np.int64(769)); 205 (np.int64(742), np.int64(763)); 225 (np.int64(742), np.int64(767)); 245 (np.int64(746), np.int64(768)); 265 (np.int64(745), np.int64(771)); 285 (np.int64(723), np.int64(789)); 305 (np.int64(724), np.int64(789)); 
+3
+4 (np.int64(1027), np.int64(13), np.int64(1514), np.int64(318))
+24 (np.int64(1029), np.int64(15), np.int64(1512), np.int64(317))
+100 (np.int64(1029), np.int64(15), np.int64(1511), np.int64(317))
+200 (np.int64(1030), np.int64(17), np.int64(1511), np.int64(316))
+5 (np.int64(1257), np.int64(1319)); 25 (np.int64(1177), np.int64(1355)); 45 (np.int64(1122), np.int64(1399)); 65 (np.int64(1074), np.int64(1456)); 85 (np.int64(1053), np.int64(1477)); 105 (np.int64(1046), np.int64(1495)); 125 (np.int64(1036), np.int64(1510)); 145 (np.int64(1030), np.int64(1511)); 165 (np.int64(1048), np.int64(1397)); 185 (np.int64(1210), np.int64(1332)); 205 (np.int64(1243), np.int64(1300)); 225 (np.int64(1250), np.int64(1293)); 245 (np.int64(1244), np.int64(1289)); 265 (np.int64(1241), np.int64(1319)); 285 (np.int64(1213), np.int64(1327)); 305 (np.int64(1206), np.int64(1328)); 
+4
+4 (np.int64(119), np.int64(364), np.int64(431), np.int64(653))
+24 (np.int64(121), np.int64(366), np.int64(431), np.int64(649))
+100 (np.int64(122), np.int64(366), np.int64(430), np.int64(648))
+200 (np.int64(122), np.int64(368), np.int64(430), np.int64(648))
+362 (np.int64(233), np.int64(356)); 382 (np.int64(208), np.int64(399)); 402 (np.int64(171), np.int64(427)); 422 (np.int64(151), np.int64(430)); 442 (np.int64(129), np.int64(399)); 462 (np.int64(122), np.int64(322)); 482 (np.int64(128), np.int64(283)); 502 (np.int64(215), np.int64(264)); 522 (np.int64(211), np.int64(245)); 542 (np.int64(204), np.int64(234)); 562 (np.int64(203), np.int64(230)); 582 (np.int64(199), np.int64(231)); 602 (np.int64(199), np.int64(260)); 622 (np.int64(178), np.int64(274)); 642 (np.int64(171), np.int64(275)); 
+5
+4 (np.int64(658), np.int64(400), np.int64(871), np.int64(638))
+24 (np.int64(660), np.int64(402), np.int64(869), np.int64(636))
+100 (np.int64(661), np.int64(403), np.int64(869), np.int64(636))
+200 (np.int64(661), np.int64(404), np.int64(867), np.int64(635))
+385 (np.int64(760), np.int64(777)); 405 (np.int64(703), np.int64(823)); 425 (np.int64(673), np.int64(864)); 445 (np.int64(661), np.int64(868)); 465 (np.int64(661), np.int64(849)); 485 (np.int64(729), np.int64(785)); 505 (np.int64(752), np.int64(771)); 525 (np.int64(753), np.int64(767)); 545 (np.int64(753), np.int64(769)); 565 (np.int64(755), np.int64(774)); 585 (np.int64(757), np.int64(774)); 605 (np.int64(743), np.int64(792)); 625 (np.int64(735), np.int64(797)); 
+6
+4 (np.int64(1050), np.int64(452), np.int64(1490), np.int64(611))
+24 (np.int64(1052), np.int64(455), np.int64(1489), np.int64(609))
+100 (np.int64(1053), np.int64(455), np.int64(1489), np.int64(609))
+200 (np.int64(1054), np.int64(456), np.int64(1488), np.int64(608))
+438 (np.int64(1229), np.int64(1232)); 458 (np.int64(1170), np.int64(1361)); 478 (np.int64(1136), np.int64(1390)); 498 (np.int64(1107), np.int64(1422)); 518 (np.int64(1066), np.int64(1468)); 538 (np.int64(1063), np.int64(1489)); 558 (np.int64(1053), np.int64(1475)); 578 (np.int64(1085), np.int64(1478)); 598 (np.int64(1115), np.int64(1390)); 
+7
+4 (np.int64(52), np.int64(786), np.int64(461), np.int64(942))
+24 (np.int64(54), np.int64(789), np.int64(461), np.int64(942))
+100 (np.int64(55), np.int64(790), np.int64(460), np.int64(941))
+200 (np.int64(55), np.int64(791), np.int64(460), np.int64(941))
+775 (np.int64(240), np.int64(258)); 795 (np.int64(155), np.int64(280)); 815 (np.int64(116), np.int64(342)); 835 (np.int64(100), np.int64(402)); 855 (np.int64(118), np.int64(434)); 875 (np.int64(63), np.int64(452)); 895 (np.int64(55), np.int64(453)); 915 (np.int64(55), np.int64(460)); 935 (np.int64(102), np.int64(430)); 
+
+codex
+I have five distinct acacias and two low thorn bushes. I also found the original check-image recipe, so I can reproduce its outlines and compare the new composite pixel by pixel against the backup.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from pathlib import Path
+import hashlib
+import numpy as np
+
+folder = Path.cwd()
+backup = folder / \"ground-v1.png\"
+previous_ground = folder / \"ground.png\"
+previous_check = folder / \"check.png\"
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+other_files = {path: digest(path) for path in folder.iterdir() if path.is_file() and path not in (previous_ground, previous_check)}
+assert digest(previous_ground) == other_files[backup]
+
+source = Image.open(previous_ground).convert(\"RGB\")
+sheet = Image.open(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a22808-afa0-7833-9e3c-e8580d98c024\\exec-90678641-e39a-43a8-9ca2-1b674a9f0110.png\").convert(\"RGBA\")
+scene = source.copy()
+painted = Image.new(\"L\", source.size)
+resample = Image.Resampling.BICUBIC
+
+# Full-resolution canvas protection based on the original layout guide.
+keep_clear = Image.new(\"L\", source.size)
+protected = ImageDraw.Draw(keep_clear)
+for left, top, right, bottom in [(337,282,1337,386), (718,464,950,717)]:
+    protected.rectangle((left*2, top*2, right*2, bottom*2), fill=255)
+for x, y in [(450,235), (520,240), (330,640), (420,650), (1420,200), (1400,760), (600,805)]:
+    protected.ellipse((x*2-14, y*2-14, x*2+14, y*2+14), fill=255)
+
+def apply_layer(colour, alpha, xy):
+    if alpha.getbbox() is None:
+        return
+    canvas_local = keep_clear.crop((*xy, xy[0]+alpha.width, xy[1]+alpha.height))
+    assert ImageChops.multiply(alpha, canvas_local).getbbox() is None, xy
+    scene.paste(colour, xy, alpha)
+    painted.paste(255, xy, alpha.point(lambda a: 255 if a else 0))
+
+def add_plant(cell, anchor, bounds, base, width, top, cast, lean=0, bush=False):
+    src = sheet.crop(cell)
+    src.putalpha(src.getchannel(\"A\").point(lambda value: min(255, max(0, round((value - 5) * 255 / 247)))))
+    ax, ay = anchor
+    bx, by = base
+    lx, ty, rx = bounds
+    sx, sy = width / (rx-lx), (by-top) / (ay-ty)
+    # Lean adjusts the canopy while leaving the planting point fixed.
+    shear = lean / (ay-ty)
+    source_bbox = src.getchannel(\"A\").getbbox()
+    corners = [(bx + sx*(x+cell[0]-ax) + shear*(ay-y-cell[1]), by + sy*(y+cell[1]-ay))
+               for x in (source_bbox[0], source_bbox[2]) for y in (source_bbox[1], source_bbox[3])]
+    ox, oy = (int(min(point[i] for point in corners))-3 for i in (0,1))
+    px, py = (int(max(point[i] for point in corners))+5 for i in (0,1))
+    origin_y = ay + (oy-by)/sy
+    inverse = (1/sx, shear/(sx*sy), ax-cell[0]+(ox-bx+shear*(origin_y-ay))/sx,
+               0, 1/sy, origin_y-cell[1])
+    plant = src.transform((px-ox,py-oy), Image.Transform.AFFINE, inverse, resample)
+    alpha = plant.getchannel(\"A\")
+    bbox = alpha.getbbox()
+
+    # Project the silhouette across the grass, then feather the contact and cast shadows.
+    if bush:
+        shadow_width, shadow_slope, shadow_depth = .72, .075, 9
+        softness, peak, contact_width = 4, .52, width*.41
+    else:
+        shadow_width, shadow_slope, shadow_depth = .42, .065, 17
+        softness, peak, contact_width = 4.5, .60, width*.13
+    plant_height = by-top
+    projection = np.array([[shadow_width,-cast/plant_height],[shadow_slope,-shadow_depth/plant_height]])
+    shadow_inverse = np.linalg.inv(projection)
+    corners = [projection @ [ox+x-bx,oy+y-by] + [bx+3,by+2]
+               for x in (0,plant.width) for y in (0,plant.height)]
+    left, upper = (int(min(point[i] for point in corners))-22 for i in (0,1))
+    right, lower = (int(max(point[i] for point in corners))+24 for i in (0,1))
+    shadow_offset = shadow_inverse @ [left-bx-3, upper-by-2] + [bx-ox, by-oy]
+    transform = tuple(v for row, constant in zip(shadow_inverse, shadow_offset) for v in (*row,constant))
+    shadow = alpha.transform((right-left,lower-upper),Image.Transform.AFFINE,transform,resample)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(softness)).point(lambda a: round(a*peak))
+    apply_layer((66,61,10), shadow, (left,upper))
+
+    contact = Image.new(\"L\",(round(contact_width*2+38),42 if bush else 34))
+    dx = round(contact_width)
+    cy = contact.height//2
+    ImageDraw.Draw(contact).ellipse((19,cy-6,19+dx*2,cy+6),fill=122 if bush else 136)
+    contact = contact.filter(ImageFilter.GaussianBlur(4.1 if bush else 3.4))
+    apply_layer((62,55,11), contact, (bx-19-dx+4,by-cy+1))
+
+    apply_layer(plant, alpha, (ox,oy))
+    return ox+bbox[0],oy+bbox[1],ox+bbox[2],oy+bbox[3]
+
+plants = [
+    ((36,8,474,330), (264,302), (73,34,438), (1120,350), 300, 60, 108, 6),
+    ((608,25,912,330), (756,306), (647,50,873), (2250,420), 240, 136, 96, -4),
+    ((1008,5,1534,333), (1270,312), (1029,15,1511), (150,1050), 340, 748, 125, 1),
+    ((88,342,458,671), (219,642), (122,366,430), (2650,1150), 260, 857, 95, -39),
+    ((627,385,895,661), (768,630), (661,403,869), (1150,1300), 220, 1007, 78, -3),
+    ((1020,418,1520,645), (1270,608), (1053,455,1489), (900,1870), 300, 1741, 40, 0, True),
+    ((24,755,497,976), (262,941), (55,790,460), (2300,1870), 260, 1744, 33, 5, True),
+]
+
+# A couple of small shrubs partially nestle into tree roots.
+add_plant(plants[5][0], plants[5][1], plants[5][2], (1166,355), 44, 332, 7, bush=True)
+add_plant(plants[6][0], plants[6][1], plants[6][2], (2615,1156), 40, 1133, 7, bush=True)
+
+extent = [add_plant(*specification) for specification in plants]
+assert extent[5][1] > 1730 and extent[6][1] > 1690
+print(\"Plant extents\", extent)
+
+# Reuse the recipe that produced the original check image.
+log = (folder / \"codex-log.txt\").read_text(encoding=\"utf-8\", errors=\"replace\")
+recipe = log[log.rfind('base = ground.resize((1672, 941)'):]
+recipe = recipe[:recipe.index('Image.alpha_composite(base, overlay).convert')]
+recipe = recipe.replace('\\\\\"', '\"')
+recipe = compile(recipe, \"<original check overlay>\", \"exec\")
+def check_image(ground):
+    scope = {\"ground\": ground, \"Image\": Image, \"ImageDraw\": ImageDraw}
+    exec(recipe, scope)
+    return Image.alpha_composite(scope[\"base\"], scope[\"overlay\"]).convert(\"RGB\")
+
+assert ImageChops.difference(check_image(source), Image.open(previous_check)).getbbox() is None
+updated_check = check_image(scene)
+
+differences = np.any(np.array(source) "'!= np.array(scene), axis=2)
+assert not differences[np.array(painted) == 0].any()
+assert not differences[np.array(keep_clear) != 0].any()
+assert not differences[1175:1730].any() or not differences[1330:1730].any()
+print("Changed pixels", int(differences.sum()))
+scene.save(previous_ground)
+updated_check.save(previous_check)
+for path, original_hash in other_files.items():
+    assert digest(path) == original_hash, path
+for path, size, expected in [(previous_ground,(3344,1882),scene), (previous_check,(1672,941),updated_check)]:
+    with Image.open(path) as output:
+        assert output.size == size and output.mode == "RGB"
+        assert ImageChops.difference(output,expected).getbbox() is None
+    with Image.open(path) as output:
+        output.verify()
+    print(path.name, size, "RGB verified")
+
+'"'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ exited 1 in 842ms:
+Plant extents [(966, 58, 1269, 359), (2130, 135, 2374, 427), (-20, 748, 322, 1057), (2543, 856, 2800, 1161), (1033, 1005, 1257, 1310), (750, 1739, 1052, 1872), (2167, 1741, 2429, 1872)]
+Traceback (most recent call last):
+  File "<stdin>", line 123, in <module>
+AssertionError
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from pathlib import Path
+import hashlib
+import numpy as np
+
+folder = Path.cwd()
+backup = folder / \"ground-v1.png\"
+previous_ground = folder / \"ground.png\"
+previous_check = folder / \"check.png\"
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+other_files = {path: digest(path) for path in folder.iterdir() if path.is_file() and path not in (previous_ground, previous_check)}
+assert digest(previous_ground) == other_files[backup]
+
+source = Image.open(previous_ground).convert(\"RGB\")
+sheet = Image.open(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a22808-afa0-7833-9e3c-e8580d98c024\\exec-90678641-e39a-43a8-9ca2-1b674a9f0110.png\").convert(\"RGBA\")
+scene = source.copy()
+painted = Image.new(\"L\", source.size)
+resample = Image.Resampling.BICUBIC
+
+# Full-resolution canvas protection based on the original layout guide.
+keep_clear = Image.new(\"L\", source.size)
+protected = ImageDraw.Draw(keep_clear)
+for left, top, right, bottom in [(337,282,1337,386), (718,464,950,717)]:
+    protected.rectangle((left*2, top*2, right*2, bottom*2), fill=255)
+for x, y in [(450,235), (520,240), (330,640), (420,650), (1420,200), (1400,760), (600,805)]:
+    protected.ellipse((x*2-14, y*2-14, x*2+14, y*2+14), fill=255)
+
+def apply_layer(colour, alpha, xy):
+    if alpha.getbbox() is None:
+        return
+    canvas_local = keep_clear.crop((*xy, xy[0]+alpha.width, xy[1]+alpha.height))
+    assert ImageChops.multiply(alpha, canvas_local).getbbox() is None, xy
+    scene.paste(colour, xy, alpha)
+    painted.paste(255, xy, alpha.point(lambda a: 255 if a else 0))
+
+def add_plant(cell, anchor, bounds, base, width, top, cast, lean=0, bush=False):
+    src = sheet.crop(cell)
+    src.putalpha(src.getchannel(\"A\").point(lambda value: min(255, max(0, round((value - 5) * 255 / 247)))))
+    ax, ay = anchor
+    bx, by = base
+    lx, ty, rx = bounds
+    sx, sy = width / (rx-lx), (by-top) / (ay-ty)
+    # Lean adjusts the canopy while leaving the planting point fixed.
+    shear = lean / (ay-ty)
+    source_bbox = src.getchannel(\"A\").getbbox()
+    corners = [(bx + sx*(x+cell[0]-ax) + shear*(ay-y-cell[1]), by + sy*(y+cell[1]-ay))
+               for x in (source_bbox[0], source_bbox[2]) for y in (source_bbox[1], source_bbox[3])]
+    ox, oy = (int(min(point[i] for point in corners))-3 for i in (0,1))
+    px, py = (int(max(point[i] for point in corners))+5 for i in (0,1))
+    origin_y = ay + (oy-by)/sy
+    inverse = (1/sx, shear/(sx*sy), ax-cell[0]+(ox-bx+shear*(origin_y-ay))/sx,
+               0, 1/sy, origin_y-cell[1])
+    plant = src.transform((px-ox,py-oy), Image.Transform.AFFINE, inverse, resample)
+    alpha = plant.getchannel(\"A\")
+    bbox = alpha.getbbox()
+
+    # Project the silhouette across the grass, then feather the contact and cast shadows.
+    if bush:
+        shadow_width, shadow_slope, shadow_depth = .72, .075, 9
+        softness, peak, contact_width = 4, .52, width*.41
+    else:
+        shadow_width, shadow_slope, shadow_depth = .42, .065, 17
+        softness, peak, contact_width = 4.5, .60, width*.13
+    plant_height = by-top
+    projection = np.array([[shadow_width,-cast/plant_height],[shadow_slope,-shadow_depth/plant_height]])
+    shadow_inverse = np.linalg.inv(projection)
+    corners = [projection @ [ox+x-bx,oy+y-by] + [bx+3,by+2]
+               for x in (0,plant.width) for y in (0,plant.height)]
+    left, upper = (int(min(point[i] for point in corners))-22 for i in (0,1))
+    right, lower = (int(max(point[i] for point in corners))+24 for i in (0,1))
+    shadow_offset = shadow_inverse @ [left-bx-3, upper-by-2] + [bx-ox, by-oy]
+    transform = tuple(v for row, constant in zip(shadow_inverse, shadow_offset) for v in (*row,constant))
+    shadow = alpha.transform((right-left,lower-upper),Image.Transform.AFFINE,transform,resample)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(softness)).point(lambda a: round(a*peak))
+    apply_layer((66,61,10), shadow, (left,upper))
+
+    contact = Image.new(\"L\",(round(contact_width*2+38),42 if bush else 34))
+    dx = round(contact_width)
+    cy = contact.height//2
+    ImageDraw.Draw(contact).ellipse((19,cy-6,19+dx*2,cy+6),fill=122 if bush else 136)
+    contact = contact.filter(ImageFilter.GaussianBlur(4.1 if bush else 3.4))
+    apply_layer((62,55,11), contact, (bx-19-dx+4,by-cy+1))
+
+    apply_layer(plant, alpha, (ox,oy))
+    return ox+bbox[0],oy+bbox[1],ox+bbox[2],oy+bbox[3]
+
+plants = [
+    ((36,8,474,330), (264,302), (73,34,438), (1120,350), 300, 60, 108, 6),
+    ((608,25,912,330), (756,306), (647,50,873), (2250,420), 240, 136, 96, -4),
+    ((1008,5,1534,333), (1270,312), (1029,15,1511), (150,1050), 340, 748, 125, 1),
+    ((88,342,458,671), (219,642), (122,366,430), (2650,1150), 260, 857, 95, -39),
+    ((627,385,895,661), (768,630), (661,403,869), (1150,1300), 220, 1007, 78, -3),
+    ((1020,418,1520,645), (1270,608), (1053,455,1489), (900,1870), 300, 1741, 40, 0, True),
+    ((24,755,497,976), (262,941), (55,790,460), (2300,1870), 260, 1744, 33, 5, True),
+]
+
+# A couple of small shrubs partially nestle into tree roots.
+add_plant(plants[5][0], plants[5][1], plants[5][2], (1166,355), 44, 332, 7, bush=True)
+add_plant(plants[6][0], plants[6][1], plants[6][2], (2615,1156), 40, 1133, 7, bush=True)
+
+extent = [add_plant(*specification) for specification in plants]
+assert extent[5][1] > 1730 and extent[6][1] > 1690
+print(\"Plant extents\", extent)
+
+# Reuse the recipe that produced the original check image.
+log = (folder / \"codex-log.txt\").read_text(encoding=\"utf-8\", errors=\"replace\")
+recipe = log[log.rfind('base = ground.resize((1672, 941)'):]
+recipe = recipe[:recipe.index('Image.alpha_composite(base, overlay).convert')]
+recipe = recipe.replace('\\\\\"', '\"')
+recipe = compile(recipe, \"<original check overlay>\", \"exec\")
+def check_image(ground):
+    scope = {\"ground\": ground, \"Image\": Image, \"ImageDraw\": ImageDraw}
+    exec(recipe, scope)
+    return Image.alpha_composite(scope[\"base\"], scope[\"overlay\"]).convert(\"RGB\")
+
+assert ImageChops.difference(check_image(source), Image.open(previous_check)).getbbox() is None
+updated_check = check_image(scene)
+
+differences = np.any(np.array(source) "'!= np.array(scene), axis=2)
+assert not differences[np.array(painted) == 0].any()
+assert not differences[np.array(keep_clear) != 0].any()
+changed_y, changed_x = np.where(differences)
+road_x = [-40,600,1400,2200,2800,3400]
+road_y = [1724,1644,1584,1544,1500,1410]
+road_center = np.interp(changed_x, road_x, road_y)
+assert np.all(np.abs(changed_y - road_center) > 96)
+print("Changed pixels", int(differences.sum()))
+scene.save(previous_ground)
+updated_check.save(previous_check)
+for path, original_hash in other_files.items():
+    assert digest(path) == original_hash, path
+for path, size, expected in [(previous_ground,(3344,1882),scene), (previous_check,(1672,941),updated_check)]:
+    with Image.open(path) as output:
+        assert output.size == size and output.mode == "RGB"
+        assert ImageChops.difference(output,expected).getbbox() is None
+    with Image.open(path) as output:
+        output.verify()
+    print(path.name, size, "RGB verified")
+
+'"'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 1636ms:
+Plant extents [(966, 58, 1269, 359), (2130, 135, 2374, 427), (-20, 748, 322, 1057), (2543, 856, 2800, 1161), (1033, 1005, 1257, 1310), (750, 1739, 1052, 1872), (2167, 1741, 2429, 1872)]
+Changed pixels 218251
+ground.png (3344, 1882) RGB verified
+check.png (1672, 941) RGB verified
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
+from pathlib import Path
+import hashlib
+import numpy as np
+
+folder = Path.cwd()
+backup = folder / \"ground-v1.png\"
+previous_ground = folder / \"ground.png\"
+previous_check = folder / \"check.png\"
+digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+other_files = {path: digest(path) for path in folder.iterdir() if path.is_file() and path not in (previous_ground, previous_check)}
+assert Image.open(backup).mode == 'RGB'
+
+source = Image.open(backup).convert(\"RGB\")
+sheet = Image.open(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a22808-afa0-7833-9e3c-e8580d98c024\\exec-90678641-e39a-43a8-9ca2-1b674a9f0110.png\").convert(\"RGBA\")
+scene = source.copy()
+painted = Image.new(\"L\", source.size)
+resample = Image.Resampling.BICUBIC
+
+# Full-resolution canvas protection based on the original layout guide.
+keep_clear = Image.new(\"L\", source.size)
+protected = ImageDraw.Draw(keep_clear)
+for left, top, right, bottom in [(337,282,1337,386), (718,464,950,717)]:
+    protected.rectangle((left*2, top*2, right*2, bottom*2), fill=255)
+for x, y in [(450,235), (520,240), (330,640), (420,650), (1420,200), (1400,760), (600,805)]:
+    protected.ellipse((x*2-14, y*2-14, x*2+14, y*2+14), fill=255)
+
+def apply_layer(colour, alpha, xy):
+    if alpha.getbbox() is None:
+        return
+    canvas_local = keep_clear.crop((*xy, xy[0]+alpha.width, xy[1]+alpha.height))
+    assert ImageChops.multiply(alpha, canvas_local).getbbox() is None, xy
+    scene.paste(colour, xy, alpha)
+    painted.paste(255, xy, alpha.point(lambda a: 255 if a else 0))
+
+def add_plant(cell, anchor, bounds, base, width, top, cast, lean=0, bush=False):
+    src = sheet.crop(cell)
+    src.putalpha(src.getchannel(\"A\").point(lambda value: min(255, max(0, round((value - 5) * 255 / 247)))))
+    ax, ay = anchor
+    bx, by = base
+    lx, ty, rx = bounds
+    sx, sy = width / (rx-lx), (by-top) / (ay-ty)
+    # Lean adjusts the canopy while leaving the planting point fixed.
+    shear = lean / (ay-ty)
+    source_bbox = src.getchannel(\"A\").getbbox()
+    corners = [(bx + sx*(x+cell[0]-ax) + shear*(ay-y-cell[1]), by + sy*(y+cell[1]-ay))
+               for x in (source_bbox[0], source_bbox[2]) for y in (source_bbox[1], source_bbox[3])]
+    ox, oy = (int(min(point[i] for point in corners))-3 for i in (0,1))
+    px, py = (int(max(point[i] for point in corners))+5 for i in (0,1))
+    origin_y = ay + (oy-by)/sy
+    inverse = (1/sx, shear/(sx*sy), ax-cell[0]+(ox-bx+shear*(origin_y-ay))/sx,
+               0, 1/sy, origin_y-cell[1])
+    plant = src.transform((px-ox,py-oy), Image.Transform.AFFINE, inverse, resample)
+    alpha = plant.getchannel(\"A\")
+    bbox = alpha.getbbox()
+
+    # Project the silhouette across the grass, then feather the contact and cast shadows.
+    if bush:
+        shadow_width, shadow_slope, shadow_depth = .72, -.06, 6
+        softness, peak, contact_width = 4.5, .43, width*.41
+    else:
+        shadow_width, shadow_slope, shadow_depth = .42, -.09, 14
+        softness, peak, contact_width = 5.1, .54, width*.13
+    plant_height = by-top
+    projection = np.array([[shadow_width,-cast/plant_height],[shadow_slope,-shadow_depth/plant_height]])
+    shadow_inverse = np.linalg.inv(projection)
+    corners = [projection @ [ox+x-bx,oy+y-by] + [bx+3,by+2]
+               for x in (0,plant.width) for y in (0,plant.height)]
+    left, upper = (int(min(point[i] for point in corners))-22 for i in (0,1))
+    right, lower = (int(max(point[i] for point in corners))+24 for i in (0,1))
+    shadow_offset = shadow_inverse @ [left-bx-3, upper-by-2] + [bx-ox, by-oy]
+    transform = tuple(v for row, constant in zip(shadow_inverse, shadow_offset) for v in (*row,constant))
+    shadow = alpha.transform((right-left,lower-upper),Image.Transform.AFFINE,transform,resample)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(softness)).point(lambda a: round(a*peak))
+    apply_layer((66,61,10), shadow, (left,upper))
+
+    contact = Image.new(\"L\",(round(contact_width*2+38),42 if bush else 34))
+    dx = round(contact_width)
+    cy = contact.height//2
+    ImageDraw.Draw(contact).ellipse((19,cy-6,19+dx*2,cy+6),fill=122 if bush else 136)
+    contact = contact.filter(ImageFilter.GaussianBlur(4.1 if bush else 3.4))
+    apply_layer((62,55,11), contact, (bx-19-dx+4,by-cy+1))
+
+    apply_layer(plant, alpha, (ox,oy))
+    return ox+bbox[0],oy+bbox[1],ox+bbox[2],oy+bbox[3]
+
+plants = [
+    ((36,8,474,330), (264,302), (73,34,438), (1120,350), 300, 60, 108, 6),
+    ((608,25,912,330), (756,306), (647,50,873), (2250,420), 240, 136, 96, -4),
+    ((1008,5,1534,333), (1270,312), (1029,15,1511), (150,1050), 340, 748, 125, 1),
+    ((88,342,458,671), (219,642), (122,366,430), (2650,1150), 260, 857, 95, -39),
+    ((627,385,895,661), (768,630), (661,403,869), (1150,1300), 220, 1007, 78, -3),
+    ((1020,418,1520,645), (1270,608), (1053,455,1489), (900,1870), 300, 1741, 40, 0, True),
+    ((24,755,497,976), (262,941), (55,790,460), (2300,1870), 260, 1744, 33, 5, True),
+]
+
+# A couple of small shrubs partially nestle into tree roots.
+add_plant(plants[5][0], plants[5][1], plants[5][2], (1166,355), 44, 332, 7, bush=True)
+add_plant(plants[6][0], plants[6][1], plants[6][2], (2615,1156), 40, 1133, 7, bush=True)
+
+extent = [add_plant(*specification) for specification in plants]
+assert extent[5][1] > 1730 and extent[6][1] > 1690
+print(\"Plant extents\", extent)
+
+# Reuse the recipe that produced the original check image.
+log = (folder / \"codex-log.txt\").read_text(encoding=\"utf-8\", errors=\"replace\")
+recipe = log[log.rfind('base = ground.resize((1672, 941)'):]
+recipe = recipe[:recipe.index('Image.alpha_composite(base, overlay).convert')]
+recipe = recipe.replace('\\\\\"', '\"')
+recipe = compile(recipe, \"<original check overlay>\", \"exec\")
+def check_image(ground):
+    scope = {\"ground\": ground, \"Image\": Image, \"ImageDraw\": ImageDraw}
+    exec(recipe, scope)
+    return Image.alpha_composite(scope[\"base\"], scope[\"overlay\"]).convert(\"RGB\")
+
+updated_check = check_image(scene)
+
+differences = np.any(np.array(source) "'!= np.array(scene), axis=2)
+assert not differences[np.array(painted) == 0].any()
+assert not differences[np.array(keep_clear) != 0].any()
+changed_y, changed_x = np.where(differences)
+road_x = [-40,600,1400,2200,2800,3400]
+road_y = [1724,1644,1584,1544,1500,1410]
+road_center = np.interp(changed_x, road_x, road_y)
+assert np.all(np.abs(changed_y - road_center) > 96)
+print("Changed pixels", int(differences.sum()))
+scene.save(previous_ground)
+updated_check.save(previous_check)
+for path, original_hash in other_files.items():
+    assert digest(path) == original_hash, path
+for path, size, expected in [(previous_ground,(3344,1882),scene), (previous_check,(1672,941),updated_check)]:
+    with Image.open(path) as output:
+        assert output.size == size and output.mode == "RGB"
+        assert ImageChops.difference(output,expected).getbbox() is None
+    with Image.open(path) as output:
+        output.verify()
+    print(path.name, size, "RGB verified")
+
+'"'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\landing-art\2026-11-29-safari
+ succeeded in 1555ms:
+Plant extents [(966, 58, 1269, 359), (2130, 135, 2374, 427), (-20, 748, 322, 1057), (2543, 856, 2800, 1161), (1033, 1005, 1257, 1310), (750, 1739, 1052, 1872), (2167, 1741, 2429, 1872)]
+Changed pixels 230698
+ground.png (3344, 1882) RGB verified
+check.png (1672, 941) RGB verified
+
+codex
+Added five acacias and two low thorn bushes at T1–T7 in [ground.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/ground.png) and rebuilt [check.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/check.png) with the original guide overlay.
+
+Verified that `ground.png` is opaque 3344 × 1882 RGB, the road and marked clear areas are untouched, and both low bushes meet their height limits. Only the two requested files changed.
+
+The built-in ImageGen prompt called for seven isolated plants matching the original acacias’ umbrella crowns, olive and gold palette, and upper-left lighting. The one visual mismatch I see is that the new foliage is slightly finer and sharper than the original trees’ foliage.
+tokens used
+61,815
+Added five acacias and two low thorn bushes at T1–T7 in [ground.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/ground.png) and rebuilt [check.png](E:/Projects/Codex/mammals-weekly-game/docs/landing-art/2026-11-29-safari/check.png) with the original guide overlay.
+
+Verified that `ground.png` is opaque 3344 × 1882 RGB, the road and marked clear areas are untouched, and both low bushes meet their height limits. Only the two requested files changed.
+
+The built-in ImageGen prompt called for seven isolated plants matching the original acacias’ umbrella crowns, olive and gold palette, and upper-left lighting. The one visual mismatch I see is that the new foliage is slightly finer and sharper than the original trees’ foliage.
