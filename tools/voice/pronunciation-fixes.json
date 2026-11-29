@@ -1,4 +1,22 @@
 {
-  "note": "Exact text rules only: the line shown and the clip key stay the same, Kokoro reads spokenText instead. Add a rule when a listening check finds a wrong pronunciation.",
-  "rules": []
+  "note": "Kokoro reads spokenText instead of the shown text; the line shown stays the same. Exact text rules replace a whole line. Word rules respell one word everywhere, except inside the listed phrases. Add a rule when a listening check finds a wrong pronunciation.",
+  "rules": [],
+  "wordRules": [
+    {
+      "word": "live",
+      "say": "liv",
+      "why": "espeak reads the verb as the adjective (live show); owner, 29 Nov 2026",
+      "except": [
+        "have live young"
+      ]
+    },
+    {
+      "word": "lives",
+      "say": "livs",
+      "why": "espeak reads the verb as the plural of life",
+      "except": [
+        "their lives"
+      ]
+    }
+  ]
 }

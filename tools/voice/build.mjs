@@ -14,7 +14,8 @@ import { narrationLines } from "../../src/topics/narration-lines.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const config = JSON.parse(fs.readFileSync(new URL("./config.json", import.meta.url), "utf8"));
-const fixes = JSON.parse(fs.readFileSync(new URL("./pronunciation-fixes.json", import.meta.url), "utf8")).rules;
+const fixFile = JSON.parse(fs.readFileSync(new URL("./pronunciation-fixes.json", import.meta.url), "utf8"));
+const fixes = fixFile.rules, wordRules = fixFile.wordRules || [];
 const args = process.argv.slice(2);
 const make = args.includes("--make");
 const limit = Number(args.find((a) => a.startsWith("--limit="))?.slice(8)) || Infinity;
@@ -22,7 +23,12 @@ const masters = path.resolve(root, config.masterDirectory, config.voice);
 const out = path.join(root, "assets/audio/heart");
 const manifestFile = path.join(root, "src/audio/heart-manifest.json");
 
-const spoken = (text) => fixes.find((r) => r.text === text)?.spokenText || text;
+// A word rule respells a whole word (keeping a capital) unless it sits inside one of its except phrases.
+const respell = (text) => wordRules.reduce((out, r) => out.replace(new RegExp(`\\b${r.word}\\b`, "gi"), (m, at, whole) => {
+  if ((r.except || []).some((p) => { const i = whole.toLowerCase().indexOf(p.toLowerCase()); return i >= 0 && at >= i && at < i + p.length; })) return m;
+  return m[0] === m[0].toUpperCase() ? r.say[0].toUpperCase() + r.say.slice(1) : r.say;
+}), text);
+const spoken = (text) => fixes.find((r) => r.text === text)?.spokenText || respell(text);
 const key = (text) => crypto.createHash("sha256").update(JSON.stringify({ schema: 1, text, spokenText: spoken(text), voice: config.voice, model: config.model, dtype: config.dtype, speed: config.speed, bitrate: config.mp3Bitrate })).digest("hex");
 const lines = narrationLines().map((l) => ({ ...l, key: key(l.text), spokenText: spoken(l.text) }));
 const fileFor = (l) => `assets/audio/heart/${l.key}.mp3`;
