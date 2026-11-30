@@ -54,9 +54,9 @@ export const sortingRules = [
     // Which family? offers three families each turn: the right one and two others.
     id: "which-family",
     question: "Which family?",
-    note: "Each mammal belongs to a family, such as the cats, the rodents or the sea mammals. Each turn offers three families.",
+    note: "Each mammal belongs to a family, such as the cat family, the rodents or the whales. Each turn offers three families.",
     choices: 3,
-    cover: ["cats", "sea-mammals"],
+    cover: ["cats", "whales"],
     groups: families.map((f) => ({ id: f.id, label: f.label, imageId: f.imageId, members: f.members, explanation: f.explanation, side: f.groupId })),
   },
 ];

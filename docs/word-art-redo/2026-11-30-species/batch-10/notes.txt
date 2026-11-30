@@ -1,0 +1,22 @@
+Batch 10 image notes
+
+The sun bear and sloth bear turn slightly towards the camera, which makes their chest markings easier to see at 120 px. The Sumatran rhinoceros has a shaggier coat than the brief's short-hair description, with both horns and the ear fringes visible. A longer coat falls within the species' natural variation. https://rhinos.org/about-rhinos/rhino-species/sumatran-rhino/
+
+The built-in ImageGen tool used the ten prompts in ../BRIEF-batch-10.md verbatim. The exports centre each cutout at about 85% fill and clear stray, near-transparent pixels. The following edits were used for the final images.
+
+Daubenton's bat, mouth
+Edit the supplied Daubenton's bat cutout so its mouth is gently and completely closed with a natural resting muzzle, no visible teeth or tongue. Keep the species, full body, wings spread, pinkish face, feet, small water patch, studio photo realism, framing and genuine transparent alpha around and between the subject exactly as in the provided image. No background, matte or ground shadow.
+
+Daubenton's bat, feet
+Refine only the two hind feet of this Daubenton’s bat to make them anatomically proportionate. A Daubenton’s bat has relatively large hind feet for a small Myotis, with five slim toes and tiny curved claws on each foot. Make each foot about a third smaller than shown, with a compact natural toe spread. Keep the closed mouth, wings, pose, coat, small patch of water, soft studio lighting and genuine transparent background.
+
+Southern tamandua, grip
+Correct the branch-gripping anatomy of this southern tamandua cutout. Keep the exact tail curl around the branch and show the species' thin, dark, naturally bare gripping surface where the underside and near tip are visible. Give the rear feet five slender toes with short claws naturally gripping the bark, and keep the large hooked main claws on the forefeet. Keep the animal's full pose, head, cream-gold coat and black vest, short branch, studio-photo realism, and genuine transparent alpha, including the gaps between legs and branch.
+
+Anatomy references
+Bat Conservation Trust, Daubenton's bat. https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/daubentons-bat
+Bat Conservation Trust, greater horseshoe bat. https://www.bats.org.uk/about-bats/what-are-bats/uk-bats/greater-horseshoe
+San Diego Zoo Wildlife Alliance, guanaco. https://animals.sandiegozoo.org/animals/guanaco
+Administración de Parques Nacionales, vicuña. https://sib.gob.ar/index.php/especies/vicugna-vicugna
+Smithsonian's National Zoo, southern tamandua. https://nationalzoo.si.edu/animals/southern-tamandua
+Denver Zoo Conservation Alliance, southern tamandua. https://denverzoo.org/animals/southern-tamandua/

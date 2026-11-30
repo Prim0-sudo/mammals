@@ -1,0 +1,960 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22ca9-deee-78d1-935e-54f2e1c79e4e
+--------
+user
+Read BRIEF-batch-9.md in this folder and do exactly what it says.
+2026-11-30T13:34:20.334116Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T13:34:21.324528Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read `BRIEF-batch-9.md` and follow its instructions.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-batch-9.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 205ms:
+# Codex brief: Mammals named species, batch 9 (11 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-9/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-9/`. Do not change any other file, and do not commit.
+
+## `ring-tailed-coati.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A South American ring-tailed coati, whole animal, walking side-on, reddish-brown fur, long upturned pointed snout, long tail with dark rings held upright. It must look clearly different from the raccoon: long snout, no black eye mask.
+```
+
+## `kinkajou.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A kinkajou, whole animal, on a short branch, plain golden-brown woolly fur, round face, small round ears, big dark eyes, long tail curled round the branch.
+```
+
+## `dwarf-mongoose.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common dwarf mongoose, whole animal, standing side-on, very small, plain dark brown fur with no bands, short legs, short pointed face. It must look clearly different from the banded mongoose: plain coat, smaller.
+```
+
+## `striped-hyena.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A striped hyena, whole animal, standing side-on, pale grey-tan coat with dark vertical stripes, long shaggy mane along its back, big pointed ears, sloping back. Mouth closed, calm.
+```
+
+## `aardwolf.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An aardwolf, whole animal, standing side-on, small and slender, yellow-buff coat with a few dark vertical stripes, long mane along its back, big pointed ears, black lower legs. Mouth closed.
+```
+
+## `rock-hyrax.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A rock hyrax, whole animal, sitting side-on on a small flat rock, round body, short brown-grey fur, small round ears, no visible tail, blunt face.
+```
+
+## `aardvark.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An aardvark, whole animal, standing side-on, pale grey-pink skin with sparse hair, long pig-like snout, long upright ears, arched back, thick tapering tail, strong claws.
+```
+
+## `northern-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A northern giraffe (Nubian giraffe), whole animal, standing side-on, large clean chestnut patches with wide neat white lines, plain white lower legs. It must look clearly different from the reticulated and Masai giraffes: wide pale lines, white legs.
+```
+
+## `southern-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A southern giraffe (South African giraffe), whole animal, standing side-on, rounded or blotched brown patches with star-like edges on a tan background, patches continuing down its legs. It must look clearly different from the reticulated and Masai giraffes.
+```
+
+## `red-river-hog.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A red river hog, whole animal, standing side-on, bright orange-red coat, white stripe along its back, black and white face, long white ear tufts.
+```
+
+## `babirusa.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A North Sulawesi babirusa, whole animal, standing side-on, almost hairless grey skin, long legs, upper tusks curving up through the top of its snout and back towards its eyes.
+```
+
+
+codex
+I’m using the imagegen skill for the 11 species cutouts. I’ll check the shared brief and existing artwork before generating them.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath '../codex-redo-brief.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Name; Get-ChildItem -Name -ErrorAction SilentlyContinue -LiteralPath 'batch-9'; Get-ChildItem -Name -LiteralPath '../../../assets/topics/mammals/vocabulary' | Select-Object -First 20; Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 127ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 156ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+
+ exited 1 in 424ms:
+batch-1
+batch-2
+batch-3
+batch-4
+batch-5
+batch-6
+batch-7
+batch-8
+BRIEF-batch-1.md
+BRIEF-batch-10.md
+BRIEF-batch-2.md
+BRIEF-batch-3.md
+BRIEF-batch-4.md
+BRIEF-batch-5.md
+BRIEF-batch-6.md
+BRIEF-batch-7.md
+BRIEF-batch-8.md
+BRIEF-batch-9.md
+codex-log-batch-1.txt
+codex-log-batch-2.txt
+codex-log-batch-3.txt
+codex-log-batch-4.txt
+codex-log-batch-5.txt
+codex-log-batch-6.txt
+codex-log-batch-7.txt
+codex-log-batch-8.txt
+codex-log-batch-9.txt
+families-screen.png
+african-buffalo.png
+african-buffalo.webp
+african-forest-elephant.png
+african-forest-elephant.webp
+african-pygmy-hedgehog.png
+african-pygmy-hedgehog.webp
+african-wild-dog.png
+african-wild-dog.webp
+alpaca.png
+alpaca.webp
+amazon-river-dolphin.png
+amazon-river-dolphin.webp
+amazonian-manatee.png
+amazonian-manatee.webp
+american-bison.png
+american-bison.webp
+american-black-bear.png
+american-black-bear.webp
+ant.png
+ant.webp
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[Console]::OutputEncoding = [Text.UTF8Encoding]::new(); Get-Content -Raw -Encoding UTF8 -LiteralPath 'BRIEF-batch-9.md'; Get-ChildItem -LiteralPath 'batch-8' -Name; python -c 'import PIL; print(PIL.__version__)'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 188ms:
+# Codex brief: Mammals named species, batch 9 (11 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-9/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-9/`. Do not change any other file, and do not commit.
+
+## `ring-tailed-coati.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A South American ring-tailed coati, whole animal, walking side-on, reddish-brown fur, long upturned pointed snout, long tail with dark rings held upright. It must look clearly different from the raccoon: long snout, no black eye mask.
+```
+
+## `kinkajou.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A kinkajou, whole animal, on a short branch, plain golden-brown woolly fur, round face, small round ears, big dark eyes, long tail curled round the branch.
+```
+
+## `dwarf-mongoose.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common dwarf mongoose, whole animal, standing side-on, very small, plain dark brown fur with no bands, short legs, short pointed face. It must look clearly different from the banded mongoose: plain coat, smaller.
+```
+
+## `striped-hyena.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A striped hyena, whole animal, standing side-on, pale grey-tan coat with dark vertical stripes, long shaggy mane along its back, big pointed ears, sloping back. Mouth closed, calm.
+```
+
+## `aardwolf.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An aardwolf, whole animal, standing side-on, small and slender, yellow-buff coat with a few dark vertical stripes, long mane along its back, big pointed ears, black lower legs. Mouth closed.
+```
+
+## `rock-hyrax.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A rock hyrax, whole animal, sitting side-on on a small flat rock, round body, short brown-grey fur, small round ears, no visible tail, blunt face.
+```
+
+## `aardvark.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An aardvark, whole animal, standing side-on, pale grey-pink skin with sparse hair, long pig-like snout, long upright ears, arched back, thick tapering tail, strong claws.
+```
+
+## `northern-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A northern giraffe (Nubian giraffe), whole animal, standing side-on, large clean chestnut patches with wide neat white lines, plain white lower legs. It must look clearly different from the reticulated and Masai giraffes: wide pale lines, white legs.
+```
+
+## `southern-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A southern giraffe (South African giraffe), whole animal, standing side-on, rounded or blotched brown patches with star-like edges on a tan background, patches continuing down its legs. It must look clearly different from the reticulated and Masai giraffes.
+```
+
+## `red-river-hog.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A red river hog, whole animal, standing side-on, bright orange-red coat, white stripe along its back, black and white face, long white ear tufts.
+```
+
+## `babirusa.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A North Sulawesi babirusa, whole animal, standing side-on, almost hairless grey skin, long legs, upper tusks curving up through the top of its snout and back towards its eyes.
+```
+
+amazonian-manatee.png
+antarctic-fur-seal.png
+contact-sheet.png
+notes.txt
+steller-sea-lion.png
+west-african-manatee.png
+12.3.0
+
+codex
+The first six cutouts have generated. I’ll check their framing and transparency while the remaining five render.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+from pathlib import Path
+p=Path(r\"C:/Users/Administrator/.codex/generated_images/01a22ca9-deee-78d1-935e-54f2e1c79e4e\")
+for f in p.glob(\"*.png\"):
+    im=Image.open(f)
+    alpha=im.convert(\"RGBA\").getchannel(\"A\")
+    print(f.name, im.size, im.mode, alpha.getextrema(), alpha.getbbox(), alpha.point(lambda a: 255 if a>=32 else 0).getbbox())
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath 'batch-8/notes.txt'; Get-ChildItem -Name -LiteralPath '../../../assets/topics/mammals/vocabulary' -Filter '*giraffe*.webp'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 246ms:
+Batch 8 image notes
+
+Both manatees are nearly side-on, with their snouts turned slightly toward the viewer. The Amazonian manatee's chest patch is visible at 120 px. The West African manatee's small flipper nails are clear at full size and hard to distinguish at 120 px.
+
+I used the four original prompts from BRIEF-batch-8.md verbatim in the built-in image generator. I then used the follow-up prompts below. The final PNG export centres each cutout at about 85% fill and clears isolated near-transparent pixels outside the visible outline.
+
+Follow-up prompts
+
+west-african-manatee.png
+Clean the cutout of this West African manatee. Preserve the whole animal, the grey-brown wrinkled skin, bristled snout, round paddle tail, small natural nails, and calm swimming pose. Remove all residual haze, halos, coloured specks, shadows, and matte around the outline and in gaps. Make the alpha zero everywhere outside the manatee. Keep the outline and bristles sharp and natural. Reframe on a square with clear margins, the whole animal centered and spanning about 85% of the width. No water or other elements.
+
+steller-sea-lion.png
+Reframe this whole Steller sea lion and small rock as a centered cutout, with clear transparent margins all around and the full crown and whisker tips visible. The subject should span about 85% of the square on its longest dimension. Preserve the pose, the massive golden-tan body, the thick neck mane, the small ear flap, the studio-photo lighting and natural texture, and the small rock. Make the alpha zero everywhere outside the animal and rock, with no halo, detached specks, matte, or shadow.
+
+giraffe.webp
+masai-giraffe.webp
+
+ succeeded in 1033ms:
+exec-30bd477d-b856-4d9d-aded-58e8c49fd37b.png (1254, 1254) RGBA (0, 255) (0, 0, 1245, 1254) (79, 75, 1204, 1191)
+exec-8b7a82aa-9a9b-4f2a-b6d0-ff12465c21eb.png (1254, 1254) RGBA (0, 255) (0, 17, 1238, 1254) (55, 111, 1208, 1141)
+exec-931494f5-4bbf-48b1-82a5-cfef65bae03b.png (1254, 1254) RGBA (0, 255) (0, 29, 1240, 1254) (30, 81, 1228, 1193)
+exec-b503f602-5e5c-4942-a834-bcf1ad266a14.png (1254, 1254) RGBA (0, 255) (0, 0, 1244, 1226) (222, 10, 1101, 1223)
+exec-b91c6b70-e9a0-4125-b464-209d2f2ba23f.png (1254, 1254) RGBA (0, 255) (0, 37, 1250, 1254) (50, 293, 1219, 1021)
+exec-bd2184d3-1555-408b-8d97-534a864e11ba.png (1254, 1254) RGBA (0, 255) (0, 0, 1238, 1254) (40, 228, 1222, 1064)
+exec-ce8ea275-4fba-46df-a4ce-709d2744f41a.png (1254, 1254) RGBA (0, 255) (0, 17, 1251, 1254) (66, 277, 1213, 973)
+exec-d41fc1c3-d730-4221-8b82-10fa507c9b72.png (1254, 1254) RGBA (0, 255) (0, 17, 1244, 1254) (82, 36, 1173, 1165)
+exec-dadc8181-093e-4f8e-b51a-b48687d13aca.png (1254, 1254) RGBA (0, 255) (0, 0, 1224, 1254) (97, 183, 1167, 1146)
+exec-e5090073-11d4-45be-b4cf-2e291056d0b4.png (1254, 1254) RGBA (0, 255) (0, 15, 1254, 1254) (33, 229, 1230, 1061)
+exec-fa42b2c9-ccb7-410a-a2fd-60bd2e4d3f3f.png (1254, 1254) RGBA (0, 255) (0, 13, 1226, 1254) (198, 17, 1132, 1223)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from importlib.util import find_spec
+from pathlib import Path
+from PIL import Image
+print(\"numpy\", bool(find_spec(\"numpy\")), \"scipy\", bool(find_spec(\"scipy\")), \"cv2\", bool(find_spec(\"cv2\")))
+p=Path(r\"C:/Users/Administrator/.codex/generated_images/01a22ca9-deee-78d1-935e-54f2e1c79e4e\")
+for f in sorted(p.glob(\"*.png\")):
+    a=Image.open(f).getchannel(\"A\")
+    hist=a.histogram()
+    print(f.name[5:13], [sum(hist[lo:hi]) for lo,hi in ((0,1),(1,8),(8,16),(16,32),(32,128),(128,254),(254,256))])
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 387ms:
+numpy True scipy False cv2 False
+30bd477d [738467, 36756, 2467, 3015, 9495, 780968, 1348]
+8b7a82aa [939447, 57070, 7310, 9306, 28453, 530338, 592]
+931494f5 [832138, 51045, 8294, 10043, 27480, 642662, 854]
+b503f602 [1236987, 34569, 1592, 1652, 5295, 289001, 3420]
+b91c6b70 [961958, 49473, 5324, 6201, 18411, 530736, 413]
+bd2184d3 [993165, 39855, 2047, 2147, 5521, 522368, 7413]
+ce8ea275 [1078287, 53906, 5213, 5553, 14587, 414218, 752]
+d41fc1c3 [1033929, 42299, 5219, 6078, 17259, 467219, 513]
+dadc8181 [765516, 42665, 5285, 5754, 13578, 738960, 758]
+e5090073 [974345, 61803, 3793, 4495, 11642, 515656, 782]
+fa42b2c9 [1237789, 27158, 2124, 2326, 7447, 292334, 3338]
+
+codex
+All 11 cutouts have generated. The source PNGs have alpha channels, and I found faint pixels outside several silhouettes. I’ll check the cleaned edges and the 120 px previews before delivery.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sources = json.loads(r'{\"ring-tailed-coati\":\"d41fc1c3-d730-4221-8b82-10fa507c9b72\",\"kinkajou\":\"30bd477d-b856-4d9d-aded-58e8c49fd37b\",\"dwarf-mongoose\":\"ce8ea275-4fba-46df-a4ce-709d2744f41a\",\"striped-hyena\":\"931494f5-4bbf-48b1-82a5-cfef65bae03b\",\"aardwolf\":\"8b7a82aa-9a9b-4f2a-b6d0-ff12465c21eb\",\"rock-hyrax\":\"dadc8181-093e-4f8e-b51a-b48687d13aca\",\"aardvark\":\"e5090073-11d4-45be-b4cf-2e291056d0b4\",\"northern-giraffe\":\"b503f602-5e5c-4942-a834-bcf1ad266a14\",\"southern-giraffe\":\"fa42b2c9-ccb7-410a-a2fd-60bd2e4d3f3f\",\"red-river-hog\":\"b91c6b70-e9a0-4125-b464-209d2f2ba23f\",\"babirusa\":\"bd2184d3-1555-408b-8d97-534a864e11ba\"}')
+generated = Path(r\"C:/Users/Administrator/.codex/generated_images/01a22ca9-deee-78d1-935e-54f2e1c79e4e\")
+out = Path(\"batch-9\")
+out.mkdir(exist_ok=True)
+
+for name, source in sources.items():
+    with Image.open(generated / f\"exec-{source}.png\") as original:
+        im = original.convert(\"RGBA\")
+    alpha = im.getchannel(\"A\")
+    subject = alpha.point(lambda a: 255 if a >= 32 else 0)
+    # Retain the generated soft edge close to the visible subject.
+    edge = subject.filter(ImageFilter.MaxFilter(13))
+    clean_alpha = Image.composite(alpha.point(lambda a: a if a >= 8 else 0), Image.new(\"L\", im.size), edge)
+    im.putalpha(clean_alpha)
+    cropped = im.crop(clean_alpha.getbbox())
+    factor = 870 / max(cropped.size)
+    scaled = cropped.resize(tuple(round(d * factor) for d in cropped.size), Image.Resampling.LANCZOS)
+    scaled.putalpha(scaled.getchannel(\"A\").point(lambda a: a if a >= 3 else 0))
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    canvas.paste(scaled, tuple((1024 - d) // 2 for d in scaled.size))
+    canvas.save(out / f\"{name}.png\")
+    print(name, canvas.getchannel(\"A\").getbbox())
+
+tile, top, label = 252, 8, 36
+sheet = Image.new(\"RGB\", (tile * 4, (tile + label) * 3 + top), \"#edf0ef\")
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype(r\"C:/Windows/Fonts/segoeui.ttf\", 19)
+for index, name in enumerate(sources):
+    col, row = index % 4, index // 4
+    x, y = tile * col, (tile + label) * row + top
+    with Image.open(out / f\"{name}.png\") as im:
+        thumb = im.resize((tile, tile), Image.Resampling.LANCZOS)
+    sheet.paste(thumb, (x, y), thumb.getchannel(\"A\"))
+    draw.text((x + tile / 2, y + tile + 6), name, font=font, fill=\"#202a27\", anchor=\"mt\")
+sheet.save(out / \"contact-sheet.png\")
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 8803ms:
+ring-tailed-coati (92, 77, 932, 947)
+kinkajou (77, 79, 947, 944)
+dwarf-mongoose (77, 249, 947, 774)
+striped-hyena (77, 110, 947, 914)
+aardwolf (77, 124, 947, 899)
+rock-hyrax (77, 121, 947, 903)
+aardvark (77, 210, 947, 813)
+northern-giraffe (196, 77, 827, 947)
+southern-giraffe (173, 77, 851, 947)
+red-river-hog (77, 240, 947, 783)
+babirusa (77, 204, 947, 819)
+
+web search: 
+web search: Giraffe Conservation Foundation Nubian giraffe coat pattern large chestnut patches white lower legs southern South African giraffe star shaped patches ...
+codex
+Two details need another pass. I’ll make the Nubian giraffe’s patches less like a reticulated giraffe’s and show the kinkajou’s tail gripping the branch.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+sources = json.loads(r'{\"ring-tailed-coati\":\"d41fc1c3-d730-4221-8b82-10fa507c9b72\",\"kinkajou\":\"5ba0e5eb-4130-4659-b29b-8d27ff5336ff\",\"dwarf-mongoose\":\"ce8ea275-4fba-46df-a4ce-709d2744f41a\",\"striped-hyena\":\"931494f5-4bbf-48b1-82a5-cfef65bae03b\",\"aardwolf\":\"8b7a82aa-9a9b-4f2a-b6d0-ff12465c21eb\",\"rock-hyrax\":\"dadc8181-093e-4f8e-b51a-b48687d13aca\",\"aardvark\":\"e5090073-11d4-45be-b4cf-2e291056d0b4\",\"northern-giraffe\":\"641186c4-60fc-4231-b477-2d1d1b0ec179\",\"southern-giraffe\":\"fa42b2c9-ccb7-410a-a2fd-60bd2e4d3f3f\",\"red-river-hog\":\"b91c6b70-e9a0-4125-b464-209d2f2ba23f\",\"babirusa\":\"bd2184d3-1555-408b-8d97-534a864e11ba\"}')
+generated = Path(r\"C:/Users/Administrator/.codex/generated_images/01a22ca9-deee-78d1-935e-54f2e1c79e4e\")
+out = Path(\"batch-9\")
+out.mkdir(exist_ok=True)
+
+for name, source in sources.items():
+    with Image.open(generated / f\"exec-{source}.png\") as original:
+        im = original.convert(\"RGBA\")
+    alpha = im.getchannel(\"A\")
+    subject = alpha.point(lambda a: 255 if a >= 32 else 0)
+    # Retain the generated soft edge close to the visible subject.
+    edge = subject.filter(ImageFilter.MaxFilter(13))
+    clean_alpha = Image.composite(alpha.point(lambda a: a if a >= 8 else 0), Image.new(\"L\", im.size), edge)
+    im.putalpha(clean_alpha)
+    cropped = im.crop(clean_alpha.getbbox())
+    factor = 870 / max(cropped.size)
+    scaled = cropped.resize(tuple(round(d * factor) for d in cropped.size), Image.Resampling.LANCZOS)
+    scaled.putalpha(scaled.getchannel(\"A\").point(lambda a: a if a >= 3 else 0))
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    canvas.paste(scaled, tuple((1024 - d) // 2 for d in scaled.size))
+    canvas.save(out / f\"{name}.png\")
+    print(name, canvas.getchannel(\"A\").getbbox())
+
+tile, top, label = 252, 8, 36
+sheet = Image.new(\"RGB\", (tile * 4, (tile + label) * 3 + top), \"#edf0ef\")
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype(r\"C:/Windows/Fonts/segoeui.ttf\", 19)
+for index, name in enumerate(sources):
+    col, row = index % 4, index // 4
+    x, y = tile * col, (tile + label) * row + top
+    with Image.open(out / f\"{name}.png\") as im:
+        thumb = im.resize((tile, tile), Image.Resampling.LANCZOS)
+    sheet.paste(thumb, (x, y), thumb.getchannel(\"A\"))
+    draw.text((x + tile / 2, y + tile + 6), name, font=font, fill=\"#202a27\", anchor=\"mt\")
+sheet.save(out / \"contact-sheet.png\")
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 9440ms:
+ring-tailed-coati (92, 77, 932, 947)
+kinkajou (77, 112, 947, 911)
+dwarf-mongoose (77, 249, 947, 774)
+striped-hyena (77, 110, 947, 914)
+aardwolf (77, 124, 947, 899)
+rock-hyrax (77, 121, 947, 903)
+aardvark (77, 210, 947, 813)
+northern-giraffe (197, 77, 827, 947)
+southern-giraffe (173, 77, 851, 947)
+red-river-hog (77, 240, 947, 783)
+babirusa (77, 204, 947, 819)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from base64 import b64encode
+from io import BytesIO
+from pathlib import Path
+from PIL import Image
+out = Path(\"batch-9\")
+vocab = Path(\"../../../assets/topics/mammals/vocabulary\")
+assets = sorted(p for p in out.glob(\"*.png\") if p.name "'!= "contact-sheet.png")
+assets.extend(vocab / f"{name}.webp" for name in ("giraffe", "northern-giraffe", "southern-giraffe", "masai-giraffe") if (vocab / f"{name}.webp").exists())
+sheet = Image.new("RGB", (480, 120 * ((len(assets) + 3) // 4)), "#ffffff")
+for i, path in enumerate(assets):
+    with Image.open(path) as im:
+        thumb = im.convert("RGBA").resize((120, 120), Image.Resampling.LANCZOS)
+    sheet.paste(thumb, (120 * (i % 4), 120 * (i // 4)), thumb.getchannel("A"))
+io = BytesIO()
+sheet.save(io, format="JPEG", quality=70)
+print(b64encode(io.getvalue()).decode("ascii"))
+'"'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1323ms:
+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Ktq5Cdjzjwl4A1vwz4njuje20tkFZXKkhnUjgbceuD1r0eiihKwNt7hRRRTEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAleUeOfiGuo2F1ounWcwWRwj3DEDcoPIC9eT+lesUzy03bti7uucc0DPKLvU4PCXw1XRW8z+1NRhMrxhP8AVq5H3vT5eMdc1sfB6Fl0C8mZdpe4C89eFH+Ndne6HpWozCe9062uJQMB5Igxx6Zqza2ltZQCC1gjgiXokahQPwFILk1FFFMR51411DxhqIvNH07QpEspB5Zn2lnkHfBBwAelbvgTQm8MeFVS8AiuJC09wCchDjp+AA/HNdPijGRigdzxLxJrn/CV+PLGXT4pVgQxwRs643HeTux7k/Wvbarx6fZQyebFaQRvnO5YlB/PFWaQMKKKKYgooooASloooAKKKKACiiigApKWigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKQkAEk4A6k0ALUF3e21jD5t1OkKernGfp61jyeN/D8d09sb9WkTP3VJBI7A+tcBqusXWrXT3cq7iWKxJnhB7f41z1cRGC01Z0U8PKb10PQH8Z6KrACd3BOAwjOP1q3Y+ItK1CQRwXa+YeiOCpP0z1rxTUYpwyPLK53MMkDAWtG3tpfJy8jSIcZcdUrn+ttK7Oj6rF6I9torxvUPFmtIINJF9KhA3b1PzMO3PUiup0Pxp9g01LbVWmubnkoygZKe5J9c1vHEQl6GMsLOKud3RXLJ48sd4ElpcqD3AB/rWlZ+J9IvXCJdiOQ/wAEo2H9eK1jVhLZmLpTjujXopKWtDMKKKKACiiigAooooAKKKKACiiigAooooAq6jfR6bYyXkySNHEMt5a5IHriuP1PU72XV47/AE7W5Tp8gguBEqqFCg/MpyMgMOfrV3xf4gniWTSdLjaa5Kg3DKM+SjdBnoCfU9Bk1zIYeVFaw3U8dkmHH2XaA6dceu09sc81jOfRM3hCyu0ei6Zq9rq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XfQ6aHcyodIl1Qx2RZnd2CyFmyWbpyeM47n2r0SPwloqW0MJslIiQKGDFScDqcHrWN4OtVluFudowqF8+54/HvXZ06UFy3ZNWT5rGPcaBo0Gny/8AEstmEaFhuiDEYHHJ/wAa8znYS3ZJWN47aUgeT5mY+pwR90t9/OMmvVtafZo90fWMr+fH9a4x9OePwx5u5xJJeKdw4IAU88ADOSfr361NVe8ki6T91tnSeEInXRElkTY0rEhfRQcD9Bn8a3azfD6LHodsqqFG0nA+prSreHwo55/EwoooqyQooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA8r8a2b6h8UtKtWG5DDvHsAGP6YzXUaNoYutIvVmzmdPLTJ4XABBA7c4/L3q3qOjb/EL63JhvIsXiiGPuk9/cnJ/StbTECWEYHck/qaxlFSmrmqk1DQxfBkZWzlZwd/yqc+2a6WsbR0W31LULcf8APUsB6A8/+zVs1VJWhYVR3lcyfEkrwaS8iKWKnO0fxcHis5rS6HgyE3KKlypWV0XopJ6fgDWxqQErQQHne3I9uB/U0/VhnS7jjOEJx9OamUbuT8hqVkkQ6AJRo8BmUKzbm2jsCxx+laVVtPObCHH92rNaQ+FGct2FFFFUIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAKepyIlmQ7BQ7Bcn65/pUliQbKLByAuM03UoZp9PmjtliaYr+7EpIXd2zis/wAO22t2scserNbspIaPyWJ2nuOR0/8Ar1NveuV9ka08dr4odWbDTRoQPXt/T9K3Kx/EWmXmo2sX9nPBHdRvkSTZwFI56fh+VW9Kiv4LBItSmjmuF4Lx5ww7Zz3pRTTYNppEEtwj60kWTuQhcY9s/wBatakCdMuQFLHym4AyTx2rF1u18QyaqsulparCEX947/Nkeo6YroYTI0KGZVWQqN6qcgHuAaEt7jb2KOh3KXOnKybto6bu465/nWjXOaXo+u2OrGabULZ7QkjykjK/L2/H8a6OnG6VmKVr6BRRRVEhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from PIL import Image
+
+out = Path(\"batch-9\")
+(out / \"notes.txt\").write_text(\"\"\"Batch 9 image notes
+
+The Nubian giraffe's chestnut patches are more broadly spaced than in the Giraffe Conservation Foundation's reference. The pale lower legs and coat pattern distinguish it from the southern giraffe at 120 px. The southern giraffe's fine lower-leg spots are easier to see at full size.
+
+The built-in image generator used the 11 original prompts verbatim from BRIEF-batch-9.md. The two follow-up prompts below adjusted the Nubian giraffe's coat and the kinkajou's tail. The final PNG export centers each cutout at about 85% fill and clears faint stray alpha around the silhouettes.
+
+Giraffe coat reference
+https://giraffeconservation.org/wp-content/uploads/2016/03/Spot-pattern-poster-A3-c-GCF.pdf
+
+Follow-up prompts
+
+northern-giraffe.png
+Edit the supplied northern giraffe (Nubian giraffe) studio photograph cutout. Preserve the complete side-on adult, anatomy, calm face, natural photographic texture, and plain cream-white lower legs. Correct its coat to distinctive Nubian giraffe: large chestnut-brown rectangular to asymmetrical four-sided blotches with subtly irregular soft edges, each surrounded by wide, uneven off-white to warm cream spacing. The markings should read as distinct isolated brown blotches on a cream coat even at 120 px, with fewer, larger blocks on the neck and flank. Avoid tightly packed polygonal tiling and the skinny, crisply interconnected white network of a reticulated giraffe. Leave the lower legs plain from the knees and hocks to the hooves. Preserve the studio light and transparent background. Center the whole silhouette at about 85% fill on a square canvas with clean margins and no shadows.
+
+kinkajou.png
+Edit the supplied kinkajou studio photograph cutout. Preserve the whole kinkajou, realistic golden-brown woolly fur, round face, big dark eyes, small round ears, four anatomically natural paws, and the same short branch. Change only the tail position so it clearly grips the branch as a prehensile tail. Show a single continuous tail coming from the rump, looping beneath the branch, then visibly passing up over the front of the branch so the tapered tip partly disappears behind the top of the branch. Put the branch itself inside the tail loop, with fur visibly touching the bark and no self-coiled spiral hanging below. Keep the soft studio light, clean real transparent background without cast shadows, and the entire centered cutout at about 85% fill on a square.
+\"\"\", encoding=\"utf-8\", newline=\"\\n\")
+ids = [\"ring-tailed-coati\",\"kinkajou\",\"dwarf-mongoose\",\"striped-hyena\",\"aardwolf\",\"rock-hyrax\",\"aardvark\",\"northern-giraffe\",\"southern-giraffe\",\"red-river-hog\",\"babirusa\"]
+expected = {\"contact-sheet.png\", \"notes.txt\", *(f\"{id}.png\" for id in ids)}
+found = {p.name for p in out.iterdir()}
+assert found == expected, (expected - found, found - expected)
+for id in ids:
+    with Image.open(out / f\"{id}.png\") as im:
+        assert im.format == \"PNG\" and im.size == (1024, 1024) and im.mode == \"RGBA\", id
+        alpha = im.getchannel(\"A\")
+        low, high = alpha.getextrema()
+        assert low == 0 and high >= 250, id
+        left, top, right, bottom = alpha.getbbox()
+        assert min(left, top, 1024 - right, 1024 - bottom) >= 75, id
+        assert abs((left + right) - 1024) <= 1 and abs((top + bottom) - 1024) <= 1, id
+        assert max(right - left, bottom - top) == 870, id
+        for box in ((0, 0, 1024, 75), (0, 949, 1024, 1024), (0, 0, 75, 1024), (949, 0, 1024, 1024)):
+            assert alpha.crop(box).getbbox() is None, id
+with Image.open(out / \"contact-sheet.png\") as sheet:
+    sheet.verify()
+print(f\"Verified {len(ids)} centered RGBA cutouts, contact sheet, and notes ({len(found)} files).\")
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 601ms:
+Verified 11 centered RGBA cutouts, contact sheet, and notes (13 files).
+
+codex
+Completed Batch 9. All 11 species cutouts are 1024 × 1024 RGBA PNGs with transparent backgrounds, centered at 85% fill and visually checked at 120 px. [Batch 9 folder](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9>) · [Labeled contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9/contact-sheet.png>)
+
+I used the brief’s prompts verbatim in the built-in image generator, then refined the Nubian giraffe’s coat and the kinkajou’s tail grip. The Nubian giraffe’s patches are more widely spaced than the reference, and the southern giraffe’s lower-leg spots are easier to see at full size. [Production notes](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9/notes.txt>)
+tokens used
+112,045
+Completed Batch 9. All 11 species cutouts are 1024 × 1024 RGBA PNGs with transparent backgrounds, centered at 85% fill and visually checked at 120 px. [Batch 9 folder](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9>) · [Labeled contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9/contact-sheet.png>)
+
+I used the brief’s prompts verbatim in the built-in image generator, then refined the Nubian giraffe’s coat and the kinkajou’s tail grip. The Nubian giraffe’s patches are more widely spaced than the reference, and the southern giraffe’s lower-leg spots are easier to see at full size. [Production notes](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-9/notes.txt>)

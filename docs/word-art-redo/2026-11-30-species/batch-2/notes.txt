@@ -1,0 +1,6 @@
+﻿Mammal Discovery Club — species batch 2
+
+- The bank vole's back reads copper-red under the studio light, and its visible tail is a little shorter than half its body length.
+- The spotted hyena stands side-on with its head turned slightly towards the camera.
+
+The 12 prompts in BRIEF-batch-2.md were used as written with the built-in image generator. The installed fox word picture served as the studio style reference. Follow-up edits cleaned the black rat's matte and refined the Mongolian gerbil and long-tailed chinchilla tails. The cutouts were centred at about 85% fill and reviewed at 120 px on light and dark backgrounds.

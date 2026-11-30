@@ -29,12 +29,12 @@ test("Complete topic passes the contract; menu order is enforced", () => {
   assert.throws(() => validateTopic(tiles), /Home tiles/);
 });
 test("The pictured words sit in the ten groups, in teaching order; empty groups show as Coming soon", () => {
-  assert.equal(topic.items.length, 268);
+  assert.equal(topic.items.length, 374);
   assert.equal(wordRows.length, new Set(wordRows.map((x) => x.id)).size);
   assert.ok(topic.items.every((x) => !Object.hasOwn(x, "tier")));
   assert.ok(topic.showEmptyGroups, "Groups with no words yet must still show");
   assert.deepEqual(topic.categories.map((c) => [c.id, topic.items.filter((x) => x.categoryId === c.id).length]), [
-    ["mammals", 82], ["body", 32], ["life-cycle", 18], ["food", 19], ["homes", 15],
+    ["mammals", 188], ["body", 32], ["life-cycle", 18], ["food", 19], ["homes", 15],
     ["movement", 20], ["survival", 15], ["habitats", 23], ["neighbours", 32], ["watching", 12],
   ]);
   assert.ok(topic.categories.every((c) => c.image.startsWith("assets/topics/mammals/")), "Each group has a Mammals picture");
@@ -42,13 +42,13 @@ test("The pictured words sit in the ten groups, in teaching order; empty groups 
   delete strict.showEmptyGroups;
   assert.doesNotThrow(() => validateTopic(strict), "Every group now has words, so the topic passes without showEmptyGroups");
 });
-test("The teaching-order file places all 268 planned words once, and the topic follows it", () => {
+test("The teaching-order file places all 374 planned words once, and the topic follows it", () => {
   assert.equal(groupRows.length, 10);
   const placed = Object.values(wordOrder).flat();
-  assert.equal(placed.length, 268);
-  assert.equal(new Set(placed).size, 268, "A word is placed twice");
+  assert.equal(placed.length, 374);
+  assert.equal(new Set(placed).size, 374, "A word is placed twice");
   assert.deepEqual(Object.keys(wordOrder), categoryOrder);
-  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [82, 32, 18, 19, 15, 20, 15, 23, 32, 12]);
+  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [188, 32, 18, 19, 15, 20, 15, 23, 32, 12]);
   for (const item of topic.items) assert.ok(groupOf[item.id], item.id + " is not in the teaching order");
   const rank = (id) => categoryOrder.indexOf(groupOf[id]) * 1000 + wordOrder[groupOf[id]].indexOf(id);
   const ranks = topic.items.map((x) => rank(x.id));
@@ -279,12 +279,12 @@ test("Sort It: Mammal or not? spreads the other animals through the whole round"
   const rule = sortingRules.find((r) => r.id === "mammal-or-not");
   const pool = sortingPool(rule, topic.items.filter((i) => i.kind === "word"));
   const side = (item) => rule.groups.find((g) => g.members.includes(item.id)).id;
-  // Worst case: every mammal first, so a plain order would show no other animal for 82 cards.
+  // Worst case: every mammal first, so a plain order would show no other animal for 188 cards (vocabulary plan v2: 1 or 2 in every 10 is their fair share).
   const ordered = [...pool.filter((x) => side(x) === "mammal"), ...pool.filter((x) => side(x) !== "mammal")];
   const spread = spreadTwoSides(ordered, side);
   assert.equal(new Set(spread.map((x) => x.id)).size, pool.length, "no card lost or doubled");
   for (let i = 0; i + 10 <= spread.length; i += 10)
-    assert.ok(spread.slice(i, i + 10).filter((x) => side(x) === "not-mammal").length >= 2, `cards ${i + 1}-${i + 10} include other animals`);
+    assert.ok(spread.slice(i, i + 10).filter((x) => side(x) === "not-mammal").length >= 1, `cards ${i + 1}-${i + 10} include other animals`);
   // Sorts with more than two sides are left as dealt.
   const many = [{ id: "a" }, { id: "b" }, { id: "c" }];
   assert.equal(spreadTwoSides(many, (x) => x.id), many);

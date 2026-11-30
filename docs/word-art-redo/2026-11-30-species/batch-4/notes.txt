@@ -1,0 +1,27 @@
+Mammal Discovery Club – species batch 4
+
+- The common warthog, Reeves's muntjac, alpaca and American bison turn their heads towards the viewer while standing side-on.
+- The individual roe deer antler points and the short muntjac antler spikes are subtle at 120 px.
+
+The built-in image generator used the 12 prompts in BRIEF-batch-4.md with the following style reference line appended to each prompt.
+
+The supplied fox, lion and seal images are studio style references for realism, light, colour and finish only.
+
+The installed fox and seal word pictures and the studio pilot lion were supplied as style references. The exported cutouts were checked at 120 px on light and dark backgrounds.
+
+Follow-up prompts
+
+roe-deer.png (first pass)
+Edit this transparent studio photograph of a male roe deer. Change only the two antlers to make the three points on each antler clearly visible. Each antler has exactly three tips in total, with a short main beam and two short projecting tines. Keep both antlers short, upright and natural for a roe deer, with the six tips legible in the silhouette without touching or overlapping. Preserve the complete standing side-on animal, its head angle, natural red-brown coat, black nose, white chin, hidden tail, anatomy, lighting and framing. Keep genuine transparent alpha around the deer, between the antlers and between the legs, with no background, added objects, or ground shadow.
+
+roe-deer.png (second pass)
+Make one tiny corrective edit to this transparent male roe deer photograph. Remove ONLY the short prong that points diagonally outward toward the right edge of the image from the image-right antler, immediately above the nearby ear. That antler should have three tips remaining: its upward main tip, its upper-left tine, and its lower-left tine. Leave the three-tip antler on the image-left alone. Keep the complete animal and all pose, framing, fur, colour, lighting, and shape otherwise identical. Fill the tiny removed prong area with genuinely transparent alpha, and retain true transparency around the whole animal, in the gaps between antlers and legs, without background or contact shadow.
+
+muntjac-deer.png
+Edit this transparent studio photograph of a male Reeves's muntjac, preserving the side-on body, complete four-legged standing pose, slightly turned head, dark facial V, ginger coat, natural lighting, calm closed mouth, and full framing. Change the two antlers only. Each hair-covered stalk ends in one short, nearly straight, pointed antler spike angled backward toward the neck. The small bony spikes are shorter than their furry stalks and have only a slight bend near the tips. Remove the exaggerated circular curls. Preserve genuine transparent alpha around the whole deer, between the antlers and between the legs, with no ground, shadow or backdrop.
+
+Muntjac anatomy reference
+https://bds.org.uk/wp-content/uploads/pdfs/Deer%20Identification%20sheets-Muntaj%20Deer.pdf
+
+alpaca.png
+Clean only the transparent cutout edges of this studio photograph of a cream alpaca. Remove the faint pale matte and all haze around the perimeter and between the legs. Make the background fully transparent (alpha zero) immediately outside the natural fine wool edge and around the feet and ears. Preserve subtle softness only where individual wool fibres overlap the silhouette. Keep the exact complete side-on animal, four legs, short straight ears, rounded face, cream fleece, expression, position, scale and lighting. The final cutout should look clean against both dark and light colours, with no white glow, added objects, floor, or shadow.

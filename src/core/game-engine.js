@@ -22,7 +22,7 @@ import { mountFlyingBugs } from "./flying-bugs.js";
 import { createProgress, fromIds } from "./progress.js";
 import { kindOf, kindOfLabel } from "../topics/kind-of.js";
 import { sortingRules, sortingRule, sortingGroup, sortingPool } from "../topics/sorting.js";
-import { familyById, familiesOf, inPick } from "../topics/families.js";
+import { familyById, familiesOf, familySections, inPick } from "../topics/families.js";
 import { DetectiveView, REVEAL_KINDS, REVEAL_TIMES, canSilhouette, createReveal, detectiveChoices } from "./detective.js";
 import { drawIcons, setIcon, installHolds, installSettings, installTeacher } from "./shell-controls.js";
 import { PhonicsView, PHONICS_SECTIONS } from "./phonics-view.js";
@@ -731,8 +731,19 @@ export class GameEngine {
     const card = (id, label, picture, count) =>
       `<button class="category-card" data-family="${id}"><span class="category-icon">${picture ? this.img(picture, "category-art", "") : ""}</span><strong>${esc(label)}</strong><span class="count-pill">${count}<span class="count-unit"> ${count === 1 ? "word" : "words"}</span></span></button>`;
     const list = this.familyList(groupId);
-    const cards = [card(groupId, `All ${group.label.replace(/^Meet the /, "")}`, group, total), ...list.map((f) => card(f.id, f.label, this.lookup.get(f.imageId), f.count))].join("");
-    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout"><div class="category-grid">${cards}</div></div>`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
+    const all = card(groupId, `All ${group.label.replace(/^Meet the /, "")}`, group, total);
+    const familyCard = (f) => card(f.id, f.label, this.lookup.get(f.imageId), f.count);
+    // Meet the Mammals has 27 families, so they sit under section headings (vocabulary plan v2).
+    const sectioned = list.some((f) => f.section !== undefined);
+    const body = sectioned
+      ? `<div class="category-grid">${all}</div>` +
+        familySections
+          .map((title, i) => [title, list.filter((f) => f.section === i)])
+          .filter(([, fs]) => fs.length)
+          .map(([title, fs]) => `<h3 class="family-section">${esc(title)}</h3><div class="category-grid">${fs.map(familyCard).join("")}</div>`)
+          .join("")
+      : `<div class="category-grid">${[all, ...list.map(familyCard)].join("")}</div>`;
+    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout${sectioned ? " is-sectioned" : ""}">${body}</div>`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
     this.centreLastRow();
     this.app.querySelectorAll("[data-family]").forEach((el) => (el.onclick = () => this.chooseCategory(el.dataset.family)));
     this.focus();
@@ -872,20 +883,21 @@ export class GameEngine {
   // Picker grids use two tracks per card, so an unfinished last row can start half a card in
   // and sit centred (house rule). Re-run when a breakpoint changes the column count.
   centreLastRow() {
-    const grid = this.app.querySelector(".category-grid");
-    if (!grid) return;
-    const fit = () => {
-      const cards = [...grid.children];
-      cards.forEach((c) => (c.style.gridColumnStart = ""));
-      const cols = Math.floor(getComputedStyle(grid).gridTemplateColumns.split(" ").length / 2);
-      const left = cols ? cards.length % cols : 0;
-      if (left) cards[cards.length - left].style.gridColumnStart = String(cols - left + 1);
-    };
+    const grids = [...this.app.querySelectorAll(".category-grid")];
+    if (!grids.length) return;
+    const fit = () =>
+      grids.forEach((grid) => {
+        const cards = [...grid.children];
+        cards.forEach((c) => (c.style.gridColumnStart = ""));
+        const cols = Math.floor(getComputedStyle(grid).gridTemplateColumns.split(" ").length / 2);
+        const left = cols ? cards.length % cols : 0;
+        if (left) cards[cards.length - left].style.gridColumnStart = String(cols - left + 1);
+      });
     fit();
     if (typeof ResizeObserver === "function") {
       this.rowObserver?.disconnect();
       this.rowObserver = new ResizeObserver(fit);
-      this.rowObserver.observe(grid);
+      this.rowObserver.observe(grids[0]);
     }
   }
   // Knowledge & Safety: All Questions, Staying Safe, then each word group that has questions.

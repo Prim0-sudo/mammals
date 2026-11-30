@@ -102,8 +102,8 @@ def flashcard(pdf, item, x, y, width, height, pixels, quality, trim):
     pdf.drawImage(reader, x + (width - dw) / 2, bottom + (room - dh) / 2, dw, dh)
 
 
-# columns, rows, picture pixels, JPEG quality. Eight upright cards use landscape A4.
-layouts = {1: (1, 1, 900, 70), 2: (1, 2, 700, 80), 4: (2, 2, 540, 80), 8: (4, 2, 540, 80)}
+# columns, rows, picture pixels, JPEG quality. Eight upright cards use landscape A4. One per page is 800 px since 353 words (30 Nov 2026), to keep the all-words PDF under 25 MiB.
+layouts = {1: (1, 1, 800, 70), 2: (1, 2, 700, 80), 4: (2, 2, 540, 80), 8: (4, 2, 540, 80)}
 instructions = {1: 'Print the full A4 sheet at actual size.',
                 2: 'Print at actual size and cut along the dashed midpoint.',
                 4: 'Print at actual size and trim along the dashed card edges.',

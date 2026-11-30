@@ -1,0 +1,1267 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22c8c-7c04-7230-bfb7-ed0143ed3fe1
+--------
+user
+Read BRIEF-batch-8.md in this folder and do exactly what it says.
+2026-11-30T13:02:14.424142Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T13:02:14.787384Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+2026-11-30T13:02:15.329280Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+codex
+I’ll read `BRIEF-batch-8.md` and check the files it references before starting.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-batch-8.md' -Raw; Get-ChildItem -Name" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 55ms:
+# Codex brief: Mammals named species, batch 8 (4 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-8/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-8/`. Do not change any other file, and do not commit.
+
+## `steller-sea-lion.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Steller sea lion, whole animal, sitting upright on a small rock, very big golden-tan body, thick neck mane, small ear flaps. It must look clearly different from the California sea lion: much bigger, paler, thick neck.
+```
+
+## `antarctic-fur-seal.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Antarctic fur seal, whole animal, sitting upright on a small rock, thick grizzled grey-brown fur, pointed face, long whiskers, small ear flaps.
+```
+
+## `amazonian-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Amazonian manatee, whole animal, swimming side-on, smooth dark grey skin, a pale pink-white patch on its chest, round paddle tail, no nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+## `west-african-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A West African manatee, whole animal, swimming side-on, grey-brown wrinkly skin, round paddle tail, blunt snout with bristles, small nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+batch-1
+batch-2
+batch-3
+batch-4
+batch-5
+batch-6
+batch-7
+BRIEF-batch-1.md
+BRIEF-batch-2.md
+BRIEF-batch-3.md
+BRIEF-batch-4.md
+BRIEF-batch-5.md
+BRIEF-batch-6.md
+BRIEF-batch-7.md
+BRIEF-batch-8.md
+codex-log-batch-1.txt
+codex-log-batch-2.txt
+codex-log-batch-3.txt
+codex-log-batch-4.txt
+codex-log-batch-5.txt
+codex-log-batch-6.txt
+codex-log-batch-7.txt
+codex-log-batch-8.txt
+
+codex
+I’m using the imagegen skill to make the four cutouts. I’ll check their dimensions, transparency and readability at 120 px before assembling the contact sheet.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath '../codex-redo-brief.md' -Raw -Encoding utf8; Get-Content -LiteralPath 'BRIEF-batch-8.md' -Raw -Encoding utf8" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'batch-7' | Select-Object Name,Length; rg --files ../../.. -g 'lion.webp' -g 'fox.webp' -g 'blue-whale.webp' -g 'seal.webp'; Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 41ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 116ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+# Codex brief: Mammals named species, batch 8 (4 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-8/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-8/`. Do not change any other file, and do not commit.
+
+## `steller-sea-lion.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Steller sea lion, whole animal, sitting upright on a small rock, very big golden-tan body, thick neck mane, small ear flaps. It must look clearly different from the California sea lion: much bigger, paler, thick neck.
+```
+
+## `antarctic-fur-seal.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Antarctic fur seal, whole animal, sitting upright on a small rock, thick grizzled grey-brown fur, pointed face, long whiskers, small ear flaps.
+```
+
+## `amazonian-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Amazonian manatee, whole animal, swimming side-on, smooth dark grey skin, a pale pink-white patch on its chest, round paddle tail, no nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+## `west-african-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A West African manatee, whole animal, swimming side-on, grey-brown wrinkly skin, round paddle tail, blunt snout with bristles, small nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+
+ exited 1 in 309ms:
+
+Name                        Length
+----                        ------
+amazon-river-dolphin.png    301979
+beluga.png                  265215
+common-dolphin.png          280543
+contact-sheet.png           249597
+grey-seal.png               489377
+harp-seal.png               587170
+hawaiian-monk-seal.png      671556
+leopard-seal.png            485215
+long-finned-pilot-whale.png 292100
+notes.txt                      423
+rissos-dolphin.png          410077
+southern-elephant-seal.png  598300
+vaquita.png                 391179
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:67
++ ... ldItem -LiteralPath 'batch-7' | Select-Object Name,Length; rg --files ...
++                                                                ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+python.exe                        
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-batch-8.md' -Raw -Encoding utf8" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 11ms:
+# Codex brief: Mammals named species, batch 8 (4 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-8/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-8/`. Do not change any other file, and do not commit.
+
+## `steller-sea-lion.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Steller sea lion, whole animal, sitting upright on a small rock, very big golden-tan body, thick neck mane, small ear flaps. It must look clearly different from the California sea lion: much bigger, paler, thick neck.
+```
+
+## `antarctic-fur-seal.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Antarctic fur seal, whole animal, sitting upright on a small rock, thick grizzled grey-brown fur, pointed face, long whiskers, small ear flaps.
+```
+
+## `amazonian-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Amazonian manatee, whole animal, swimming side-on, smooth dark grey skin, a pale pink-white patch on its chest, round paddle tail, no nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+## `west-african-manatee.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A West African manatee, whole animal, swimming side-on, grey-brown wrinkly skin, round paddle tail, blunt snout with bristles, small nails on its flippers. No water, no splash: the whole animal floats on the transparent background as if swimming.
+```
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item -LiteralPath '../../../assets/topics/mammals/vocabulary/lion.webp','../../../assets/topics/mammals/vocabulary/fox.webp','../../../assets/topics/mammals/vocabulary/blue-whale.webp','../../../assets/topics/mammals/vocabulary/seal.webp' | Select-Object Name,FullName; Get-Content -LiteralPath 'batch-7/notes.txt' -Encoding utf8; Get-Command py,node,git -ErrorAction SilentlyContinue | Select-Object Name,Source; Test-Path -LiteralPath 'batch-8'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 51ms:
+
+Name            FullName                                                                              
+----            --------                                                                              
+lion.webp       E:\Projects\Codex\mammals-weekly-game\assets\topics\mammals\vocabulary\lion.webp      
+fox.webp        E:\Projects\Codex\mammals-weekly-game\assets\topics\mammals\vocabulary\fox.webp       
+blue-whale.webp E:\Projects\Codex\mammals-weekly-game\assets\topics\mammals\vocabulary\blue-whale.webp
+seal.webp       E:\Projects\Codex\mammals-weekly-game\assets\topics\mammals\vocabulary\seal.webp      
+beluga: The body reads in profile, with the head turned slightly toward the viewer.
+vaquita: The eye ring is visible at full size and subtle at 120 px.
+
+Grey seal follow-up edit (appended to the original brief prompt):
+Follow-up edit to the reference cutout: show the seal lying low and relaxed in a clearer side profile, with the long straight bridge of the nose visible. Use a small, low, flat rock under its belly.
+py.exe                                                                                                
+node.exe                                                                                              
+git.exe                                                                                               
+False
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "py -c 'from PIL import Image; import sys; print(sys.executable, Image.__version__)'; Get-ChildItem -LiteralPath 'C:/Users/Administrator/.codex/generated_images/01a22c8c-7c04-7230-bfb7-ed0143ed3fe1' | Select-Object Name,Length; Get-ChildItem -Force -Name 'batch-8' -ErrorAction SilentlyContinue" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 77ms:
+No installed Python found!
+
+Name                                           Length
+----                                           ------
+exec-0bcca9ee-613a-4293-8957-196c7ff01009.png  988255
+exec-355a9763-8a96-4534-aea6-a0d004986f4b.png 1429422
+exec-4849471c-1cfc-4625-85da-073c796364cc.png 2300756
+exec-eea8f16e-c6b7-438f-acfe-c93f48484fac.png 2293969
+
+
+
+codex
+The first four images are in. The West African manatee has a visible halo, and the Steller sea lion sits too close to the top edge. I’ll make a follow-up pass on both.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command uv,ffmpeg,msbuild,dotnet,csc -ErrorAction SilentlyContinue | Select-Object Name,Source; git status --short --untracked-files=normal -- .' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$PSVersionTable.PSVersion; Add-Type -AssemblyName System.Drawing; $im = [System.Drawing.Bitmap]::new((Resolve-Path -LiteralPath '"'batch-7/contact-sheet.png').Path); "'$im | Select-Object Width,Height,PixelFormat; $im.Dispose(); node -e '"'for (const name of [\"sharp\",\"pngjs\",\"canvas\"]) {try {console.log(name, require.resolve(name))} catch {}}'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 161ms:
+
+Major  Minor  Build  Revision
+-----  -----  -----  --------
+5      1      19041  7844    
+
+Width       : 1148
+Height      : 857
+PixelFormat : Format24bppRgb
+
+[eval]:1
+for (const name of [sharp,pngjs,canvas]) {try {console.log(name, require.resolve(name))} catch {}}
+                    ^
+
+ReferenceError: sharp is not defined
+    at [eval]:1:21
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.23.2
+
+
+
+ succeeded in 204ms:
+
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+Name       Source                                                                
+----       ------                                                                
+ffmpeg.exe C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$source = '"'C:/Users/Administrator/.codex/generated_images/01a22c8c-7c04-7230-bfb7-ed0143ed3fe1'
+"'$files = [ordered]@{
+'"'steller-sea-lion' = 'exec-365ba049-6561-4137-b68e-eed68cc2081c.png'
+'antarctic-fur-seal' = 'exec-4849471c-1cfc-4625-85da-073c796364cc.png'
+'amazonian-manatee' = 'exec-0bcca9ee-613a-4293-8957-196c7ff01009.png'
+'west-african-manatee' = 'exec-6b1e7c8f-3c15-4a38-b308-a9d158eea4f0.png'
+}
+foreach ("'$id in $files.Keys) {
+  $bitmap = [System.Drawing.Bitmap]::new((Join-Path $source $files[$id]))
+  $rect = [System.Drawing.Rectangle]::new(0, 0, $bitmap.Width, $bitmap.Height)
+  $data = $bitmap.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadOnly, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $bytes = [byte[]]::new($data.Stride * $bitmap.Height)
+  [Runtime.InteropServices.Marshal]::Copy($data.Scan0, $bytes, 0, $bytes.Length)
+  $bitmap.UnlockBits($data)
+  $bounds = @{}
+  foreach ($alpha in 1,16,64,128,250) { $bounds[$alpha] = @($bitmap.Width,$bitmap.Height,-1,-1,0) }
+  for ($y = 0; $y -lt $bitmap.Height; $y++) {
+    for ($x = 0; $x -lt $bitmap.Width; $x++) {
+      $value = $bytes[$y * $data.Stride + 4 * $x + 3]
+      if ($value -eq 0) { continue }
+      foreach ($alpha in 1,16,64,128,250) {
+        if ($value -lt $alpha) { break }
+        $b = $bounds[$alpha]
+        if ($x -lt $b[0]) { $b[0] = $x }
+        if ($y -lt $b[1]) { $b[1] = $y }
+        if ($x -gt $b[2]) { $b[2] = $x }
+        if ($y -gt $b[3]) { $b[3] = $y }
+        $b[4]++
+      }
+    }
+  }
+  Write-Output "$id $($bitmap.Width)x$($bitmap.Height) $($bitmap.PixelFormat)"
+  foreach ($alpha in 1,16,64,128,250) { Write-Output "  alpha $alpha [$($bounds[$alpha] -join '"', ')]\" }
+  "'$bitmap.Dispose()
+}' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 34065ms:
+steller-sea-lion 1254x1254 Format32bppArgb
+  alpha 1 [37, 35, 1239, 1223, 788244]
+  alpha 16 [104, 42, 1155, 1213, 770725]
+  alpha 64 [104, 43, 1154, 1213, 767417]
+  alpha 128 [105, 43, 1154, 1212, 764361]
+  alpha 250 [106, 46, 1153, 1211, 753408]
+antarctic-fur-seal 1254x1254 Format32bppArgb
+  alpha 1 [0, 15, 1229, 1253, 772219]
+  alpha 16 [131, 24, 1122, 1231, 746284]
+  alpha 64 [131, 25, 1122, 1230, 742208]
+  alpha 128 [132, 26, 1121, 1230, 738527]
+  alpha 250 [133, 29, 1120, 1228, 723769]
+amazonian-manatee 1254x1254 Format32bppArgb
+  alpha 1 [0, 19, 1253, 1253, 418211]
+  alpha 16 [15, 339, 1239, 915, 401580]
+  alpha 64 [15, 340, 1238, 914, 399395]
+  alpha 128 [15, 340, 1235, 914, 397546]
+  alpha 250 [16, 341, 1231, 913, 389587]
+west-african-manatee 1254x1254 Format32bppArgb
+  alpha 1 [0, 93, 1253, 1137, 442920]
+  alpha 16 [9, 306, 1242, 995, 430300]
+  alpha 64 [10, 306, 1240, 994, 428524]
+  alpha 128 [10, 306, 1237, 994, 427060]
+  alpha 250 [11, 307, 1232, 993, 419767]
+
+codex
+The West African manatee redraw has a cleaner outline, and the sea lion’s crown is now fully in frame. I’ll export all four to the requested size and check them on a light background.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$source = '"'C:/Users/Administrator/.codex/generated_images/01a22c8c-7c04-7230-bfb7-ed0143ed3fe1'
+"'$batch = (New-Item -ItemType Directory -Path '"'batch-8' -Force).FullName
+"'$inputs = @(
+  @{ Id = '"'steller-sea-lion'; File = 'exec-365ba049-6561-4137-b68e-eed68cc2081c.png'; Box = @(104,42,1155,1213) }
+  @{ Id = 'antarctic-fur-seal'; File = 'exec-4849471c-1cfc-4625-85da-073c796364cc.png'; Box = @(131,24,1122,1231) }
+  @{ Id = 'amazonian-manatee'; File = 'exec-0bcca9ee-613a-4293-8957-196c7ff01009.png'; Box = @(15,339,1239,915) }
+  @{ Id = 'west-african-manatee'; File = 'exec-6b1e7c8f-3c15-4a38-b308-a9d158eea4f0.png'; Box = @(9,306,1242,995) }
+)
+function Set-ImageQuality("'$graphics) {
+  $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $graphics.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $graphics.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+}
+$pixelFormat = [System.Drawing.Imaging.PixelFormat]::Format32bppArgb
+$pngFormat = [System.Drawing.Imaging.ImageFormat]::Png
+$sheet = [System.Drawing.Bitmap]::new(864, 908)
+$preview = [System.Drawing.Bitmap]::new(480, 120)
+$sheetDraw = [System.Drawing.Graphics]::FromImage($sheet)
+$previewDraw = [System.Drawing.Graphics]::FromImage($preview)
+$sheetDraw.Clear([System.Drawing.ColorTranslator]::FromHtml('"'#e6ebee'))
+"'$previewDraw.Clear([System.Drawing.Color]::White)
+Set-ImageQuality $sheetDraw
+Set-ImageQuality $previewDraw
+$font = [System.Drawing.Font]::new('"'Segoe UI Semibold', 22, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+"'$sheetDraw.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$labelBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('"'#263644'))
+"'$cardBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('"'#f8fafb'))
+"'$align = [System.Drawing.StringFormat]::new()
+$align.Alignment = [System.Drawing.StringAlignment]::Center
+$align.LineAlignment = [System.Drawing.StringAlignment]::Center
+
+for ($index = 0; $index -lt $inputs.Count; $index++) {
+  $inputImage = $inputs[$index]
+  $original = [System.Drawing.Bitmap]::new((Join-Path $source $inputImage.File))
+  $subject = $inputImage.Box
+  $subjectWidth = $subject[2] - $subject[0] + 1
+  $subjectHeight = $subject[3] - $subject[1] + 1
+  $scale = 870 / [Math]::Max($subjectWidth, $subjectHeight)
+  $left = [Math]::Max(0, $subject[0] - 8)
+  $top = [Math]::Max(0, $subject[1] - 8)
+  $right = [Math]::Min($original.Width, $subject[2] + 9)
+  $bottom = [Math]::Min($original.Height, $subject[3] + 9)
+  $sourceRect = [System.Drawing.RectangleF]::new($left, $top, ($right - $left), ($bottom - $top))
+  $destRect = [System.Drawing.RectangleF]::new(
+    (512 + ($left - $subject[0] - $subjectWidth / 2) * $scale),
+    (512 + ($top - $subject[1] - $subjectHeight / 2) * $scale),
+    ($sourceRect.Width * $scale),
+    ($sourceRect.Height * $scale)
+  )
+  $asset = [System.Drawing.Bitmap]::new(1024, 1024, $pixelFormat)
+  $assetDraw = [System.Drawing.Graphics]::FromImage($asset)
+  Set-ImageQuality $assetDraw
+  $assetDraw.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+  $assetDraw.Clear([System.Drawing.Color]::Transparent)
+  $assetDraw.DrawImage($original, $destRect, $sourceRect, [System.Drawing.GraphicsUnit]::Pixel)
+  $assetDraw.Dispose()
+  $original.Dispose()
+  $asset.Save((Join-Path $batch ($inputImage.Id + '"'.png')), "'$pngFormat)
+
+  $x = 24 + ($index % 2) * 416
+  $y = 24 + [Math]::Floor($index / 2) * 438
+  $sheetDraw.FillRectangle($cardBrush, $x, $y, 400, 422)
+  $sheetDraw.DrawImage($asset, [System.Drawing.Rectangle]::new(($x + 20), ($y + 8), 360, 360))
+  $labelRect = [System.Drawing.RectangleF]::new($x, ($y + 365), 400, 40)
+  $sheetDraw.DrawString($inputImage.Id, $font, $labelBrush, $labelRect, $align)
+  $previewDraw.DrawImage($asset, [System.Drawing.Rectangle]::new(($index * 120), 0, 120, 120))
+  $asset.Dispose()
+}
+
+$sheetDraw.Dispose()
+$previewDraw.Dispose()
+$sheet.Save((Join-Path $batch '"'contact-sheet.png'), "'$pngFormat)
+$preview.Save((Join-Path $batch '"'preview-check.png'), "'$pngFormat)
+$sheet.Dispose()
+$preview.Dispose()
+$align.Dispose()
+$font.Dispose()
+$cardBrush.Dispose()
+$labelBrush.Dispose()
+Get-ChildItem -LiteralPath $batch | Select-Object Name,Length' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1848ms:
+
+Name                      Length
+----                      ------
+amazonian-manatee.png     551377
+antarctic-fur-seal.png   1284749
+contact-sheet.png         483982
+preview-check.png          56684
+steller-sea-lion.png     1369688
+west-african-manatee.png  660911
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+const {readFileSync} = require('node:fs');
+const {spawnSync} = require('node:child_process');
+const ids = ['steller-sea-lion','antarctic-fur-seal','amazonian-manatee','west-african-manatee'];
+for (const id of ids) {
+  const file = 'batch-8/' + id + '.png';
+  const png = readFileSync(file);
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  if (width "'!== 1024 || height !== 1024 || png[24] !== 8 || png[25] !== 6) throw new Error(file + '"' must be a 1024 x 1024 RGBA PNG');
+  const raster = spawnSync('ffmpeg.exe', ['-v','error','-i',file,'-frames:v','1','-f','rawvideo','-pix_fmt','rgba','pipe:1'], {maxBuffer: 6000000});
+  if (raster.error || raster.status "'!== 0 || raster.stdout.length !== width * height * 4) throw new Error(String(raster.error ?? raster.stderr));
+  const rgba = raster.stdout;
+  const alpha = i => rgba[4 * i + 3];
+  let transparent = 0, opaque = 0, minX = width, minY = height, maxX = 0, maxY = 0;
+  for (let i=0; i<width*height; i++) {
+    const a = alpha(i);
+    if (a === 0) transparent++;
+    if (a === 255) opaque++;
+    if (a >= 16) {
+      const x = i % width, y = Math.floor(i/width);
+      minX=Math.min(minX,x); maxX=Math.max(maxX,x); minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+    }
+  }
+  let distantMatte = 0, maxMatteAlpha = 0;
+  for (let y=1; y<height-1; y++) {
+    for (let x=1; x<width-1; x++) {
+      const i = y * width + x;
+      if (alpha(i) === 0 || alpha(i) >= 16) continue;
+      let near = false;
+      for (let dy=-5; dy<=5 && !near; dy++) {
+        for (let dx=-5; dx<=5; dx++) {
+          if (alpha(i + dy * width + dx) >= 16) { near = true; break; }
+        }
+      }
+      if (!near) { distantMatte++; maxMatteAlpha = Math.max(maxMatteAlpha, alpha(i)); }
+    }
+  }
+  if (minX < 65 || minY < 65 || maxX > 958 || maxY > 958 || transparent === 0 || opaque === 0) throw new Error('"'Invalid alpha or framing for ' + file);
+  console.log(id, {width,height,transparent,opaque,bounds:[minX,minY,maxX,maxY],distantMatte,maxMatteAlpha});
+}
+'@ | node" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 88ms:
+[stdin]:11
+  if (raster.error || raster.status !== 0 || raster.stdout.length !== width * height * 4) throw new Error(String(raster.error ?? raster.stderr));
+                                                                                          ^
+
+Error: Error: spawnSync ffmpeg.exe EPERM
+    at [stdin]:11:97
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_stdin:53:5
+    at Socket.<anonymous> (node:internal/process/execution:201:5)
+    at Socket.emit (node:events:531:35)
+
+Node.js v22.23.2
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+const {readFileSync} = require('node:fs');
+const {inflateSync} = require('node:zlib');
+const ids = ['steller-sea-lion','antarctic-fur-seal','amazonian-manatee','west-african-manatee'];
+function readAlpha(path) {
+  const file = readFileSync(path);
+  const w = file.readUInt32BE(16);
+  const h = file.readUInt32BE(20);
+  if (w "'!== 1024 || h !== 1024 || file[24] !== 8 || file[25] !== 6 || file[28] !== 0) throw new Error(path + '"' must be a noninterlaced 1024 x 1024 RGBA PNG');
+  let parts = [];
+  for (let p=8; p<file.length;) {
+    const n = file.readUInt32BE(p);
+    if (file.toString('ascii', p+4, p+8) === 'IDAT') parts.push(file.subarray(p+8,p+8+n));
+    p += n+12;
+  }
+  const scan = inflateSync(Buffer.concat(parts));
+  const alpha = Buffer.alloc(w*h);
+  for (let y=0; y<h; y++) {
+    const row = y*(w*4+1);
+    const filter=scan[row];
+    for (let x=0; x<w; x++) {
+      const i=y*w+x;
+      const a=x>0 ? alpha[i-1] : 0;
+      const b=y>0 ? alpha[i-w] : 0;
+      const c=x>0&&y>0 ? alpha[i-w-1] : 0;
+      let predict = 0;
+      if (filter===1) predict=a;
+      if (filter===2) predict=b;
+      if (filter===3) predict=(a+b)>>1;
+      if (filter===4) {
+        const p=a+b-c, da=Math.abs(p-a), db=Math.abs(p-b), dc=Math.abs(p-c);
+        predict=da<=db && da<=dc ? a : db<=dc ? b : c;
+      }
+      if(filter>4) throw new Error('Invalid filter');
+      alpha[i]=scan[row+4*x+4]+predict;
+    }
+  }
+  return {w,h,alpha};
+}
+for (const id of ids) {
+  const {w,h,alpha}=readAlpha('batch-8/'+id+'.png');
+  let transparent=0, opaque=0, minX=w,minY=h,maxX=0,maxY=0,distantMatte=0,maxMatteAlpha=0;
+  for (let y=0;y<h;y++) {
+    for (let x=0;x<w;x++) {
+      const i=y*w+x, a=alpha[i];
+      if(a===0) {transparent++;continue;}
+      if(a===255) opaque++;
+      if(a>=16) {
+        minX=Math.min(minX,x); maxX=Math.max(maxX,x); minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+        continue;
+      }
+      let near=false;
+      for (let dy=-5; dy<=5 && "'!near; dy++) {
+        for (let dx=-5; dx<=5; dx++) {
+          if (alpha[i+dy*w+dx]>=16) {near=true;break;}
+        }
+      }
+      if (!near) {distantMatte++;maxMatteAlpha=Math.max(maxMatteAlpha,a);}
+    }
+  }
+  if(minX<65||minY<65||maxX>958||maxY>958||transparent===0||opaque===0||alpha[0]||alpha[w-1]||alpha[w*(h-1)]||alpha[w*h-1]) throw new Error('"'Invalid alpha or framing for '+id);
+  console.log(id,{w,h,transparent,opaque,bounds:[minX,minY,maxX,maxY],distantMatte,maxMatteAlpha});
+}
+'@ | node" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 130ms:
+steller-sea-lion {
+  w: 1024,
+  h: 1024,
+  transparent: 615796,
+  opaque: 1221,
+  bounds: [ 122, 77, 902, 946 ],
+  distantMatte: 582,
+  maxMatteAlpha: 3
+}
+antarctic-fur-seal {
+  w: 1024,
+  h: 1024,
+  transparent: 649925,
+  opaque: 758,
+  bounds: [ 155, 77, 868, 946 ],
+  distantMatte: 1235,
+  maxMatteAlpha: 6
+}
+amazonian-manatee {
+  w: 1024,
+  h: 1024,
+  transparent: 839861,
+  opaque: 1388,
+  bounds: [ 76, 307, 945, 716 ],
+  distantMatte: 743,
+  maxMatteAlpha: 2
+}
+west-african-manatee {
+  w: 1024,
+  h: 1024,
+  transparent: 829943,
+  opaque: 1600,
+  bounds: [ 76, 268, 945, 754 ],
+  distantMatte: 344,
+  maxMatteAlpha: 1
+}
+
+codex
+All four silhouettes are readable at 120 px. I found a few stray, nearly invisible alpha pixels outside the cutouts during the file check, so I’ll clear those before the final verification.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+const {readFileSync,writeFileSync}=require('node:fs');
+const {inflateSync,deflateSync,crc32}=require('node:zlib');
+const ids=['steller-sea-lion','antarctic-fur-seal','amazonian-manatee','west-african-manatee'];
+function prediction(filter,a,b,c) {
+  if(filter===0)return 0;
+  if(filter===1)return a;
+  if(filter===2)return b;
+  if(filter===3)return (a+b)>>1;
+  if(filter"'!==4)throw new Error('"'Invalid PNG filter');
+  const p=a+b-c, da=Math.abs(p-a),db=Math.abs(p-b),dc=Math.abs(p-c);
+  return da<=db&&da<=dc?a:db<=dc?b:c;
+}
+function chunk(kind,data) {
+  const body=Buffer.concat([Buffer.from(kind,'ascii'),data]);
+  const result=Buffer.alloc(8+body.length);
+  result.writeUInt32BE(data.length,0);
+  body.copy(result,4);
+  result.writeUInt32BE(crc32(body),4+body.length);
+  return result;
+}
+for(const id of ids) {
+  const path='batch-8/'+id+'.png';
+  const file=readFileSync(path);
+  const w=file.readUInt32BE(16), h=file.readUInt32BE(20), stride=4*w;
+  const headers=[], parts=[];
+  for(let p=8;p<file.length;) {
+    const n=file.readUInt32BE(p);
+    const type=file.toString('ascii',p+4,p+8);
+    if(type==='IDAT')parts.push(file.subarray(p+8,p+8+n));
+    else if(type"'!=='"'IEND')headers.push(file.subarray(p,p+n+12));
+    p+=n+12;
+  }
+  const scan=inflateSync(Buffer.concat(parts));
+  const pixels=Buffer.alloc(stride*h);
+  for(let y=0;y<h;y++) {
+    const offset=y*(stride+1), row=y*stride;
+    for(let x=0;x<stride;x++) {
+      const i=row+x;
+      const a=x>=4?pixels[i-4]:0, b=y>0?pixels[i-stride]:0, c=x>=4&&y>0?pixels[i-stride-4]:0;
+      pixels[i]=scan[offset+x+1]+prediction(scan[offset],a,b,c);
+    }
+  }
+  let cleared=0;
+  for(let y=0;y<h;y++) {
+    for(let x=0;x<w;x++) {
+      const i=y*stride+4*x;
+      const alpha=pixels[i+3];
+      if(alpha===0||alpha>6)continue;
+      let near=false;
+      for(let ny=Math.max(0,y-5);ny<=Math.min(h-1,y+5)&&"'!near;ny++) {
+        for(let nx=Math.max(0,x-5);nx<=Math.min(w-1,x+5);nx++) {
+          if(pixels[ny*stride+4*nx+3]>=16){near=true;break;}
+        }
+      }
+      if(!near){pixels.fill(0,i,i+4);cleared++;}
+    }
+  }
+  for(let y=0;y<h;y++) {
+    const offset=y*(stride+1), row=y*stride;
+    for(let x=0;x<stride;x++) {
+      const i=row+x;
+      const a=x>=4?pixels[i-4]:0, b=y>0?pixels[i-stride]:0, c=x>=4&&y>0?pixels[i-stride-4]:0;
+      scan[offset+x+1]=pixels[i]-prediction(scan[offset],a,b,c);
+    }
+  }
+  const output=Buffer.concat([file.subarray(0,8),...headers,chunk('"'IDAT',deflateSync(scan,{level:9})),chunk('IEND',Buffer.alloc(0))]);
+  writeFileSync(path,output);
+  console.log(id,cleared);
+}
+'@ | node" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 572ms:
+steller-sea-lion 582
+antarctic-fur-seal 1235
+amazonian-manatee 743
+west-african-manatee 344
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+const {readFileSync} = require('node:fs');
+const {inflateSync} = require('node:zlib');
+const ids = ['steller-sea-lion','antarctic-fur-seal','amazonian-manatee','west-african-manatee'];
+function readAlpha(path) {
+  const file = readFileSync(path);
+  const w = file.readUInt32BE(16);
+  const h = file.readUInt32BE(20);
+  if (w "'!== 1024 || h !== 1024 || file[24] !== 8 || file[25] !== 6 || file[28] !== 0) throw new Error(path + '"' must be a noninterlaced 1024 x 1024 RGBA PNG');
+  let parts = [];
+  for (let p=8; p<file.length;) {
+    const n = file.readUInt32BE(p);
+    if (file.toString('ascii', p+4, p+8) === 'IDAT') parts.push(file.subarray(p+8,p+8+n));
+    p += n+12;
+  }
+  const scan = inflateSync(Buffer.concat(parts));
+  const alpha = Buffer.alloc(w*h);
+  for (let y=0; y<h; y++) {
+    const row = y*(w*4+1);
+    const filter=scan[row];
+    for (let x=0; x<w; x++) {
+      const i=y*w+x;
+      const a=x>0 ? alpha[i-1] : 0;
+      const b=y>0 ? alpha[i-w] : 0;
+      const c=x>0&&y>0 ? alpha[i-w-1] : 0;
+      let predict = 0;
+      if (filter===1) predict=a;
+      if (filter===2) predict=b;
+      if (filter===3) predict=(a+b)>>1;
+      if (filter===4) {
+        const p=a+b-c, da=Math.abs(p-a), db=Math.abs(p-b), dc=Math.abs(p-c);
+        predict=da<=db && da<=dc ? a : db<=dc ? b : c;
+      }
+      if(filter>4) throw new Error('Invalid filter');
+      alpha[i]=scan[row+4*x+4]+predict;
+    }
+  }
+  return {w,h,alpha};
+}
+for (const id of ids) {
+  const {w,h,alpha}=readAlpha('batch-8/'+id+'.png');
+  let transparent=0, opaque=0, minX=w,minY=h,maxX=0,maxY=0,distantMatte=0,maxMatteAlpha=0;
+  for (let y=0;y<h;y++) {
+    for (let x=0;x<w;x++) {
+      const i=y*w+x, a=alpha[i];
+      if(a===0) {transparent++;continue;}
+      if(a===255) opaque++;
+      if(a>=16) {
+        minX=Math.min(minX,x); maxX=Math.max(maxX,x); minY=Math.min(minY,y); maxY=Math.max(maxY,y);
+        continue;
+      }
+      let near=false;
+      for (let dy=-5; dy<=5 && "'!near; dy++) {
+        for (let dx=-5; dx<=5; dx++) {
+          if (alpha[i+dy*w+dx]>=16) {near=true;break;}
+        }
+      }
+      if (!near) {distantMatte++;maxMatteAlpha=Math.max(maxMatteAlpha,a);}
+    }
+  }
+  if(minX<65||minY<65||maxX>958||maxY>958||transparent===0||opaque===0||alpha[0]||alpha[w-1]||alpha[w*(h-1)]||alpha[w*h-1]) throw new Error('"'Invalid alpha or framing for '+id);
+  console.log(id,{w,h,transparent,opaque,bounds:[minX,minY,maxX,maxY],distantMatte,maxMatteAlpha});
+}
+'@ | node" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$batch = (Resolve-Path -LiteralPath '"'batch-8').Path
+"'$ids = '"'steller-sea-lion','antarctic-fur-seal','amazonian-manatee','west-african-manatee'
+"'$sheet = [System.Drawing.Bitmap]::new(864, 908)
+$preview = [System.Drawing.Bitmap]::new(480, 120)
+$sheetDraw = [System.Drawing.Graphics]::FromImage($sheet)
+$previewDraw = [System.Drawing.Graphics]::FromImage($preview)
+$sheetDraw.Clear([System.Drawing.ColorTranslator]::FromHtml('"'#e6ebee'))
+"'$previewDraw.Clear([System.Drawing.Color]::White)
+foreach ($draw in $sheetDraw,$previewDraw) {
+  $draw.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $draw.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $draw.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+}
+$font = [System.Drawing.Font]::new('"'Segoe UI Semibold', 22, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
+"'$sheetDraw.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$labelBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('"'#263644'))
+"'$cardBrush = [System.Drawing.SolidBrush]::new([System.Drawing.ColorTranslator]::FromHtml('"'#f8fafb'))
+"'$align = [System.Drawing.StringFormat]::new()
+$align.Alignment = [System.Drawing.StringAlignment]::Center
+$align.LineAlignment = [System.Drawing.StringAlignment]::Center
+for ($index = 0; $index -lt $ids.Count; $index++) {
+  $id = $ids[$index]
+  $asset = [System.Drawing.Bitmap]::new((Join-Path $batch ($id + '"'.png')))
+  "'$x = 24 + ($index % 2) * 416
+  $y = 24 + [Math]::Floor($index / 2) * 438
+  $sheetDraw.FillRectangle($cardBrush, $x, $y, 400, 422)
+  $sheetDraw.DrawImage($asset, [System.Drawing.Rectangle]::new(($x + 20), ($y + 8), 360, 360))
+  $sheetDraw.DrawString($id, $font, $labelBrush, [System.Drawing.RectangleF]::new($x, ($y + 365), 400, 40), $align)
+  $previewDraw.DrawImage($asset, [System.Drawing.Rectangle]::new(($index * 120), 0, 120, 120))
+  $asset.Dispose()
+}
+$sheetDraw.Dispose()
+$previewDraw.Dispose()
+$pngFormat = [System.Drawing.Imaging.ImageFormat]::Png
+$sheet.Save((Join-Path $batch '"'contact-sheet.png'), "'$pngFormat)
+$preview.Save((Join-Path $batch '"'preview-check.png'), "'$pngFormat)
+$sheet.Dispose()
+$preview.Dispose()
+$align.Dispose()
+$font.Dispose()
+$cardBrush.Dispose()
+$labelBrush.Dispose()
+$notes = @'"'
+Batch 8 image notes
+
+Both manatees are nearly side-on, with their snouts turned slightly toward the viewer. The Amazonian manatee's chest patch is visible at 120 px. The West African manatee's small flipper nails are clear at full size and hard to distinguish at 120 px.
+
+I used the four original prompts from BRIEF-batch-8.md verbatim in the built-in image generator. I then used the follow-up prompts below. The final PNG export centres each cutout at about 85% fill and clears isolated near-transparent pixels outside the visible outline.
+
+Follow-up prompts
+
+west-african-manatee.png
+Clean the cutout of this West African manatee. Preserve the whole animal, the grey-brown wrinkled skin, bristled snout, round paddle tail, small natural nails, and calm swimming pose. Remove all residual haze, halos, coloured specks, shadows, and matte around the outline and in gaps. Make the alpha zero everywhere outside the manatee. Keep the outline and bristles sharp and natural. Reframe on a square with clear margins, the whole animal centered and spanning about 85% of the width. No water or other elements.
+
+steller-sea-lion.png
+Reframe this whole Steller sea lion and small rock as a centered cutout, with clear transparent margins all around and the full crown and whisker tips visible. The subject should span about 85% of the square on its longest dimension. Preserve the pose, the massive golden-tan body, the thick neck mane, the small ear flap, the studio-photo lighting and natural texture, and the small rock. Make the alpha zero everywhere outside the animal and rock, with no halo, detached specks, matte, or shadow.
+'@
+[System.IO.File]::WriteAllText((Join-Path "'$batch '"'notes.txt'), ("'$notes + [Environment]::NewLine), [System.Text.UTF8Encoding]::new($false))
+' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 244ms:
+steller-sea-lion {
+  w: 1024,
+  h: 1024,
+  transparent: 616378,
+  opaque: 1221,
+  bounds: [ 122, 77, 902, 946 ],
+  distantMatte: 0,
+  maxMatteAlpha: 0
+}
+antarctic-fur-seal {
+  w: 1024,
+  h: 1024,
+  transparent: 651160,
+  opaque: 758,
+  bounds: [ 155, 77, 868, 946 ],
+  distantMatte: 0,
+  maxMatteAlpha: 0
+}
+amazonian-manatee {
+  w: 1024,
+  h: 1024,
+  transparent: 840604,
+  opaque: 1388,
+  bounds: [ 76, 307, 945, 716 ],
+  distantMatte: 0,
+  maxMatteAlpha: 0
+}
+west-african-manatee {
+  w: 1024,
+  h: 1024,
+  transparent: 830287,
+  opaque: 1600,
+  bounds: [ 76, 268, 945, 754 ],
+  distantMatte: 0,
+  maxMatteAlpha: 0
+}
+
+ succeeded in 910ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$batch = (Resolve-Path -LiteralPath '"'batch-8').Path
+Remove-Item -LiteralPath (Join-Path "'$batch '"'preview-check.png')
+"'$expected = @('"'amazonian-manatee.png','antarctic-fur-seal.png','contact-sheet.png','notes.txt','steller-sea-lion.png','west-african-manatee.png')
+"'$actual = @(Get-ChildItem -LiteralPath $batch -File | Sort-Object Name | Select-Object -ExpandProperty Name)
+if (Compare-Object $expected $actual) { throw '"'Unexpected batch contents' }
+"'$actual' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 173ms:
+amazonian-manatee.png
+antarctic-fur-seal.png
+contact-sheet.png
+notes.txt
+steller-sea-lion.png
+west-african-manatee.png
+
+codex
+Completed batch 8. All four cutouts are 1024 × 1024 RGBA PNGs with transparent backgrounds. I checked each at 120 px. [Batch folder](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8>) · [Contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8/contact-sheet.png>)
+
+Both manatees face slightly toward the viewer, and the West African manatee’s flipper nails are hard to see at 120 px. The notes record the follow-up prompts used in the built-in image generator. [Notes](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8/notes.txt>)
+tokens used
+75,665
+Completed batch 8. All four cutouts are 1024 × 1024 RGBA PNGs with transparent backgrounds. I checked each at 120 px. [Batch folder](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8>) · [Contact sheet](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8/contact-sheet.png>)
+
+Both manatees face slightly toward the viewer, and the West African manatee’s flipper nails are hard to see at 120 px. The notes record the follow-up prompts used in the built-in image generator. [Notes](<E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-8/notes.txt>)

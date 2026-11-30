@@ -12,6 +12,10 @@ import { PRONUNCIATION_NOTES } from "../topics/word-sound-plans.js";
 
 // CVC here means consonant, short vowel, consonant sounds: sh, th, ck, ng, tch, ll and ss are one sound each.
 export const CVC_IDS = new Set(["cat", "dog", "rat", "pig", "bat", "cub", "kid", "den", "dig", "run", "hop"]);
+// Since vocabulary plan v2 (30 November 2026) the animals show their species names ("house cat"), which
+// cannot be sounded out. Phonics keeps the short word to read under the same picture.
+export const CVC_READ = { cat: "cat", dog: "dog", rat: "rat", bat: "bat" };
+export const cvcWord = (item) => (CVC_READ[item.id] ? { ...item, name: CVC_READ[item.id] } : item);
 
 export class WordPracticeView {
   constructor(game, root, kind) {
@@ -19,7 +23,7 @@ export class WordPracticeView {
     this.settings = { get muted() { return game.audio.muted; } };
     this.life = phonicsLife(game);
     // Teacher selection applies, like every other activity.
-    this.items = kind === "reading" ? readingItems(game) : game.pool("learn").filter((w) => w.kind === "word" && (kind !== "cvc" || CVC_IDS.has(w.id)));
+    this.items = kind === "reading" ? readingItems(game) : game.pool("learn").filter((w) => w.kind === "word" && (kind !== "cvc" || CVC_IDS.has(w.id))).map((w) => (kind === "cvc" ? cvcWord(w) : w));
     this.noun = kind === "reading" ? "sentence" : "word";
     const filters = el("div", "phonics-word-filters");
     const find = el("label", "", `Find a ${this.noun}`);

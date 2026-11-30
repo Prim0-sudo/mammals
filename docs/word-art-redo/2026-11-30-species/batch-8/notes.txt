@@ -1,0 +1,13 @@
+Batch 8 image notes
+
+Both manatees are nearly side-on, with their snouts turned slightly toward the viewer. The Amazonian manatee's chest patch is visible at 120 px. The West African manatee's small flipper nails are clear at full size and hard to distinguish at 120 px.
+
+I used the four original prompts from BRIEF-batch-8.md verbatim in the built-in image generator. I then used the follow-up prompts below. The final PNG export centres each cutout at about 85% fill and clears isolated near-transparent pixels outside the visible outline.
+
+Follow-up prompts
+
+west-african-manatee.png
+Clean the cutout of this West African manatee. Preserve the whole animal, the grey-brown wrinkled skin, bristled snout, round paddle tail, small natural nails, and calm swimming pose. Remove all residual haze, halos, coloured specks, shadows, and matte around the outline and in gaps. Make the alpha zero everywhere outside the manatee. Keep the outline and bristles sharp and natural. Reframe on a square with clear margins, the whole animal centered and spanning about 85% of the width. No water or other elements.
+
+steller-sea-lion.png
+Reframe this whole Steller sea lion and small rock as a centered cutout, with clear transparent margins all around and the full crown and whisker tips visible. The subject should span about 85% of the square on its longest dimension. Preserve the pose, the massive golden-tan body, the thick neck mane, the small ear flap, the studio-photo lighting and natural texture, and the small rock. Make the alpha zero everywhere outside the animal and rock, with no halo, detached specks, matte, or shadow.

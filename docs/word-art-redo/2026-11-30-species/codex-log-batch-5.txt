@@ -1,0 +1,937 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22c72-80e6-7d80-b5d6-3d7450f20ea2
+--------
+user
+Read BRIEF-batch-5.md in this folder and do exactly what it says.
+2026-11-30T12:33:51.874519Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T12:33:52.873602Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read the batch 5 brief and check which files it asks me to deliver.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath BRIEF-batch-5.md -Raw' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force | Select-Object Mode,Name' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 72ms:
+# Codex brief: Mammals named species, batch 5 (11 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-5/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-5/`. Do not change any other file, and do not commit.
+
+## `african-buffalo.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An African buffalo, whole animal, standing side-on, dark grey-black, heavy body, thick curved horns joined across its forehead in a helmet-like boss. Calm.
+```
+
+## `yak.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A yak, whole animal, standing side-on, long shaggy dark brown hair hanging almost to the ground, curved horns, hump at the shoulders.
+```
+
+## `blue-wildebeest.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A blue wildebeest, whole animal, standing side-on, slate-grey coat with dark stripes on the neck, black mane and beard, curved cow-like horns.
+```
+
+## `thomsons-gazelle.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Thomson's gazelle, whole animal, standing side-on, small and slender, sandy brown back, bold black stripe along its side, white belly, ridged horns.
+```
+
+## `impala.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male impala, whole animal, standing side-on, red-brown back, paler sides, white belly, long lyre-shaped ridged horns, black marks on its rump and tail.
+```
+
+## `capuchin-monkey.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A white-faced capuchin monkey, whole animal, sitting on a short branch, black body, cream-white face, shoulders and chest, long tail curled round the branch.
+```
+
+## `spider-monkey.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A black-handed spider monkey, whole animal, hanging below a short branch by its tail and one arm, very long thin arms and legs, golden-brown body.
+```
+
+## `japanese-macaque.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Japanese macaque (snow monkey), whole animal, sitting side-on, thick grey-brown fur, bright pink-red face, very short tail, a few snowflakes on its fur.
+```
+
+## `mandrill.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male mandrill, whole animal, standing on all fours side-on, olive-brown fur, long face with a red stripe down the nose and blue ridged cheeks, golden beard. Calm, mouth closed.
+```
+
+## `ring-tailed-lemur.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A ring-tailed lemur, whole animal, sitting side-on, grey back, white face with dark eye patches, orange eyes, very long tail with black and white rings held up.
+```
+
+## `bonobo.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A bonobo, whole animal, sitting, slimmer than a chimpanzee, black hair parted in the middle of its head, dark face, pink lips, long legs. It must look clearly different from the chimpanzee: dark face, parted hair, slimmer.
+```
+
+
+ succeeded in 115ms:
+
+Mode   Name                 
+----   ----                 
+d----- batch-1              
+d----- batch-2              
+d----- batch-3              
+d----- batch-4              
+-a---- BRIEF-batch-1.md     
+-a---- BRIEF-batch-2.md     
+-a---- BRIEF-batch-3.md     
+-a---- BRIEF-batch-4.md     
+-a---- BRIEF-batch-5.md     
+-a---- BRIEF-batch-6.md     
+-a---- BRIEF-batch-7.md     
+-a---- BRIEF-batch-8.md     
+-a---- codex-log-batch-1.txt
+-a---- codex-log-batch-2.txt
+-a---- codex-log-batch-3.txt
+-a---- codex-log-batch-4.txt
+-a---- codex-log-batch-5.txt
+
+
+
+codex
+The brief calls for 11 transparent studio-photo cutouts. I’m using the imagegen skill and will check the finished pictures at the brief’s 120 px display size.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -LiteralPath ./batch-4 | Select-Object Name,Length; Get-ChildItem -LiteralPath ../../.. -Filter AGENTS.md; Get-Content -LiteralPath BRIEF-batch-5.md -Encoding UTF8 -TotalCount 13; Get-Command python' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath '../codex-redo-brief.md' -Raw -Encoding UTF8" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md' -Raw -Encoding UTF8" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 176ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+
+ succeeded in 239ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 340ms:
+
+Name                    Length
+----                    ------
+alpaca.png              779879
+american-bison.png      999110
+asian-elephant.png     1191684
+bactrian-camel.png     1098515
+common-warthog.png      917159
+contact-sheet.png       627602
+fallow-deer.png         682949
+masai-giraffe.png       465005
+muntjac-deer.png        866203
+notes.txt                 3597
+okapi.png               656945
+pygmy-hippopotamus.png  758513
+roe-deer.png            594789
+wild-boar.png           893562
+# Codex brief: Mammals named species, batch 5 (11 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-5/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-5/`. Do not change any other file, and do not commit.
+
+## `african-buffalo.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+python.exe                    
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -LiteralPath BRIEF-batch-5.md -Raw -Encoding UTF8' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 89ms:
+# Codex brief: Mammals named species, batch 5 (11 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-5/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-5/`. Do not change any other file, and do not commit.
+
+## `african-buffalo.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An African buffalo, whole animal, standing side-on, dark grey-black, heavy body, thick curved horns joined across its forehead in a helmet-like boss. Calm.
+```
+
+## `yak.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A yak, whole animal, standing side-on, long shaggy dark brown hair hanging almost to the ground, curved horns, hump at the shoulders.
+```
+
+## `blue-wildebeest.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A blue wildebeest, whole animal, standing side-on, slate-grey coat with dark stripes on the neck, black mane and beard, curved cow-like horns.
+```
+
+## `thomsons-gazelle.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Thomson's gazelle, whole animal, standing side-on, small and slender, sandy brown back, bold black stripe along its side, white belly, ridged horns.
+```
+
+## `impala.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male impala, whole animal, standing side-on, red-brown back, paler sides, white belly, long lyre-shaped ridged horns, black marks on its rump and tail.
+```
+
+## `capuchin-monkey.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A white-faced capuchin monkey, whole animal, sitting on a short branch, black body, cream-white face, shoulders and chest, long tail curled round the branch.
+```
+
+## `spider-monkey.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A black-handed spider monkey, whole animal, hanging below a short branch by its tail and one arm, very long thin arms and legs, golden-brown body.
+```
+
+## `japanese-macaque.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Japanese macaque (snow monkey), whole animal, sitting side-on, thick grey-brown fur, bright pink-red face, very short tail, a few snowflakes on its fur.
+```
+
+## `mandrill.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male mandrill, whole animal, standing on all fours side-on, olive-brown fur, long face with a red stripe down the nose and blue ridged cheeks, golden beard. Calm, mouth closed.
+```
+
+## `ring-tailed-lemur.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A ring-tailed lemur, whole animal, sitting side-on, grey back, white face with dark eye patches, orange eyes, very long tail with black and white rings held up.
+```
+
+## `bonobo.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A bonobo, whole animal, sitting, slimmer than a chimpanzee, black hair parted in the middle of its head, dark face, pink lips, long legs. It must look clearly different from the chimpanzee: dark face, parted hair, slimmer.
+```
+
+
+codex
+The African buffalo has generated, and the other ten species are in progress. I’ll check the finished cutouts against the installed art and verify their transparency and framing.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; import PIL; print(PIL.__version__)\"; Test-Path -LiteralPath 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\exec-04da74a9-6bf8-468b-af19-44b8868f8491.png'; git status --short -- ." in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 0ms:
+12.3.0
+True
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath ./batch-4/notes.txt -Encoding UTF8 -TotalCount 36; Get-ChildItem -LiteralPath ../../../assets/topics/mammals/vocabulary -Filter '*chimp*' | Select-Object Name; git rev-parse --show-toplevel" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 114ms:
+Mammal Discovery Club – species batch 4
+
+- The common warthog, Reeves's muntjac, alpaca and American bison turn their heads towards the viewer while standing side-on.
+- The individual roe deer antler points and the short muntjac antler spikes are subtle at 120 px.
+
+The built-in image generator used the 12 prompts in BRIEF-batch-4.md with the following style reference line appended to each prompt.
+
+The supplied fox, lion and seal images are studio style references for realism, light, colour and finish only.
+
+The installed fox and seal word pictures and the studio pilot lion were supplied as style references. The exported cutouts were checked at 120 px on light and dark backgrounds.
+
+Follow-up prompts
+
+roe-deer.png (first pass)
+Edit this transparent studio photograph of a male roe deer. Change only the two antlers to make the three points on each antler clearly visible. Each antler has exactly three tips in total, with a short main beam and two short projecting tines. Keep both antlers short, upright and natural for a roe deer, with the six tips legible in the silhouette without touching or overlapping. Preserve the complete standing side-on animal, its head angle, natural red-brown coat, black nose, white chin, hidden tail, anatomy, lighting and framing. Keep genuine transparent alpha around the deer, between the antlers and between the legs, with no background, added objects, or ground shadow.
+
+roe-deer.png (second pass)
+Make one tiny corrective edit to this transparent male roe deer photograph. Remove ONLY the short prong that points diagonally outward toward the right edge of the image from the image-right antler, immediately above the nearby ear. That antler should have three tips remaining: its upward main tip, its upper-left tine, and its lower-left tine. Leave the three-tip antler on the image-left alone. Keep the complete animal and all pose, framing, fur, colour, lighting, and shape otherwise identical. Fill the tiny removed prong area with genuinely transparent alpha, and retain true transparency around the whole animal, in the gaps between antlers and legs, without background or contact shadow.
+
+muntjac-deer.png
+Edit this transparent studio photograph of a male Reeves's muntjac, preserving the side-on body, complete four-legged standing pose, slightly turned head, dark facial V, ginger coat, natural lighting, calm closed mouth, and full framing. Change the two antlers only. Each hair-covered stalk ends in one short, nearly straight, pointed antler spike angled backward toward the neck. The small bony spikes are shorter than their furry stalks and have only a slight bend near the tips. Remove the exaggerated circular curls. Preserve genuine transparent alpha around the whole deer, between the antlers and between the legs, with no ground, shadow or backdrop.
+
+Muntjac anatomy reference
+https://bds.org.uk/wp-content/uploads/pdfs/Deer%20Identification%20sheets-Muntaj%20Deer.pdf
+
+alpaca.png
+Clean only the transparent cutout edges of this studio photograph of a cream alpaca. Remove the faint pale matte and all haze around the perimeter and between the legs. Make the background fully transparent (alpha zero) immediately outside the natural fine wool edge and around the feet and ears. Preserve subtle softness only where individual wool fibres overlap the silhouette. Keep the exact complete side-on animal, four legs, short straight ears, rounded face, cream fleece, expression, position, scale and lighting. The final cutout should look clean against both dark and light colours, with no white glow, added objects, floor, or shadow.
+
+E:/Projects/Codex/mammals-weekly-game
+Name           
+----           
+chimpanzee.png 
+chimpanzee.webp
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+from PIL import Image
+from pathlib import Path
+
+paths=json.loads(r'''{\"african-buffalo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-04da74a9-6bf8-468b-af19-44b8868f8491.png\",\"yak\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-60e91b6f-f8cb-40e9-8f0b-62a0a3bd62cb.png\",\"blue-wildebeest\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-8089de27-dc54-4dc2-a25d-6eddbd889e75.png\",\"thomsons-gazelle\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-ed8bd6aa-0bd8-4da9-b286-ab10193b09e3.png\",\"impala\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-01fa54f5-72b0-4312-8834-8f2c9588061d.png\",\"capuchin-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-f4f872ce-65f8-4b22-a43e-caa2a57571e5.png\",\"spider-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-79039cbb-9c4d-4d7b-9884-780706b19324.png\",\"japanese-macaque\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-1e2b132c-50e3-4a61-8354-e9f40b82576d.png\",\"mandrill\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-0e75bdab-aff2-43c9-b671-aa5c240a859f.png\",\"ring-tailed-lemur\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-3163eef4-4aee-42d4-a121-2cde2b4220a9.png\",\"bonobo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-fa4ca6ed-7023-417a-931e-3ac31671bace.png\"}''')
+for name, path in paths.items():
+    with Image.open(path) as im:
+        if 'A' not in im.getbands():
+            print(name, im.size, im.mode)
+            continue
+        a=im.getchannel('A')
+        h=a.histogram()
+        print(name, im.size, im.mode, 'zero', round(h[0]/(im.width*im.height),3), 'soft',sum(h[1:255]), 'boxes', [a.point(lambda x: 255 if x>t else 0).getbbox() for t in (0, 8, 24, 127, 245)])
+for name in ['lion','fox','blue-whale','seal','chimpanzee']:
+    with Image.open(Path('../../../assets/topics/mammals/vocabulary') / (name+'.webp')) as im:
+        print('reference',name,im.size,im.mode,im.getbbox())
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 591ms:
+african-buffalo (1254, 1254) RGBA zero 0.599 soft 629318 boxes [(0, 9, 1240, 1254), (47, 209, 1221, 1101), (48, 210, 1221, 1101), (51, 210, 1220, 1100), (53, 211, 1219, 1099)]
+yak (1254, 1254) RGBA zero 0.515 soft 761904 boxes [(0, 0, 1242, 1254), (19, 193, 1238, 1107), (20, 194, 1238, 1107), (25, 194, 1237, 1106), (32, 195, 1236, 1105)]
+blue-wildebeest (1254, 1254) RGBA zero 0.593 soft 638805 boxes [(0, 37, 1253, 1254), (44, 113, 1240, 1139), (45, 113, 1240, 1139), (48, 114, 1239, 1138), (63, 115, 1236, 1137)]
+thomsons-gazelle (1254, 1254) RGBA zero 0.177 soft 1293531 boxes [(0, 0, 1254, 1254), (0, 0, 1254, 1204), (0, 0, 1254, 1204), (117, 26, 1179, 1203), (118, 28, 1177, 1202)]
+impala (1254, 1254) RGBA zero 0.758 soft 378918 boxes [(0, 17, 1250, 1254), (174, 19, 1107, 1221), (174, 20, 1106, 1220), (175, 20, 1105, 1220), (176, 21, 1104, 1218)]
+capuchin-monkey (1254, 1254) RGBA zero 0.512 soft 767373 boxes [(0, 13, 1253, 1254), (117, 18, 1138, 1247), (120, 19, 1137, 1246), (124, 23, 1137, 1244), (131, 29, 1136, 1241)]
+spider-monkey (1254, 1254) RGBA zero 0.786 soft 335753 boxes [(0, 0, 1240, 1254), (292, 4, 963, 1248), (292, 5, 963, 1247), (293, 5, 962, 1246), (296, 8, 961, 1245)]
+japanese-macaque (1254, 1254) RGBA zero 0.452 soft 861789 boxes [(0, 0, 1234, 1254), (162, 17, 1061, 1237), (164, 21, 1058, 1236), (172, 25, 1054, 1233), (180, 33, 1051, 1231)]
+mandrill (1254, 1254) RGBA zero 0.456 soft 855304 boxes [(0, 1, 1240, 1254), (54, 19, 1210, 1221), (55, 22, 1210, 1221), (58, 29, 1210, 1220), (61, 43, 1208, 1219)]
+ring-tailed-lemur (1254, 1254) RGBA zero 0.514 soft 764820 boxes [(0, 33, 1235, 1254), (122, 39, 1130, 1221), (125, 43, 1128, 1221), (132, 49, 1122, 1221), (140, 60, 1115, 1220)]
+bonobo (1254, 1254) RGBA zero 0.541 soft 721073 boxes [(0, 0, 1236, 1254), (163, 39, 1043, 1240), (165, 42, 1042, 1240), (176, 44, 1037, 1240), (192, 52, 1034, 1238)]
+reference lion (1024, 1024) RGBA (21, 34, 1003, 990)
+reference fox (1024, 1024) RGBA (21, 111, 1003, 912)
+reference blue-whale (1024, 1024) RGBA (21, 426, 1003, 598)
+reference seal (1024, 1024) RGBA (21, 245, 1003, 779)
+reference chimpanzee (1024, 1024) RGBA (146, 21, 877, 1003)
+
+codex
+All eleven images have generated. The source files are 1254 px squares, so I’ll resize and centre the cutouts to the required 1024 px format. The alpha check also found a faint matte on the gazelle that needs a closer look.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+
+paths=json.loads(r'''{\"african-buffalo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-04da74a9-6bf8-468b-af19-44b8868f8491.png\",\"yak\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-60e91b6f-f8cb-40e9-8f0b-62a0a3bd62cb.png\",\"blue-wildebeest\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-8089de27-dc54-4dc2-a25d-6eddbd889e75.png\",\"thomsons-gazelle\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-ed8bd6aa-0bd8-4da9-b286-ab10193b09e3.png\",\"impala\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-01fa54f5-72b0-4312-8834-8f2c9588061d.png\",\"capuchin-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-f4f872ce-65f8-4b22-a43e-caa2a57571e5.png\",\"spider-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-79039cbb-9c4d-4d7b-9884-780706b19324.png\",\"japanese-macaque\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-1e2b132c-50e3-4a61-8354-e9f40b82576d.png\",\"mandrill\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-0e75bdab-aff2-43c9-b671-aa5c240a859f.png\",\"ring-tailed-lemur\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-3163eef4-4aee-42d4-a121-2cde2b4220a9.png\",\"bonobo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-fa4ca6ed-7023-417a-931e-3ac31671bace.png\"}''')
+out=Path('batch-5')
+out.mkdir(exist_ok=True)
+ref=Path('../../../assets/topics/mammals/vocabulary')
+paths.update({name: ref/(name+'.webp') for name in ('lion','fox','blue-whale','seal','chimpanzee')})
+sheet=Image.new('RGB',(1008,1056),'#e6e9ed')
+d=ImageDraw.Draw(sheet)
+font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',15)
+for n,(name,path) in enumerate(paths.items()):
+    x,y=(n%4)*252,(n//4)*264
+    with Image.open(path) as source:
+        im=source.convert('RGBA')
+    a=im.getchannel('A')
+    box=a.point(lambda v: 255 if v>127 else 0).getbbox()
+    cx,cy=(box[0]+box[2])/2,(box[1]+box[3])/2
+    scale=200/max(box[2]-box[0],box[3]-box[1])
+    im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
+    tile=Image.new('RGBA',(236,232),'#f9fafc')
+    ImageDraw.Draw(tile).rectangle((118,0,235,231),fill='#253040')
+    tile.alpha_composite(im,(round(118-cx*scale),round(116-cy*scale)))
+    sheet.paste(tile.convert('RGB'),(x+8,y+8))
+    d.text((x+126,y+250),name,fill='#192232',font=font,anchor='mm')
+sheet.save(out/'contact-sheet.png')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 734ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image
+im=Image.open(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\exec-de92d9ec-d95f-4670-9c41-5c0c335e4ca3.png')
+a=im.getchannel('A')
+print(im.size,im.mode,[(t,a.point(lambda x: 255 if x>t else 0).getbbox()) for t in (0,8,24,60,127,245)])
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 188ms:
+(1254, 1254) RGBA [(0, (0, 21, 1234, 1232)), (8, (107, 26, 1170, 1205)), (24, (107, 26, 1169, 1205)), (60, (107, 26, 1169, 1205)), (127, (108, 27, 1169, 1204)), (245, (109, 28, 1167, 1203))]
+
+codex
+The gazelle follow-up removed the visible matte while keeping the ridged horns and black flank stripe. I’ll now check the resized batch on light and dark backgrounds, including how the bonobo reads beside the installed chimpanzee.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+import json
+from pathlib import Path
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+paths=json.loads(r'''{\"african-buffalo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-04da74a9-6bf8-468b-af19-44b8868f8491.png\",\"yak\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-60e91b6f-f8cb-40e9-8f0b-62a0a3bd62cb.png\",\"blue-wildebeest\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-8089de27-dc54-4dc2-a25d-6eddbd889e75.png\",\"thomsons-gazelle\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-de92d9ec-d95f-4670-9c41-5c0c335e4ca3.png\",\"impala\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-01fa54f5-72b0-4312-8834-8f2c9588061d.png\",\"capuchin-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-f4f872ce-65f8-4b22-a43e-caa2a57571e5.png\",\"spider-monkey\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-79039cbb-9c4d-4d7b-9884-780706b19324.png\",\"japanese-macaque\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-1e2b132c-50e3-4a61-8354-e9f40b82576d.png\",\"mandrill\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-0e75bdab-aff2-43c9-b671-aa5c240a859f.png\",\"ring-tailed-lemur\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-3163eef4-4aee-42d4-a121-2cde2b4220a9.png\",\"bonobo\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c72-80e6-7d80-b5d6-3d7450f20ea2\\\\exec-fa4ca6ed-7023-417a-931e-3ac31671bace.png\"}''')
+out=Path('batch-5')
+assets={}
+for name,path in paths.items():
+    with Image.open(path) as source:
+        im=source.copy()
+    assert im.mode=='RGBA', (name, im.mode)
+    alpha=im.getchannel('A')
+    solid=alpha.point(lambda v: 255 if v>=64 else 0)
+    nearby=solid.filter(ImageFilter.MaxFilter(9))
+    clean=ImageChops.multiply(alpha.point(lambda v: v if v>8 else 0),nearby)
+    im.putalpha(clean)
+    left, top, right, bottom=solid.getbbox()
+    scale=870/max(right-left,bottom-top)
+    pad=8
+    im=im.crop((left-pad,top-pad,right+pad,bottom+pad))
+    im=im.resize((round(im.width*scale),round(im.height*scale)),Image.Resampling.LANCZOS)
+    canvas=Image.new('RGBA',(1024,1024))
+    canvas.paste(im,((1024-im.width)//2,(1024-im.height)//2))
+    canvas.save(out/(name+'.png'),optimize=True)
+    assets[name]=canvas
+
+sheet=Image.new('RGB',(1064,827),'#e8ebee')
+draw=ImageDraw.Draw(sheet)
+font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',20)
+for i,(name,im) in enumerate(assets.items()):
+    x,y=16+i%4*260,16+i//4*269
+    draw.rounded_rectangle((x,y,x+251,y+254),radius=12,fill='#fafbfc')
+    art=im.resize((232,232),Image.Resampling.LANCZOS)
+    sheet.paste(art,(x+10,y+2),art)
+    draw.text((x+126,y+231),name,fill='#172433',font=font,anchor='mt')
+sheet.save(out/'contact-sheet.png',optimize=True)
+
+with Image.open('../../../assets/topics/mammals/vocabulary/chimpanzee.webp') as source:
+    assets['installed chimpanzee']=source.convert('RGBA')
+proof=Image.new('RGB',(996,501),'#e6e9ed')
+d=ImageDraw.Draw(proof)
+f=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',15)
+for i,(name,im) in enumerate(assets.items()):
+    x,y=12+i%4*246,12+i//4*164
+    art=im.resize((120,120),Image.Resampling.LANCZOS)
+    for j,col in enumerate(('#ffffff','#273548')):
+        d.rectangle((x+j*120,y,x+j*120+119,y+119),fill=col)
+        proof.paste(art,(x+j*120,y),art)
+    d.text((x+120,y+129),name,fill='#172433',font=f,anchor='mt')
+proof.save(out/'.alpha-review.png')
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 3710ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import re
+
+out=Path('batch-5')
+brief=Path('BRIEF-batch-5.md').read_text(encoding='utf-8')
+names=re.findall(r'"'^## `([a-z-]+'"\\.png)"'`$'"',brief,re.M)
+assert len(names)==11
+(out/'notes.txt').write_text(\"Mammal Discovery Club - species batch 5\\n\\n- The African buffalo, yak, Japanese macaque, mandrill and ring-tailed lemur turn their heads towards the viewer while their bodies are side-on.\\n- The snowflakes on the Japanese macaque are subtle at 120 px.\\n\\nThe built-in image generator used the 11 prompts verbatim from BRIEF-batch-5.md. The cutouts were centred at approximately 85% of the 1024 px canvas and reviewed at 120 px on light and dark backgrounds.\\n\\nThomson's gazelle needed a follow-up to remove a visible matte from the first generation.\\n\\nFollow-up prompt for thomsons-gazelle.png\\n\\nEdit this studio photograph of a Thomson's gazelle. Remove all pale, grey and coloured matte, haze and other residual background, including inside the horn and leg gaps and around the tail and hooves. Use genuine zero alpha around the silhouette and in all negative space. Preserve natural antialiasing on the actual fur edge. Keep the same complete side-on gazelle, pose, four legs, ridged horns, bold black flank stripe, white belly, natural colour, closed mouth, and soft directional studio light. Retain generous clear margin all the way around the animal. No backdrop, ground or cast shadow.\\n\",encoding='utf-8')
+(out/'.alpha-review.png').unlink()
+
+expected=set(names)|{'notes.txt','contact-sheet.png'}
+actual={p.name for p in out.iterdir()}
+assert actual==expected, (actual-expected,expected-actual)
+for name in names:
+    with Image.open(out/name) as im:
+        im.load()
+        assert (im.format,im.mode,im.size)==('PNG','RGBA',(1024,1024)), name
+        a=im.getchannel('A')
+        x0,y0,x1,y1=a.getbbox()
+        assert min(x0,y0,1024-x1,1024-y1)>=64, (name,a.getbbox())
+        fill=max(x1-x0,y1-y0)
+        assert 865<=fill<=890, (name,fill)
+        assert abs(x0+x1-1024)<=8 and abs(y0+y1-1024)<=8, (name,a.getbbox())
+        assert a.getextrema()[0]==0 and a.getextrema()[1]>=250, name
+        print(f'{name:24} {fill / 10.24:.1f}% silhouette fill, transparent margins')
+with Image.open(out/'contact-sheet.png') as im:
+    im.verify()
+print(f'{len(actual)} deliverables verified')
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 272ms:
+african-buffalo.png      85.4% silhouette fill, transparent margins
+yak.png                  85.5% silhouette fill, transparent margins
+blue-wildebeest.png      85.6% silhouette fill, transparent margins
+thomsons-gazelle.png     85.4% silhouette fill, transparent margins
+impala.png               85.5% silhouette fill, transparent margins
+capuchin-monkey.png      85.4% silhouette fill, transparent margins
+spider-monkey.png        85.4% silhouette fill, transparent margins
+japanese-macaque.png     85.4% silhouette fill, transparent margins
+mandrill.png             85.6% silhouette fill, transparent margins
+ring-tailed-lemur.png    85.6% silhouette fill, transparent margins
+bonobo.png               85.5% silhouette fill, transparent margins
+13 deliverables verified
+
+codex
+Completed batch 5 with all 11 studio-photo cutouts, a labelled [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-5/contact-sheet.png), and [notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-5/notes.txt).
+
+Verified that every cutout is a 1024 × 1024 RGBA PNG with real transparency and about 85% fill. I reviewed each at 120 px on light and dark backgrounds. The notes record which animals turn their heads toward the viewer and flag that the macaque’s snowflakes are subtle at that size.
+tokens used
+53,452
+Completed batch 5 with all 11 studio-photo cutouts, a labelled [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-5/contact-sheet.png), and [notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-5/notes.txt).
+
+Verified that every cutout is a 1024 × 1024 RGBA PNG with real transparency and about 85% fill. I reviewed each at 120 px on light and dark backgrounds. The notes record which animals turn their heads toward the viewer and flag that the macaque’s snowflakes are subtle at that size.

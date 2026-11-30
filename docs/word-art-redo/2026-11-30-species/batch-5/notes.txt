@@ -1,0 +1,12 @@
+Mammal Discovery Club - species batch 5
+
+- The African buffalo, yak, Japanese macaque, mandrill and ring-tailed lemur turn their heads towards the viewer while their bodies are side-on.
+- The snowflakes on the Japanese macaque are subtle at 120 px.
+
+The built-in image generator used the 11 prompts verbatim from BRIEF-batch-5.md. The cutouts were centred at approximately 85% of the 1024 px canvas and reviewed at 120 px on light and dark backgrounds.
+
+Thomson's gazelle needed a follow-up to remove a visible matte from the first generation.
+
+Follow-up prompt for thomsons-gazelle.png
+
+Edit this studio photograph of a Thomson's gazelle. Remove all pale, grey and coloured matte, haze and other residual background, including inside the horn and leg gaps and around the tail and hooves. Use genuine zero alpha around the silhouette and in all negative space. Preserve natural antialiasing on the actual fur edge. Keep the same complete side-on gazelle, pose, four legs, ridged horns, bold black flank stripe, white belly, natural colour, closed mouth, and soft directional studio light. Retain generous clear margin all the way around the animal. No backdrop, ground or cast shadow.

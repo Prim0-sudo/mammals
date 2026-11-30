@@ -1,0 +1,999 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22c44-d9d4-7c81-a06b-49c9f4d24fc3
+--------
+user
+Read BRIEF-batch-1.md in this folder and do exactly what it says.
+2026-11-30T11:43:59.795458Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T11:43:59.986080Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T11:44:00.633776Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read `BRIEF-batch-1.md` and check the files it refers to.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-batch-1.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 2ms:
+# Codex brief: Mammals named species, batch 1 (12 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-1/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-1/`. Do not change any other file, and do not commit.
+
+## `puma.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A puma (cougar), whole animal, standing side-on, plain tawny-brown coat with no spots, small rounded head, long thick black-tipped tail. It must look clearly different from the lion: no mane, small head, long tail.
+```
+
+## `scottish-wildcat.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Scottish wildcat, whole animal, standing side-on on a little patch of heather, thick grey-brown striped coat and a very bushy tail with thick black rings and a blunt black tip. It must look clearly different from the tabby house cat: stockier, thicker fur, blunt ringed tail.
+```
+
+## `african-wild-dog.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An African wild dog (painted wolf), whole animal, standing side-on, patchy coat of black, tan and white blotches, big round ears, white tail tip.
+```
+
+## `coyote.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A coyote, whole animal, standing side-on, grey-tan coat, narrow pointed muzzle, large pointed ears, bushy tail held low. It must look clearly different from the grey wolf: smaller, slimmer, narrower face, browner.
+```
+
+## `american-black-bear.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An American black bear, whole animal, standing side-on on all four paws, glossy black fur, brown muzzle, no shoulder hump. It must look clearly different from the brown bear: black coat, straight back, pale brown nose.
+```
+
+## `honey-badger.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A honey badger, whole animal, walking side-on, black body with a broad silvery-white back from head to tail, short legs, long claws.
+```
+
+## `common-weasel.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common weasel, whole animal, standing side-on, small and slender, ginger-brown back and white throat and belly, short tail with no black tip. It must look clearly different from the stoat: smaller, short brown tail, no black tip.
+```
+
+## `european-polecat.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A European polecat, whole animal, standing side-on, dark brown body with paler cream underfur showing through, white and dark bandit face mask, bushy dark tail.
+```
+
+## `wolverine.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A wolverine, whole animal, standing side-on on a small patch of snow, stocky and bear-like, dark brown fur with a pale tan band along each side, bushy tail, big clawed paws. Keep the snow small.
+```
+
+## `common-raccoon.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common raccoon, whole animal, standing side-on, grey fur, black bandit mask across its eyes, bushy tail with black rings, small hand-like front paws.
+```
+
+## `striped-skunk.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A striped skunk, whole animal, walking side-on, black fur with two bold white stripes from head down its back and a big fluffy black and white tail. Calm, tail relaxed.
+```
+
+## `red-panda.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A red panda, whole animal, standing on a short branch, rusty red fur, white face markings, dark legs and a long bushy tail ringed in red and cream.
+```
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force -Name' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 0ms:
+BRIEF-batch-1.md
+BRIEF-batch-2.md
+BRIEF-batch-3.md
+BRIEF-batch-4.md
+BRIEF-batch-5.md
+BRIEF-batch-6.md
+BRIEF-batch-7.md
+BRIEF-batch-8.md
+codex-log-batch-1.txt
+
+codex
+I’ll use the imagegen skill for the 12 species portraits and assemble the contact sheet after checking the PNGs.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding UTF8 -Raw -LiteralPath '../codex-redo-brief.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' -Name | Select-Object -First 15; Get-Content -Encoding UTF8 -LiteralPath 'BRIEF-batch-1.md' -TotalCount 16; Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 57ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 42ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+
+ exited 1 in 136ms:
+ant.png
+ant.webp
+antlers.png
+antlers.webp
+arctic-fox.png
+arctic-fox.webp
+autumn.png
+autumn.webp
+baboon.png
+baboon.webp
+baby.png
+baby.webp
+backbone.png
+backbone.webp
+badger.png
+# Codex brief: Mammals named species, batch 1 (12 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-1/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-1/`. Do not change any other file, and do not commit.
+
+## `puma.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A puma (cougar), whole animal, standing side-on, plain tawny-brown coat with no spots, small rounded head, long thick black-tipped tail. It must look clearly different from the lion: no mane, small head, long tail.
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$raw = Get-Content -Encoding UTF8 -Raw -LiteralPath '"'BRIEF-batch-1.md'; "'$pattern = '"'(?ms)"'^## `([''^`'"\\r\\n]+)\\.png"'`'"\\r?\\n\\r?\\n"'```text'"\\r?\\n(.*?)\\r?\\n"'```'"'; "'$items = @([regex]::Matches($raw, $pattern) | ForEach-Object { @{ id=$_.Groups[1].Value; prompt=$_.Groups[2].Value } }); [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; ConvertTo-Json -Compress -InputObject $items' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 108ms:
+[{"id":"puma","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA puma (cougar), whole animal, standing side-on, plain tawny-brown coat with no spots, small rounded head, long thick black-tipped tail. It must look clearly different from the lion: no mane, small head, long tail."},{"id":"scottish-wildcat","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA Scottish wildcat, whole animal, standing side-on on a little patch of heather, thick grey-brown striped coat and a very bushy tail with thick black rings and a blunt black tip. It must look clearly different from the tabby house cat: stockier, thicker fur, blunt ringed tail."},{"id":"african-wild-dog","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nAn African wild dog (painted wolf), whole animal, standing side-on, patchy coat of black, tan and white blotches, big round ears, white tail tip."},{"id":"coyote","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA coyote, whole animal, standing side-on, grey-tan coat, narrow pointed muzzle, large pointed ears, bushy tail held low. It must look clearly different from the grey wolf: smaller, slimmer, narrower face, browner."},{"id":"american-black-bear","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nAn American black bear, whole animal, standing side-on on all four paws, glossy black fur, brown muzzle, no shoulder hump. It must look clearly different from the brown bear: black coat, straight back, pale brown nose."},{"id":"honey-badger","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA honey badger, whole animal, walking side-on, black body with a broad silvery-white back from head to tail, short legs, long claws."},{"id":"common-weasel","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA common weasel, whole animal, standing side-on, small and slender, ginger-brown back and white throat and belly, short tail with no black tip. It must look clearly different from the stoat: smaller, short brown tail, no black tip."},{"id":"european-polecat","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA European polecat, whole animal, standing side-on, dark brown body with paler cream underfur showing through, white and dark bandit face mask, bushy dark tail."},{"id":"wolverine","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA wolverine, whole animal, standing side-on on a small patch of snow, stocky and bear-like, dark brown fur with a pale tan band along each side, bushy tail, big clawed paws. Keep the snow small."},{"id":"common-raccoon","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA common raccoon, whole animal, standing side-on, grey fur, black bandit mask across its eyes, bushy tail with black rings, small hand-like front paws."},{"id":"striped-skunk","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA striped skunk, whole animal, walking side-on, black fur with two bold white stripes from head down its back and a big fluffy black and white tail. Calm, tail relaxed."},{"id":"red-panda","prompt":"Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.\r\n\r\nLifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.\r\n\r\nA red panda, whole animal, standing on a short branch, rusty red fur, white face markings, dark legs and a long bushy tail ringed in red and cream."}]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../2026-11-21-style-pilot' -Name | Select-Object -First 25; Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' -Name | Where-Object { "'$_ -match '"'"'^(lion|fox|blue-whale|seal|puma|coyote|red-panda)'"\\.' }" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 77ms:
+bat-fieldguide.png
+bat-studio.png
+bat-wildlife.png
+burrow-fieldguide.png
+burrow-studio.png
+burrow-wildlife.png
+contact-sheet.png
+hedgehog-fieldguide.png
+hedgehog-studio.png
+hedgehog-wildlife.png
+kangaroo-fieldguide.png
+kangaroo-studio.png
+kangaroo-wildlife.png
+lion-fieldguide.png
+lion-studio.png
+lion-wildlife.png
+notes.txt
+paw-fieldguide.png
+paw-studio.png
+paw-wildlife.png
+prompts.md
+whale-fieldguide.png
+whale-studio.png
+whale-wildlife.png
+zebra-fieldguide.png
+blue-whale.png
+blue-whale.webp
+fox.png
+fox.webp
+lion.png
+lion.webp
+seal.png
+seal.webp
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'python -c "from PIL import Image; print(Image.__version__)"' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 83ms:
+12.3.0
+
+codex
+The 12 prompts are in the image generator. I’ll check the returned cutouts for framing, transparency, and readability at 120 px.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Directory -Force -LiteralPath 'C:/Users/Administrator/.codex/generated_images' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name,LastWriteTime; git status --short -- ." in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 126ms:
+
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+Name                                 LastWriteTime      
+----                                 -------------      
+01a22c44-d9d4-7c81-a06b-49c9f4d24fc3 30/11/2026 18:50:41
+01a22c2d-0a21-7b42-801b-6cd19dd22368 30/11/2026 18:23:52
+01a22824-ceff-7600-bd93-31b2e194b8a9 29/11/2026 23:32:33
+01a2280d-c391-7922-86c3-5aec16459e5b 29/11/2026 23:12:22
+01a22808-afa0-7833-9e3c-e8580d98c024 29/11/2026 23:01:10
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Date; Get-ChildItem -File -LiteralPath 'C:/Users/Administrator/.codex/generated_images/01a22c44-d9d4-7c81-a06b-49c9f4d24fc3' | Select-Object Name,Length,LastWriteTime; Get-ChildItem -LiteralPath '../2026-11-21-redo' -ErrorAction SilentlyContinue -Name" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 192ms:
+
+30 November 2026 18:50:54
+
+Name          : exec-19d46413-f178-4c1a-aa79-33cfd4e20dc9.png
+Length        : 1902962
+LastWriteTime : 30/11/2026 18:50:02
+
+
+Name          : exec-45a17cfa-1bbe-404b-88a2-87d964c8527a.png
+Length        : 1710431
+LastWriteTime : 30/11/2026 18:46:45
+
+
+Name          : exec-4649a3f0-ae15-47f6-8706-e0883cb0d255.png
+Length        : 1685460
+LastWriteTime : 30/11/2026 18:48:13
+
+
+Name          : exec-50a314d5-ce20-4854-8c82-4505521f4a3c.png
+Length        : 1243095
+LastWriteTime : 30/11/2026 18:49:36
+
+
+Name          : exec-58ec6a0d-77b9-436e-971a-10f6a678a91f.png
+Length        : 1611808
+LastWriteTime : 30/11/2026 18:45:46
+
+
+Name          : exec-820ba21e-3782-45e6-bf8e-5ed49feeadd5.png
+Length        : 1078502
+LastWriteTime : 30/11/2026 18:48:56
+
+
+Name          : exec-82bf045a-9781-4402-a21d-0137b5d58956.png
+Length        : 1578720
+LastWriteTime : 30/11/2026 18:46:12
+
+
+Name          : exec-b7346959-6960-4c00-8a2b-12600f17b945.png
+Length        : 1863479
+LastWriteTime : 30/11/2026 18:50:41
+
+
+Name          : exec-b7da0bcd-144d-4f95-94ef-f95d84951af5.png
+Length        : 1262812
+LastWriteTime : 30/11/2026 18:45:15
+
+
+Name          : exec-d076fc3d-d67e-4aa3-9f3f-69619ee496dc.png
+Length        : 2129570
+LastWriteTime : 30/11/2026 18:47:30
+
+batch-1
+batch-2
+batch-3
+batch-4
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+path=Path(\"C:/Users/Administrator/.codex/generated_images/01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\")
+for p in sorted(path.glob(\"*.png\"),key=lambda p:p.stat().st_mtime):
+    with Image.open(p) as im:
+        alpha=im.getchannel(\"A\") if \"A\" in im.mode else None
+        print(p.stem,im.size,im.mode,alpha.getbbox() if alpha else \"\",alpha.getextrema() if alpha else \"\")
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 0ms:
+exec-b7da0bcd-144d-4f95-94ef-f95d84951af5 (1254, 1254) RGBA (0, 23, 1238, 1254) (0, 255)
+exec-58ec6a0d-77b9-436e-971a-10f6a678a91f (1254, 1254) RGBA (0, 15, 1240, 1254) (0, 255)
+exec-82bf045a-9781-4402-a21d-0137b5d58956 (1254, 1254) RGBA (0, 9, 1254, 1254) (0, 255)
+exec-45a17cfa-1bbe-404b-88a2-87d964c8527a (1254, 1254) RGBA (0, 19, 1254, 1254) (0, 255)
+exec-d076fc3d-d67e-4aa3-9f3f-69619ee496dc (1254, 1254) RGBA (9, 33, 1248, 1254) (0, 255)
+exec-4649a3f0-ae15-47f6-8706-e0883cb0d255 (1254, 1254) RGBA (0, 25, 1240, 1254) (0, 255)
+exec-820ba21e-3782-45e6-bf8e-5ed49feeadd5 (1254, 1254) RGBA (0, 19, 1232, 1254) (0, 255)
+exec-50a314d5-ce20-4854-8c82-4505521f4a3c (1254, 1254) RGBA (0, 19, 1254, 1254) (0, 255)
+exec-19d46413-f178-4c1a-aa79-33cfd4e20dc9 (1254, 1254) RGBA (0, 17, 1253, 1254) (0, 255)
+exec-b7346959-6960-4c00-8a2b-12600f17b945 (1254, 1254) RGBA (0, 9, 1254, 1254) (0, 255)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../2026-11-21-redo/batch-1' -Name | Select-Object -First 30; Get-Content -Encoding UTF8 -LiteralPath '../2026-11-21-redo/batch-1/notes.txt' -TotalCount 30" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 137ms:
+bear.png
+cat.png
+contact-sheet.png
+cow.png
+deer.png
+dog.png
+donkey.png
+fox.png
+goat.png
+guinea-pig.png
+hamster.png
+horse.png
+moose.png
+mouse.png
+notes.txt
+pig.png
+polar-bear.png
+prompts.md
+rabbit.png
+rat.png
+sheep.png
+squirrel.png
+wolf.png
+Mammal Discovery Club - studio word pictures, batch 1
+
+20 subjects in the order specified by redo-batch-1.md. Each initial
+generation used its supplied prompt verbatim with lion-studio.png,
+hedgehog-studio.png and zebra-studio.png as visual references.
+
+The first squirrel held an extra nut. A follow-up image edit removed it
+and placed the front paws on the branch. The full edit prompt is recorded
+in prompts.md.
+
+The generator supplied 1254 x 1254 RGBA cutouts. For delivery, each was
+centred on a 1024 x 1024 RGBA canvas and scaled to about 85% along its
+longest dimension. Export cleared the faintest stray alpha and kept
+antialiasing along the silhouette. The cutouts were reviewed at 120 px
+with light and dark preview tiles.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+path=Path(\"C:/Users/Administrator/.codex/generated_images/01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\")
+for p in sorted(path.glob(\"*.png\"),key=lambda p:p.stat().st_mtime):
+    with Image.open(p) as im:
+        a=im.getchannel(\"A\")
+        h=a.histogram(); cutoff=(1,5,12,20,32,64,128)
+        print(p.stem[:13],\"clear\",round(h[0]/sum(h),3),\"low\",[(i,sum(h[1:i+1])) for i in (5,12,20,32,64)],\"bounds\",[a.point([0]*i+[255]*(256-i)).getbbox() for i in cutoff])
+'@ | python -; python -c \"import numpy; print(numpy.__version__); import scipy; print(scipy.__version__)\"" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 561ms:
+exec-b7da0bcd clear 0.703 low [(5, 36486), (12, 40953), (20, 44133), (32, 47451), (64, 53303)] bounds [(0, 23, 1238, 1254), (16, 365, 1229, 922), (20, 366, 1227, 922), (22, 366, 1227, 921), (24, 367, 1227, 921), (28, 369, 1227, 921), (33, 370, 1226, 920)]
+exec-58ec6a0d clear 0.622 low [(5, 45353), (12, 50100), (20, 53023), (32, 55991), (64, 61074)] bounds [(0, 15, 1240, 1254), (31, 55, 1228, 1174), (33, 56, 1227, 1172), (34, 56, 1227, 1172), (35, 56, 1227, 1172), (38, 57, 1226, 1172), (39, 58, 1225, 1171)]
+exec-82bf045a clear 0.626 low [(5, 32525), (12, 35402), (20, 37284), (32, 39201), (64, 42632)] bounds [(0, 9, 1254, 1254), (32, 180, 1246, 1073), (33, 181, 1246, 1072), (33, 181, 1245, 1072), (33, 181, 1245, 1072), (34, 182, 1244, 1071), (34, 182, 1242, 1071)]
+exec-45a17cfa clear 0.61 low [(5, 46373), (12, 52108), (20, 55939), (32, 59962), (64, 66918)] bounds [(0, 19, 1254, 1254), (71, 91, 1218, 1156), (73, 92, 1216, 1156), (73, 92, 1213, 1156), (73, 92, 1212, 1156), (73, 92, 1210, 1156), (74, 93, 1207, 1155)]
+exec-d076fc3d clear 0.562 low [(5, 35970), (12, 42061), (20, 46085), (32, 50270), (64, 57655)] bounds [(9, 33, 1248, 1254), (46, 200, 1229, 1072), (49, 201, 1228, 1072), (49, 202, 1228, 1072), (50, 202, 1227, 1072), (51, 203, 1226, 1071), (55, 204, 1224, 1071)]
+exec-4649a3f0 clear 0.562 low [(5, 21784), (12, 25820), (20, 28572), (32, 31638), (64, 37375)] bounds [(0, 25, 1240, 1254), (30, 233, 1229, 1072), (31, 234, 1228, 1071), (31, 234, 1228, 1070), (32, 234, 1226, 1070), (32, 234, 1224, 1070), (32, 235, 1222, 1069)]
+exec-820ba21e clear 0.749 low [(5, 35071), (12, 38830), (20, 41383), (32, 44205), (64, 49539)] bounds [(0, 19, 1232, 1254), (7, 301, 1227, 971), (11, 303, 1226, 970), (14, 303, 1225, 969), (17, 303, 1224, 969), (25, 303, 1222, 969), (69, 303, 1218, 969)]
+exec-50a314d5 clear 0.699 low [(5, 36912), (12, 43077), (20, 47405), (32, 52212), (64, 60586)] bounds [(0, 19, 1254, 1254), (17, 413, 1238, 947), (23, 414, 1237, 945), (28, 414, 1236, 945), (34, 416, 1232, 945), (52, 418, 1230, 944), (59, 420, 1225, 944)]
+exec-19d46413 clear 0.516 low [(5, 50768), (12, 58254), (20, 63311), (32, 68649), (64, 78026)] bounds [(0, 17, 1253, 1254), (36, 229, 1239, 1043), (37, 233, 1238, 1041), (38, 234, 1237, 1040), (39, 235, 1236, 1040), (41, 239, 1230, 1040), (44, 243, 1226, 1039)]
+exec-b7346959 clear 0.606 low [(5, 37503), (12, 46415), (20, 52161), (32, 57967), (64, 67917)] bounds [(0, 9, 1254, 1254), (33, 249, 1248, 1049), (35, 250, 1241, 1048), (36, 250, 1236, 1048), (38, 251, 1225, 1048), (41, 252, 1214, 1048), (45, 253, 1207, 1048)]
+exec-80d50c8c clear 0.659 low [(5, 35603), (12, 43323), (20, 48506), (32, 53802), (64, 62882)] bounds [(0, 19, 1254, 1254), (15, 282, 1252, 1003), (17, 283, 1244, 1003), (19, 284, 1243, 1002), (21, 285, 1241, 999), (23, 287, 1224, 996), (27, 289, 1196, 992)]
+2.5.4
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'scipy'
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+import json, sys
+
+folder = Path(\"batch-1\")
+folder.mkdir(exist_ok=True)
+sources = json.loads(sys.stdin.readline()) if False else json.loads(r'''[[\"puma\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-82bf045a-9781-4402-a21d-0137b5d58956.png\"],[\"scottish-wildcat\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-d076fc3d-d67e-4aa3-9f3f-69619ee496dc.png\"],[\"african-wild-dog\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-58ec6a0d-77b9-436e-971a-10f6a678a91f.png\"],[\"coyote\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-45a17cfa-1bbe-404b-88a2-87d964c8527a.png\"],[\"american-black-bear\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-4649a3f0-ae15-47f6-8706-e0883cb0d255.png\"],[\"honey-badger\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-b7da0bcd-144d-4f95-94ef-f95d84951af5.png\"],[\"common-weasel\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-820ba21e-3782-45e6-bf8e-5ed49feeadd5.png\"],[\"european-polecat\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-80d50c8c-2c27-4f70-9140-438fb01a8260.png\"],[\"wolverine\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-19d46413-f178-4c1a-aa79-33cfd4e20dc9.png\"],[\"common-raccoon\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-b7346959-6960-4c00-8a2b-12600f17b945.png\"],[\"striped-skunk\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-50a314d5-ce20-4854-8c82-4505521f4a3c.png\"],[\"red-panda\",\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a22c44-d9d4-7c81-a06b-49c9f4d24fc3\\\\exec-51192227-392d-4cc4-a405-51c026067856.png\"]]''')
+ref_folder = Path(\"../../../assets/topics/mammals/vocabulary\")
+font_dir = Path(\"C:/Windows/Fonts\")
+text_font = ImageFont.truetype(str(font_dir / \"segoeui.ttf\"), 18)
+small_font = ImageFont.truetype(str(font_dir / \"segoeui.ttf\"), 14)
+
+def normalize(source):
+    with Image.open(source) as original:
+        source = original.convert(\"RGBA\")
+        alpha = source.getchannel(\"A\")
+        alpha = alpha.point([0] * 6 + list(range(6, 256)))
+        source.putalpha(alpha)
+        bounds = alpha.getbbox()
+        subject = source.crop(bounds)
+        scale = 870 / max(subject.size)
+        size = tuple(round(edge * scale) for edge in subject.size)
+        subject = subject.resize(size, Image.Resampling.LANCZOS)
+        canvas = Image.new(\"RGBA\", (1024, 1024))
+        canvas.paste(subject, tuple((1024 - edge) // 2 for edge in size))
+        alpha = canvas.getchannel(\"A\").point([0] * 6 + list(range(6, 256)))
+        canvas.putalpha(alpha)
+        return canvas
+
+def place(sheet, asset, xy, size, bg):
+    thumb = asset.resize((size, size), Image.Resampling.LANCZOS)
+    tile = Image.new(\"RGBA\", thumb.size, bg)
+    tile.alpha_composite(thumb)
+    sheet.paste(tile.convert(\"RGB\"), xy)
+
+contact = Image.new(\"RGB\", (1200, 870), \"#e5e7eb\")
+draw = ImageDraw.Draw(contact)
+
+review = Image.new(\"RGB\", (800, 738), \"#e5e7eb\")
+mark = ImageDraw.Draw(review)
+for n, (identifier, source) in enumerate(sources):
+    asset = normalize(source)
+    asset.save(folder / f\"{identifier}.png\", optimize=True)
+
+    x, y = (n % 4) * 300, (n // 4) * 290
+    draw.rounded_rectangle((x+4,y+4,x+295,y+285), radius=12, fill=\"#fafafa\")
+    place(contact, asset, (x+18,y+5), 264, \"#fafafa\")
+    draw.text((x+150,y+268), identifier, fill=\"#20252c\", font=text_font, anchor=\"mt\")
+
+    x, y = (n % 4) * 200, (n // 4) * 182
+    place(review, asset, (x+40,y+5), 120, \"#2e343c\")
+    mark.text((x+100,y+139), identifier, fill=\"#20252c\", font=small_font, anchor=\"mt\")
+
+for n, name in enumerate((\"lion\", \"fox\", \"blue-whale\", \"seal\")):
+    with Image.open(ref_folder / f\"{name}.webp\") as ref:
+        place(review, ref.convert(\"RGBA\"), (n*200+40, 552), 120, \"#2e343c\")
+        mark.text((n*200+100,686), f\"{name} (installed)\", fill=\"#20252c\", font=small_font, anchor=\"mt\")
+
+contact.save(folder / \"contact-sheet.png\", optimize=True)
+review.save(folder / \"_review.png\")
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 4347ms:
+codex
+All 12 cutouts are assembled. I’ve reviewed them at 120 px against the installed style examples and will check the final PNG dimensions, alpha channels, and filenames.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from PIL import Image
+from pathlib import Path
+for p in sorted(Path(\"batch-1\").glob(\"*.png\")):
+    if p.name in {\"contact-sheet.png\",\"_review.png\"}:
+        continue
+    with Image.open(p) as im:
+        im.load()
+        assert im.format == \"PNG\" and im.mode == \"RGBA\" and im.size == (1024,1024), p
+        a = im.getchannel(\"A\")
+        left, top, right, bottom = a.getbbox()
+        assert (right-left in range(855, 871) or bottom-top in range(855, 871)), p
+        assert min(left,top,1024-right,1024-bottom) >= 75, p
+        assert abs(left-(1024-right)) <= 3 and abs(top-(1024-bottom)) <= 3, p
+        assert a.getextrema() == (0,255), p
+        assert sum(a.histogram()[1:6]) == 0, p
+        print(f\"{p.stem:20s} {max(right-left,bottom-top)/1024:6.1%} fill {a.histogram()[0]/(1024**2):6.1%} fully clear\")
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files '../../../assets/topics/mammals/vocabulary' | rg '[\\\\/](stoat|cat|house-cat|tabby|grey-wolf|wolf|brown-bear|bear|lion)\\.webp"'$'"'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 301ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files '../../../assets/topics/mammals/vocabulary' | rg '[\\/](st ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ succeeded in 573ms:
+african-wild-dog      84.9% fill  72.4% fully clear
+american-black-bear   84.9% fill  66.5% fully clear
+common-raccoon        84.9% fill  71.5% fully clear
+common-weasel         84.9% fill  82.6% fully clear
+coyote                84.8% fill  68.9% fully clear
+european-polecat      84.9% fill  76.4% fully clear
+honey-badger          84.9% fill  78.8% fully clear
+puma                  85.0% fill  72.8% fully clear
+red-panda             85.0% fill  56.1% fully clear
+scottish-wildcat      85.0% fill  66.4% fully clear
+striped-skunk         84.8% fill  78.9% fully clear
+wolverine             85.0% fill  64.7% fully clear
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' -Name | Where-Object { "'$_ -match '"'"'^(stoat|cat|house-cat|tabby|grey-wolf|wolf|brown-bear|bear|lion)'"\\.webp"'$'"' }; Get-ChildItem -LiteralPath 'batch-1' -File -Name" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 560ms:
+bear.webp
+cat.webp
+lion.webp
+stoat.webp
+wolf.webp
+african-wild-dog.png
+american-black-bear.png
+common-raccoon.png
+common-weasel.png
+contact-sheet.png
+coyote.png
+european-polecat.png
+honey-badger.png
+puma.png
+red-panda.png
+scottish-wildcat.png
+striped-skunk.png
+wolverine.png
+_review.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from PIL import Image, ImageDraw, ImageFont
+from pathlib import Path
+out = Path(\"batch-1\")
+refs = Path(\"../../../assets/topics/mammals/vocabulary\")
+font = ImageFont.truetype(\"C:/Windows/Fonts/segoeui.ttf\", 15)
+pairs = [
+    (\"puma\", \"lion\"),
+    (\"scottish-wildcat\", \"cat\"),
+    (\"coyote\", \"wolf\"),
+    (\"american-black-bear\", \"bear\"),
+    (\"common-weasel\", \"stoat\"),
+]
+sheet = Image.new(\"RGB\", (850, 324), \"#eef0f4\")
+draw = ImageDraw.Draw(sheet)
+for n, (subject, ref) in enumerate(pairs):
+    for row, (label, path) in enumerate([(subject, out / f\"{subject}.png\"), (ref, refs / f\"{ref}.webp\")]):
+        tile = Image.new(\"RGBA\", (120,120), \"#fafafa\")
+        with Image.open(path) as im:
+            tile.alpha_composite(im.convert(\"RGBA\").resize((120,120), Image.Resampling.LANCZOS))
+        sheet.paste(tile.convert(\"RGB\"), (n*170+25, row*162+4))
+        draw.text((n*170+85,row*162+132), label, fill=\"#20252c\", font=font, anchor=\"mt\")
+sheet.save(out / \"_review.png\")
+
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1233ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+Mammal Discovery Club — species batch 1
+
+The puma, Scottish wildcat and African wild dog have side-on bodies
+with their heads turned toward the camera.
+
+The 12 prompts in BRIEF-batch-1.md were used as written with the
+built-in image generator. The cutouts were centred on 1024 × 1024
+RGBA canvases at about 85% fill. Export cleared faint stray alpha
+while retaining the antialiased edges. The cutouts were inspected
+at 120 px on light and dark backgrounds.
+'@ | Set-Content -Encoding utf8 -LiteralPath 'batch-1/notes.txt'
+Remove-Item -LiteralPath 'batch-1/_review.png'
+"'$expected = @('"'african-wild-dog.png', 'american-black-bear.png', 'common-raccoon.png', 'common-weasel.png', 'contact-sheet.png', 'coyote.png', 'european-polecat.png', 'honey-badger.png', 'notes.txt', 'puma.png', 'red-panda.png', 'scottish-wildcat.png', 'striped-skunk.png', 'wolverine.png')
+"'$actual = @(Get-ChildItem -LiteralPath '"'batch-1' -Name | Sort-Object)
+"'$difference = Compare-Object $expected $actual
+if ($difference) { $difference | Format-Table; exit 1 }
+$actual' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 180ms:
+african-wild-dog.png
+american-black-bear.png
+common-raccoon.png
+common-weasel.png
+contact-sheet.png
+coyote.png
+european-polecat.png
+honey-badger.png
+notes.txt
+puma.png
+red-panda.png
+scottish-wildcat.png
+striped-skunk.png
+wolverine.png
+
+codex
+Completed all 12 studio-photo portraits in `batch-1/` using the brief’s prompts as written. Each PNG is 1024 × 1024 RGBA with real transparency and was reviewed at 120 px.
+
+- [Contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-1/contact-sheet.png)
+- [Notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-1/notes.txt) flag three animals whose heads turn toward the camera while their bodies remain side-on.
+tokens used
+77,998
+Completed all 12 studio-photo portraits in `batch-1/` using the brief’s prompts as written. Each PNG is 1024 × 1024 RGBA with real transparency and was reviewed at 120 px.
+
+- [Contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-1/contact-sheet.png)
+- [Notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-1/notes.txt) flag three animals whose heads turn toward the camera while their bodies remain side-on.

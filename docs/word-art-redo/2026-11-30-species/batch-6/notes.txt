@@ -1,0 +1,33 @@
+Mammal Discovery Club - species batch 6
+
+- The Tasmanian devil is turned slightly towards the viewer, which exposes the white chest band.
+- The grey whale's individual barnacles and small back bumps are subtle at 120 px.
+
+The built-in image generator used the twelve prompts in BRIEF-batch-6.md verbatim for the first takes. The exported subjects are centred at approximately 85% of the canvas along their longest dimension. All twelve were reviewed at 120 px on light and dark backgrounds.
+
+Follow-up instructions appended to the original prompts
+
+bowhead-whale.png
+For this corrected take, make the outsized head distinctive with a strongly arched closed mouthline, a smooth dark upper head, and a white patch on the chin only. Keep the dorsal silhouette smooth and finless from head to tail. One horizontal tail with exactly two coherent fluke lobes joined at the end of the tail stock and separated by a central notch. The upper head has no pale barnacles or knobby callosities. Use actual clear alpha around the whale, with no mist or glow.
+
+minke-whale.png
+For this corrected take, make the diagnostic white marking a distinct transverse band that crosses the middle of the dark pectoral flipper from leading edge to trailing edge. The flipper tip beyond that band is dark again. Match this pattern on both flippers wherever visible. The band must read at 120 px. Keep the body side-on and use clean transparent alpha.
+
+two-toed-sloth.png
+For this corrected take, stage the full animal so the two forefeet grip near the head end of the branch and each displays exactly two naturally curved claws. At the rump end the hind feet grip separately; each visible hind foot has three curved claws. Trace each visible limb naturally back to its position on the shoulders or hips. A far limb may be obscured by normal overlap. Keep the full animal and both ends of the short branch in the frame.
+
+fin-whale.png (first follow-up, unused)
+For this corrected take, keep both the nose and both tail fluke tips completely inside the frame, with generous transparent margin. Show the right side so the white lower right jaw is clear. Put the small hooked dorsal fin at roughly two-thirds of the length measured from the nose. Show one broad notched pair of tail flukes at the end of a smoothly tapered tail stock, and only the anatomically positioned pectoral flippers just behind the head. Keep the silhouette continuous and clear.
+
+fin-whale.png (second follow-up, selected)
+Correct the framing of the reference fin-whale cutout, keeping its successful long left-facing profile. The pointed head is on the left, the tail is on the right, and the small hooked dorsal fin rises over the right-hand third of the silhouette, near the tail. Keep the far left tip of the head and far right tips of the tail flukes entirely within the image with generous clear margins. The lower jaw on this left side stays dark above the pale throat pleats. Keep the underside between the chest flippers and the tail stock smooth and uninterrupted. Use true alpha outside the silhouette.
+
+sperm-whale.png
+Close the jaw completely so no teeth or mouth interior are visible. Keep the small recessed lower jaw visible as a narrow profile under the huge square head. The dorsal hump should be low, rounded and thick with a few low knuckles trailing toward the tail. Retain realistic wrinkling behind the head, the complete side-on animal, two anatomically positioned pectoral flippers (the far one can be hidden by overlap), and one notched tail with two fluke lobes. Leave clean transparent margin around the head and tail.
+
+References used to check diagnostic features
+
+- Fin whale, minke whale, grey whale, bowhead whale, North Atlantic right whale and sperm whale. NOAA Fisheries species profiles. https://www.fisheries.noaa.gov/species/fin-whale https://www.fisheries.noaa.gov/species/minke-whale https://www.fisheries.noaa.gov/species/gray-whale https://www.fisheries.noaa.gov/species/bowhead-whale https://www.fisheries.noaa.gov/species/north-atlantic-right-whale https://www.fisheries.noaa.gov/species/sperm-whale
+- Linnaeus's two-toed sloth. Oregon Zoo species profile. https://www.oregonzoo.org/animals/linnaeuss-two-toed-sloth
+- Tasmanian devil. Department of Natural Resources and Environment Tasmania species profile. https://nre.tas.gov.au/wildlife-management/fauna-of-tasmania/mammals/carnivorous-marsupials-and-bandicoots/tasmanian-devil
+

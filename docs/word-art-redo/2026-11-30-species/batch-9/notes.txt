@@ -1,0 +1,16 @@
+Batch 9 image notes
+
+The Nubian giraffe's chestnut patches are more broadly spaced than in the Giraffe Conservation Foundation's reference. The pale lower legs and coat pattern distinguish it from the southern giraffe at 120 px. The southern giraffe's fine lower-leg spots are easier to see at full size.
+
+The built-in image generator used the 11 original prompts verbatim from BRIEF-batch-9.md. The two follow-up prompts below adjusted the Nubian giraffe's coat and the kinkajou's tail. The final PNG export centers each cutout at about 85% fill and clears faint stray alpha around the silhouettes.
+
+Giraffe coat reference
+https://giraffeconservation.org/wp-content/uploads/2016/03/Spot-pattern-poster-A3-c-GCF.pdf
+
+Follow-up prompts
+
+northern-giraffe.png
+Edit the supplied northern giraffe (Nubian giraffe) studio photograph cutout. Preserve the complete side-on adult, anatomy, calm face, natural photographic texture, and plain cream-white lower legs. Correct its coat to distinctive Nubian giraffe: large chestnut-brown rectangular to asymmetrical four-sided blotches with subtly irregular soft edges, each surrounded by wide, uneven off-white to warm cream spacing. The markings should read as distinct isolated brown blotches on a cream coat even at 120 px, with fewer, larger blocks on the neck and flank. Avoid tightly packed polygonal tiling and the skinny, crisply interconnected white network of a reticulated giraffe. Leave the lower legs plain from the knees and hocks to the hooves. Preserve the studio light and transparent background. Center the whole silhouette at about 85% fill on a square canvas with clean margins and no shadows.
+
+kinkajou.png
+Edit the supplied kinkajou studio photograph cutout. Preserve the whole kinkajou, realistic golden-brown woolly fur, round face, big dark eyes, small round ears, four anatomically natural paws, and the same short branch. Change only the tail position so it clearly grips the branch as a prehensile tail. Show a single continuous tail coming from the rump, looping beneath the branch, then visibly passing up over the front of the branch so the tapered tip partly disappears behind the top of the branch. Put the branch itself inside the tail loop, with fur visibly touching the bark and no self-coiled spiral hanging below. Keep the soft studio light, clean real transparent background without cast shadows, and the entire centered cutout at about 85% fill on a square.

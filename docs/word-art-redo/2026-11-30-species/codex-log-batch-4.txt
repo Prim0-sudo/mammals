@@ -1,0 +1,1959 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22c68-1c79-7f02-98ce-6db2935f86f9
+--------
+user
+Read BRIEF-batch-4.md in this folder and do exactly what it says.
+2026-11-30T12:22:31.069013Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T12:22:32.111197Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read `BRIEF-batch-4.md` and check the files it points to.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g '"'!**/.git/**'"'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 475ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files --hidden -g '!**/.git/**'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-batch-4.md' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 256ms:
+# Codex brief: Mammals named species, batch 4 (12 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-4/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-4/`. Do not change any other file, and do not commit.
+
+## `asian-elephant.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Asian elephant, whole animal, standing side-on, small rounded ears, two domed bumps on top of its head, arched back, short or no tusks. It must look clearly different from the African elephants: small ears, domed head.
+```
+
+## `masai-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Masai giraffe, whole animal, standing side-on, jagged leaf-shaped dark brown patches with ragged edges on a cream coat. It must look clearly different from the reticulated giraffe: jagged star-like patches.
+```
+
+## `okapi.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An okapi, whole animal, standing side-on, dark chocolate-brown body, white and black stripes on its back legs and bottom, giraffe-like head with big ears.
+```
+
+## `pygmy-hippopotamus.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A pygmy hippopotamus, whole animal, standing side-on, small and rounded, shiny dark slate-grey skin, small head, legs a little longer than a common hippo's.
+```
+
+## `wild-boar.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A wild boar, whole animal, standing side-on, coarse bristly dark grey-brown coat, long snout, small tusks, upright ears. It must look clearly different from the pink farm pig: hairy, dark, long snout.
+```
+
+## `common-warthog.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common warthog, whole animal, standing side-on, grey skin with sparse hair, a long mane down its back, two big curved tusks and bumps on its face, thin tail held up straight.
+```
+
+## `roe-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male roe deer, whole animal, standing side-on, small and dainty, red-brown coat, short upright antlers with three points each, black nose, white chin, no visible tail. It must look clearly different from the red deer: small, short antlers.
+```
+
+## `fallow-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male fallow deer, whole animal, standing side-on, chestnut coat with white spots, wide flat shovel-shaped antlers, black and white tail.
+```
+
+## `muntjac-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male Reeves's muntjac, whole animal, standing side-on, small and hunched, ginger-brown coat, tiny backward-pointing antlers on furry stalks, dark V-shaped lines on its face.
+```
+
+## `bactrian-camel.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Bactrian camel, whole animal, standing side-on, two humps, thick shaggy brown winter wool. It must look clearly different from the dromedary: two humps, shaggy coat.
+```
+
+## `alpaca.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An alpaca, whole animal, standing side-on, smaller than a llama, very fluffy cream wool, short straight ears, rounded fluffy face. It must look clearly different from the llama: smaller, fluffier, short straight ears.
+```
+
+## `american-bison.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An American bison, whole animal, standing side-on, huge shoulder hump, shaggy dark brown fur on its head and front, short curved horns, beard.
+```
+
+
+codex
+I’m using the imagegen skill to make the twelve studio cutouts. I’ll check them against the app’s reference art and verify the PNGs before assembling the contact sheet.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Command python,magick,ffmpeg -ErrorAction SilentlyContinue | Select-Object Name,Source; git status --short -- .' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 0ms:
+
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+ffmpeg.exe C:\Users\Administrator\AppData\Local\Microsoft\WinGet\Links\ffmpeg.exe   
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath '../codex-redo-brief.md' -Raw -Encoding UTF8; Get-ChildItem -Force | Select-Object Name,Mode; Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' | Where-Object Name -In @('lion.webp','fox.webp','blue-whale.webp','seal.webp') | Select-Object FullName,Length" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 115ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 212ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+
+Name                  Mode  
+----                  ----  
+batch-1               d-----
+batch-2               d-----
+batch-3               d-----
+BRIEF-batch-1.md      -a----
+BRIEF-batch-2.md      -a----
+BRIEF-batch-3.md      -a----
+BRIEF-batch-4.md      -a----
+BRIEF-batch-5.md      -a----
+BRIEF-batch-6.md      -a----
+BRIEF-batch-7.md      -a----
+BRIEF-batch-8.md      -a----
+codex-log-batch-1.txt -a----
+codex-log-batch-2.txt -a----
+codex-log-batch-3.txt -a----
+codex-log-batch-4.txt -a----
+                            
+                            
+                            
+                            
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-batch-4.md' -Raw -Encoding UTF8" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../../../' -Force | Select-Object Name,Mode; Get-ChildItem -LiteralPath '../' -Force | Select-Object Name,Mode; Get-ChildItem -LiteralPath 'batch-4' -ErrorAction SilentlyContinue | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' -Force | Select-Object -First 12 Name,Length; Get-ChildItem -LiteralPath  '../2026-11-21-style-pilot' -Filter '*-studio.png' -ErrorAction SilentlyContinue | Select-Object Name,FullName; Get-ChildItem -LiteralPath 'batch-3' | Select-Object -First 20 Name,Length; python -c \"from PIL import Image; print(Image.__version__)\"" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 328ms:
+# Codex brief: Mammals named species, batch 4 (12 pictures)
+
+Mammal Discovery Club (ages 4 to 7). The owner wants every mammal named as a real species, never just "whale" or "mouse", with at least three species of each kind. These pictures join the 268 already in the app.
+
+Style: **A, studio photo**. Match the installed word pictures in `assets/topics/mammals/vocabulary/` (for example `lion.webp`, `fox.webp`, `blue-whale.webp`, `seal.webp`) in realism, light, colour and finish. All the rules in `../codex-redo-brief.md` apply: true anatomy, nothing extra, calm animals, transparent background, about 85% fill, readable at 120 px. Each prompt below is complete; use it as written.
+
+Deliver to `batch-4/` in this folder: `<id>.png` (1024 x 1024 RGBA, real transparency), plus `notes.txt` (anything you are unhappy with) and `contact-sheet.png` (all pictures with their ids). Write only inside `batch-4/`. Do not change any other file, and do not commit.
+
+## `asian-elephant.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An Asian elephant, whole animal, standing side-on, small rounded ears, two domed bumps on top of its head, arched back, short or no tusks. It must look clearly different from the African elephants: small ears, domed head.
+```
+
+## `masai-giraffe.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Masai giraffe, whole animal, standing side-on, jagged leaf-shaped dark brown patches with ragged edges on a cream coat. It must look clearly different from the reticulated giraffe: jagged star-like patches.
+```
+
+## `okapi.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An okapi, whole animal, standing side-on, dark chocolate-brown body, white and black stripes on its back legs and bottom, giraffe-like head with big ears.
+```
+
+## `pygmy-hippopotamus.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A pygmy hippopotamus, whole animal, standing side-on, small and rounded, shiny dark slate-grey skin, small head, legs a little longer than a common hippo's.
+```
+
+## `wild-boar.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A wild boar, whole animal, standing side-on, coarse bristly dark grey-brown coat, long snout, small tusks, upright ears. It must look clearly different from the pink farm pig: hairy, dark, long snout.
+```
+
+## `common-warthog.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A common warthog, whole animal, standing side-on, grey skin with sparse hair, a long mane down its back, two big curved tusks and bumps on its face, thin tail held up straight.
+```
+
+## `roe-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male roe deer, whole animal, standing side-on, small and dainty, red-brown coat, short upright antlers with three points each, black nose, white chin, no visible tail. It must look clearly different from the red deer: small, short antlers.
+```
+
+## `fallow-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male fallow deer, whole animal, standing side-on, chestnut coat with white spots, wide flat shovel-shaped antlers, black and white tail.
+```
+
+## `muntjac-deer.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A male Reeves's muntjac, whole animal, standing side-on, small and hunched, ginger-brown coat, tiny backward-pointing antlers on furry stalks, dark V-shaped lines on its face.
+```
+
+## `bactrian-camel.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Bactrian camel, whole animal, standing side-on, two humps, thick shaggy brown winter wool. It must look clearly different from the dromedary: two humps, shaggy coat.
+```
+
+## `alpaca.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An alpaca, whole animal, standing side-on, smaller than a llama, very fluffy cream wool, short straight ears, rounded fluffy face. It must look clearly different from the llama: smaller, fluffier, short straight ears.
+```
+
+## `american-bison.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+An American bison, whole animal, standing side-on, huge shoulder hump, shaggy dark brown fur on its head and front, short curved horns, beard.
+```
+
+
+ exited 1 in 531ms:
+
+Name                       Mode  
+----                       ----  
+.claude                    d-----
+.git                       d--h--
+.wrangler                  d-----
+assets                     d-----
+dist                       d-----
+docs                       d-----
+scripts                    d-----
+src                        d-----
+test-results               d-----
+tests                      d-----
+tools                      d-----
+.gitattributes             -a----
+.gitignore                 -a----
+HANDOFF.md                 -a----
+index.html                 -a----
+package.json               -a----
+README.md                  -a----
+2026-11-21-group-cards     d-----
+2026-11-21-redo            d-----
+2026-11-21-style-pilot     d-----
+2026-11-22-new             d-----
+2026-11-28-phonics         d-----
+2026-11-30-species         d-----
+reference                  d-----
+ART-AUDIT.md               -a----
+codex-group-cards-brief.md -a----
+codex-new-words-brief.md   -a----
+codex-redo-brief.md        -a----
+codex-style-pilot-brief.md -a----
+new-batch-5.md             -a----
+new-batch-6-finish.md      -a----
+new-batch-6.md             -a----
+new-batch-7.md             -a----
+new-batch-8.md             -a----
+new-batch-9.md             -a----
+new-fixes-1.md             -a----
+new-words-list.csv         -a----
+phonics-gaps-brief.md      -a----
+phonics-gaps-check.jpg     -a----
+redo-batch-1.md            -a----
+redo-batch-2.md            -a----
+redo-batch-3.md            -a----
+redo-batch-4.md            -a----
+redo-fixes-1.md            -a----
+redo-list.csv              -a----
+
+
+
+ succeeded in 767ms:
+
+12.3.0
+Name                          Length
+----                          ------
+african-forest-elephant.png  1319557
+african-forest-elephant.webp       0
+african-pygmy-hedgehog.png   1079363
+african-pygmy-hedgehog.webp        0
+african-wild-dog.png          976939
+african-wild-dog.webp         176732
+american-black-bear.png       978118
+american-black-bear.webp      159062
+ant.png                       575365
+ant.webp                      154392
+antlers.png                   993202
+antlers.webp                  200024
+bat-studio.png                      
+burrow-studio.png                   
+hedgehog-studio.png                 
+kangaroo-studio.png                 
+lion-studio.png                     
+paw-studio.png                      
+whale-studio.png                    
+zebra-studio.png                    
+african-forest-elephant.png  1088164
+african-pygmy-hedgehog.png    878190
+black-rhinoceros.png          826704
+brown-long-eared-bat.png      623029
+common-pipistrelle.png        457730
+common-vampire-bat.png       1015236
+contact-sheet.png             616813
+grevys-zebra.png              980349
+indian-rhinoceros.png         842100
+malayan-tapir.png             688780
+mountain-hare.png             874987
+notes.txt                       2883
+snowshoe-hare.png             966366
+water-shrew.png               647883
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item -LiteralPath '../../../assets/topics/mammals/vocabulary/lion.webp','../../../assets/topics/mammals/vocabulary/fox.webp','../../../assets/topics/mammals/vocabulary/blue-whale.webp','../../../assets/topics/mammals/vocabulary/seal.webp','../2026-11-21-style-pilot/lion-studio.png' | Select-Object Name,Length; Get-Content -LiteralPath 'batch-3/notes.txt' -Encoding UTF8; Get-ChildItem -LiteralPath '../../..' -Filter 'AGENTS.md' -Force; Get-ChildItem -LiteralPath '../..' -Filter 'AGENTS.md' -Force; Get-ChildItem -LiteralPath '..' -Filter 'AGENTS.md' -Force" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 456ms:
+
+Name             Length
+----             ------
+lion.webp        215044
+fox.webp         175882
+blue-whale.webp   54436
+seal.webp        124234
+lion-studio.png 1027790
+Mammal Discovery Club – species batch 3
+
+- The water shrew’s foot and tail fringes are subtle at 120 px.
+- Grévy’s zebra stands side-on with its head turned slightly towards the viewer.
+- The African forest elephant’s thin, downward-pointing tusks have a slight curve.
+
+The built-in image generator used the 12 prompts in BRIEF-batch-3.md as written. The installed fox, lion and seal word pictures served as studio style references. The exported cutouts were checked at 120 px on light and dark backgrounds.
+
+Follow-up prompts
+
+snowshoe-hare.png
+Edit the supplied transparent studio photograph of a snowshoe hare in its summer coat. Change only its tail: make it a very short, low-profile tail lying snugly against the rump, with brown fur on the top blending into the coat and only a little pale fur along the underside. Keep the side-on seated pose, face, ears, all the white feet including the large furry rear feet, natural fur, lighting and complete framing the same. Preserve genuine transparent alpha everywhere around the animal and in its gaps, with no ground or shadow.
+
+common-pipistrelle.png
+Edit the supplied transparent studio photograph of a common pipistrelle in flight. Close its mouth completely into a natural, calm expression with no visible teeth or tongue. Make the body fur dark brown, the face and small ears very dark brown and the thin wing membranes a darker neutral brown, retaining natural highlights and texture. Preserve the complete bat, existing below-view flying pose, spread wings, light direction, full centered framing, and genuine transparent alpha around the animal. No ground, shadow, backdrop, text, added features or objects.
+
+brown-long-eared-bat.png
+Edit the supplied transparent studio photograph of a brown long-eared bat in flight. Change only the mouth, closing it completely into a relaxed, natural expression with no visible teeth or tongue. Keep the front view, pale brown fur, two very long ears, spread wings, body anatomy, texture, lighting and complete centered framing the same. Preserve genuine transparent alpha around the animal with no ground, shadow, backdrop, text or added objects.
+
+common-vampire-bat.png
+Edit the supplied transparent studio photo of a common vampire bat standing on a short branch. Correct only the anatomical shape of the two forward limbs where the folded wings touch the branch. Each forward contact is a wrist and one long clawed thumb with a fleshy pad. The other four fingers of each forelimb are elongated supports folded into the wing membrane. There is one visible thumb claw per forelimb and the contact point never resembles a multi-toed paw. Preserve the two natural clawed hind feet on the branch. Keep the calm closed mouth, short pig-like nose, ears, grey-brown fur, small branch, pose, natural light, full framing and genuinely transparent alpha around and between the limbs.
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+from collections import Counter
+work = Path(r'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9')
+for name in ('exec-e525d154-339c-443b-944d-6e0ceaf47d54.png','exec-45a49645-c24b-47d8-8af4-2e61b478f8e8.png','exec-1c5ee57d-6791-4a57-b949-effe2d523304.png'):
+    try:
+        im=Image.open(work/name)
+        alpha=im.getchannel('A')
+        hist=alpha.histogram()
+        print(name, im.size, im.mode, alpha.getpixel((0,0)), [sum(hist[s:e]) for s,e in [(0,1),(1,10),(10,30),(30,128),(128,245),(245,255),(255,256)]])
+        print([alpha.point(lambda v:255 if v>=m else 0).getbbox() for m in (1,8,32,128,200,250,255)])
+    except OSError as exc:
+        print(exc)
+for name in ('numpy','scipy','cv2'):
+    try:
+        mod=__import__(name)
+        print(name, mod.__version__)
+    except ImportError:
+        print(name, 'unavailable')
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 494ms:
+exec-e525d154-339c-443b-944d-6e0ceaf47d54.png (1254, 1254) RGBA 1 [851576, 35403, 7699, 7746, 9910, 659322, 860]
+[(0, 0, 1236, 1254), (82, 161, 1164, 1082), (84, 164, 1164, 1082), (88, 166, 1163, 1081), (90, 167, 1163, 1081), (100, 167, 1162, 1080), (100, 167, 1162, 1078)]
+exec-45a49645-c24b-47d8-8af4-2e61b478f8e8.png (1254, 1254) RGBA 0 [1253055, 28376, 3012, 7116, 10796, 269016, 1145]
+[(17, 15, 1240, 1238), (220, 19, 1107, 1219), (224, 20, 1103, 1217), (227, 22, 1102, 1217), (229, 23, 1101, 1216), (242, 26, 1101, 1215), (265, 37, 1097, 1215)]
+exec-1c5ee57d-6791-4a57-b949-effe2d523304.png (1254, 1254) RGBA 0 [1108817, 36360, 2723, 6022, 9306, 408549, 739]
+[(0, 28, 1253, 1254), (125, 73, 1188, 1188), (128, 74, 1182, 1186), (132, 76, 1181, 1186), (134, 77, 1180, 1185), (136, 79, 1180, 1184), (145, 88, 1179, 1184)]
+numpy 2.5.4
+scipy unavailable
+cv2 unavailable
+
+codex
+The first cutouts are in. The generator returned them at 1254 × 1254, so I’ll export the final PNGs at 1024 × 1024 and check the framing and transparent edges at game size.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageFont
+ref=Path('batch-3/contact-sheet.png')
+with Image.open(ref) as im:
+    print('Prior contact sheet', im.size, im.mode)
+for font in ('segoeui.ttf','seguisb.ttf','arial.ttf'):
+    try:
+        print(font, ImageFont.truetype(font, 20).getname())
+    except OSError:
+        pass
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 253ms:
+Prior contact sheet (1120, 930) RGB
+segoeui.ttf ('Segoe UI', 'Regular')
+seguisb.ttf ('Segoe UI', 'Semibold')
+arial.ttf ('Arial', 'Regular')
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - export asian-elephant 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-e525d154-339c-443b-944d-6e0ceaf47d54.png' masai-giraffe 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-45a49645-c24b-47d8-8af4-2e61b478f8e8.png' okapi 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-1c5ee57d-6791-4a57-b949-effe2d523304.png'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1663ms:
+asian-elephant         1024 x 1024 RGBA, 85.0% fill
+masai-giraffe          1024 x 1024 RGBA, 85.1% fill
+okapi                  1024 x 1024 RGBA, 85.0% fill
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - export pygmy-hippopotamus 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-90290125-5ffc-45b9-a738-9918943a907e.png' roe-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-24bad579-01be-488f-9e01-4a5ec5ca5652.png'
+if ("'$LASTEXITCODE -eq 0) {
+@'"'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - review asian-elephant masai-giraffe okapi pygmy-hippopotamus roe-deer
+}" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1474ms:
+pygmy-hippopotamus     1024 x 1024 RGBA, 85.0% fill
+roe-deer               1024 x 1024 RGBA, 85.1% fill
+
+codex
+The first exports read clearly at 120 px on light and dark backgrounds. I’m refining the roe deer’s antlers so the three points on each side are visible.
+web search: 
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item -LiteralPath '../../../assets/topics/mammals/vocabulary/red-deer.webp','../../../assets/topics/mammals/vocabulary/reticulated-giraffe.webp','../../../assets/topics/mammals/vocabulary/llama.webp','../../../assets/topics/mammals/vocabulary/dromedary.webp' -ErrorAction SilentlyContinue | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ exited 1 in 204ms:
+
+Name       Length
+----       ------
+llama.webp 194070
+
+
+
+web search: Reeves muntjac male short antlers backwards pedicles British Deer Society identification Reeves muntjac
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image
+for name, path in zip(argv[1::2], argv[2::2], strict=True):
+    with Image.open(path) as picture:
+        alpha = picture.getchannel('A')
+        print(name, 'source size', alpha.size, 'bbox/alpha 32', alpha.point(lambda a: 255 if a >= 32 else 0).getbbox(), 'bbox/alpha 64', alpha.point(lambda a: 255 if a >= 64 else 0).getbbox())
+
+'@ | python - wild-boar 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-ed205695-beef-4884-8dda-0b45bc9bfb99.png' common-warthog 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-68adf372-3820-478d-86dd-11eaab14ab5d.png' roe-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-3bdb9c75-287f-466e-8f40-fd177584824d.png' fallow-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-28292e40-efdf-4623-89d5-2d9767394bb3.png' muntjac-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-c041f434-6147-426d-b6e7-917b7290ebea.png'
+@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - export wild-boar 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-ed205695-beef-4884-8dda-0b45bc9bfb99.png' common-warthog 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-68adf372-3820-478d-86dd-11eaab14ab5d.png' roe-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-3bdb9c75-287f-466e-8f40-fd177584824d.png' fallow-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-28292e40-efdf-4623-89d5-2d9767394bb3.png' muntjac-deer 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-c041f434-6147-426d-b6e7-917b7290ebea.png'
+if ("'$LASTEXITCODE -eq 0) {
+@'"'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - review asian-elephant masai-giraffe okapi pygmy-hippopotamus wild-boar common-warthog roe-deer fallow-deer muntjac-deer
+}" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 3504ms:
+wild-boar source size (1254, 1254) bbox/alpha 32 (50, 210, 1213, 1060) bbox/alpha 64 (53, 212, 1213, 1060)
+common-warthog source size (1254, 1254) bbox/alpha 32 (54, 113, 1218, 1132) bbox/alpha 64 (54, 120, 1218, 1132)
+roe-deer source size (1254, 1254) bbox/alpha 32 (146, 69, 1133, 1203) bbox/alpha 64 (147, 70, 1133, 1202)
+fallow-deer source size (1254, 1254) bbox/alpha 32 (134, 9, 1123, 1216) bbox/alpha 64 (138, 9, 1122, 1216)
+muntjac-deer source size (1254, 1254) bbox/alpha 32 (63, 127, 1201, 1152) bbox/alpha 64 (64, 127, 1201, 1152)
+wild-boar              1024 x 1024 RGBA, 85.0% fill
+common-warthog         1024 x 1024 RGBA, 84.9% fill
+roe-deer               1024 x 1024 RGBA, 85.0% fill
+fallow-deer            1024 x 1024 RGBA, 85.1% fill
+muntjac-deer           1024 x 1024 RGBA, 85.0% fill
+
+codex
+Nine exports have passed the size and transparency checks. I’ve refined the roe deer and muntjac antlers and will check the last three animals before assembling the contact sheet.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath '../../../assets/topics/mammals/vocabulary' -File | Where-Object Name -Match '"'^(giraffe|camel|deer|llama|pig|hippo|elephant|african-forest-elephant)'"\\.' | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 195ms:
+
+Name                          Length
+----                          ------
+african-forest-elephant.png  1319557
+african-forest-elephant.webp  213470
+camel.png                     876096
+camel.webp                    160424
+deer.png                      824895
+deer.webp                     172716
+elephant.png                 1143163
+elephant.webp                 213758
+giraffe.png                   516964
+giraffe.webp                  115630
+llama.png                     984101
+llama.webp                    194070
+pig.png                       966632
+pig.webp                      165518
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - export bactrian-camel 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-27365fcb-7945-4095-91f6-394e92040025.png' alpaca 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-1a431cba-49fa-4a1b-a30e-54c6c2bdf88e.png' american-bison 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-c3affa5f-99a8-474f-9d40-987d86986371.png'
+if ("'$LASTEXITCODE -eq 0) {
+@'"'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - review asian-elephant masai-giraffe okapi pygmy-hippopotamus wild-boar common-warthog roe-deer fallow-deer muntjac-deer bactrian-camel alpaca american-bison
+}" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 2094ms:
+bactrian-camel         1024 x 1024 RGBA, 85.0% fill
+alpaca                 1024 x 1024 RGBA, 85.0% fill
+american-bison         1024 x 1024 RGBA, 85.0% fill
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - export alpaca 'C:\\Users\\Administrator\\.codex\\generated_images\\01a22c68-1c79-7f02-98ce-6db2935f86f9\\exec-e766d8a9-2fee-44bf-96ea-e8c1013d0e10.png'
+if ("'$LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+@'"'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - review asian-elephant masai-giraffe okapi pygmy-hippopotamus wild-boar common-warthog roe-deer fallow-deer muntjac-deer bactrian-camel alpaca american-bison
+if ("'$LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+@'"'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+SIZE = 1024
+FILL = 870
+BATCH = Path('batch-4')
+LIGHT = (248, 247, 244, 255)
+DARK = (38, 42, 46, 255)
+RESAMPLE = Image.Resampling.LANCZOS
+
+def export_cutout(source, target):
+    with Image.open(source) as original:
+        if original.mode "'!= '"'RGBA' or original.getchannel('A').getextrema()[0] > 0:
+            raise ValueError(f'{source} lacks real transparency')
+        asset = original.copy()
+    alpha = asset.getchannel('A')
+    footprint = alpha.point(lambda value: 255 if value >= 64 else 0)
+    nearby = footprint.filter(ImageFilter.MaxFilter(15))
+    alpha = ImageChops.multiply(alpha.point(lambda value: value if value >= 8 else 0), nearby)
+    subject = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+    assert subject is not None
+    asset.putalpha(alpha)
+    width, height = asset.size
+    left, top, right, bottom = subject
+    bounds = (max(left - 9, 0), max(top - 9, 0), min(right + 9, width), min(bottom + 9, height))
+    asset = asset.crop(bounds)
+    scale = FILL / max(right - left, bottom - top)
+    asset = asset.resize(tuple(round(side * scale) for side in asset.size), RESAMPLE)
+    result = Image.new('RGBA', (SIZE, SIZE))
+    result.paste(asset, tuple((SIZE - side) // 2 for side in asset.size))
+    result.save(target, optimize=True)
+
+def contact_sheet(ids):
+    sheet = Image.new('RGBA', (1120, 930), (235, 239, 241, 255))
+    draw = ImageDraw.Draw(sheet)
+    font = ImageFont.truetype('segoeui.ttf', 18)
+    for index, name in enumerate(ids):
+        x = index % 4 * 280
+        y = index // 4 * 310
+        with Image.open(BATCH / (name + '.png')) as asset:
+            tile = Image.new('RGBA', (264, 264), LIGHT)
+            tile.alpha_composite(asset.resize(tile.size, RESAMPLE))
+        sheet.paste(tile, (x + 8, y + 8))
+        draw.text((x + 140, y + 291), name, font=font, anchor='mm', fill=(34, 48, 61, 255))
+    sheet.convert('RGB').save(BATCH / 'contact-sheet.png', optimize=True)
+
+def review_sheet(ids):
+    grid = Image.new('RGBA', (6 * 132, 2 * ((len(ids) + 5) // 6) * 132), (218, 223, 225, 255))
+    for index, name in enumerate(ids):
+        with Image.open(BATCH / (name + '.png')) as asset:
+            thumbnail = asset.resize((120, 120), RESAMPLE)
+        for variant, color in enumerate((LIGHT, DARK)):
+            tile = Image.new('RGBA', thumbnail.size, color)
+            tile.alpha_composite(thumbnail)
+            x = index % 6 * 132 + 6
+            y = index // 6 * 264 + variant * 132 + 6
+            grid.paste(tile, (x, y))
+    grid.convert('RGB').save(BATCH / '.review.png', optimize=True)
+
+def verify(ids):
+    for name in ids:
+        path = BATCH / (name + '.png')
+        with Image.open(path) as picture:
+            assert picture.format == 'PNG' and picture.size == (SIZE, SIZE) and picture.mode == 'RGBA', path
+            picture.verify()
+        with Image.open(path) as picture:
+            alpha = picture.getchannel('A')
+            bbox = alpha.point(lambda value: 255 if value >= 32 else 0).getbbox()
+            assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 245, path
+            assert min(bbox[0], bbox[1], SIZE - bbox[2], SIZE - bbox[3]) >= 65, path
+            longest = max(bbox[2] - bbox[0], bbox[3] - bbox[1])
+            assert abs(longest - FILL) <= 5, path
+            print(f'{name:<22} {picture.size[0]} x {picture.size[1]} {picture.mode}, {longest / SIZE:.1%} fill')
+
+mode, *args = argv[1:]
+if mode == 'export':
+    BATCH.mkdir(exist_ok=True)
+    for name, source in zip(args[::2], args[1::2], strict=True):
+        export_cutout(Path(source), BATCH / (name + '.png'))
+    verify(args[::2])
+elif mode == 'review':
+    review_sheet(args)
+elif mode == 'final':
+    verify(args)
+    contact_sheet(args)
+
+'@ | python - final asian-elephant masai-giraffe okapi pygmy-hippopotamus wild-boar common-warthog roe-deer fallow-deer muntjac-deer bactrian-camel alpaca american-bison" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 1803ms:
+alpaca                 1024 x 1024 RGBA, 85.0% fill
+asian-elephant         1024 x 1024 RGBA, 85.0% fill
+masai-giraffe          1024 x 1024 RGBA, 85.1% fill
+okapi                  1024 x 1024 RGBA, 85.0% fill
+pygmy-hippopotamus     1024 x 1024 RGBA, 85.0% fill
+wild-boar              1024 x 1024 RGBA, 85.0% fill
+common-warthog         1024 x 1024 RGBA, 84.9% fill
+roe-deer               1024 x 1024 RGBA, 85.0% fill
+fallow-deer            1024 x 1024 RGBA, 85.1% fill
+muntjac-deer           1024 x 1024 RGBA, 85.0% fill
+bactrian-camel         1024 x 1024 RGBA, 85.0% fill
+alpaca                 1024 x 1024 RGBA, 85.0% fill
+american-bison         1024 x 1024 RGBA, 85.0% fill
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$notesPath = Join-Path (Resolve-Path -LiteralPath '"'batch-4') 'notes.txt'
+"'$notes = @'"'
+Mammal Discovery Club – species batch 4
+
+- The common warthog, Reeves's muntjac, alpaca and American bison turn their heads towards the viewer while standing side-on.
+- The individual roe deer antler points and the short muntjac antler spikes are subtle at 120 px.
+
+The built-in image generator used the 12 prompts in BRIEF-batch-4.md with the following style reference line appended to each prompt.
+
+The supplied fox, lion and seal images are studio style references for realism, light, colour and finish only.
+
+The installed fox and seal word pictures and the studio pilot lion were supplied as style references. The exported cutouts were checked at 120 px on light and dark backgrounds.
+
+Follow-up prompts
+
+roe-deer.png (first pass)
+Edit this transparent studio photograph of a male roe deer. Change only the two antlers to make the three points on each antler clearly visible. Each antler has exactly three tips in total, with a short main beam and two short projecting tines. Keep both antlers short, upright and natural for a roe deer, with the six tips legible in the silhouette without touching or overlapping. Preserve the complete standing side-on animal, its head angle, natural red-brown coat, black nose, white chin, hidden tail, anatomy, lighting and framing. Keep genuine transparent alpha around the deer, between the antlers and between the legs, with no background, added objects, or ground shadow.
+
+roe-deer.png (second pass)
+Make one tiny corrective edit to this transparent male roe deer photograph. Remove ONLY the short prong that points diagonally outward toward the right edge of the image from the image-right antler, immediately above the nearby ear. That antler should have three tips remaining: its upward main tip, its upper-left tine, and its lower-left tine. Leave the three-tip antler on the image-left alone. Keep the complete animal and all pose, framing, fur, colour, lighting, and shape otherwise identical. Fill the tiny removed prong area with genuinely transparent alpha, and retain true transparency around the whole animal, in the gaps between antlers and legs, without background or contact shadow.
+
+muntjac-deer.png
+Edit this transparent studio photograph of a male Reeves's muntjac, preserving the side-on body, complete four-legged standing pose, slightly turned head, dark facial V, ginger coat, natural lighting, calm closed mouth, and full framing. Change the two antlers only. Each hair-covered stalk ends in one short, nearly straight, pointed antler spike angled backward toward the neck. The small bony spikes are shorter than their furry stalks and have only a slight bend near the tips. Remove the exaggerated circular curls. Preserve genuine transparent alpha around the whole deer, between the antlers and between the legs, with no ground, shadow or backdrop.
+
+Muntjac anatomy reference
+https://bds.org.uk/wp-content/uploads/pdfs/Deer%20Identification%20sheets-Muntaj%20Deer.pdf
+
+alpaca.png
+Clean only the transparent cutout edges of this studio photograph of a cream alpaca. Remove the faint pale matte and all haze around the perimeter and between the legs. Make the background fully transparent (alpha zero) immediately outside the natural fine wool edge and around the feet and ears. Preserve subtle softness only where individual wool fibres overlap the silhouette. Keep the exact complete side-on animal, four legs, short straight ears, rounded face, cream fleece, expression, position, scale and lighting. The final cutout should look clean against both dark and light colours, with no white glow, added objects, floor, or shadow.
+
+'@
+[IO.File]::WriteAllText("'$notesPath, $notes, [Text.UTF8Encoding]::new($false))
+Remove-Item -LiteralPath '"'batch-4/.review.png'
+@'
+
+from pathlib import Path
+from sys import argv
+from PIL import Image
+folder = Path('batch-4')
+expected = set(argv[1:])
+actual = {p.name for p in folder.iterdir()}
+assert actual == expected, (expected - actual, actual - expected)
+with Image.open(folder / 'contact-sheet.png') as sheet:
+    assert sheet.format == 'PNG' and sheet.size == (1120, 930)
+    sheet.verify()
+for path in folder.glob('*.png'):
+    if path.name == 'contact-sheet.png':
+        continue
+    with Image.open(path) as asset:
+        bounds = asset.getchannel('A').getbbox()
+        assert bounds and min(bounds[0], bounds[1], 1024 - bounds[2], 1024 - bounds[3]) >= 60, (path.name, bounds)
+assert (folder / 'notes.txt').read_text(encoding='utf-8').count('Edit this transparent studio photograph') == 2
+print(f'Confirmed {len(actual)} deliverables, including 12 verified transparent cutouts.')
+
+'@ | python - alpaca.png american-bison.png asian-elephant.png bactrian-camel.png common-warthog.png contact-sheet.png fallow-deer.png masai-giraffe.png muntjac-deer.png notes.txt okapi.png pygmy-hippopotamus.png roe-deer.png wild-boar.png" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-30-species
+ succeeded in 443ms:
+Confirmed 14 deliverables, including 12 verified transparent cutouts.
+
+codex
+Completed Batch 4. All 12 mammal cutouts are saved as 1024 × 1024 RGBA PNGs with real transparency and were checked at 120 px on light and dark backgrounds.
+
+[Batch 4 folder](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4) · [Labeled contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4/contact-sheet.png) · [Notes and follow-up prompts](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4/notes.txt)
+
+Four animals turn their heads toward the viewer, and some deer antler details are subtle at game size. The notes identify those images and record the built-in image generator prompts.
+tokens used
+106,019
+Completed Batch 4. All 12 mammal cutouts are saved as 1024 × 1024 RGBA PNGs with real transparency and were checked at 120 px on light and dark backgrounds.
+
+[Batch 4 folder](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4) · [Labeled contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4/contact-sheet.png) · [Notes and follow-up prompts](E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-30-species/batch-4/notes.txt)
+
+Four animals turn their heads toward the viewer, and some deer antler details are subtle at game size. The notes identify those images and record the built-in image generator prompts.

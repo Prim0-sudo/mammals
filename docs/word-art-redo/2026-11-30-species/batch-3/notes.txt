@@ -1,0 +1,21 @@
+Mammal Discovery Club – species batch 3
+
+- The water shrew’s foot and tail fringes are subtle at 120 px.
+- Grévy’s zebra stands side-on with its head turned slightly towards the viewer.
+- The African forest elephant’s thin, downward-pointing tusks have a slight curve.
+
+The built-in image generator used the 12 prompts in BRIEF-batch-3.md as written. The installed fox, lion and seal word pictures served as studio style references. The exported cutouts were checked at 120 px on light and dark backgrounds.
+
+Follow-up prompts
+
+snowshoe-hare.png
+Edit the supplied transparent studio photograph of a snowshoe hare in its summer coat. Change only its tail: make it a very short, low-profile tail lying snugly against the rump, with brown fur on the top blending into the coat and only a little pale fur along the underside. Keep the side-on seated pose, face, ears, all the white feet including the large furry rear feet, natural fur, lighting and complete framing the same. Preserve genuine transparent alpha everywhere around the animal and in its gaps, with no ground or shadow.
+
+common-pipistrelle.png
+Edit the supplied transparent studio photograph of a common pipistrelle in flight. Close its mouth completely into a natural, calm expression with no visible teeth or tongue. Make the body fur dark brown, the face and small ears very dark brown and the thin wing membranes a darker neutral brown, retaining natural highlights and texture. Preserve the complete bat, existing below-view flying pose, spread wings, light direction, full centered framing, and genuine transparent alpha around the animal. No ground, shadow, backdrop, text, added features or objects.
+
+brown-long-eared-bat.png
+Edit the supplied transparent studio photograph of a brown long-eared bat in flight. Change only the mouth, closing it completely into a relaxed, natural expression with no visible teeth or tongue. Keep the front view, pale brown fur, two very long ears, spread wings, body anatomy, texture, lighting and complete centered framing the same. Preserve genuine transparent alpha around the animal with no ground, shadow, backdrop, text or added objects.
+
+common-vampire-bat.png
+Edit the supplied transparent studio photo of a common vampire bat standing on a short branch. Correct only the anatomical shape of the two forward limbs where the folded wings touch the branch. Each forward contact is a wrist and one long clawed thumb with a fleshy pad. The other four fingers of each forelimb are elongated supports folded into the wing membrane. There is one visible thumb claw per forelimb and the contact point never resembles a multi-toed paw. Preserve the two natural clawed hind feet on the branch. Keep the calm closed mouth, short pig-like nose, ears, grey-brown fur, small branch, pose, natural light, full framing and genuinely transparent alpha around and between the limbs.

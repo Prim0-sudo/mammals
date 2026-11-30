@@ -1,6 +1,6 @@
 # Install a Codex word-art delivery (Mammals studio-photo redo, docs/word-art-redo/codex-redo-brief.md).
 # Each delivered picture is trimmed to its subject, centred on a 1024 x 1024 transparent square with a
-# 21 px margin on the long side (so the picture fills its box), and saved over the current word picture of
+# 62 px margin on the long side (88% of the box; owner, 30 Nov: animals were cut off in tight frames), and saved over the current word picture of
 # that id (same file name, so saved progress keeps working). Its checksum, size and note are updated in
 # docs/supplied-artwork.json, which npm run check verifies. Then run: python -I tools/art/png-to-webp.py
 # Delivered names may be <id>.png or <id>-<style>.png (the style pilot); pass --style studio for the latter.
@@ -9,7 +9,7 @@ import hashlib, json, os, re, sys
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SIZE, MARGIN = 1024, 21
+SIZE, MARGIN = 1024, 62
 MANIFEST = os.path.join(ROOT, 'docs', 'supplied-artwork.json')
 NOTE = 'Studio-photo style (Codex word-art redo, {}); checked against docs/word-art-redo/codex-redo-brief.md.'
 

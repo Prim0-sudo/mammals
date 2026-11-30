@@ -1,0 +1,10 @@
+﻿Mammal Discovery Club — species batch 1
+
+The puma, Scottish wildcat and African wild dog have side-on bodies
+with their heads turned toward the camera.
+
+The 12 prompts in BRIEF-batch-1.md were used as written with the
+built-in image generator. The cutouts were centred on 1024 × 1024
+RGBA canvases at about 85% fill. Export cleared faint stray alpha
+while retaining the antialiased edges. The cutouts were inspected
+at 120 px on light and dark backgrounds.

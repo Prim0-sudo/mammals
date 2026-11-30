@@ -1,4 +1,4 @@
-# Mammals vocabulary plan v2: families and named species (30 November 2026, draft for owner approval)
+# Mammals vocabulary plan v2: families and named species (30 November 2026, approved and being built)
 
 Owner's rules, 30 November:
 - Never a generic name ("whale, cat, dog, fox, rat, mouse"). Always a named species, or a proper common name such as "house cat" or "brown rat".
@@ -6,14 +6,14 @@ Owner's rules, 30 November:
 - Every kind shown with at least 3 species ("squirrel should have red squirrel and 2 other most common").
 - All the water mammals.
 
-Nothing has been changed yet. This is the plan.
+Owner, 30 November: "Make the best choice" on the five questions. The decisions are in the section below, and the work is in progress (see HANDOFF.md).
 
 Key:
 - **K**: keep, with the same name and picture.
 - **R**: rename only; today's picture already shows that species.
 - **N**: new, so it needs a new picture.
 
-## The 27 families (Meet the Mammals opens on these)
+## The 27 families (Meet the Mammals opens on these; now 25, see decision 6)
 
 The old catch-all "Other mammals" card and the old "Hoofed mammals" and "Sea mammals" cards are gone. Every mammal now sits in its real family. Where a family has fewer than 3 species, it is because fewer than 3 exist (marked †).
 
@@ -25,10 +25,10 @@ The old catch-all "Other mammals" card and the old "Hoofed mammals" and "Sea mam
 | 4 | Weasel family | Eurasian badger R, honey badger N, Eurasian otter R, sea otter K, stoat K, common weasel N, pine marten K, ferret K, European polecat N, wolverine N |
 | 5 | Raccoons, skunks & red pandas | common raccoon N, striped skunk N, red panda N |
 | 6 | Meerkats, mongooses & hyenas | meerkat K, banded mongoose N, spotted hyena N |
-| 7 | Rodents | **Mice:** house mouse N, wood mouse R (today's "mouse" picture is a wood mouse), harvest mouse K. **Rats:** brown rat R, black rat N. **Squirrels:** red squirrel K, grey squirrel N (replaces the old "squirrel", which duplicated red squirrel), eastern chipmunk N. **Voles:** bank vole R, field vole N, water vole N. **Pets:** golden hamster R, guinea pig K, Mongolian gerbil N, chinchilla N. **Big rodents:** Eurasian beaver R, capybara N, crested porcupine N |
+| 7 | Rodents | **Mice:** house mouse N, wood mouse R (today's "mouse" picture is a wood mouse), harvest mouse K. **Rats:** brown rat R, black rat N. **Squirrels:** red squirrel K, grey squirrel N (replaces the old "squirrel", which duplicated red squirrel), eastern chipmunk N. **Voles:** field vole R, bank vole N, water vole N. **Pets:** golden hamster R, guinea pig K, Mongolian gerbil N, chinchilla N. **Big rodents:** Eurasian beaver R, capybara N, crested porcupine N |
 | 8 | Rabbits & hares | European rabbit R, brown hare R, mountain hare N, snowshoe hare N |
 | 9 | Hedgehogs, moles & shrews | European hedgehog R, African pygmy hedgehog N, European mole R, common shrew R, water shrew N |
-| 10 | Bats | Egyptian fruit bat R (today's "bat" is a fruit bat), common pipistrelle N, brown long-eared bat N, common vampire bat N |
+| 10 | Bats | large flying fox R (today's "bat" is a flying fox, a big fruit bat), common pipistrelle N, brown long-eared bat N, common vampire bat N |
 | 11 | Horse family | horse K, pony K, donkey K, plains zebra R, Grévy's zebra N |
 | 12 | Rhinos & tapirs | white rhinoceros R, black rhinoceros N, Indian rhinoceros N, Malayan tapir N |
 | 13 | Elephants (all 3 that exist) | African bush elephant R, African forest elephant N, Asian elephant N |
@@ -38,7 +38,7 @@ The old catch-all "Other mammals" card and the old "Hoofed mammals" and "Sea mam
 | 17 | Deer family | red deer R (was deer), roe deer N, fallow deer N, muntjac deer N, reindeer K, moose K |
 | 18 | Camels & llamas | dromedary camel R, Bactrian camel N, llama K, alpaca N |
 | 19 | Cattle, sheep, goats & antelopes | cow K, sheep K, goat K, American bison N, African buffalo N (buffalo is on the landing), yak N, blue wildebeest N, Thomson's gazelle N, impala N |
-| 20 | Monkeys, apes & lemurs | **Monkeys:** vervet monkey R (today's "monkey" is a vervet), capuchin monkey N, spider monkey N, Japanese macaque N, olive baboon R, mandrill N. **Lemurs:** ring-tailed lemur N. **Apes:** chimpanzee K, bonobo N, mountain gorilla R, Bornean orangutan R, white-handed gibbon R, human K |
+| 20 | Monkeys, apes & lemurs | **Monkeys:** vervet monkey R (today's "monkey" is a vervet), capuchin monkey N, spider monkey N, Japanese macaque N, olive baboon R, mandrill N. **Lemurs:** ring-tailed lemur N. **Apes:** chimpanzee K, bonobo N, western gorilla R, Bornean orangutan R, white-handed gibbon R, human K |
 | 21 | Pouched mammals | red kangaroo R, eastern grey kangaroo N, red-necked wallaby R, koala K, common wombat R, sugar glider K, Tasmanian devil N, Virginia opossum N |
 | 22 | Sloths, anteaters & armadillos | three-toed sloth R, two-toed sloth N, giant anteater N, nine-banded armadillo N |
 | 23 | Egg-laying mammals † | platypus K, short-beaked echidna R (only 5 kinds exist, and 3 are rare echidnas) |
@@ -56,48 +56,31 @@ The old catch-all "Other mammals" card and the old "Hoofed mammals" and "Sea mam
 
 **Optional extras, if you want them:** aardvark, pangolin, rock hyrax, bushbaby, serval, caracal, golden jackal, American mink, naked mole-rat, dwarf hamster.
 
-## Other Animals (32 words): same rule?
+## Other Animals (32 words): the same rule
 
-Today's words include "bird", "fish", "snake", "spider" and "worm". If the rule applies here too, these are the proposed changes.
+Every animal is named as a species, keeping today's pictures (each was checked against its new name):
+- birds: house sparrow (was bird), robin, barn owl, golden eagle, mallard, chicken, king penguin;
+- reptiles: grass snake, common lizard, Hermann's tortoise, green sea turtle, Nile crocodile;
+- amphibians: common frog, common toad, tadpole, smooth newt, fire salamander;
+- fish: roach (was fish), goldfish, Atlantic salmon, blacktip reef shark, spiny seahorse;
+- minibeasts: red wood ant, honey bee, red admiral, seven-spot ladybird, garden spider, garden snail, common earthworm;
+- sea animals: shore crab, common octopus, moon jellyfish.
 
-Rename only (the picture stays if it matches; to be checked):
-- snake → grass snake;
-- lizard → common lizard;
-- frog → common frog;
-- toad → common toad;
-- newt → great crested newt;
-- salamander → fire salamander;
-- turtle → green sea turtle;
-- tortoise → Hermann's tortoise;
-- crocodile → Nile crocodile;
-- owl → barn owl;
-- eagle → golden eagle;
-- duck → mallard;
-- penguin → emperor penguin;
-- salmon → Atlantic salmon;
-- shark → great white shark;
-- ant → black garden ant;
-- bee → honey bee;
-- butterfly → peacock butterfly;
-- ladybird → seven-spot ladybird;
-- spider → garden spider;
-- snail → garden snail;
-- worm → common earthworm;
-- crab → shore crab;
-- octopus → common octopus;
-- jellyfish → moon jellyfish.
+"bird" and "fish" were renamed to the species their pictures show, rather than removed, so no picture or progress is lost.
 
-Remove "bird" and "fish": robin and goldfish already stand for them.
+## Decisions (owner said "make the best choice", 30 November)
 
-Insects is getting the same rule for its minibeasts, so these names should match theirs.
+1. **Farm animals** keep "cow, sheep, goat, pig, horse, pony, donkey, llama". Each is already the name of one species (or a breed type, for pony), so it is not a generic name like "cat".
+2. **Phonics** keeps the short words it teaches ("c-a-t", "d-o-g", "r-a-t", "b-a-t") as reading words under the same pictures. Word cards, games and families show the species name. Draw & Trace also keeps the one short word a child traces.
+3. **27 family cards**, shown under five headings on one scrolling screen: Cats, dogs & cousins; Small mammals; Hooves & trunks; Monkeys, pouches & more; Water mammals.
+4. **Other Animals** follow the rule (the list above). The Insects session is naming its minibeasts the same way.
+5. The owner's cut-off message ("other issues such as") is still to be asked.
+6. **No small family cards (owner agreed, 30 November, second round).** The 27 cards became **25**: hippos join the pigs ("Pigs & hippos") and the platypus and echidna join the pouched mammals ("Pouched & egg-laying mammals"). Every other card now has at least 5 species, with 21 more species added: ring-tailed coati and kinkajou (raccoons); dwarf mongoose, striped hyena and aardwolf (mongooses & hyenas); rock hyrax and aardvark (elephants & cousins); northern and southern giraffe; red river hog and babirusa (pigs); sun bear and sloth bear; American pika; Daubenton's bat and greater horseshoe bat; Sumatran rhinoceros and lowland tapir; guanaco and vicuna; southern tamandua. Sea cows stay at 4, because only 4 exist. That makes **188 mammals and 374 words**.
+7. **Vicuna** is written without the Spanish ñ, so every letter can be sounded out.
 
-## Questions for the owner
+General facts in the quiz, slides and crafts still speak of a kind as a whole ("A whale breathes air"), because they are true of every whale. Only word labels name a species.
 
-1. **Farm animals:** "cow, sheep, goat, pig, horse, donkey, pony, llama" are real species names, so the plan keeps them. Or should they read "dairy cow", "farm pig" and so on, the way "cat" becomes "house cat"?
-2. **Phonics:** phonics and the sound pictures teach short words like "c-a-t", "d-o-g", "r-a-t", "f-o-x" and "p-i-g" (letter-pictures.js, sound-pictures.js, phonics-view.js). "house cat" cannot be sounded out, and it starts with "h". Should phonics keep "cat" as a reading word under the house cat picture, or should it use different words?
-3. **How many families on screen:** Meet the Mammals would show 27 family cards instead of 9. Is that all right, or should related families share a page (for example the 4 water families under one "Water mammals" heading)?
-4. **Other Animals:** does the rule apply there too (the list above)?
-5. Your earlier message ended "there are also other issues such as". What were the other issues?
+Renamed words keep their old ids (house cat is still "cat" inside the app), so pictures, saved progress, phonics and game links keep working.
 
 ## Everything new to make
 
