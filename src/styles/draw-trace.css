@@ -13,12 +13,14 @@
 #app .arts-root .trace-picture .trace-thumb img { position:absolute; inset:0; width:100%; height:100%; max-height:none; padding:4px; object-fit:contain; pointer-events:none; mix-blend-mode:multiply; }
 .trace-picture strong { font-size:clamp(.9rem,1.7vw,1.15rem); line-height:1.2; text-align:center; }
 @media (max-aspect-ratio:1/1) { .trace-picture-grid { --trace-cols:3; --trace-rows:4; } }
-/* Upright screens: three across on a six-track grid, so a short last row sits centred (content check, 19 November) */
+/* Upright screens: four across on an eight-track grid, so a short last row sits centred (content check, 19 November).
+   Four across in three rows, not three in four, so each picture is big enough to see (from Insects' 29 November 2026 audit). */
 @media (max-aspect-ratio:1/1) and (min-width:561px) {
-  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) { --trace-rows:3; grid-template-columns:repeat(8,minmax(0,1fr)); }
   .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture { grid-column:span 2; }
-  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture:nth-child(3n+1):last-child { grid-column:3 / span 2; }
-  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture:nth-child(3n+1):nth-last-child(2) { grid-column:2 / span 2; }
+  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture:nth-child(4n+1):last-child { grid-column:4 / span 2; }
+  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture:nth-child(4n+1):nth-last-child(2) { grid-column:3 / span 2; }
+  .trace-picture-grid:not(.craft-grid):not([data-level="mine"]) > .trace-picture:nth-child(4n+1):nth-last-child(3) { grid-column:2 / span 2; }
 }
 @media (max-width:560px) { .trace-picture-grid { --trace-cols:2; --trace-rows:5; gap:8px; } .trace-options { gap:6px; } .trace-picture { padding:6px; border-radius:14px; } }
 @media (max-width:560px) { .trace-picture-grid:not(.craft-grid) { min-height:calc(var(--trace-rows) * 160px + (var(--trace-rows) - 1) * 8px); } }
@@ -157,6 +159,9 @@
 .colour-tools { flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; }
 /* Colour button and its centred popout (owner, 13 November 2026): shared by Colouring and Draw my own. */
 .colour-pick { display:inline-flex; align-items:center; gap:10px; min-height:48px; margin:0; padding:6px 16px 6px 8px; border:2px solid #b9cba5; border-radius:999px; background:#fff; color:#244e3b; font:inherit; font-size:1rem; font-weight:800; cursor:pointer; }
+/* One width that fits the longest name (Dark brown, Light green), so changing colour never resizes the button,
+   rewraps the toolbar or moves the picture (from Insects, 28 November 2026). */
+.colour-pick { width:10rem; white-space:nowrap; }
 .colour-pick[hidden] { display:none; }
 .colour-pick__dot { width:32px; height:32px; flex:0 0 auto; border:3px solid #fff; border-radius:50%; background:var(--swatch); box-shadow:0 0 0 2px #b9b497; }
 .colour-pick__dot--rubber { background:#fff linear-gradient(135deg, transparent 44%, #e58aa0 44% 56%, transparent 56%); }
@@ -188,7 +193,7 @@
 #app .arts-root .learn-action[aria-pressed="true"] { background:#e2edcf; border-color:#5f8a4a; }
 #app .arts-root .media-sections > .learn-action { box-shadow:none; border:1px solid transparent; background:transparent; }
 #app .arts-root .media-sections > .learn-action[aria-pressed="true"] { background:#e2edcf; border-color:#849d6c; }
-#app .arts-root .primary-button, .trace-name-dialog .primary-button { background:var(--primary); color:#fffbea; border:0; box-shadow:0 3px 0 #123c2c; }
+#app .arts-root .primary-button, .trace-name-dialog .primary-button { background:#247b41; color:#fff; border:3px solid #16552e; border-radius:17px; box-shadow:0 5px 0 #124525; font-weight:1000; } /* the games' button look (from Insects, 29 November 2026) */
 #app .arts-root .trace-dock > button, #app .arts-root .craft-dock > button { min-height:60px; }
 .trace-name-dialog footer { display:flex; justify-content:flex-end; margin-top:16px; }
 #app .arts-root .trace-picture-grid > .trace-picture {

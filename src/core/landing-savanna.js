@@ -195,9 +195,15 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     const s = Math.max(pw / spec.width, ph / spec.height);
     fit = { s, ox: (pw - spec.width * s) * pos[0], oy: (ph - spec.height * s) * (pos[1] ?? 0.5) };
     for (const a of [...idlers, ...walkers, ...rovers, jeep]) size(a);
+    // A phone shows only a narrow strip of the painting, where some spots sit behind the Explore badge:
+    // an idler's `narrow` spot ([x, y], or false to leave it out) is used there instead.
+    const narrow = pw / ph < 0.6;
     for (const a of idlers) {
-      put(a, a.x, a.y);
-      a.el.style.zIndex = String(Math.round(a.z ?? a.y));
+      const at = narrow && a.narrow !== undefined ? a.narrow : [a.x, a.y];
+      a.el.style.display = at ? "" : "none";
+      if (!at) continue;
+      put(a, at[0], at[1]);
+      a.el.style.zIndex = String(Math.round(narrow && a.narrow ? at[1] : (a.z ?? a.y)));
     }
     for (const a of [...walkers, jeep]) a.el.style.zIndex = "1600";
     for (const g of glints) {

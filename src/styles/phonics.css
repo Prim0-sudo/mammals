@@ -29,14 +29,14 @@
 .foundation-card.has-picture .foundation-ipa, .foundation-card.has-picture .foundation-variants { margin:2px 12px 6px; }
 /* Insects menu: six picture tiles, three across on tablet and PC, two on phone; the last row is centred by count. */
 #app .phonics-card .phonics-menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:1fr; gap:14px; width:min(820px,100%); margin:0 auto; }
-#app .phonics-tile { position:relative; display:grid; grid-template-rows:auto auto; justify-items:center; gap:6px; padding:12px; color:var(--ink, #173b2a); font:inherit; text-align:center; background:linear-gradient(150deg,#fffdf0,#e9f5dc); border:4px solid #8fb26f; border-radius:22px; cursor:pointer; box-shadow:0 5px 0 #c9dcb2; }
+#app .phonics-tile { position:relative; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto; justify-items:center; gap:6px; padding:12px; color:var(--ink, #173b2a); font:inherit; text-align:center; background:linear-gradient(150deg,#fffdf0,#e9f5dc); border:4px solid #8fb26f; border-radius:22px; cursor:pointer; box-shadow:0 5px 0 #c9dcb2; }
 #app .phonics-tile:nth-child(2) { background:linear-gradient(150deg,#fff8c9,#eef9dc); }
 #app .phonics-tile:nth-child(3) { background:linear-gradient(150deg,#ffe9ef,#f3f7e2); }
 #app .phonics-tile:nth-child(4) { background:linear-gradient(150deg,#fff0de,#ffe3e6); }
 #app .phonics-tile:nth-child(5) { background:linear-gradient(150deg,#fff6cf,#e6f4fb); }
 #app .phonics-tile:nth-child(6) { background:linear-gradient(150deg,#e6f7e6,#d8f1e2); }
 #app .phonics-tile:hover, #app .phonics-tile:focus-visible { transform:translateY(-3px); }
-#app .phonics-tile__art { position:relative; width:100%; height:150px; }
+#app .phonics-tile__art { position:relative; justify-self:stretch; width:100%; height:150px; } /* stretch: the tile keeps its width while the picture loads */
 #app .phonics-tile__art img { width:100%; height:100%; object-fit:contain; }
 #app .phonics-tile__sound { position:absolute; left:4px; top:4px; padding:2px 12px; color:#1e5631; background:#fffdf2; border:3px solid #86a26b; border-radius:16px; font-size:1.6rem; font-weight:800; }
 #app .phonics-tile__label { font-size:1.15rem; font-weight:800; line-height:1.15; }
@@ -77,7 +77,7 @@
 #app .phonics-word-nav { grid-area:nav; display:flex; justify-content:center; gap:12px; margin:4px 0 0; }
 #app .phonics-word-nav > button { flex:0 1 200px; min-height:52px; font:inherit; font-weight:800; border-radius:16px; cursor:pointer; }
 #app .phonics-word-nav > .secondary-button { color:var(--ink); background:#fff; border:2px solid #9fb88a; box-shadow:0 3px 0 #b9cba5; }
-#app .phonics-word-nav > .primary-button { color:#fff; background:var(--primary); border:2px solid var(--primary); box-shadow:0 3px 0 #163d2c; }
+#app .phonics-word-nav > .primary-button { background:#247b41; color:#fff; border:3px solid #16552e; border-radius:17px; box-shadow:0 5px 0 #124525; font-weight:1000; } /* the games' button look (from Insects, 29 November 2026) */
 #app .phonics-word-nav > button:disabled { opacity:.45; cursor:default; }
 @media (max-width: 640px) {
   #app .phonics-card .phonics-word-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
@@ -93,7 +93,7 @@
 #app .phonics-reading-sentence .reading-word.is-reading { background:#ffe58c; color:#173b2a; box-shadow:0 0 0 .1em #ffe58c; }
 #app .phonics-reading-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px; }
 #app .phonics-reading-actions > button { flex:0 1 180px; min-height:50px; padding:8px 16px; font:inherit; font-weight:800; border-radius:16px; cursor:pointer; }
-#app .phonics-reading-actions > .primary-button { color:#fff; background:var(--primary); border:2px solid var(--primary); box-shadow:0 3px 0 #163d2c; }
+#app .phonics-reading-actions > .primary-button { background:#247b41; color:#fff; border:3px solid #16552e; border-radius:17px; box-shadow:0 5px 0 #124525; font-weight:1000; }
 #app .phonics-reading-actions > .secondary-button { color:var(--ink); background:#fff; border:2px solid #9fb88a; box-shadow:0 3px 0 #b9cba5; }
 #app .phonics-reading-actions > button:disabled { opacity:.45; cursor:default; }
 #app .phonics-word-body .reading-speed { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin:12px 0 0; font-weight:700; color:var(--ink); }

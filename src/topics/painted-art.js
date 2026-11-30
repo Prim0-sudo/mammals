@@ -58,10 +58,12 @@ export const LANDING_SAVANNA = {
     // The tree's trunk foot is at (2645, 1150) and its shade falls down-right, so a soft shade patch (a plain
     // ellipse, its centre 94 px x scale above y) lies there under the lions. Lions and buffalo at 0.6 so they read
     // about half an elephant long, as in life. The resting cub (batch 7) lies in front of them.
-    { name: "shade", src: strip("acacia-shade"), frames: 1, cell: [640, 200], x: 2775, y: 1236, scale: 0.65, z: 900, script: [[0, 0, 1, 10]] },
-    { name: "lion", src: strip("lion-male-rest"), frames: 12, cell: [256, 176], x: 2840, y: 1180, scale: 0.6, script: [[0, 5, 6, 1.5], [6, 11, 6, 2.5]] },
-    { name: "lioness", src: strip("lion-female-rest"), frames: 12, cell: [224, 144], x: 2715, y: 1170, scale: 0.6, script: [[0, 11, 6, 2]], delay: 1.4 },
-    { name: "cub", src: strip("lion-cub-rest"), frames: 12, cell: [160, 112], x: 2785, y: 1198, scale: 0.6, script: [[0, 11, 5, 2.5]], delay: 0.6 },
+    // On a phone that acacia sits behind the Explore badge, so the pride rests in the open grass below the
+    // road instead (`narrow`, 30 Nov), above the rocks at the bottom, and the shade patch is left out.
+    { name: "shade", src: strip("acacia-shade"), frames: 1, cell: [640, 200], x: 2775, y: 1236, scale: 0.65, z: 900, narrow: false, script: [[0, 0, 1, 10]] },
+    { name: "lion", src: strip("lion-male-rest"), frames: 12, cell: [256, 176], x: 2840, y: 1180, narrow: [2530, 1695], scale: 0.6, script: [[0, 5, 6, 1.5], [6, 11, 6, 2.5]] },
+    { name: "lioness", src: strip("lion-female-rest"), frames: 12, cell: [224, 144], x: 2715, y: 1170, narrow: [2405, 1685], scale: 0.6, script: [[0, 11, 6, 2]], delay: 1.4 },
+    { name: "cub", src: strip("lion-cub-rest"), frames: 12, cell: [160, 112], x: 2785, y: 1198, narrow: [2475, 1713], scale: 0.6, script: [[0, 11, 5, 2.5]], delay: 0.6 },
   ],
   // The zebras walk the road right to left; `gap` is how far behind the leader each one walks.
   walkers: [

@@ -511,15 +511,17 @@ img {
 #content {
   position: relative;
 }
+/* The games' green button everywhere, also in dialogs outside #app (from Insects, 29 November 2026) */
 .button {
   min-height: 46px;
-  background: var(--primary);
-  color: #fffbea;
+  background: #247b41;
+  color: #fff;
+  border: 3px solid #16552e;
   padding: 12px 23px;
-  border-radius: 16px;
-  box-shadow: 0 3px 0 #123c2c;
-  font-weight: bold;
-  font-size: 14px;
+  border-radius: 17px;
+  box-shadow: 0 5px 0 #124525;
+  font-weight: 1000;
+  font-size: 16px;
 }
 .category-grid {
   display: grid;
