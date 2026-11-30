@@ -74,7 +74,7 @@ Every animal is named as a species, keeping today's pictures (each was checked a
 2. **Phonics** keeps the short words it teaches ("c-a-t", "d-o-g", "r-a-t", "b-a-t") as reading words under the same pictures. Word cards, games and families show the species name. Draw & Trace also keeps the one short word a child traces.
 3. **27 family cards**, shown under five headings on one scrolling screen: Cats, dogs & cousins; Small mammals; Hooves & trunks; Monkeys, pouches & more; Water mammals.
 4. **Other Animals** follow the rule (the list above). The Insects session is naming its minibeasts the same way.
-5. The owner's cut-off message ("other issues such as") is still to be asked.
+5. (Removed: no open question left.)
 6. **No small family cards (owner agreed, 30 November, second round).** The 27 cards became **25**: hippos join the pigs ("Pigs & hippos") and the platypus and echidna join the pouched mammals ("Pouched & egg-laying mammals"). Every other card now has at least 5 species, with 21 more species added: ring-tailed coati and kinkajou (raccoons); dwarf mongoose, striped hyena and aardwolf (mongooses & hyenas); rock hyrax and aardvark (elephants & cousins); northern and southern giraffe; red river hog and babirusa (pigs); sun bear and sloth bear; American pika; Daubenton's bat and greater horseshoe bat; Sumatran rhinoceros and lowland tapir; guanaco and vicuna; southern tamandua. Sea cows stay at 4, because only 4 exist. That makes **188 mammals and 374 words**.
 7. **Vicuna** is written without the Spanish ñ, so every letter can be sounded out.
 
