@@ -6,6 +6,7 @@ import {getSkin} from '../src/core/skins/index.js';
 import {GameEngine} from '../src/core/game-engine.js';
 import {applyTheme} from '../src/core/theme.js';
 import {TRAIL,distinctLetters} from '../src/core/skins/homeward-motion.js';
+// The short test word is cow: cat became "house cat" in the named-species vocabulary (30 November 2026).
 const report=document.getElementById('report'),gallery=document.getElementById('homeward-review'),results=[];
 applyTheme(topic);try{localStorage.removeItem('ludimi.mammals-homeward-test.progress.v1');}catch{}
 const game=new GameEngine(topic,{progressId:'mammals-homeward-test'});game.init();game.audio.muted=true;
@@ -30,38 +31,38 @@ await test('Observe normal sitting → takeoff → airborne → landing → sitt
  await idle();capture('Normal hop: sitting after');const stop=game.homewardScene.pose.x;assert(stop>start,'did not move');game.guess('p');assert(game.homewardScene.pose.x===stop&&!game.state.animating,'repeated guess moved');game.guess('z');await idle();assert(game.homewardScene.pose.x>stop&&game.homewardScene.pose.x<=800&&game.state.misses===1,'incorrect small hop');
 });
 await test('Observe final normal hop and three entry poses with progressive foreground occlusion',async()=>{
- await word('cat');for(const letter of ['c','a']){game.guess(letter);await idle();}game.guess('t');assert(game.state.score===0&&!q('[data-action="continue"]'),'result appeared before entry');
+ await word('cow');for(const letter of ['c','o']){game.guess(letter);await idle();}game.guess('w');assert(game.state.score===0&&!q('[data-action="continue"]'),'result appeared before entry');
  for(const [frame,label] of [['rabbit-entry-01-crouch','crouch'],['rabbit-entry-02-rear-quarter','rear quarter'],['rabbit-entry-03-tail','tail']]){await until(()=>q('.homeward-canvas')?.dataset.pose===frame);assert(game.homewardScene.pose.occlude,'missing entrance mask');capture('Normal entry: '+label);}
  await idle();capture('Normal win: inside burrow');assert(game.state.score===1&&game.state.winExitDone&&game.homewardScene.pose.hidden,'win outcome');assert(game.homewardScene.pose.x===TRAIL.home,'winning stop');game.guess('x');assert(game.state.score===1,'duplicate score');
 });
 await test('Eight misses keep playing; ninth locks immediately, fox comes from right, rabbit escapes fully left',async()=>{
- await word('cat');for(const letter of 'bdefghij'){game.guess(letter);await idle();}assert(!game.state.spellingStatus&&game.state.misses===8,'early loss');assert(game.homewardScene.pose.x>TRAIL.start&&game.homewardScene.pose.x<=800,'wrong-hop progression');capture('Normal loss: eight misses');game.guess('k');assert(game.state.animating&&qa('.letter-key').every(el=>el.disabled),'final input lock');assert(!q('[data-action="continue"]'),'early loss result');game.guess('l');assert(game.state.misses===9,'tenth guess accepted');
- await until(()=>game.homewardScene.pose.foxX<1460);capture('Normal loss: fox on right, rabbit fleeing left');await idle();capture('Normal loss: rabbit completely off left edge');assert(game.state.spellingStatus==='lost'&&game.state.score===0&&game.homewardScene.pose.hidden&&game.homewardScene.pose.foxX===1455,'loss outcome');assert(q('.spelling-word').textContent.toLowerCase()==='cat','answer reveal');
+ await word('cow');for(const letter of 'bdefghij'){game.guess(letter);await idle();}assert(!game.state.spellingStatus&&game.state.misses===8,'early loss');assert(game.homewardScene.pose.x>TRAIL.start&&game.homewardScene.pose.x<=800,'wrong-hop progression');capture('Normal loss: eight misses');game.guess('k');assert(game.state.animating&&qa('.letter-key').every(el=>el.disabled),'final input lock');assert(!q('[data-action="continue"]'),'early loss result');game.guess('l');assert(game.state.misses===9,'tenth guess accepted');
+ await until(()=>game.homewardScene.pose.foxX<1460);capture('Normal loss: fox on right, rabbit fleeing left');await idle();capture('Normal loss: rabbit completely off left edge');assert(game.state.spellingStatus==='lost'&&game.state.score===0&&game.homewardScene.pose.hidden&&game.homewardScene.pose.foxX===1455,'loss outcome');assert(q('.spelling-word').textContent.toLowerCase()==='cow','answer reveal');
 });
 await test('Short, repeated and multi-word answers all reach the burrow; simulated reduced motion',async()=>{
  game.reduced=()=>true;
- for(const id of ['cat','hippopotamus','guinea-pig','sea-otter']){await word(id);for(const letter of distinctLetters(game.state.items[0].name,topic))game.guess(letter);assert(game.state.spellingStatus==='won'&&game.state.score===1&&game.homewardScene.pose.hidden,'word '+id);assert(game.homewardScene.to.x===TRAIL.home,'endpoint '+id);assert(game.homewardScene.frame===null,'reduced RAF');}
- await word('cat');for(const letter of 'bdefghijk')game.guess(letter);assert(game.state.spellingStatus==='lost'&&game.homewardScene.frame===null,'reduced loss');game.reduced=()=>false;
+ for(const id of ['cow','hippopotamus','guinea-pig','sea-otter']){await word(id);for(const letter of distinctLetters(game.state.items[0].name,topic))game.guess(letter);assert(game.state.spellingStatus==='won'&&game.state.score===1&&game.homewardScene.pose.hidden,'word '+id);assert(game.homewardScene.to.x===TRAIL.home,'endpoint '+id);assert(game.homewardScene.frame===null,'reduced RAF');}
+ await word('cow');for(const letter of 'bdefghijk')game.guess(letter);assert(game.state.spellingStatus==='lost'&&game.homewardScene.frame===null,'reduced loss');game.reduced=()=>false;
 });
 await test('Restart during hop, entry and escape destroys callbacks; next word resets; repeat navigation leaves one instance',async()=>{
  for(const phase of ['hop','entry','escape']){
-  await word('cat');
+  await word('cow');
   if(phase==='hop')game.guess('c');
-  if(phase==='entry'){game.reduced=()=>true;game.guess('c');game.guess('a');game.reduced=()=>false;game.guess('t');await until(()=>q('.homeward-canvas').dataset.pose==='rabbit-entry-01-crouch');}
+  if(phase==='entry'){game.reduced=()=>true;game.guess('c');game.guess('o');game.reduced=()=>false;game.guess('w');await until(()=>q('.homeward-canvas').dataset.pose==='rabbit-entry-01-crouch');}
   if(phase==='escape'){game.reduced=()=>true;for(const letter of 'bdefghij')game.guess(letter);game.reduced=()=>false;game.guess('k');}
   const old=game.homewardScene;game.round();await wait(1100);assert(!old.active&&old.frame===null&&!old.run,'old '+phase);assert(game.state.score===0&&game.state.misses===0&&game.state.guessed.length===0,'restart '+phase);assert(qa('.homeward-canvas').length===1,'duplicate scene');
  }
- await word('cat');game.reduced=()=>true;for(const letter of 'cat')game.guess(letter);game.state.items.push(topic.items.find(x=>x.id==='dog'));q('[data-action="continue"]').click();assert(game.state.index===1&&game.state.guessed.length===0&&game.state.misses===0&&game.homewardScene.to.x===TRAIL.start,'next reset');game.reduced=()=>false;
- for(let i=0;i<8;i++){await word('cat');game.guess('c');const old=game.homewardScene;game.menu();assert(!old.active&&old.frame===null&&!old.run&&!game.homewardScene,'exit cleanup');}await wait(500);assert(game.state.screen==='menu','stale navigation');
+ await word('cow');game.reduced=()=>true;for(const letter of 'cow')game.guess(letter);game.state.items.push(topic.items.find(x=>x.id==='dog'));q('[data-action="continue"]').click();assert(game.state.index===1&&game.state.guessed.length===0&&game.state.misses===0&&game.homewardScene.to.x===TRAIL.start,'next reset');game.reduced=()=>false;
+ for(let i=0;i<8;i++){await word('cow');game.guess('c');const old=game.homewardScene;game.menu();assert(!old.active&&old.frame===null&&!old.run&&!game.homewardScene,'exit cleanup');}await wait(500);assert(game.state.screen==='menu','stale navigation');
 });
 await test('Simulated hidden-document signal pauses RAF and elapsed movement; resume and mid-animation reduced motion',async()=>{
- await word('cat');game.guess('c');await wait(75);const scene=game.homewardScene;
+ await word('cow');game.guess('c');await wait(75);const scene=game.homewardScene;
  const descriptor=Object.getOwnPropertyDescriptor(document,'hidden');
  try{Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));const x=scene.pose.x,elapsed=scene.run.elapsed;await wait(300);assert(scene.frame===null&&scene.pose.x===x&&scene.run.elapsed===elapsed,'hidden animation ran');}
  finally{if(descriptor)Object.defineProperty(document,'hidden',descriptor);else delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));}
- await idle();assert(scene.active===false,'settled scene not replaced');game.guess('a');game.reduced=()=>true;game.homewardScene.motionChange();assert(!game.state.animating,'motion change did not settle');game.reduced=()=>false;
+ await idle();assert(scene.active===false,'settled scene not replaced');game.guess('o');game.reduced=()=>true;game.homewardScene.motionChange();assert(!game.state.animating,'motion change did not settle');game.reduced=()=>false;
 });
 await test('Physical keyboard event path uses letter guesses and respects hopping lock',async()=>{
- await word('cat');document.dispatchEvent(new KeyboardEvent('keydown',{key:'c',bubbles:true}));document.dispatchEvent(new KeyboardEvent('keydown',{key:'a',bubbles:true}));assert(game.state.guessed.join('')==='c','keyboard lock');await idle();document.dispatchEvent(new KeyboardEvent('keydown',{key:'c',bubbles:true}));assert(!game.state.animating&&game.state.guessed.length===1,'keyboard repeat');
+ await word('cow');document.dispatchEvent(new KeyboardEvent('keydown',{key:'c',bubbles:true}));document.dispatchEvent(new KeyboardEvent('keydown',{key:'o',bubbles:true}));assert(game.state.guessed.join('')==='c','keyboard lock');await idle();document.dispatchEvent(new KeyboardEvent('keydown',{key:'c',bubbles:true}));assert(!game.state.animating&&game.state.guessed.length===1,'keyboard repeat');
 });
 game.clean();report.textContent=results.join('\n')+'\nDONE '+results.filter(x=>x.startsWith('PASS')).length+'/'+results.length;report.dataset.done='true';document.title=results.some(x=>x.startsWith('FAIL'))?'FAIL — homeward':'PASS — homeward';
