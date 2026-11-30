@@ -1,0 +1,870 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a22d62-aaed-78d1-baa7-9d37954e51a5
+--------
+user
+Read BRIEF-batch-2.md in this folder and do exactly what it says.
+2026-11-30T16:56:11.031474Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T16:56:11.481713Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-11-30T16:56:11.990971Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read the brief and check the files it refers to before starting.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-batch-2.md' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!graphify-out'"' -g '*' | Select-Object -First 100" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 67ms:
+# Codex brief: Mammals craft paintings, batch 2 of 6: Cardboard tube rabbit (6 pictures)
+
+Mammal Discovery Club (ages 4 to 7, UK) has a Crafts section: real mammal crafts for home or class, shown one step at a time. This batch is one craft: a picture of the finished craft and one picture for each of its 5 steps. You make the artwork only; Claude converts and wires it in.
+
+## Style
+- Match `reference/card-crafts.png` (the app's Crafts folder card) and `reference/insects-ladybug-step-1.png` (a craft step from our sister app): soft painted look, fine warm-brown edges, gentle paper and paint texture, warm light from the top left.
+- The craft must look **child-made**: real paper plates, card, paper strips, paint and glue, a little wobbly and charming, not shop-bought. Pen marks are simple and bold, like a 5-year-old would draw.
+- The same craft must look the same from step to step (same plate, same colours, same paper), so make the six pictures in order, each one building on the last.
+
+## Rules for every picture
+- Landscape **1536 x 1024** PNG with **real transparent alpha**. The craft centred with a clear margin all round. Standard quality, one attempt each; redo only if clearly wrong.
+- No background, table, floor, glow, haze, shadow halo or coloured fog: the edge of every object is clean against transparency.
+- No text, letters, numbers, labels, arrows, logos or watermarks.
+- **No hands, children or people**. Tools (child's safety scissors with blue handles, a glue stick, a brush, a paint pot, a pen) may lie beside the craft.
+- The science must be right (see each picture).
+
+## Delivery
+Write only inside `batch-2/` in this folder: the six PNGs with the exact names below, `contact-sheet.png` (all six with their file names), and `notes.txt` (anything you are unhappy with). Do not change any other file, and do not commit.
+
+## The pictures
+
+- **tube-rabbit-v1.png**: The finished craft: a cardboard toilet-roll tube standing upright, wrapped in white paper, two long white paper ears with pink middles glued inside the top, a pen face with two eyes, a small pink nose and long whiskers, and a round cotton wool tail on the back peeping out at one side.
+- **tube-rabbit-step-1-v1.png**: A plain brown cardboard tube standing upright, half wrapped in a sheet of white paper, the rest of the sheet curling off one side; a glue stick beside it.
+- **tube-rabbit-step-2-v1.png**: The tube now fully wrapped in white paper. Beside it a white paper sheet with two long ear shapes cut out of it, the two long ears lying next to it, and child's scissors.
+- **tube-rabbit-step-3-v1.png**: The wrapped tube with the two long ears glued inside the top rim, standing up tall; a glue stick beside it. No face yet.
+- **tube-rabbit-step-4-v1.png**: The same rabbit with a face drawn in pen: two eyes, a small pink nose and long whiskers either side; a pen beside it.
+- **tube-rabbit-step-5-v1.png**: The same rabbit turned a little so a round fluffy cotton wool tail glued low on its back shows at one side; one cotton wool ball lying beside it. Finished.
+
+
+ exited 1 in 227ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files -g 'AGENTS.md' -g '!node_modules' -g '!graphify-out' -g '* ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+codex
+I’ll use the imagegen skill for the six paintings, then check the silhouettes, transparency, and continuity against the two references.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Name,Mode; Get-ChildItem -LiteralPath 'reference','batch-2' -Force -ErrorAction SilentlyContinue | Select-Object Directory,Name,Length; foreach ("'$dir in @('"'.','..','../..','../../..')) { "'$path=Join-Path $dir '"'AGENTS.md'; if (Test-Path -LiteralPath "'$path) { (Resolve-Path -LiteralPath $path).Path; Get-Content -LiteralPath $path -Raw } }' in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 14ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 70ms:
+
+Name                       Mode  
+----                       ----  
+batch-1                    d-----
+batch-2                    d-----
+batch-3                    d-----
+batch-4                    d-----
+batch-5                    d-----
+batch-6                    d-----
+reference                  d-----
+BRIEF-batch-1.md           -a----
+BRIEF-batch-2.md           -a----
+BRIEF-batch-3.md           -a----
+BRIEF-batch-4.md           -a----
+BRIEF-batch-5.md           -a----
+BRIEF-batch-6.md           -a----
+codex-log-batch-1.txt      -a----
+codex-log-batch-2.txt      -a----
+card-crafts.png                  
+insects-ladybug-step-1.png       
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'batch-2' -Force | Format-Table Name,Length; Get-ChildItem -LiteralPath 'batch-1' -Force | Format-Table Name,Length; Get-Command python,py -ErrorAction SilentlyContinue | Format-Table Name,Source; Get-ChildItem -LiteralPath 'C:/Users/Administrator/.codex/generated_images' -ErrorAction SilentlyContinue | Select-Object -Last 4 Name" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 76ms:
+
+Name                            Length
+----                            ------
+contact-sheet.png               756149
+notes.txt                          163
+paper-plate-lion-step-1-v1.png 1264386
+paper-plate-lion-step-2-v1.png 1660110
+paper-plate-lion-step-3-v1.png 1294074
+paper-plate-lion-step-4-v1.png 1239548
+paper-plate-lion-step-5-v1.png 1227555
+paper-plate-lion-v1.png        1205539
+
+
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+py.exe     C:\Users\Administrator\AppData\Local\Programs\Python\Launcher\py.exe     
+
+
+
+Name                                
+----                                
+01a22c8c-7c04-7230-bfb7-ed0143ed3fe1
+01a22ca9-deee-78d1-935e-54f2e1c79e4e
+01a22cb4-667b-7f20-8ae8-4b2429293016
+01a22d5c-b8fd-7971-bd26-5071bb7e2e39
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'batch-1/notes.txt' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; import glob; print([(f, im.size,im.mode,im.getchannel('A').getbbox(),round(sum(im.getchannel('A').histogram()[1:255])/ (im.width*im.height),3)) for f in glob.glob('batch-1/paper*.png') for im in [Image.open(f)]])\"" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 0ms:
+The mane strips alternate more evenly than a five-year-old would likely place them. The paper grain shifts slightly between the gluing and drawing illustrations.
+
+
+ succeeded in 0ms:
+[('batch-1\\paper-plate-lion-step-1-v1.png', (1536, 1024), 'RGBA', (188, 64, 1348, 960), 0.416), ('batch-1\\paper-plate-lion-step-2-v1.png', (1536, 1024), 'RGBA', (64, 121, 1472, 903), 0.486), ('batch-1\\paper-plate-lion-step-3-v1.png', (1536, 1024), 'RGBA', (234, 66, 1302, 959), 0.377), ('batch-1\\paper-plate-lion-step-4-v1.png', (1536, 1024), 'RGBA', (233, 65, 1230, 958), 0.37), ('batch-1\\paper-plate-lion-step-5-v1.png', (1536, 1024), 'RGBA', (232, 65, 1230, 958), 0.37), ('batch-1\\paper-plate-lion-v1.png', (1536, 1024), 'RGBA', (316, 64, 1219, 960), 0.365)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; import sys; im=Image.open(sys.argv[1]); a=im.getchannel('A'); h=a.histogram(); print(im.size,im.mode,a.getbbox(), [a.getpixel(p) for p in [(0,0),(300,500),(460,500),(504,20),(768,20),(768,1023)]],sum(h[1:255]),h[0],h[255]);\" 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-51ed79e6-f625-4e1a-bfdd-df73be3ce7eb.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 84ms:
+(1536, 1024) RGBA (0, 0, 1512, 1024) [0, 0, 0, 0, 0, 0] 386131 1186733 0
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; import sys; im=Image.open(sys.argv[1]); a=im.getchannel('A'); print(a.getextrema(),[(p,im.getpixel(p)) for p in [(530,450),(550,450),(520,450),(490,450),(750,200),(720,150),(768,600),(1040,300),(700,1015),(768,0)]], [(t, a.point(lambda p: 255 if p>t else 0).getbbox()) for t in [3,30,100,150,220,250]]);\" 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-51ed79e6-f625-4e1a-bfdd-df73be3ce7eb.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 79ms:
+(0, 254) [((530, 450), (188, 158, 132, 0)), ((550, 450), (244, 222, 199, 253)), ((520, 450), (169, 143, 118, 0)), ((490, 450), (124, 103, 84, 0)), ((750, 200), (206, 177, 152, 0)), ((720, 150), (198, 170, 145, 0)), ((768, 600), (239, 214, 196, 253)), ((1040, 300), (75, 63, 52, 0)), ((700, 1015), (221, 189, 162, 1)), ((768, 0), (114, 96, 79, 0))] [(3, (502, 8, 1036, 1015)), (30, (503, 8, 1035, 1014)), (100, (504, 9, 1034, 1014)), (150, (504, 9, 1034, 1013)), (220, (505, 10, 1033, 1013)), (250, (506, 12, 1029, 1012))]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-51ed79e6-f625-4e1a-bfdd-df73be3ce7eb.png' 'batch-2/tube-rabbit-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 338ms:
+tube-rabbit-v1.png (1536, 1024) (531, 64, 1005, 960)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 640), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-eb6ef36d-df71-48f2-9185-6fd1a60c2765.png' 'batch-2/tube-rabbit-step-1-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 377ms:
+tube-rabbit-step-1-v1.png (1536, 1024) (240, 192, 1295, 832)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 640), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-83ae9c7c-2095-4a42-97da-be0a8f3def25.png' 'batch-2/tube-rabbit-step-2-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 363ms:
+tube-rabbit-step-2-v1.png (1536, 1024) (265, 192, 1271, 832)
+
+codex
+The finished rabbit and the first two steps are saved. The paper cutouts in step 2 match the ear shapes on the finished rabbit, and both holes are transparent.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-6dfb1838-c134-4e29-a4c7-d4e78c5c77ad.png' 'batch-2/tube-rabbit-step-3-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 337ms:
+tube-rabbit-step-3-v1.png (1536, 1024) (342, 64, 1194, 960)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-068d60ce-d763-4567-90be-46c8438324fa.png' 'batch-2/tube-rabbit-step-3-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 587ms:
+tube-rabbit-step-3-v1.png (1536, 1024) (416, 80, 1119, 944)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; im=Image.open('batch-2/tube-rabbit-step-3-v1.png'); a=im.getchannel('A'); print(a.getextrema(),[(p,im.getpixel(p)) for p in [(416,80),(450,450),(400,450),(620,150),(850,500),(768,600),(1100,300),(1000,500),(416,500)]], [(t, a.point(lambda p: 255 if p>t else 0).getbbox()) for t in [5,30,100,150,220,250]]);\"" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 113ms:
+(0, 254) [((416, 80), (121, 95, 71, 0)), ((450, 450), (184, 142, 102, 0)), ((400, 450), (0, 0, 0, 0)), ((620, 150), (177, 138, 103, 0)), ((850, 500), (104, 79, 57, 0)), ((768, 600), (226, 195, 172, 253)), ((1100, 300), (1, 1, 0, 0)), ((1000, 500), (9, 6, 3, 0)), ((416, 500), (138, 108, 81, 0))] [(5, (416, 80, 1119, 944)), (30, (416, 81, 1119, 944)), (100, (417, 81, 1118, 944)), (150, (417, 81, 1118, 944)), (220, (418, 81, 1118, 943)), (250, (418, 83, 1117, 943))]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+empty = alpha.point([255] + [0] * 255)
+art.paste((0, 0, 0, 0), (0, 0, art.width, art.height), empty)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'batch-2/tube-rabbit-step-3-v1.png' 'batch-2/tube-rabbit-step-3-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 308ms:
+tube-rabbit-step-3-v1.png (1536, 1024) (416, 80, 1119, 944)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+empty = alpha.point([255] + [0] * 255)
+art.paste((0, 0, 0, 0), (0, 0, art.width, art.height), empty)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-36385ba8-9bfc-49b1-bf05-f98bacefcfb3.png' 'batch-2/tube-rabbit-step-4-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 312ms:
+tube-rabbit-step-4-v1.png (1536, 1024) (403, 64, 1132, 960)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+import sys
+
+source = Path(sys.argv[1])
+destination = Path(sys.argv[2])
+with Image.open(source) as original:
+    if 'A' not in original.getbands():
+        raise ValueError(f\"Source lacks an alpha channel: {source}\")
+    art = original.convert('RGBA')
+alpha = art.getchannel('A')
+alpha = alpha.point([0 if value <= 5 else value for value in range(256)])
+art.putalpha(alpha)
+empty = alpha.point([255] + [0] * 255)
+art.paste((0, 0, 0, 0), (0, 0, art.width, art.height), empty)
+bounds = alpha.getbbox()
+if not bounds:
+    raise ValueError(f\"Source is empty: {source}\")
+art = art.crop(bounds)
+art.thumbnail((1408, 896), Image.Resampling.LANCZOS)
+canvas = Image.new('RGBA', (1536, 1024))
+canvas.paste(art, ((canvas.width-art.width)//2, (canvas.height-art.height)//2))
+print(destination.name, canvas.size, canvas.getchannel('A').getbbox())
+canvas.save(destination, optimize=True)
+'@ | python - 'C:/Users/Administrator/.codex/generated_images/01a22d62-aaed-78d1-baa7-9d37954e51a5/exec-98ce9ce5-ad2f-406a-aefc-ce3b356da66c.png' 'batch-2/tube-rabbit-step-5-v1.png'" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 335ms:
+tube-rabbit-step-5-v1.png (1536, 1024) (440, 64, 1096, 960)
+
+codex
+All six paintings are saved, including the turned view that shows the attached tail beside the loose cotton wool ball. I’ll make the labelled contact sheet and check the exported PNGs.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'batch-2' -Force | Format-Table Name, Length; git -c core.quotepath=false status --short --untracked-files=normal -- ." in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; im=Image.open('batch-1/contact-sheet.png'); print(im.size,im.mode,im.getpixel((0,0)))\"; Get-ChildItem -LiteralPath 'C:/Windows/Fonts' -Filter 'segoeui*' | Select-Object -First 10 Name" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 76ms:
+
+Name                      Length
+----                      ------
+tube-rabbit-step-1-v1.png 757892
+tube-rabbit-step-2-v1.png 647646
+tube-rabbit-step-3-v1.png 593697
+tube-rabbit-step-4-v1.png 649314
+tube-rabbit-step-5-v1.png 639569
+tube-rabbit-v1.png        669183
+
+
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? ./
+
+ succeeded in 185ms:
+(1536, 1024) RGB (241, 238, 232)
+
+Name         
+----         
+segoeui.ttf  
+segoeuib.ttf 
+segoeuii.ttf 
+segoeuil.ttf 
+segoeuisl.ttf
+segoeuiz.ttf 
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path('batch-2')
+names = ['tube-rabbit-v1.png', *[f'tube-rabbit-step-{step}-v1.png' for step in range(1, 6)]]
+sheet = Image.new('RGB', (1536, 1024), '#f1eee8')
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 24)
+
+for index, name in enumerate(names):
+    with Image.open(folder / name) as art:
+        alpha = art.getchannel('A')
+        bounds = alpha.getbbox()
+        assert art.format == 'PNG' and art.mode == 'RGBA' and art.size == (1536, 1024), name
+        assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 250, name
+        assert bounds is not None and min(bounds[0], bounds[1], 1536-bounds[2], 1024-bounds[3]) >= 64, name
+        assert all(not channel.getbbox() for channel in Image.Image.split(Image.composite(art.convert('RGB'), Image.new('RGB', art.size), alpha.point([255] + [0] * 255)))), name
+        thumb = art.crop(bounds)
+        thumb.thumbnail((439, 371), Image.Resampling.LANCZOS)
+
+    x = 24 + (index % 3) * 502
+    y = 25 + (index // 3) * 500
+    draw.rounded_rectangle((x, y, x + 484, y + 473), radius=17, fill='#faf8f3', outline='#e5dfd4', width=2)
+    sheet.paste(thumb, (x + (484-thumb.width)//2, y + 20 + (371-thumb.height)//2), thumb)
+    draw.text((x + 242, y + 432), name, font=font, fill='#43372c', anchor='mm')
+    print(f'{name} {bounds}')
+
+with Image.open(folder / names[2]) as stage_two:
+    assert stage_two.getpixel((654, 434))[3] == 0
+    assert stage_two.getpixel((794, 441))[3] == 0
+
+sheet.save(folder / 'contact-sheet.png', optimize=True)
+(folder / 'notes.txt').write_text(
+    'The tube is shown a little smaller in step 2 to fit the offcut and scissors. '
+    'The paper grain is slightly stronger in steps 3 to 5.\\n',
+    encoding='utf-8',
+)
+assert {item.name for item in folder.iterdir()} == set(names) | {'contact-sheet.png', 'notes.txt'}
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ exited 1 in 158ms:
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+AssertionError: tube-rabbit-v1.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path('batch-2')
+names = ['tube-rabbit-v1.png', *[f'tube-rabbit-step-{step}-v1.png' for step in range(1, 6)]]
+sheet = Image.new('RGB', (1536, 1024), '#f1eee8')
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf', 24)
+
+for index, name in enumerate(names):
+    path = folder / name
+    with Image.open(path) as original:
+        assert original.format == 'PNG' and original.mode == 'RGBA' and original.size == (1536, 1024), name
+        art = original.copy()
+    alpha = art.getchannel('A')
+    bounds = alpha.getbbox()
+    assert alpha.getextrema()[0] == 0 and alpha.getextrema()[1] >= 250, name
+    assert bounds is not None and min(bounds[0], bounds[1], 1536-bounds[2], 1024-bounds[3]) >= 64, name
+    empty = alpha.point([255] + [0] * 255)
+    hidden_rgb = Image.composite(art.convert('RGB'), Image.new('RGB', art.size), empty)
+    if hidden_rgb.getbbox():
+        art.paste((0, 0, 0, 0), (0, 0, *art.size), empty)
+        art.save(path, optimize=True)
+    thumb = art.crop(bounds)
+    thumb.thumbnail((439, 371), Image.Resampling.LANCZOS)
+
+    x = 24 + (index % 3) * 502
+    y = 25 + (index // 3) * 500
+    draw.rounded_rectangle((x, y, x + 484, y + 473), radius=17, fill='#faf8f3', outline='#e5dfd4', width=2)
+    sheet.paste(thumb, (x + (484-thumb.width)//2, y + 20 + (371-thumb.height)//2), thumb)
+    draw.text((x + 242, y + 432), name, font=font, fill='#43372c', anchor='mm')
+    print(f'{name} {bounds}')
+
+with Image.open(folder / names[2]) as stage_two:
+    assert stage_two.getpixel((654, 434))[3] == 0
+    assert stage_two.getpixel((794, 441))[3] == 0
+
+sheet.save(folder / 'contact-sheet.png', optimize=True)
+(folder / 'notes.txt').write_text(
+    'The tube is shown a little smaller in step 2 to fit the offcut and scissors. '
+    'The paper grain is slightly stronger in steps 3 to 5.\\n',
+    encoding='utf-8',
+)
+assert {item.name for item in folder.iterdir()} == set(names) | {'contact-sheet.png', 'notes.txt'}
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 1231ms:
+tube-rabbit-v1.png (531, 64, 1005, 960)
+tube-rabbit-step-1-v1.png (240, 192, 1295, 832)
+tube-rabbit-step-2-v1.png (265, 192, 1271, 832)
+tube-rabbit-step-3-v1.png (416, 80, 1119, 944)
+tube-rabbit-step-4-v1.png (403, 64, 1132, 960)
+tube-rabbit-step-5-v1.png (440, 64, 1096, 960)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'batch-2' -File | Sort-Object Name | Format-Table Name,Length; Get-Content -LiteralPath 'batch-2/notes.txt' -Raw" in E:\Projects\Codex\mammals-weekly-game\docs\craft-art\2026-11-30-crafts
+ succeeded in 66ms:
+
+Name                      Length
+----                      ------
+contact-sheet.png         648189
+notes.txt                    132
+tube-rabbit-step-1-v1.png 757468
+tube-rabbit-step-2-v1.png 646671
+tube-rabbit-step-3-v1.png 593697
+tube-rabbit-step-4-v1.png 648896
+tube-rabbit-step-5-v1.png 639318
+tube-rabbit-v1.png        668819
+
+
+The tube is shown a little smaller in step 2 to fit the offcut and scissors. The paper grain is slightly stronger in steps 3 to 5.
+
+
+codex
+Saved the finished rabbit and all five step illustrations in [batch-2](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2). All six artwork PNGs are 1536 × 1024 with verified transparency. I used built-in image generation with the brief’s six scenes and both style references.
+
+The [labelled contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2/contact-sheet.png) shows the full sequence. The [notes](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2/notes.txt) record two small differences: the tube appears smaller in step 2, and the paper grain is stronger in steps 3–5.
+tokens used
+64,285
+Saved the finished rabbit and all five step illustrations in [batch-2](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2). All six artwork PNGs are 1536 × 1024 with verified transparency. I used built-in image generation with the brief’s six scenes and both style references.
+
+The [labelled contact sheet](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2/contact-sheet.png) shows the full sequence. The [notes](E:/Projects/Codex/mammals-weekly-game/docs/craft-art/2026-11-30-crafts/batch-2/notes.txt) record two small differences: the tube appears smaller in step 2, and the paper grain is stronger in steps 3–5.

@@ -5,7 +5,7 @@
 Compared file by file with Insects (pulled 30 Nov, af8c1eb). Everything else matches or goes further (6 topic games against 3, the safari landing).
 
 1. **Storybook videos and narrated mini-lessons (the big one). Owner, 30 Nov: do these LAST, after every other change, so they never need redoing.** Insects: 15 storybooks in Media > Videos and 11 lessons under Presentation (78 files in assets/media). Mammals: none, `src/topics/story-videos.js` is empty. Made in Prim0-sudo/ludimi-video-production (see item 12 below). A session card "Mammals storybook videos and mini-lessons" was proposed with the full brief.
-2. **Craft step paintings.** Insects paints each of its 6 crafts: a finished picture plus 5-6 step pictures (assets/crafts/<id>-v1.webp, <id>-step-<n>-v1.webp, `art: true`). Mammals has the 6 crafts (paper plate lion, tube rabbit, paper plate hedgehog, kangaroo pouch, paper whale, sock elephant) but no assets/crafts: every step shows the word picture. Needs a Codex brief, then `art: true` per craft in `src/topics/crafts.js`.
+2. **Craft step paintings: done 1 Dec 2026, not pushed.** Codex painted all 6 crafts (36 pictures: finished craft plus 5 steps each), one craft per batch. Briefs and originals are in docs/craft-art/2026-11-30-crafts (generator: docs/craft-art/make-briefs.py; runner: docs/craft-art/run-codex.sh). They were trimmed to 1024 wide WebP in assets/crafts/, and `art: true` is set on every craft. No printable shows crafts, so no media rebuild was needed. Check images: docs/craft-art/crafts-screen.jpg and step-screen.jpg. For teacher review: the whale's 'fold and draw half a whale' step can't really make a side-on whale (a fold makes a mirror shape), so the step 2 picture does not follow from step 1.
 3. **Insects 28-29 Nov shared fixes: DONE 30 Nov (not yet pushed).** Ported from Insects 04dc011 and 94af9f2 and checked headless at 768 x 1024: colour button one width (10rem); the games' green button on .button, popout close, Arts and phonics primary buttons; Draw & Trace and Arts & Sheets four across in three rows; phonics tiles keep their width; word copy one height and the magnifier bottom right; sort picture fits its frame; Activities tiles capped at 290px; Hide middle picture keeps its space. Skipped: the smaller Explore emblem (the meerkat painting fills the whole circle here), the Insects-only tile picture nudge and the Insects-only content.
 4. **Landing on a phone: DONE 30 Nov (not yet pushed).** The lions rest below the road on phones (item 13 below).
 5. Same as Insects, not gaps: Books and Songs say coming soon in both apps.
@@ -56,7 +56,7 @@ History: the waterhole (round 2, commit 284a244) was replaced. The owner found r
 - Explore badge: a meerkat (emblem.webp). Owner rule: the badge never shows an animal that is in the landing scene.
 
 ## Next
-Topic Games are finished: all scenery is approved, wired in and pushed (30 Nov). Next: craft step paintings (then rebuild only what shows them), storybook videos last, then the blueprint update.
+Topic Games are finished: all scenery is approved, wired in and pushed (30 Nov). Craft paintings are in (1 Dec, waiting for "Push"). Next: storybook videos last, then the blueprint update.
 
 ---
 

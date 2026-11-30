@@ -1,0 +1,2 @@
+﻿Step 1 has finer knit stitches and a subtler toe seam than the assembled puppet.
+The cuffs in steps 3 and 5 end a few pixels above the bottom edge. The curled toe in step 5 has only about 12 pixels of clear space above it.
