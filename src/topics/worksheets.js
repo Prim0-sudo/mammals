@@ -6,9 +6,9 @@ export const worksheets = [
     "level": "Easy",
     "cover": "assets/topics/mammals/vocabulary/fox.webp",
     "path": "assets/printables/worksheets/label-the-mammal-a4-v1.pdf",
-    "bytes": 137390,
+    "bytes": 141880,
     "a5Path": "assets/printables/worksheets/label-the-mammal-a5-v1.pdf",
-    "a5Bytes": 137711
+    "a5Bytes": 142200
   },
   {
     "id": "match-the-words",
@@ -16,9 +16,9 @@ export const worksheets = [
     "level": "Easy",
     "cover": "assets/topics/mammals/vocabulary/otter.webp",
     "path": "assets/printables/worksheets/match-the-words-a4-v1.pdf",
-    "bytes": 815447,
+    "bytes": 840282,
     "a5Path": "assets/printables/worksheets/match-the-words-a5-v1.pdf",
-    "a5Bytes": 815749
+    "a5Bytes": 840588
   },
   {
     "id": "trace-the-words",
@@ -26,9 +26,9 @@ export const worksheets = [
     "level": "Easy",
     "cover": "assets/topics/mammals/vocabulary/cat.webp",
     "path": "assets/printables/worksheets/trace-the-words-a4-v1.pdf",
-    "bytes": 722555,
+    "bytes": 746057,
     "a5Path": "assets/printables/worksheets/trace-the-words-a5-v1.pdf",
-    "a5Bytes": 722813
+    "a5Bytes": 746319
   },
   {
     "id": "mothers-and-babies",
@@ -36,9 +36,9 @@ export const worksheets = [
     "level": "Easy",
     "cover": "assets/topics/mammals/vocabulary/lamb.webp",
     "path": "assets/printables/worksheets/mothers-and-babies-a4-v1.pdf",
-    "bytes": 1701716,
+    "bytes": 1757825,
     "a5Path": "assets/printables/worksheets/mothers-and-babies-a5-v1.pdf",
-    "a5Bytes": 1702022
+    "a5Bytes": 1758136
   },
   {
     "id": "animal-homes",
@@ -46,9 +46,9 @@ export const worksheets = [
     "level": "Medium",
     "cover": "assets/topics/mammals/vocabulary/badger.webp",
     "path": "assets/printables/worksheets/animal-homes-a4-v1.pdf",
-    "bytes": 1066907,
+    "bytes": 1107223,
     "a5Path": "assets/printables/worksheets/animal-homes-a5-v1.pdf",
-    "a5Bytes": 1067228
+    "a5Bytes": 1107547
   },
   {
     "id": "mammal-or-not",
@@ -56,9 +56,9 @@ export const worksheets = [
     "level": "Medium",
     "cover": "assets/topics/mammals/vocabulary/bat.webp",
     "path": "assets/printables/worksheets/mammal-or-not-a4-v1.pdf",
-    "bytes": 961501,
+    "bytes": 991865,
     "a5Path": "assets/printables/worksheets/mammal-or-not-a5-v1.pdf",
-    "a5Bytes": 961769
+    "a5Bytes": 992136
   },
   {
     "id": "draw-your-own-mammal",
@@ -74,8 +74,8 @@ export const worksheets = [
 export const worksheetsPack = {
   "title": "All worksheets",
   "path": "assets/printables/worksheets/mammals-worksheets-all-a4-v1.pdf",
-  "bytes": 4142915,
+  "bytes": 4282539,
   "pageCount": 7,
   "a5Path": "assets/printables/worksheets/mammals-worksheets-all-a5-v1.pdf",
-  "a5Bytes": 4144259
+  "a5Bytes": 4283901
 };

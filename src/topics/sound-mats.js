@@ -6,10 +6,10 @@ export const soundMats = [
     "detail": "26 letters \u00b7 1 page",
     "cover": "assets/topics/mammals/sound-mat-covers/alphabet.webp",
     "path": "assets/printables/sound-mats/mammals-alphabet-mat-a4-v1.pdf",
-    "bytes": 1705400,
+    "bytes": 1716018,
     "a5Detail": "26 letters \u00b7 2 mats per page",
     "a5Path": "assets/printables/sound-mats/mammals-alphabet-mat-a5-v1.pdf",
-    "a5Bytes": 1705991
+    "a5Bytes": 1716606
   },
   {
     "id": "blends-mat",
@@ -17,10 +17,10 @@ export const soundMats = [
     "detail": "37 blends \u00b7 1 page",
     "cover": "assets/topics/mammals/sound-mat-covers/blends.webp",
     "path": "assets/printables/sound-mats/mammals-blends-mat-a4-v1.pdf",
-    "bytes": 2653802,
+    "bytes": 2658191,
     "a5Detail": "37 blends \u00b7 2 mats per page",
     "a5Path": "assets/printables/sound-mats/mammals-blends-mat-a5-v1.pdf",
-    "a5Bytes": 2654541
+    "a5Bytes": 2658924
   },
   {
     "id": "families-mat",
@@ -28,10 +28,10 @@ export const soundMats = [
     "detail": "49 sounds \u00b7 1 page",
     "cover": "assets/topics/mammals/sound-mat-covers/families.webp",
     "path": "assets/printables/sound-mats/mammals-families-mat-a4-v1.pdf",
-    "bytes": 2857931,
+    "bytes": 2869713,
     "a5Detail": "49 sounds \u00b7 2 mats per page",
     "a5Path": "assets/printables/sound-mats/mammals-families-mat-a5-v1.pdf",
-    "a5Bytes": 2866999
+    "a5Bytes": 2878781
   },
   {
     "id": "letter-cards",
@@ -39,6 +39,6 @@ export const soundMats = [
     "detail": "26 cards \u00b7 5 pages",
     "cover": "assets/topics/mammals/sound-mat-covers/letter-cards.webp",
     "path": "assets/printables/sound-mats/mammals-letter-cards-a4-v1.pdf",
-    "bytes": 1709248
+    "bytes": 1719850
   }
 ];

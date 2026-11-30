@@ -6,9 +6,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 1,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 353,
-    "pageCount": 353,
-    "bytes": 22817467,
+    "wordCount": 374,
+    "pageCount": 374,
+    "bytes": 23381439,
     "path": "assets/printables/mammals-flashcards-all-a4-1-v1.pdf"
   },
   {
@@ -17,9 +17,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 1,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 167,
-    "pageCount": 167,
-    "bytes": 9163456,
+    "wordCount": 188,
+    "pageCount": 188,
+    "bytes": 10134469,
     "path": "assets/printables/mammals-flashcards-mammals-a4-1-v1.pdf"
   },
   {
@@ -30,7 +30,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 32,
-    "bytes": 2040388,
+    "bytes": 2005166,
     "path": "assets/printables/mammals-flashcards-body-a4-1-v1.pdf"
   },
   {
@@ -41,7 +41,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 18,
     "pageCount": 18,
-    "bytes": 1276970,
+    "bytes": 1237912,
     "path": "assets/printables/mammals-flashcards-life-cycle-a4-1-v1.pdf"
   },
   {
@@ -52,7 +52,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 19,
     "pageCount": 19,
-    "bytes": 1387363,
+    "bytes": 1344546,
     "path": "assets/printables/mammals-flashcards-food-a4-1-v1.pdf"
   },
   {
@@ -63,7 +63,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 15,
-    "bytes": 1546571,
+    "bytes": 1494022,
     "path": "assets/printables/mammals-flashcards-homes-a4-1-v1.pdf"
   },
   {
@@ -74,7 +74,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 20,
     "pageCount": 20,
-    "bytes": 1217859,
+    "bytes": 1184457,
     "path": "assets/printables/mammals-flashcards-movement-a4-1-v1.pdf"
   },
   {
@@ -85,7 +85,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 15,
-    "bytes": 1253950,
+    "bytes": 1217562,
     "path": "assets/printables/mammals-flashcards-survival-a4-1-v1.pdf"
   },
   {
@@ -96,7 +96,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 23,
     "pageCount": 23,
-    "bytes": 2184154,
+    "bytes": 2114642,
     "path": "assets/printables/mammals-flashcards-habitats-a4-1-v1.pdf"
   },
   {
@@ -107,7 +107,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 32,
-    "bytes": 2059935,
+    "bytes": 1992709,
     "path": "assets/printables/mammals-flashcards-neighbours-a4-1-v1.pdf"
   },
   {
@@ -118,7 +118,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 12,
     "pageCount": 12,
-    "bytes": 982633,
+    "bytes": 951641,
     "path": "assets/printables/mammals-flashcards-watching-a4-1-v1.pdf"
   },
   {
@@ -127,9 +127,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 2,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 353,
-    "pageCount": 177,
-    "bytes": 22622198,
+    "wordCount": 374,
+    "pageCount": 187,
+    "bytes": 23174157,
     "path": "assets/printables/mammals-flashcards-all-a4-2-v1.pdf"
   },
   {
@@ -138,9 +138,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 2,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 167,
-    "pageCount": 84,
-    "bytes": 9071993,
+    "wordCount": 188,
+    "pageCount": 94,
+    "bytes": 10028522,
     "path": "assets/printables/mammals-flashcards-mammals-a4-2-v1.pdf"
   },
   {
@@ -151,7 +151,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 16,
-    "bytes": 2034142,
+    "bytes": 1999406,
     "path": "assets/printables/mammals-flashcards-body-a4-2-v1.pdf"
   },
   {
@@ -162,7 +162,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 18,
     "pageCount": 9,
-    "bytes": 1270436,
+    "bytes": 1231452,
     "path": "assets/printables/mammals-flashcards-life-cycle-a4-2-v1.pdf"
   },
   {
@@ -173,7 +173,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 19,
     "pageCount": 10,
-    "bytes": 1378842,
+    "bytes": 1336933,
     "path": "assets/printables/mammals-flashcards-food-a4-2-v1.pdf"
   },
   {
@@ -184,7 +184,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 8,
-    "bytes": 1532488,
+    "bytes": 1477831,
     "path": "assets/printables/mammals-flashcards-homes-a4-2-v1.pdf"
   },
   {
@@ -195,7 +195,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 20,
     "pageCount": 10,
-    "bytes": 1205082,
+    "bytes": 1172921,
     "path": "assets/printables/mammals-flashcards-movement-a4-2-v1.pdf"
   },
   {
@@ -206,7 +206,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 8,
-    "bytes": 1241055,
+    "bytes": 1204318,
     "path": "assets/printables/mammals-flashcards-survival-a4-2-v1.pdf"
   },
   {
@@ -217,7 +217,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 23,
     "pageCount": 12,
-    "bytes": 2168429,
+    "bytes": 2099207,
     "path": "assets/printables/mammals-flashcards-habitats-a4-2-v1.pdf"
   },
   {
@@ -228,7 +228,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 16,
-    "bytes": 2039895,
+    "bytes": 1973665,
     "path": "assets/printables/mammals-flashcards-neighbours-a4-2-v1.pdf"
   },
   {
@@ -239,7 +239,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 12,
     "pageCount": 6,
-    "bytes": 977716,
+    "bytes": 947797,
     "path": "assets/printables/mammals-flashcards-watching-a4-2-v1.pdf"
   },
   {
@@ -248,9 +248,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 4,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 353,
-    "pageCount": 89,
-    "bytes": 14119866,
+    "wordCount": 374,
+    "pageCount": 94,
+    "bytes": 14470351,
     "path": "assets/printables/mammals-flashcards-all-a4-4-v1.pdf"
   },
   {
@@ -259,9 +259,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 4,
     "paper": "A4",
     "orientation": "portrait",
-    "wordCount": 167,
-    "pageCount": 42,
-    "bytes": 5643486,
+    "wordCount": 188,
+    "pageCount": 47,
+    "bytes": 6239726,
     "path": "assets/printables/mammals-flashcards-mammals-a4-4-v1.pdf"
   },
   {
@@ -272,7 +272,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 8,
-    "bytes": 1275058,
+    "bytes": 1255064,
     "path": "assets/printables/mammals-flashcards-body-a4-4-v1.pdf"
   },
   {
@@ -283,7 +283,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 18,
     "pageCount": 5,
-    "bytes": 796835,
+    "bytes": 774121,
     "path": "assets/printables/mammals-flashcards-life-cycle-a4-4-v1.pdf"
   },
   {
@@ -294,7 +294,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 19,
     "pageCount": 5,
-    "bytes": 884016,
+    "bytes": 858291,
     "path": "assets/printables/mammals-flashcards-food-a4-4-v1.pdf"
   },
   {
@@ -305,7 +305,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 4,
-    "bytes": 964565,
+    "bytes": 932306,
     "path": "assets/printables/mammals-flashcards-homes-a4-4-v1.pdf"
   },
   {
@@ -316,7 +316,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 20,
     "pageCount": 5,
-    "bytes": 768144,
+    "bytes": 748445,
     "path": "assets/printables/mammals-flashcards-movement-a4-4-v1.pdf"
   },
   {
@@ -327,7 +327,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 15,
     "pageCount": 4,
-    "bytes": 782499,
+    "bytes": 761068,
     "path": "assets/printables/mammals-flashcards-survival-a4-4-v1.pdf"
   },
   {
@@ -338,7 +338,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 23,
     "pageCount": 6,
-    "bytes": 1371731,
+    "bytes": 1328549,
     "path": "assets/printables/mammals-flashcards-habitats-a4-4-v1.pdf"
   },
   {
@@ -349,7 +349,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 8,
-    "bytes": 1301842,
+    "bytes": 1260017,
     "path": "assets/printables/mammals-flashcards-neighbours-a4-4-v1.pdf"
   },
   {
@@ -360,7 +360,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 12,
     "pageCount": 3,
-    "bytes": 629482,
+    "bytes": 610450,
     "path": "assets/printables/mammals-flashcards-watching-a4-4-v1.pdf"
   },
   {
@@ -369,9 +369,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 8,
     "paper": "A4",
     "orientation": "landscape",
-    "wordCount": 353,
-    "pageCount": 45,
-    "bytes": 14087882,
+    "wordCount": 374,
+    "pageCount": 47,
+    "bytes": 14436115,
     "path": "assets/printables/mammals-flashcards-all-a4-8-v1.pdf"
   },
   {
@@ -380,9 +380,9 @@ export const topicFlashcards = [
     "cardsPerSheet": 8,
     "paper": "A4",
     "orientation": "landscape",
-    "wordCount": 167,
-    "pageCount": 21,
-    "bytes": 5628247,
+    "wordCount": 188,
+    "pageCount": 24,
+    "bytes": 6223082,
     "path": "assets/printables/mammals-flashcards-mammals-a4-8-v1.pdf"
   },
   {
@@ -393,7 +393,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 32,
     "pageCount": 4,
-    "bytes": 1272152,
+    "bytes": 1252160,
     "path": "assets/printables/mammals-flashcards-body-a4-8-v1.pdf"
   },
   {
@@ -404,7 +404,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 18,
     "pageCount": 3,
-    "bytes": 795385,
+    "bytes": 772645,
     "path": "assets/printables/mammals-flashcards-life-cycle-a4-8-v1.pdf"
   },
   {
@@ -415,7 +415,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 19,
     "pageCount": 3,
-    "bytes": 882592,
+    "bytes": 856862,
     "path": "assets/printables/mammals-flashcards-food-a4-8-v1.pdf"
   },
   {
@@ -426,7 +426,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 15,
     "pageCount": 2,
-    "bytes": 963124,
+    "bytes": 930850,
     "path": "assets/printables/mammals-flashcards-homes-a4-8-v1.pdf"
   },
   {
@@ -437,7 +437,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 20,
     "pageCount": 3,
-    "bytes": 766802,
+    "bytes": 747089,
     "path": "assets/printables/mammals-flashcards-movement-a4-8-v1.pdf"
   },
   {
@@ -448,7 +448,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 15,
     "pageCount": 2,
-    "bytes": 781047,
+    "bytes": 759618,
     "path": "assets/printables/mammals-flashcards-survival-a4-8-v1.pdf"
   },
   {
@@ -459,7 +459,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 23,
     "pageCount": 3,
-    "bytes": 1369564,
+    "bytes": 1326384,
     "path": "assets/printables/mammals-flashcards-habitats-a4-8-v1.pdf"
   },
   {
@@ -470,7 +470,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 32,
     "pageCount": 4,
-    "bytes": 1298934,
+    "bytes": 1257101,
     "path": "assets/printables/mammals-flashcards-neighbours-a4-8-v1.pdf"
   },
   {
@@ -481,7 +481,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 12,
     "pageCount": 2,
-    "bytes": 628865,
+    "bytes": 609832,
     "path": "assets/printables/mammals-flashcards-watching-a4-8-v1.pdf"
   }
 ];
