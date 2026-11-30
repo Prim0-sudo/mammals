@@ -57,11 +57,13 @@ const GROUP_TITLES = {
   learn: "Which words shall we meet?",
   wheel: "Which words shall we pick?",
   spelling: "Which words shall we spell?",
+  flip: "Which words shall we match?",
 };
 const FAMILY_TITLES = {
   learn: "Which family shall we meet?",
   wheel: "Which family shall we pick?",
   spelling: "Which family shall we spell?",
+  flip: "Which family shall we match?",
 };
 const START_OVER_MODES = ["identify", "spelling"];
 // The Staying Safe card's picture until its own card art arrives.
@@ -282,7 +284,7 @@ export class GameEngine {
       if (s.category) data.learn[s.category] = s.index;
     } else if (s.mode === "flip") {
       if (s.matches >= s.items.length) return;
-      data.rounds.flip = { count: s.flipCount, turns: s.turns || 0, tiles: s.tiles.map((t) => [t.id, t.item.id, !!t.matched]) };
+      data.rounds.flip = { category: s.category || "all", count: s.flipCount, turns: s.turns || 0, tiles: s.tiles.map((t) => [t.id, t.item.id, !!t.matched]) };
     } else if (s.mode === "wheel") {
       if (!s.remaining?.length) return;
       data.rounds.wheel = {
@@ -539,8 +541,8 @@ export class GameEngine {
       showAnswers: true,
     };
     if (problem) this.scopeEmpty(mode, problem);
-    else if (GROUP_TITLES[mode]) this.categories();
     else if (mode === "flip") this.flipSetup();
+    else if (GROUP_TITLES[mode]) this.categories();
     else if (mode === "sort") this.sortSetup();
     else if (mode === "detective") this.detectiveSetup();
     else if (mode === "knowledge") this.knowledgeGroups();
@@ -597,6 +599,8 @@ export class GameEngine {
     if (s.mode === "games") return this.view?.backLabel?.() || "Mammal Games";
     if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Crafts";
     if (s.stage === "play" && COUNT_OPTIONS[s.mode]) return "Word count";
+    if (s.mode === "flip" && s.stage === "groups") return "Matching game";
+    if (s.mode === "flip" && s.stage === "flipcount") return s.flipMixed ? "Matching game" : (s.category && (familyById(s.category) || this.familyList(s.category).length)) ? "Families" : "Categories";
     if (s.stage === "play" && s.mode === "sort") return "Sorting rules";
     if (s.stage === "play" && s.mode === "knowledge") return "Categories";
     if (s.stage === "families") return "Categories";
@@ -643,6 +647,20 @@ export class GameEngine {
       this.clean();
       this.sortSetup();
       this.focus(`[data-sort-rule="${id}"]`);
+      return;
+    }
+    if (s.screen === "game" && s.mode === "flip" && s.stage === "groups") {
+      this.clean();
+      this.flipSetup();
+      this.focus('[data-flip-kind="group"]');
+      return;
+    }
+    if (s.screen === "game" && s.mode === "flip" && s.stage === "flipcount") {
+      if (s.flipMixed) {
+        this.clean();
+        this.flipSetup();
+        this.focus('[data-flip-kind="mixed"]');
+      } else this.backToPicker(s.category);
       return;
     }
     if (s.screen === "game" && s.stage === "families") {
@@ -767,6 +785,12 @@ export class GameEngine {
     this.clean();
     const s = this.state;
     s.category = id;
+    if (s.mode === "flip") {
+      s.flipMixed = false;
+      this.flipCountSetup();
+      this.focus();
+      return;
+    }
     if (COUNT_OPTIONS[s.mode]) {
       this.wordCount();
       this.focus();
@@ -1415,17 +1439,47 @@ export class GameEngine {
       },
     );
   }
+  // Flip the Tiles (owner, 30 Nov 2026): mixed words at random, or the words of one group or family.
   flipSetup() {
-    this.flipCountSetup();
-  }
-  flipCountSetup() {
+    const s = this.state;
+    s.stage = "flipkind";
+    s.category = null;
+    s.flipMixed = false;
     const pool = this.pool("flip");
+    // Same big cards as the size screen: mixed shows a word picture, Pick a group a group picture.
+    const groupPicture = this.topic.categories.find((c) => pool.some((i) => i.categoryId === c.id)) || this.topic.categories[0];
+    const card = (kind, label, note, picture) =>
+      button(`<span class="count-art" aria-hidden="true"><span class="count-art__back"></span><span class="count-art__front">${this.img(picture, "count-art__img", "")}</span></span><strong>${esc(label)}</strong><span>${esc(note)}</span>`, "flip-kind", "count-card", `data-flip-kind="${kind}"`);
+    this.shell(
+      "How shall we match?",
+      "",
+      `<div class="count-options">${card("mixed", "Mixed words", "Picked at random", pool[0])}${card("group", "Pick a group", "Words from one group or family", groupPicture)}</div>`,
+      0,
+      0,
+      { setup: true },
+    );
+    this.app.querySelectorAll("[data-flip-kind]").forEach((el) => (el.onclick = () => {
+      this.clean();
+      if (el.dataset.flipKind === "group") return this.categories();
+      s.category = "all";
+      s.flipMixed = true;
+      this.flipCountSetup();
+      this.focus();
+    }));
+    this.focus();
+  }
+  // Board sizes the chosen words can fill; a small group also offers all of its words.
+  flipCountSetup() {
+    const s = this.state;
+    s.stage = "flipcount";
+    const pool = this.sessionPool();
     const counts = this.topic.sessions.supportedFlipWordCounts.filter((n) => n <= pool.length);
-    if (!counts.length && pool.length >= 2) counts.push(pool.length);
+    if (pool.length >= 2 && !counts.includes(pool.length) && pool.length < Math.max(...this.topic.sessions.supportedFlipWordCounts)) counts.push(pool.length);
+    const label = (n) => (n === pool.length && !this.topic.sessions.supportedFlipWordCounts.includes(n) ? `All ${n} words` : `Up to ${n} words`);
     this.shell(
       "Choose your matching game",
       "",
-      `<div class="count-options">${counts.map((n, i) => button(`<span class="count-art" aria-hidden="true"><span class="count-art__back"></span><span class="count-art__front">${this.img(pool[i % pool.length], "count-art__img", "")}</span></span><strong>Up to ${n} words</strong><span>${n * 2} tiles</span>`, "flip-count", "count-card", `data-count="${n}"`)).join("")}</div>`,
+      `<div class="count-options">${counts.map((n, i) => button(`<span class="count-art" aria-hidden="true"><span class="count-art__back"></span><span class="count-art__front">${this.img(pool[i % pool.length], "count-art__img", "")}</span></span><strong>${label(n)}</strong><span>${n * 2} tiles</span>`, "flip-count", "count-card", `data-count="${n}"`)).join("")}</div>`,
       0,
       pool.length,
       { setup: true },
@@ -1436,10 +1490,10 @@ export class GameEngine {
   startFlip(count) {
     this.clean();
     const s = this.state;
-    const pool = this.pool("flip");
-    // The same board size as the saved board reopens it with its found pairs and turns.
+    const pool = this.sessionPool();
+    // The same words and board size as the saved board reopen it with its found pairs and turns.
     const saved = this.progress.data.rounds.flip;
-    const savedTiles = saved?.count === count && Array.isArray(saved.tiles)
+    const savedTiles = saved?.count === count && (saved.category || "all") === (s.category || "all") && Array.isArray(saved.tiles)
       ? saved.tiles.map(([id, itemId, matched]) => ({ id, item: this.lookup.get(itemId), matched: !!matched }))
       : null;
     const resume = savedTiles?.every((t) => t.item) && savedTiles.some((t) => !t.matched);

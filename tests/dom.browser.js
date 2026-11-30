@@ -6,6 +6,8 @@ import { assetPaths } from "../src/core/topic-validator.js";
 import { getSkin } from "../src/core/skins/index.js";
 import { eligible } from "../src/core/logic.js";
 import { sortingRules, sortingGroup, sortingPool } from "../src/topics/sorting.js";
+import { familyById } from "../src/topics/families.js";
+const familyMembers = (id) => familyById(id).members;
 const eligibleCount = (mode) => eligible(topic, mode).length;
 // Mammals: groups with no words yet are "Coming soon" cards (topic.showEmptyGroups), not choices.
 const liveGroups = topic.categories.filter((c) => topic.items.some((x) => x.categoryId === c.id)).length;
@@ -267,6 +269,7 @@ await test("Homeward Trail: spaces kept, a right letter hops the rabbit (full ch
 await test("Every Flip size keeps a mismatch open until the next click", async () => {
   for (const n of [10, 20, 30]) {
     game.start("flip");
+    click('[data-flip-kind="mixed"]');
     click(`[data-count="${n}"]`);
     assert(qa(".tile").length === n * 2, "Tile count");
     const a = game.state.tiles[0],
@@ -300,8 +303,37 @@ await test("The groups and the full word set are selectable", () => {
   click('[data-count="all"]');
   assert(game.state.items.length === topic.items.length, "Full set missing from Which One Is It?");
   game.start("flip");
+  click('[data-flip-kind="mixed"]');
   click('[data-count="10"]');
   assert(game.state.items.length === 10, "Full set is not available in Flip");
+});
+// Flip the Tiles by group (owner, 30 Nov 2026): Mixed or Pick a group, then a family, then the sizes it can fill.
+await test("Flip the Tiles plays mixed words or one group or family, and each keeps its own board", async () => {
+  game.start("flip");
+  assert(qa("[data-flip-kind]").length === 2, "Mixed / Pick a group choice missing");
+  click('[data-flip-kind="group"]');
+  assert(game.state.stage === "groups" && q('[data-category="mammals"]'), "Group picker missing");
+  click('[data-action="back"]');
+  assert(game.state.stage === "flipkind", "Back from groups does not return to the choice");
+  click('[data-flip-kind="group"]');
+  click('[data-category="mammals"]');
+  assert(game.state.stage === "families", "Meet the Mammals does not open its families");
+  click('[data-family="cats"]');
+  const cats = game.sessionPool();
+  assert(game.state.stage === "flipcount" && cats.length >= 5 && cats.every((i) => familyMembers("cats").includes(i.id)), "Family words wrong");
+  const sizes = qa("[data-count]").map((el) => +el.dataset.count);
+  assert(sizes.every((n) => n <= cats.length) && sizes.includes(cats.length) === (cats.length < 30), "Sizes do not fit the family");
+  click(`[data-count="${sizes[0]}"]`);
+  assert(game.state.items.every((i) => familyMembers("cats").includes(i.id)), "Board has words from outside the family");
+  const pair = game.state.tiles.filter((t) => t.item.id === game.state.tiles[0].item.id);
+  game.flip(pair[0].id); game.flip(pair[1].id);
+  await until(() => game.state.matches === 1);
+  const board = game.state.tiles.map((t) => t.id).join();
+  game.saveRound();
+  game.start("flip"); click('[data-flip-kind="mixed"]'); click(`[data-count="${sizes[0]}"]`);
+  assert(game.state.tiles.map((t) => t.id).join() !== board || game.state.matches === 0, "Mixed game reopened the family board");
+  game.start("flip"); click('[data-flip-kind="group"]'); click('[data-category="mammals"]'); click('[data-family="cats"]'); click(`[data-count="${sizes[0]}"]`);
+  game.menu();
 });
 await test("Flip completes every pair and exposes results", async () => {
   game.start("flip");
@@ -665,6 +697,7 @@ await test("Second pack changes categories, item count, scene and spelling adapt
   for (const c of new Set(game.state.items[0].name)) game.guess(c);
   assert(game.state.spellingStatus === "won", "Adapter did not complete");
   game.start("flip");
+  click('[data-flip-kind="mixed"]');
   assert(
     qa("[data-count]").length === 1 && q("[data-count]").dataset.count === "4",
     "Small pack board invalid",

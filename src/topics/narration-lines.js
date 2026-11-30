@@ -13,6 +13,7 @@ import { voiceLines as nurseryLines } from "./games/nursery.js";
 export const SCREEN_LINES = [
   "Which words shall we meet?", "Which words shall we pick?", "Which words shall we spell?",
   "Which family shall we meet?", "Which family shall we pick?", "Which family shall we spell?",
+  "How shall we match?", "Which words shall we match?", "Which family shall we match?",
   "How many words?", "Which questions shall we try?", "What shall we sort?", "Choose your picture clues",
   "What is hiding in the woods?", "Choose your matching game", "Find the matching pairs", "Picture Pick",
   topic.modeSkins.spelling.title, topic.modeSkins.spelling.instruction,

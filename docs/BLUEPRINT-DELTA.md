@@ -16,3 +16,4 @@ This is a running list of changes made in Mammals. When the vocabulary update is
 - **Word labels use plain letters.** A name with a letter outside a–z (vicuña) is written without the accent (vicuna), so every letter can be sounded out; the note explains it.
 - **Word pictures fill 88% of their square, not 96% (owner, 30 Nov).** At 96% animals touched the edge of tight frames (cards, quiz tiles). Installer margin 62 px on 1024; `refit-word-art.py` re-fits existing pictures.
 - **Media last (owner, 30 Nov).** Flashcards, mats, slides and printables are rebuilt once, after every content and picture change is finished, never in the middle.
+- **Flip the Tiles by group (owner, 30 Nov).** Flip opens on Mixed words or Pick a group; Pick a group reuses the group and family pickers; sizes fit the chosen words (plus "All N words" for a small group); a saved board belongs to its group and size. Every theme going forward.
