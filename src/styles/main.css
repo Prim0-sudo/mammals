@@ -1506,8 +1506,8 @@ img {
 .landing-animal__shadow { position: absolute; left: 22%; right: 14%; bottom: 0; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 45, 10, 0.32), rgba(70, 45, 10, 0)); }
 .landing-animal--vehicle .landing-animal__shadow { left: 12%; right: 10%; height: 12%; }
 .landing-animal--giraffe .landing-animal__shadow { left: 25%; right: 18%; height: 5%; }
-/* Up a tree, the leopard casts no ground shadow; the rock paints its own on its sand; the cheetah's is long and flat. */
-.landing-animal--leopard .landing-animal__shadow, .landing-animal--rock .landing-animal__shadow { display: none; }
+/* Up a tree, the leopard casts no ground shadow; the shade patch is a shadow itself; the cheetah's is long and flat. */
+.landing-animal--leopard .landing-animal__shadow, .landing-animal--shade .landing-animal__shadow { display: none; }
 .landing-animal--cheetah .landing-animal__shadow { left: 10%; right: 10%; height: 6%; }
 .landing-dust { position: absolute; left: 0; top: 0; z-index: 1599; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 170, 120, 0.7), rgba(214, 170, 120, 0)); }
 .landing-glint { position: absolute; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0)); }
