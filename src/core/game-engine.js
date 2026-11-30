@@ -1175,7 +1175,7 @@ export class GameEngine {
     const s = this.state;
     const pic = this.picture(item, "clue-art");
     this.shell(
-      `Find the picture for ${item.name}.`,
+      `Which one is ${item.name}?`,
       "",
       `<div class="teacher-tools">${button(s.showAnswers ? "Hide answer pictures" : "Show answer pictures", "answers-toggle", "toggle", `aria-pressed="${!s.showAnswers}"`)}${button(s.showTarget ? "Hide middle picture" : "Show middle picture", "target-toggle", "toggle", `aria-pressed="${!s.showTarget}"`)}</div><div class="identify-target${pic.box} ${s.showTarget ? "" : "concealed"}">${pic.html}</div>${this.answerMarkup(detectiveChoices(item, s.sessionPool || this.pool("identify"), this.pool("identify")))}`,
       s.index + 1,

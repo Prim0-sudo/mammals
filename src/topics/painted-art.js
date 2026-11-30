@@ -33,6 +33,11 @@ export const SCENES = {
 // Walkers and the jeep move along the road (its centre line, right to left); their frame comes from
 // the distance travelled, so feet never slide: `stride` is how far one full cycle carries them.
 const strip = (name) => `assets/painted/landing/safari/${name}.webp`;
+// The warthog and her piglet keep well away from the lions (owner, 30 Nov): they trot along the top of
+// the meadow, above the big acacia's canopy and in front of the rhino, down to the waterhole and off the
+// left. Trees are painted into the ground and a sprite always draws over them, so the path avoids them.
+const WARTHOG_PATH = [[3560, 470], [3100, 455], [2800, 500], [2400, 560], [2000, 610], [1500, 640], [900, 640], [400, 650], [-200, 670]];
+
 export const LANDING_SAVANNA = {
   width: 3344,
   height: 1882,
@@ -41,22 +46,46 @@ export const LANDING_SAVANNA = {
   idlers: [
     { name: "elephant", src: strip("elephant-drink"), frames: 16, cell: [288, 224], x: 900, y: 470, script: [[0, 4, 7, 1.4], [5, 9, 7, 0.9], [10, 15, 7, 2.2]] },
     { name: "calf", src: strip("calf-play"), frames: 12, cell: [176, 144], x: 1050, y: 486, script: [[0, 5, 8, 0.6], [6, 11, 8, 1.8]], delay: 0.7 },
-    { name: "giraffe", src: strip("giraffe-browse"), frames: 16, cell: [176, 288], x: 660, y: 1280, script: [[0, 7, 7, 1.6], [8, 15, 7, 2.4]] },
-    { name: "giraffe", src: strip("giraffe-browse"), frames: 16, cell: [176, 288], x: 840, y: 1300, scale: 0.9, script: [[0, 7, 6, 2.2], [8, 15, 6, 1.4]], delay: 2.1 },
+    { name: "giraffe", src: strip("giraffe-browse-v2"), frames: 16, cell: [176, 288], x: 660, y: 1280, script: [[0, 7, 7, 1.6], [8, 15, 7, 2.4]] },
+    { name: "giraffe", src: strip("giraffe-browse-v2"), frames: 16, cell: [176, 288], x: 455, y: 1268, scale: 0.9, flip: true, script: [[0, 7, 6, 2.2], [8, 15, 6, 1.4]], delay: 2.1 },
     { name: "rhino", src: strip("rhino-graze"), frames: 12, cell: [240, 160], x: 2840, y: 400, script: [[0, 11, 6, 0.8]], delay: 1.2 },
+    // The Big Five (owner, 30 Nov): the buffalo drinks at the waterhole's shore beside the elephant, and the
+    // leopard lies along a branch of the big acacia on the right (its strip carries its own bit of branch,
+    // turned to follow the fork). Spots come from the Codex size check (BRIEF-big-five.md).
+    { name: "buffalo", src: strip("buffalo-drink"), frames: 12, cell: [256, 176], x: 676, y: 526, script: [[0, 3, 6, 0.4], [4, 7, 5, 1.5], [8, 11, 6, 2.2]], delay: 0.9 },
+    { name: "leopard", src: strip("leopard-branch"), frames: 12, cell: [256, 160], x: 3058, y: 725, rotate: -30, script: [[0, 11, 5, 2.5]], delay: 1.8 },
+    // Lions resting on a grey granite kopje in the open middle (owner, 30 Nov). The rock strip carries its own
+    // dusty sand patch that fades into the meadow; its base stands at (2330, 1060), 70 px above the cell bottom,
+    // so y is 1124. Lions at 1.15x on the ledge, the cub on the sand (BRIEF-lion-rock-v2.md). The rock draws
+    // behind the lions (z).
+    { name: "rock", src: strip("lion-rock-v2"), frames: 1, cell: [640, 340], x: 2330, y: 1124, z: 980, script: [[0, 0, 1, 10]] },
+    { name: "lion", src: strip("lion-male-rest"), frames: 12, cell: [256, 176], x: 2244, y: 989, scale: 1.15, script: [[0, 5, 6, 1.5], [6, 11, 6, 2.5]] },
+    { name: "lioness", src: strip("lion-female-rest"), frames: 12, cell: [224, 144], x: 2419, y: 1006, scale: 1.15, script: [[0, 11, 6, 2]], delay: 1.4 },
+    { name: "cub", src: strip("lion-cub-play"), frames: 12, cell: [144, 112], x: 2112, y: 1064, scale: 1.15, script: [[0, 11, 8, 3]], delay: 0.6 },
   ],
-  // The group walks the road right to left; `gap` is how far behind the leader each one walks.
+  // The zebras walk the road right to left; `gap` is how far behind the leader each one walks.
   walkers: [
     { name: "zebra", src: strip("zebra-walk"), frames: 16, cell: [192, 160], stride: 100, gap: 0, lane: 4 },
     { name: "zebra", src: strip("zebra-walk"), frames: 16, cell: [192, 160], stride: 100, gap: 190, lane: -6, scale: 0.94, phase: 5 },
-    { name: "warthog", src: strip("warthog-walk"), frames: 16, cell: [128, 96], stride: 64, gap: 340, lane: 10 },
-    { name: "zebra", src: strip("zebra-walk"), frames: 16, cell: [192, 160], stride: 100, gap: 470, lane: 0, scale: 0.97, phase: 10 },
+    { name: "zebra", src: strip("zebra-walk"), frames: 16, cell: [192, 160], stride: 100, gap: 400, lane: 0, scale: 0.97, phase: 10 },
   ],
-  walkSpeed: 100,
-  // The jeep follows the group, stops for a photo at `stop` (distance along the road), then drives on.
-  jeep: { drive: strip("jeep-drive"), photo: strip("jeep-photo"), driveFrames: 4, photoFrames: 8, cell: [320, 224], wheel: 36, stop: 1150, lane: 8, keepBack: 420, camera: [52, -116] },
-  // Under reduced motion the group and the jeep stand at these distances along the road.
-  still: { group: 2100, jeep: 1150 },
+  walkSpeed: 70,
+  // Rovers walk their own path across the grass on their own clock (owner, 30 Nov: the warthog off the
+  // road). The warthog trots from the right, behind the open middle, past the waterhole and off the left.
+  rovers: [
+    { name: "warthog", src: strip("warthog-walk"), frames: 16, cell: [128, 96], stride: 64, speed: 64, delay: 6, pause: 8, path: WARTHOG_PATH },
+    // Her piglet: the same strip at a bit under half size (a third was too small to read), trotting a little way behind her.
+    { name: "warthog", src: strip("warthog-walk"), frames: 16, cell: [128, 96], stride: 64, speed: 64, delay: 6, pause: 8, path: WARTHOG_PATH, gap: 80, scale: 0.45, phase: 4 },
+    // The cheetah dashes across the open meadow below the badge now and then (owner, 30 Nov).
+    { name: "cheetah", src: strip("cheetah-run"), frames: 12, cell: [256, 144], stride: 450, speed: 900, delay: 22, pause: 34,
+      path: [[3650, 1385], [2400, 1420], [1200, 1440], [-300, 1450]] },
+  ],
+  // Road order (owner, 30 Nov): the jeep comes first and stops for a photo at each of `stops` (distance
+  // along the road: under the open middle, then in front of the giraffes) and drives off; then the zebras
+  // walk the road; only once they have gone does the jeep drive straight through again.
+  jeep: { drive: strip("jeep-drive"), photo: strip("jeep-photo-v2"), driveFrames: 4, photoFrames: 8, cell: [320, 224], wheel: 36, stops: [1250, 3050], lane: 8, camera: [84, -130] },
+  // Under reduced motion the group, the jeep and each rover stand at these distances along their paths.
+  still: { group: 2100, jeep: 1250, rover: 1500 },
 };
 
 // Landing spots where flying animals stop. Mammals has no fliers; the savanna animals walk instead.

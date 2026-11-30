@@ -1,8 +1,9 @@
 // Savanna safari landing (29 November 2026, owner's pick: idea 1, "safari stop").
 // Small sprites on their own plane above the painted ground:
 // - the elephant, her calf, two giraffes and the rhino stand in place and play their idle strips;
-// - three zebras and a warthog walk the road right to left;
-// - the jeep follows them, stops with a little bounce, the child takes a photo, and it drives on.
+// - the jeep drives in first and stops twice for a photo (the open middle, then the giraffes), then drives off;
+// - then three zebras walk the road right to left, and only once they have gone does the jeep drive through again;
+// - the warthog trots its own path across the grass (a "rover", on its own loop).
 // Smoothness rules (docs/landing-art/2026-11-29-scene-ideas/ANIMATION-PLAN.md):
 // - each sprite is one strip, and frames switch with hard steps (no fades);
 // - walkers and the jeep pick their frame from the distance travelled, so feet and wheels never slide;
@@ -74,6 +75,14 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     return s;
   });
   const walkers = spec.walkers.map((a) => sprite({ phase: 0, ...a }));
+  const rovers = (spec.rovers || []).map((a) => {
+    const s = sprite({ phase: 0, ...a });
+    s.raw = MP.arrayToRawPath(a.path.map(([x, y]) => ({ x, y })), { curviness: 1 });
+    MP.cacheRawPathMeasurements(s.raw);
+    s.length = s.raw.totalLength;
+    s.period = s.length / a.speed + (a.pause || 0);
+    return s;
+  });
   const jeep = sprite({ name: "jeep", ...spec.jeep, strips: [[spec.jeep.drive, spec.jeep.driveFrames], [spec.jeep.photo, spec.jeep.photoFrames]] });
   jeep.el.classList.add("landing-animal--vehicle");
   const glints = GLINTS.map(([x, y, size]) => {
@@ -105,7 +114,7 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     const k = (0.9 + 0.1 * (y / spec.height)) * s.scale;
     const px = fit.ox + x * fit.s - s.w / 2;
     const py = fit.oy + y * fit.s - s.h + GROUND * fit.s;
-    s.el.style.transform = `translate3d(${px.toFixed(1)}px,${(py + lift).toFixed(1)}px,0) scale(${k.toFixed(3)})`;
+    s.el.style.transform = `translate3d(${px.toFixed(1)}px,${(py + lift).toFixed(1)}px,0) scale(${(s.flip ? -k : k).toFixed(3)},${k.toFixed(3)})${s.rotate ? ` rotate(${s.rotate}deg)` : ""}`;
   };
   const toScreen = (x, y) => [fit.ox + x * fit.s, fit.oy + y * fit.s];
 
@@ -132,8 +141,16 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
       put(w, at.x, at.y + (w.lane || 0));
       setFrame(w, Math.floor((d / (w.stride * w.scale)) * w.frames + w.phase + w.frames * 1000) % w.frames);
     }
-    // The jeep never comes closer than keepBack to the last animal in the group.
-    const d = Math.min(car.d, group.d - lastGap - spec.jeep.keepBack);
+    for (const r of rovers) {
+      const t = reduced ? spec.still.rover / r.speed : (((clock - (r.delay || 0)) % r.period) + r.period) % r.period;
+      const d = Math.min(Math.max(t * r.speed - (r.gap || 0), 0), r.length);
+      const at = MP.getPositionOnPath(r.raw, d / r.length, false);
+      put(r, at.x, at.y);
+      const z = String(Math.round(at.y));
+      if (r.el.style.zIndex !== z) r.el.style.zIndex = z;
+      setFrame(r, Math.floor((d / (r.stride * r.scale)) * r.frames + r.phase + r.frames * 1000) % r.frames);
+    }
+    const d = car.d;
     const at = onRoad(d);
     const moving = Math.abs(d - car.lastD) > 0.05;
     const bob = moving ? Math.sin(d / 23) * 0.6 * fit.s : 0;
@@ -177,10 +194,10 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     const pos = ref ? getComputedStyle(ref).backgroundPosition.split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5)) : [0.5, 0.5];
     const s = Math.max(pw / spec.width, ph / spec.height);
     fit = { s, ox: (pw - spec.width * s) * pos[0], oy: (ph - spec.height * s) * (pos[1] ?? 0.5) };
-    for (const a of [...idlers, ...walkers, jeep]) size(a);
+    for (const a of [...idlers, ...walkers, ...rovers, jeep]) size(a);
     for (const a of idlers) {
       put(a, a.x, a.y);
-      a.el.style.zIndex = String(Math.round(a.y));
+      a.el.style.zIndex = String(Math.round(a.z ?? a.y));
     }
     for (const a of [...walkers, jeep]) a.el.style.zIndex = "1600";
     for (const g of glints) {
@@ -199,27 +216,39 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
   let held = false;
   if (!reduced) {
     const speed = spec.walkSpeed;
-    // The group walks until even the jeep, held back behind it, is off the left edge.
-    const groupEnd = roadLength + lastGap + spec.jeep.keepBack + 500;
+    // The zebras walk until the last one is off the left edge.
+    const groupEnd = roadLength + lastGap + 100;
     const walkTime = groupEnd / speed;
-    // The jeep sets off so that it reaches its stop just as the last animal is keepBack ahead of it.
-    const J = Math.max(4, (spec.jeep.stop + spec.jeep.keepBack + lastGap) / speed - 4.6 + 0.6);
     const tl = gsap.timeline({ repeat: -1 });
-    tl.fromTo(group, { d: 0 }, { d: groupEnd, duration: walkTime, ease: "none" }, 0)
+    // A photo stop: arrive at `at` with a small bounce on the springs; the child lifts the camera, the
+    // flash goes off, the camera comes down. The jeep sets off again 4.2 s after it arrives.
+    const photoStop = (at) => tl
+      .to(car, { keyframes: [{ lift: 2.4, duration: 0.14, ease: "power1.out" }, { lift: -1, duration: 0.18, ease: "sine.inOut" }, { lift: 0, duration: 0.3, ease: "sine.out" }] }, at - 0.15)
+      .set(car, { photo: 0 }, at + 0.6)
+      .to(car, { photo: 3, duration: 0.42, ease: "none" }, at + 0.7)
+      .call(snap, null, at + 1.4)
+      .to(car, { photo: 5, duration: 0.9, ease: "none" }, at + 1.5)
+      .to(car, { photo: 7, duration: 0.3, ease: "none" }, at + 2.6)
+      .set(car, { photo: -1 }, at + 3.2);
+    // First pass: drive in, stop under the open middle, drive on and stop in front of the giraffes,
+    // then drive off to the left.
+    const [stop1, stop2] = spec.jeep.stops;
+    const A1 = 0.5 + 4.6, A2 = A1 + 4.2 + 6, gone = A2 + 4.2 + 6;
+    tl.set(group, { d: 0 }, 0)
       .set(car, { d: -400, photo: -1, lift: 0 }, 0)
-      // Drive in fast, slow down, and stop at the photo spot with a small bounce on the springs.
-      .to(car, { d: spec.jeep.stop, duration: 4.6, ease: "power2.out" }, J)
-      .to(car, { keyframes: [{ lift: 2.4, duration: 0.14, ease: "power1.out" }, { lift: -1, duration: 0.18, ease: "sine.inOut" }, { lift: 0, duration: 0.3, ease: "sine.out" }] }, J + 4.45)
-      // The child lifts the camera, the flash goes off, and the camera comes down again.
-      .set(car, { photo: 0 }, J + 5.2)
-      .to(car, { photo: 3, duration: 0.42, ease: "none" }, J + 5.3)
-      .call(snap, null, J + 6)
-      .to(car, { photo: 5, duration: 0.9, ease: "none" }, J + 6.1)
-      .to(car, { photo: 7, duration: 0.3, ease: "none" }, J + 7.2)
-      .set(car, { photo: -1 }, J + 7.8)
-      // Then it drives on after the animals (render() keeps it behind them).
-      .to(car, { d: roadLength + 600, duration: 14, ease: "power1.in" }, J + 8.8)
-      .to({}, { duration: 5 }, walkTime);
+      .to(car, { d: stop1, duration: 4.6, ease: "power2.out" }, A1 - 4.6);
+    photoStop(A1);
+    tl.to(car, { d: stop2, duration: 6, ease: "power2.inOut" }, A1 + 4.2);
+    photoStop(A2);
+    tl.to(car, { d: roadLength + 600, duration: 6, ease: "power1.in" }, A2 + 4.2);
+    // The zebras set off once the jeep has left its first stop; they stay far behind it.
+    const Z = A1 + 6;
+    tl.to(group, { d: groupEnd, duration: walkTime, ease: "none" }, Z);
+    // Second pass: only once the zebras have gone does the jeep drive straight through.
+    const P = Math.max(Z + walkTime, gone + 2);
+    tl.set(car, { d: -400 }, P)
+      .to(car, { d: roadLength + 600, duration: 14, ease: "none" }, P)
+      .to({}, { duration: 2 }, P + 14);
     live.push(tl);
     for (const g of glints) {
       live.push(gsap.timeline({ repeat: -1, delay: Math.random() * 3 })
@@ -245,6 +274,7 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
   return {
     idlers,
     walkers,
+    rovers,
     jeep,
     setHeld: hold,
     destroy() {

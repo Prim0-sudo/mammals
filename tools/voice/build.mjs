@@ -14,6 +14,10 @@ import { narrationLines } from "../../src/topics/narration-lines.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const config = JSON.parse(fs.readFileSync(new URL("./config.json", import.meta.url), "utf8"));
+// On a machine without the E: tools, point at local copies: KOKORO_INSTALL, KOKORO_MODEL_CACHE, FFMPEG.
+config.kokoroInstall = process.env.KOKORO_INSTALL || config.kokoroInstall;
+config.modelCache = process.env.KOKORO_MODEL_CACHE || config.modelCache;
+config.ffmpeg = process.env.FFMPEG || config.ffmpeg;
 const fixFile = JSON.parse(fs.readFileSync(new URL("./pronunciation-fixes.json", import.meta.url), "utf8"));
 const fixes = fixFile.rules, wordRules = fixFile.wordRules || [];
 const args = process.argv.slice(2);

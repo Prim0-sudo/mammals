@@ -1,0 +1,1828 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a22aee-e1fa-7210-b7f2-792972ae7d09
+--------
+user
+Read BRIEF-lion-rock-v2.md in this folder and do exactly what it says. Make sure every file is actually saved in sprites/.
+codex
+I’ll read the brief and check the existing sprites, then verify that every requested file is saved in `sprites/`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-lion-rock-v2.md' -Raw" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1245ms:
+# Safari landing, batch 6: the lions' rock, repainted to sit in the scene (30 November 2026, Codex, images only)
+
+The owner says the lions from batch 4 do not blend in and are hard to see. The reasons:
+- the lions are golden, the rock (`sprites/lion-rock.png`) is orange-brown, and the meadow is yellow, so the three blur into one warm colour;
+- the rock sits straight on the grass with a hard edge, like a sticker. The ground painting (`ground.png`) has a sandy, trampled shore around the waterhole that fades into the grass; the rock has nothing like it.
+
+Read `BRIEF-sprites.md` for the style, camera, light and transparency rules; they apply here. Look at `ground.png`, especially the waterhole shore, and at `sprites/lions-size-check.png` for how batch 4 looks now.
+
+Save in `sprites/`. Edit no other file. Do not overwrite any existing file.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `lion-rock-v2.png` | 1 | 640 x 340 | One still picture, no animals. A low, flat-topped **grey granite** kopje (cool blue-grey to warm grey, pale lichen spots, rounded weathered edges, a few cracks), about 420 px wide and 120 px tall at its highest, with a flat ledge on top about 300 px wide, like the batch 4 rock but grey. Around its base, a **dusty, sandy, trampled patch** of pale ochre earth with a few pebbles and paw-scuffed dust, wider than the rock (about 600 px wide and 200 px deep, an oval seen from 60 degrees). The patch's outer edge **fades softly to transparent** over its last 40 to 60 px, with a few dry grass tufts breaking into it, so it melts into the yellow meadow the way the waterhole shore does in `ground.png`. A soft shadow of the rock falls down-right onto the sand (light from the upper left). Ground line rule: the rock's base (where it meets the sand at the front) is 70 px above the bottom of the cell, centred in x. |
+
+Keep the lions from batch 4 (`lion-male-rest.png`, `lion-female-rest.png`, `lion-cub-play.png`). Do not repaint them.
+
+## Check to save
+- `sprites/lion-rock-v2-check.png`: a 900 x 520 crop of `ground.png` at full size centred on (2330, 1000), with the new rock's base at (2330, 1060), the male lion on the left of the ledge, the lioness on the right, the cub on the sand to the left of the rock, each lion at 1.15 times its strip size. Beside it, the same crop with the batch 4 rock for comparison.
+- Report: the ledge's height above the rock base in cell pixels, and the ledge's x range from the cell's left edge, so the app can place the lions; and where the cub should sit on the sand (cell pixels).
+
+## Rules
+- Afterwards, list anything you are unhappy with.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g '"'!**/.git/**'"'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ exited 1 in 5352ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files --hidden -g '!**/.git/**'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+codex
+I’ll use the imagegen skill to repaint the rock and sandy patch. The comparison will use the original lion sprites.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-sprites.md' -Raw" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/User/.codex/skills/.system/imagegen/SKILL.md' -Raw" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Name,Length; Get-ChildItem -LiteralPath 'sprites' -Force | Select-Object Name,Length; git status --short" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1960ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ succeeded in 1969ms:
+# Safari landing, batch 2: every animal and the jeep as smooth sprite strips (29 November 2026, Codex, images only)
+
+The opening screen now has its finished background, `ground.png` (3344 x 1882). The app animates small sprites on top of it. The last attempt looked choppy because each animal had only a few drawings that did not match. This time every animal is drawn **from scratch**, with **twice as many frames**, and **every frame is the same individual at exactly the same size**.
+
+Save everything in `sprites/` in this folder. Edit no other file.
+
+## Style
+- Match `mockup.png` (the owner's chosen look) and `style-animals.png`: hand-painted game-world animals, friendly and realistic, not cartoon-faced. Warm midday light from the upper left.
+- Camera from about 60 degrees above, the same as the ground.
+- Mammals only. Children aged 4 to 7: calm and gentle, nothing scary.
+
+## How to paint each strip (important)
+- Paint each animation **in one image generation as a grid sheet** (for example 4 x 4 cells for 16 frames, 4 x 3 for 12), so every frame is the same individual in the same style. Paint large, then scale down to the cell size below.
+- Then join the cells into **one horizontal strip** PNG: `<name>.png`, frames left to right, each cell exactly the size given.
+- **Locked framing:** in every cell the animal is the same size, the ground line (bottom of the hooves or tyres) sits exactly 6 px above the bottom of the cell, and the body's centre stays at the same x. Walkers walk on the spot; the app moves them along the road.
+- RGBA with genuine transparent alpha. Clean soft edges, no halo, no painted checkerboard, no ground, no grass, no cast shadow (the app adds a soft shadow).
+- The loop must be seamless: the last frame leads straight back into the first.
+- Check: lay all frames of a strip over each other. Apart from the moving parts, the outline and size must match to within 3 px. Fix any frame that jumps.
+
+## The sprites
+Sizes are in background pixels: the elephant's body is about 230 px long, and everything else is true to scale against it.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `zebra-walk.png` | 16 | 192 x 160 | A plains zebra walking, side view facing LEFT, turned very slightly towards the viewer. Body about 140 px long. A full, natural walk cycle (four-beat walk, legs never sliding), head nodding gently with each step, tail swaying. |
+| `warthog-walk.png` | 16 | 128 x 96 | A warthog trotting gently, same view, facing LEFT, tail held up. Body about 92 px long. |
+| `elephant-drink.png` | 16 | 288 x 224 | An African elephant mother standing side-on, facing LEFT, at the water's edge. Body about 230 px long. Loop: trunk lowers to the water (frames 1 to 5), sips, curls up to the mouth (6 to 10), lowers again (11 to 16). Ears flap slowly through the loop. Feet stay planted. |
+| `calf-play.png` | 12 | 176 x 144 | Her calf, about 130 px long, facing LEFT. Loop: trunk swings and curls playfully, ears flap, a small head toss. Feet stay planted. |
+| `giraffe-browse.png` | 16 | 176 x 288 | A giraffe about 250 px tall, side-on facing LEFT. Loop: neck stretches up and slightly left to nibble leaves above it (the tree is not painted), chews, lowers a little, tail swishes. Feet stay planted. |
+| `rhino-graze.png` | 12 | 240 x 160 | A white rhino about 190 px long, facing LEFT, head down grazing. Loop: head nudges along the grass, ears twitch, tail flicks. Feet stay planted. |
+| `jeep-drive.png` | 4 | 320 x 224 | An open green safari jeep, about 250 px long, side view facing LEFT, turned slightly towards the viewer like `mockup.png`. A friendly ranger in a sun hat drives; a child in a sun hat sits in the back holding a camera in their lap. The four frames differ ONLY in the wheels turning (a quarter turn each). Body, people and everything else identical. |
+| `jeep-photo.png` | 8 | 320 x 224 | The same jeep, parked, wheels still. The child lifts the camera to their eye (frames 1 to 3), holds it (4 to 6), lowers it (7 to 8); the ranger turns their head to look. Everything else identical to `jeep-drive.png`, pixel-aligned with it so the app can swap between them. |
+
+Also save, for the owner and for checking:
+- `sprites/contact-sheet.png`: every strip one under another on a light background, each labelled.
+- `sprites/size-check.png`: `ground.png` scaled to 1672 x 941, with frame 1 of each sprite at half size standing at: elephant (900, 470), calf (1040, 480), giraffes (660, 1280) and (840, 1300), rhino (2840, 400), jeep on the road at (2800, 1500), three zebras and the warthog on the road at about (1900, 1550), (2080, 1540), (2260, 1530) and (2420, 1525). Positions are full-size ground pixels of the hooves or tyres; halve them for the check picture. It must show that the sizes look true and the animals stand right on the ground.
+
+## Rules
+- Afterwards, list anything you are unhappy with, and report the overlay check for each strip.
+
+
+ succeeded in 2559ms:
+
+ M ../../../HANDOFF.md
+ D ../../../assets/audio/heart/005617f9d709c2b0aac114e9a8aefd0ec477cd43cd1b3cc40b49e1a92d1a3745.mp3
+ D ../../../assets/audio/heart/006259f1d4ee6e6318c44ea043260e5b863c9acd694be5496f86d8a25b8f1ddf.mp3
+ D ../../../assets/audio/heart/0088509e6bb57705879886afdc13a0eb80b1e95dffab9d89e22820811a289fcb.mp3
+ D ../../../assets/audio/heart/00b1cc36eb92e346b564ebcc6962f2e73375520b9fa974d261216ed24b46ae23.mp3
+ D ../../../assets/audio/heart/01a727c2266ecafb12598f291b98386696f2d94dafb165081dc3d0c9aeefe40e.mp3
+ D ../../../assets/audio/heart/01bc7035e21308823012c48f1ab2c84fd53a5d837e58c75a241cf196284c3417.mp3
+ D ../../../assets/audio/heart/02cdc9c087cc58bb03b538ba8af63649516fc026a95bde2e9dd184136739a26d.mp3
+ D ../../../assets/audio/heart/0306684911c913d57d5a06d1a571b8699fd05736c56b6d83be565bb99db270f5.mp3
+ D ../../../assets/audio/heart/038cb587ad342f9b3ad0c700ba0d856b09be1769cf1656f572235c1d015be37f.mp3
+ D ../../../assets/audio/heart/03c70ac25355b915bceb2f5ce7718d765454fe29f4937c60affb8d7fb2a3e7ee.mp3
+ D ../../../assets/audio/heart/05226f951cb92e69ceb1a7d0be86be2c22ec217ad2be1eb5e4540040fa1b0cdc.mp3
+ D ../../../assets/audio/heart/0569d185d8fc1991f6519a8445768e6238c66311a8fc92bf7a51fce615e97eff.mp3
+ D ../../../assets/audio/heart/0669b409093050ea696d6186725c28476f2e9c76787e4309f8ec954b3f02be52.mp3
+ D ../../../assets/audio/heart/07126e9a2e2420cf84c8adca486e16950d7b165cbddd4b2697fad1c2e6cd8af0.mp3
+ D ../../../assets/audio/heart/07bc795ed06f13f4216b2d11c875a514a5934f540e35de3f25152fa56d835fd2.mp3
+ D ../../../assets/audio/heart/0841ba7b5c8bf417c1efeff9929ffe28d7b671635fe733369d9a47faf09170b0.mp3
+ D ../../../assets/audio/heart/0853f7bdfed30eeec74937fe27b6295c647548cc594b68f4f643f9ab57f5c428.mp3
+ D ../../../assets/audio/heart/0b0298d1950b0322d18c4bef7dce57e141305cf86119abde496e235f0b3c5972.mp3
+ D ../../../assets/audio/heart/0b10bf13a0904377a376a341130fcb7bd5c5cc361e12587f45871c889cd4929f.mp3
+ D ../../../assets/audio/heart/0c0c8dd919fe7607cd20ddf9e0086338b867a7f2cb40b90e6cb665571fb91c05.mp3
+ D ../../../assets/audio/heart/0c473f4186d17cbfcc1c818f1da9f4c0ce1dd7a5821789adb0889ae650434ed7.mp3
+ D ../../../assets/audio/heart/0d6c785475c4ffe34514669d32d3e64b598fbeb55f64c732a5b406c9fc0d4c75.mp3
+ D ../../../assets/audio/heart/0d7ee0fa6394237c0d9c8aa3177b8f70a0db32c31b21c9686d9b7139b5f17b84.mp3
+ D ../../../assets/audio/heart/0d91ec5831ff4e51c775980a39757c96725bac168715ba1c60ce1bd8b887c7ed.mp3
+ D ../../../assets/audio/heart/0e58a80c81d4864592b9f5d51bd523295cadaadd01bdc6a324296e311cc8c65d.mp3
+ D ../../../assets/audio/heart/0fd34f40f2271a05cd923fc45ff15c9a4e3b8ad1c1a9999945f2045edb6136e8.mp3
+ D ../../../assets/audio/heart/10279051b48b969195d9abfc13a3c58fdd578c20f18d6ddb3d0e46ad3f1b626e.mp3
+ D ../../../assets/audio/heart/10ffd041d7ce7d771c9d7ff32546b2b84f0053e557a48d99a14cb312f01e1649.mp3
+ D ../../../assets/audio/heart/116a9ad11d4da95f6bc2ffe66dbc1586393691d5cd833d5c9aaaef48e0470271.mp3
+ D ../../../assets/audio/heart/12881c2432790be8fa5a695f52dbb405b8d7b461511acb1b321452cfc44e2d42.mp3
+ D ../../../assets/audio/heart/12a7980a1080531d37a815b08c2e600f742b282fa23020efd4c15adab5f8c2b1.mp3
+ D ../../../assets/audio/heart/149b618ab266783818b1595ebbbec3b8ec0427c11ff1cff018b223d36f86b8d2.mp3
+ D ../../../assets/audio/heart/17d6564b8421faed9d5e2ba084779159e9473c5eeca1c1b54a3f4195bd28229f.mp3
+ D ../../../assets/audio/heart/1838661163d2713273ded64abc794c7e39e753182fd40d05f7f5d6967b8e11b0.mp3
+ D ../../../assets/audio/heart/18ae1cf549c3cf0d87e9a97e0b719dda9529801a6af97832b69b066d6b8149bd.mp3
+ D ../../../assets/audio/heart/1900cfc2f52e027f022e0cc960941aac7461940621804af0f69c62c2dd4bcb07.mp3
+ D ../../../assets/audio/heart/192747b89e6fd3972ed70d17e0784c0e05d46c4b66f13828d9bd70937b4ce584.mp3
+ D ../../../assets/audio/heart/1a300bb694ed4883ff505eb4a13f9d901995b4855d3ff8a1261caffbd000cbde.mp3
+ D ../../../assets/audio/heart/1ac4d5ee0865371822136b0f8ce78d8496b35f471ed2ec921679bd12b2d20aab.mp3
+ D ../../../assets/audio/heart/1c609f5c26b7e348006342217e24581922b3d48fa8cee3cf7140b4aa1042b60c.mp3
+ D ../../../assets/audio/heart/1cb0e058cc3f5ebe2b08395b7cccd5499d0a3cf67d831d00bdef7c5641b3a604.mp3
+ D ../../../assets/audio/heart/1d3c9ef7842a6686e4165886f27725905259b5326f760e512c134f229012f2fd.mp3
+ D ../../../assets/audio/heart/1ddfb188a44c6cadfcaed077524f70abfbff324ee33178728bc4b3f5c6c9cef0.mp3
+ D ../../../assets/audio/heart/1f6ea29c45de4988fc4dca4476800241f389a533665e1cdede2b8a9d27dbe886.mp3
+ D ../../../assets/audio/heart/1fc78634775ba02f566fc98e05d319c3128dd8ce0393879c3133136f4ae911b8.mp3
+ D ../../../assets/audio/heart/2189e6cb143a78544cad06bf97bd413e5125191488e4ac814404662b747c4ef2.mp3
+ D ../../../assets/audio/heart/22889b1f994569a24b8c7f8944d37cf54ef22836b9b377f65e5f327ccc3a4080.mp3
+ D ../../../assets/audio/heart/2315e56af5b1199f92288b9d1fde0684dceae2b4c3c19939de5871ee941340b1.mp3
+ D ../../../assets/audio/heart/2379176acb1ec320e08d89ffc6438f60f5525790f4df7ac68a08b04635ece80b.mp3
+ D ../../../assets/audio/heart/2556c79741ce71fe7fcc5327fd6af2ddf0580c9fab6de98ad21a1892dfbdc574.mp3
+ D ../../../assets/audio/heart/26b2f514a4287e80432916bc06810ed9ccf672511f180f8980b8bb480a86c752.mp3
+ D ../../../assets/audio/heart/27780f087b2bff7da46f282fa28fc0320f5ef0aea8ddaa4f121746b364cfb903.mp3
+ D ../../../assets/audio/heart/27788dcafe4cf74d27b221bc294fec6f74d30008654dbf3554a5c4f101c57845.mp3
+ D ../../../assets/audio/heart/278615d445b03012b6c26c299b5cb2ad8bdb6679ae01739634f1fe51866f4394.mp3
+ D ../../../assets/audio/heart/27943f8a6c11dabd99a82731158bd546858e442c94fe6cbba0ca8b43b91714ee.mp3
+ D ../../../assets/audio/heart/28c6b7e2c5c7cdf51015fedc31e869acabe27f3dc89ba2aae8bdf1b32ed3d34d.mp3
+ D ../../../assets/audio/heart/28ccf01bc1f500a28ed4298f697a091beeedebb20e8a95533a47db78d175c2d3.mp3
+ D ../../../assets/audio/heart/292af2568b84d5c34711438b4052d258ce162b7c0bacc4f36a4666297be98837.mp3
+ D ../../../assets/audio/heart/2a136fb29857ba5862353ac6b17e04a70bf0d7371cad54fd075f3a38d131b165.mp3
+ D ../../../assets/audio/heart/2a4319cf5af3273c4c57db0ae17d1d920036e4bf80198ea885104f4b55592cf2.mp3
+ D ../../../assets/audio/heart/2abad81ab8fe5f4e53e6729ce73d2ec0af90d20a5444ae4ead549a1d83a7b3a8.mp3
+ D ../../../assets/audio/heart/2ae703563595bd7fc02f5550a2c4982f8f68dfdf05ebf5970e26ea558be38a22.mp3
+ D ../../../assets/audio/heart/2b8c641d0a2b79e8ebe6b07465c87ef3c035b74ffba791e44b941c9ad615d19a.mp3
+ D ../../../assets/audio/heart/2b90817942fc895d81310748baf42e9f23f0cff1b18ad0e31b3ad35dd88792ec.mp3
+ D ../../../assets/audio/heart/2c185e662f33cc5a475675c9b23b7bad0ff8ac5348ef589a52117ffea3341df2.mp3
+ D ../../../assets/audio/heart/2c1c6ff407f622f285c07e1fbc2d76e05d3c8377161f509e49e186d045766936.mp3
+ D ../../../assets/audio/heart/2e0cc2b5f39c5d8cbaf79f21a4fccc479bfe09e35f00fc941121bff76c5735c9.mp3
+ D ../../../assets/audio/heart/2fd11c776c861a7b4ed9cbaa285c4fc62aaac9fffd8a64c01c23f76e2789fc37.mp3
+ D ../../../assets/audio/heart/30e3f6e1a8482206f7a242c7aeb8d126bd0d6606bad0a7f5711416333d2067c0.mp3
+ D ../../../assets/audio/heart/30ef7bd35c6e27ca32fd19805e3df29f1f228b18ea34dbbb9ae447ed821527ad.mp3
+ D ../../../assets/audio/heart/33d74e8136c00f29c4d23964bed94962367d7c46406e7c743e6445a0f0ff65d4.mp3
+ D ../../../assets/audio/heart/35bacec4369498669a28a46cde196ac6fcc9990f7e7f77a2b98193e344c3cc97.mp3
+ D ../../../assets/audio/heart/36d0e5d3cdc51c35ab9d4105011b4844e10acc5e62a174f71f2ad8e3ca111da9.mp3
+ D ../../../assets/audio/heart/378d3806b6346c0042267df63ce09fbfb2ce6249fb6330b817fc27fd167d87f1.mp3
+ D ../../../assets/audio/heart/3818aab2d21c50dcd34b7c8c51eec4de1a92cc44f650318e1c0a351a455ecbe2.mp3
+ D ../../../assets/audio/heart/38ad7d28e1b8ae693b96a886402794a7ce09bd3e212ecfd73896b68eced81572.mp3
+ D ../../../assets/audio/heart/3a3fb155b3859eddb5a61ebc834cae1819a6b2a90a5d0207904e27ffcedd10fa.mp3
+ D ../../../assets/audio/heart/3a4e6c6086f765de7523d54df86ffd8db2e2fe291fa7a9b05d7199efd9ccd0b6.mp3
+ D ../../../assets/audio/heart/3a7029b0c8682c82fa4c263bd4d8624d26365ae87c2297f9e4fe84915084280b.mp3
+ D ../../../assets/audio/heart/3c368cb732f5220506f5a6d5ac9601a6bdb797acd00301890521e29453fb4133.mp3
+ D ../../../assets/audio/heart/3d04057f36bacdcd191434e134ccb8da9ed15019e427dfe9472ba103d481777d.mp3
+ D ../../../assets/audio/heart/3d667e80fca8a247e145957a68630d07423db0a6f86abb1f0340da1d99d7a604.mp3
+ D ../../../assets/audio/heart/3e42df65bfe7fd011045d94413b780b04ea1e25ec507be96aa1240388da57dda.mp3
+ D ../../../assets/audio/heart/3eaeb2045baf8f2a6bd29a8ede098827a4df3ba04840c7a18106d94d17652393.mp3
+ D ../../../assets/audio/heart/3f1c54ec88e854784265adc9e6998d7559d712adf943c5dca2253449b316f6c8.mp3
+ D ../../../assets/audio/heart/3f4505abf3d2ec222cdd0b6a596c90169d9ce611903d32208d41b81fb129c6eb.mp3
+ D ../../../assets/audio/heart/3f6308d97108975ba26a64906b4afef370e884d4ca4b665e583456c8b97f0611.mp3
+ D ../../../assets/audio/heart/40a8bcd59d498fe618ff81d89dab43a1166b36d339737e2340fd2564a88e5011.mp3
+ D ../../../assets/audio/heart/41765e3f2e9b5f8858a0efe2efbdf0981607bd56b6a3b6b240f50a69128f940b.mp3
+ D ../../../assets/audio/heart/4186b52e202bfa9c12e59ba46d84b3c5c8a1b4a301030b7b7077a049351858eb.mp3
+ D ../../../assets/audio/heart/42b6e5f87e2ea3170cffd1596a5e8d99d0c10e1066ce1c4cf2a8555311710cc7.mp3
+ D ../../../assets/audio/heart/43d6d1609af19cefb3df5fec89b3358f7cb6b1c63f37b4af3f40fc5375f64bbc.mp3
+ D ../../../assets/audio/heart/45c007fedd6edb0e5754f948fe6d35dc05e966c40e4609f0e6105cc9a9768223.mp3
+ D ../../../assets/audio/heart/479aae68d44e743b9c6b56d545a1b263a45f587e84d80aea5318a414be14ea56.mp3
+ D ../../../assets/audio/heart/482680c9e1ea1bf9fb60e1eaf385c41b3056e0185d700001efc7561905d90710.mp3
+ D ../../../assets/audio/heart/4a17f0b9d3734bc8fa0ae41c16f95f32f7f2f183e42ef80f87a7692eb039da7a.mp3
+ D ../../../assets/audio/heart/4b5c03597f9277b4e2ae85b6bf1ad85bba5b9940a33ca22e1149b2d26cf5f625.mp3
+ D ../../../assets/audio/heart/4b78c7705109653e5bdc3c7a1da09703bb6d0884ae2e7bc735eda85286576587.mp3
+ D ../../../assets/audio/heart/4d5502eabbe732978433c943813ca5a6eccf1bbfd05eefb18422aae02e3173c5.mp3
+ D ../../../assets/audio/heart/4e198dc5ca9ea1d02c4bba31dd4a5432f54a787ad118119c86173e07cca6a667.mp3
+ D ../../../assets/audio/heart/4e74bd033b4b390cc301c6ff9d47407cc5cbe42dd3b68d5c79cf5e79970441fe.mp3
+ D ../../../assets/audio/heart/5053faaf5991398aca400b4eeb2f9386978999fe0751102064b4bf7b1c925fb1.mp3
+ D ../../../assets/audio/heart/527188e9c5dbf86da4558f7d40a39f7e4dba6d4b0d31b6438792c44d8f1ec0aa.mp3
+ D ../../../assets/audio/heart/529ba79e52f6a272bc06c6b3399a2d7e7397ccc3c97e99ece417756ba23c6a9a.mp3
+ D ../../../assets/audio/heart/53fc93db891703659d07c68804030f041114e0ac5fd4e06beb2878c14b6339df.mp3
+ D ../../../assets/audio/heart/543dd248965f6a8b6e0cea83e44bd08b6a06415ab20b27192bb1c40c024f2396.mp3
+ D ../../../assets/audio/heart/580354c5e287e3a65dda9e2563aa2d6b9c93380db9eb1fb734e5c6a47ed09863.mp3
+ D ../../../assets/audio/heart/581e4b6277dff94803f7d1bb80a8fc998bc654c8efb2b6b908c7cfd13dde6b0d.mp3
+ D ../../../assets/audio/heart/58922f5b506310e803396f7bfd34eec0fd338297e1c1098d53dedb044bbe91ba.mp3
+ D ../../../assets/audio/heart/596fb633c955fab8fc359b6252f39807e553f6f18ad56f80f950664888f0b82c.mp3
+ D ../../../assets/audio/heart/5b7b32dafa085c65036e98f210624ac9111f0da1979dbce3a5ce03bc812cd3c0.mp3
+ D ../../../assets/audio/heart/5cac294b8b5d2924db875df87f4eb8c2f3efad8e677a9b9d27f0ac2d20b50bc6.mp3
+ D ../../../assets/audio/heart/5d1a39342d690f5b39d000af4fb2b723e83aee48c58ae60ce7eb6e66ed70d4df.mp3
+ D ../../../assets/audio/heart/5e6587c39c213191558456b0d563052cf1b8fc411b240df77d2eb9023046ce04.mp3
+ D ../../../assets/audio/heart/6190811756b3d94797311e9638ba8f32283be3e6cefbaa99639aba7cb31ccce0.mp3
+ D ../../../assets/audio/heart/64458a0b09375dded7d2bd3eabfa6aac11aa9c69cf8566bba030fb0fe9b6cb3f.mp3
+ D ../../../assets/audio/heart/6556c21d77317a88756393b6f21de6a5208f3dca86dbfe8956eb7e34bd2b23b6.mp3
+ D ../../../assets/audio/heart/65d3a0c8c6915e0afdf73b6dcfdaf9843bdde96ef1175ab3ff9cf149a7552831.mp3
+ D ../../../assets/audio/heart/66276740fd6ee20fce8cf9daba52463474869120f457f0d9fffd13a650282672.mp3
+ D ../../../assets/audio/heart/662c27843bb81dfd61e64ddbe864733f54f17987422dd2b811a90a3def9dcb66.mp3
+ D ../../../assets/audio/heart/66531e2607fd0aaebe61a1bd557b283d56148870e205ddfa702fc009a184d1f3.mp3
+ D ../../../assets/audio/heart/66e4a42fe3746887710d1c95ac3910287e3c3c224f7b47e72af0e815a1938c85.mp3
+ D ../../../assets/audio/heart/67003ddfe5a0f5a1b131162e861a60535620baf2e5dd3aea8f0e5c3ab2fd0a2d.mp3
+ D ../../../assets/audio/heart/6789752675674623dc7e908633c336e14b17f3612bd677093e98409b9dfd41e0.mp3
+ D ../../../assets/audio/heart/67aa28b526e5f63771dbf2de356c04ee0605fda2702faefc0b427ae586cca15b.mp3
+ D ../../../assets/audio/heart/6a19e3a5d493c84c2c02ce589814c24a6a5e2a65a1822133fad9811c5cf73c37.mp3
+ D ../../../assets/audio/heart/6b5c5257dc87cdfaf9fc74a45f82368d46f20cc2edbb24161298fea779c33231.mp3
+ D ../../../assets/audio/heart/6eb5df5e6e7de904f2cecd70cb9681486bfe8f183eda90004406bad6f84b86a4.mp3
+ D ../../../assets/audio/heart/6ffa9d182c072288286129b3a453a3335c533962abbf4656793b3c9bfa9fdc4a.mp3
+ D ../../../assets/audio/heart/73c13d040e5c66664ea647bcbd3cf5bde61a7ba6c9216233552667eaa92cd735.mp3
+ D ../../../assets/audio/heart/747b2b7e69aaaba8b5e7e93062e555c3eb15df0521f2fe470b64e9e6346827a8.mp3
+ D ../../../assets/audio/heart/7704424ba29e45d7aa10b3d9b1accdc41386faaaf28138a1f01473ecc321fc64.mp3
+ D ../../../assets/audio/heart/7838ab37c907aec4cd289268ec399c3304f88d83d0f15f7432d481ceb96b6667.mp3
+ D ../../../assets/audio/heart/78b3b700e6ef93991ef17ec1d99e51f1a8828bc0d084e6f81cd8a1398be43585.mp3
+ D ../../../assets/audio/heart/78dc8d46b0b5ebb9399e706273b19bec5b71dbff59d7b5f6e8befc9aab2d66db.mp3
+ D ../../../assets/audio/heart/7d19b371c3447dca1158473a92fbb77f7b66f80dd8205662dee173b7b1f7d507.mp3
+ D ../../../assets/audio/heart/7e0bc41df1fed61bf3be9aff473f5a64a50b5edd226fb69dc3cd7d94a7513537.mp3
+ D ../../../assets/audio/heart/7f178ba3179e818877758ca9dec276afff2ace350007a19c101a71d1b887dc09.mp3
+ D ../../../assets/audio/heart/7f5e39119b6e4548511e0d3b9ef76baa0d51acee974e34625c57adef7bb10656.mp3
+ D ../../../assets/audio/heart/7fffdc7244b50edfb6105d149b7e988a019aefd10ba27ea9df10c3d08311d072.mp3
+ D ../../../assets/audio/heart/8068ae31523bc40cca22a62967e356221b41a2957b63d5a476ade3fee5ca4a25.mp3
+ D ../../../assets/audio/heart/811523f606d39e0c67c221ba2181f7e9a57bb28baef84526a0cc12d4357b52dc.mp3
+ D ../../../assets/audio/heart/82afbfffc39904706e628a722b9634a3e976e79e1420934946930427cc37753e.mp3
+ D ../../../assets/audio/heart/83bf9bc5a904f0a2d6215c84d8fa8a580c674f1a776f88e6d6e88c3f03297054.mp3
+ D ../../../assets/audio/heart/845a0ef2ce350d4fdc1053453637edb2c3d6594e01f209a9b9ce2d5203499abf.mp3
+ D ../../../assets/audio/heart/847b7bfa2a4d3041f5f59dea9868c421b9041269a1b04f6b3a49132628e872de.mp3
+ D ../../../assets/audio/heart/84905350aa35851177d6c32f13ee698646eda45adbee30535870798735fafd09.mp3
+ D ../../../assets/audio/heart/84a2509b7c73ca4d102c52623001d72f749f6a7e6d6562e224c11364ecea44af.mp3
+ D ../../../assets/audio/heart/850fff143fbec6b02dc969e0598d834f3a84493f2793996f4c91d812f77e77ab.mp3
+ D ../../../assets/audio/heart/85d12b6755be75a13d7945a570b8d0f9fd111e21cbdb52ec7eb0350f3a3fd8c4.mp3
+ D ../../../assets/audio/heart/8adc4969a8bf3c4d85a347ff5cc16ba4c9e4851d6c278a7428b63d882c55736b.mp3
+ D ../../../assets/audio/heart/8b56798518b268ec2e67b5b26d25c2a7866eb8c2e8e39b971796854d971d6f4f.mp3
+ D ../../../assets/audio/heart/8ba08bb391bea40cb9fe355d21a3c4484292fd14c0734d2754d780ad213a84d8.mp3
+ D ../../../assets/audio/heart/8bcc4e8bcef691e9db2d9224985a7c8c57e0cf7ff61ca9871e0f6f53b43148e4.mp3
+ D ../../../assets/audio/heart/8be01f0b5082887937afdb3ca375251b6839fa832f9d47cf5c57499623465196.mp3
+ D ../../../assets/audio/heart/8cb0e528c11109b9dfce4d21acb33533b62f00abf665e781e51fbd5c85961d1c.mp3
+ D ../../../assets/audio/heart/8d2f52b5eae379a428cf4f081a47c40431e0a3a473bbdd3019cbaec11d4f7687.mp3
+ D ../../../assets/audio/heart/8dafc1fce84989d3b40d4cbc9c0e0f01c915a47776cf1f02951328c00633a7cd.mp3
+ D ../../../assets/audio/heart/8e33b92988bb3859e4d079a35986bcd81950b1dedfe86ac7c944dcb5dd9f9a31.mp3
+ D ../../../assets/audio/heart/8f67cb0633820acf56d2786e7832b632cc2fdea29f192f0d6dd7033b38c116ce.mp3
+ D ../../../assets/audio/heart/8fa77c08543f96656defabfee48b4facdd2bf232483bfda03957082b7f408464.mp3
+ D ../../../assets/audio/heart/8fe77a035b38879cf5b8fba7fbfb89b27943d79a32267fcff5f5fbfdef6f01e8.mp3
+ D ../../../assets/audio/heart/9072bd81ee9ec7ca9e74b46a9b179156efa22a81650c00d1bf2a99d730bbe710.mp3
+ D ../../../assets/audio/heart/91f12a2078dda877ac611369e4de76cea197f52892aa637111f7e763f202673a.mp3
+ D ../../../assets/audio/heart/921efd2f1c5a180ea525ae65177594e66ebb267acafacc1fa9c9cea1f6373550.mp3
+ D ../../../assets/audio/heart/931dbd99b27327279441f8603b8320d0cc529e2b144d474af9306356704be472.mp3
+ D ../../../assets/audio/heart/943657d268a54ecffbde980fb4c9256655d2f3af3be85e1124d016358d4faea1.mp3
+ D ../../../assets/audio/heart/951741f3f19d8e8228977077c0eb9d988030206b5af4cb3a6253d5420c008436.mp3
+ D ../../../assets/audio/heart/972c5e6f171bade9f2837d480aa57d19f80a01271f99c50ab65febce9a2b888c.mp3
+ D ../../../assets/audio/heart/999e7fd8f8d7ba83aa759aeaaa71e38a9606a19b25df2d628eaff841fee8a3f1.mp3
+ D ../../../assets/audio/heart/9a75f71bd521dd061818127fbb1eeafa4743902c5357beff4d48e2f00c7c4aa6.mp3
+ D ../../../assets/audio/heart/9afdffdec446f34c75cd8f46e932647e12b3ae491e2f5332f5995369f6365243.mp3
+ D ../../../assets/audio/heart/9b69986c506f20684a467ba9a5e753749ea03fa0720c19604dd302e6c02f04d8.mp3
+ D ../../../assets/audio/heart/9c09d7220e6091a3abb96bef2ded195710d5d10bf39e138e88e95da434fe95aa.mp3
+ D ../../../assets/audio/heart/9df8b1714a6c5e2c2f4e80c3ea1f9866ef8988e285b0975000175ebfdbea2d42.mp3
+ D ../../../assets/audio/heart/9e0e1ebb93c11959be4267816a5d9406c97d7173a20cadfa601002670266bb10.mp3
+ D ../../../assets/audio/heart/9e614ac6881c640dc63b4d8f804bf726b880b220ccacb7972d49d71b9d1494bb.mp3
+ D ../../../assets/audio/heart/9ef2ae39672d0e74646ab5d577542506fbb21a3fd46376e97cd7223812546bb4.mp3
+ D ../../../assets/audio/heart/9f3d479351ef474f9a8f6811d915e72c9845baf26a7c350a7e046952f50e7a51.mp3
+ D ../../../assets/audio/heart/9fce7a7f2dc50f96e6d8cac2a65bd9a0a3b7e5d2f1744eb8eb847c8491b8a93c.mp3
+ D ../../../assets/audio/heart/a03fc725d10db8b05d394474176796d69cccafe3115dda40f872b18ca50e7366.mp3
+ D ../../../assets/audio/heart/a057b24a8d35740333da4c66b93a9f4e99f4eecb99d3ef24b7e1f4d3e6479f6b.mp3
+ D ../../../assets/audio/heart/a07dbf9d1048545c9ddcbda5a05b83e0782462538b1cc1ff55664494c5c48664.mp3
+ D ../../../assets/audio/heart/a101f7e37ee2784a78477393948b51d8dd8ea1d096e398c1d995aefed7088b43.mp3
+ D ../../../assets/audio/heart/a24c193ff7dfff38d3552d89e5f40c8f77c493c0069934d47d9aaa8c1436ad4f.mp3
+ D ../../../assets/audio/heart/a36272072934f44f6c6087f30be1e33f633645202f42a1405201b8fe4fe0b063.mp3
+ D ../../../assets/audio/heart/a39e0806eb0d5feb6b8a1b4284dce9433e8882e4a7a2cf0c87fbb373f212271c.mp3
+ D ../../../assets/audio/heart/a51b53f86faae212b7ea533b63aef7de494d8750f56c06c7a2196fbb23f44628.mp3
+ D ../../../assets/audio/heart/a5f7099b7b01b0bfe58264f12a22d2d3eefdf25a92c3dc1a2df0b007db7242cd.mp3
+ D ../../../assets/audio/heart/a6ac63ae81c9b73130ef8e7dfd2544769a11d39939774b2900f0ec171d4e290d.mp3
+ D ../../../assets/audio/heart/a75245340c8ba55792ab59a914f38135245f682aa40c7f3518d762c416e5803c.mp3
+ D ../../../assets/audio/heart/a7f8ff42a80a7566c32007e86a55a5a5480a5d3e7c4646ac79ddd4a92d9c9adc.mp3
+ D ../../../assets/audio/heart/a8e4b91bfb61b4dbc53cb67c767dd9783b4d3b8d203678abf2b5138918f60903.mp3
+ D ../../../assets/audio/heart/a99840465728f24238be29f6cf4a24fdb38c5004e5b187da68ff96f94c3cf322.mp3
+ D ../../../assets/audio/heart/aae41709aeab7bbf8189150cb77e9b72a2865b02bf61c7c25ca98513d9ec14cd.mp3
+ D ../../../assets/audio/heart/afc401d4092ccfa6ff06854b0d1a38bf13835f3564b945754ff8160261a70d1d.mp3
+ D ../../../assets/audio/heart/aff0a83d11538326450141ae3597dc0244b203805d060a600dae1a4e6119163d.mp3
+ D ../../../assets/audio/heart/b26dc19196148657319b31ab5005cc6518a2b588775a569f12b3008879dd21ea.mp3
+ D ../../../assets/audio/heart/b31551dbf8789d08844326d0ac18bc2338fee1d204629e77c3794eb5d29b2b9f.mp3
+ D ../../../assets/audio/heart/b36a191c42848a155a065be4c9611c4bec2da9e89e248354c135ebd4c6cdf3db.mp3
+ D ../../../assets/audio/heart/b725dc3936d20ce906a911d6bd2ea886a86fe3b4563a109b8ec737ead8d75ffc.mp3
+ D ../../../assets/audio/heart/b841c40fe859e39e549f569a645d4506b6426bdafa93c7de28cffd05ef28de83.mp3
+ D ../../../assets/audio/heart/b8bffba7f1de06657022531a15868a04401bb1a20e08f209f7424a45e264df48.mp3
+ D ../../../assets/audio/heart/b8cc40a937f0616358624cc8af2fc98a416e5276abdf9ccad0ab5c8b2e651ef8.mp3
+ D ../../../assets/audio/heart/b8ebb7ec580b333223d9fcec8fba60dd710322b6e13d65496b83fcf44375040e.mp3
+ D ../../../assets/audio/heart/baa542367d90e3ece41788595c0843992bc1e11f46dce8d5a231af26c9e9296c.mp3
+ D ../../../assets/audio/heart/baee2e20f4581bd3182f21fa3c42d48970c4ee2e83412fa8f92f33f18669fe6c.mp3
+ D ../../../assets/audio/heart/bb05ce31c801dccdf3b447c09ee73e3d54fc962fbf3cb00c4b2bbf7974ddc3f9.mp3
+ D ../../../assets/audio/heart/bb564844b03b031ed5244470c6df137ec4ddc487d0dc34f334a7482a951e7bb1.mp3
+ D ../../../assets/audio/heart/bcf7a3cd669db44aa7388f200557bebcb08953e1bfa583e681bbc1d5bef84924.mp3
+ D ../../../assets/audio/heart/bd4fa4393303fb96da70ef7a44d3dc90054e66b42495fa8dc39a55846932e394.mp3
+ D ../../../assets/audio/heart/bdab3ad9fd11d9aecf13cb795d4d30fbba4538200df4bb6b0c485043f16d31db.mp3
+ D ../../../assets/audio/heart/bf4e29093fcafe126fb89e1f02e89fbb6c911a0176a0b1c4e1bc0c0f1c424917.mp3
+ D ../../../assets/audio/heart/c4690191de8f79880e55b7c48578cc23d5712a7c0a24f321637baebd4968f869.mp3
+ D ../../../assets/audio/heart/c4c5f39c009338e30d014f860923b0dedb8715625397a78becaacfd710efeec9.mp3
+ D ../../../assets/audio/heart/c7c78691225dcce33a67992bab5a19867a7aeda094ba53598ced945569eee1d6.mp3
+ D ../../../assets/audio/heart/ca5db176187ccace5d414d554c274391b06b77a1077406cbfd39a3330a8a7fc2.mp3
+ D ../../../assets/audio/heart/cb125596dac5bd66afec3dce95bbc0bfb4b3e2241db7a44b9477006e6847ecec.mp3
+ D ../../../assets/audio/heart/cc40cc0b87495372ef54ce8c73a7d140f2ad010487328c55be2b73f34090e391.mp3
+ D ../../../assets/audio/heart/cc4ef085950a1a06338c2c36efe64d72abb9e47f65a950573b9f401aa5c3b5d7.mp3
+ D ../../../assets/audio/heart/cd2fe232f2f6d52259931dcea9cc89ff9ccf7a3a2407b3641105ba9878dd2758.mp3
+ D ../../../assets/audio/heart/cd4b8848db7cdf52c1af1357b4a654f71fdd23f53ad79b8b8d74f7c900824339.mp3
+ D ../../../assets/audio/heart/d0e63200caf8668c9ad4fee3a59f50eb3b5d17884aec3ebced39e40e96da6755.mp3
+ D ../../../assets/audio/heart/d1b1b81bd8b90f396128358b08d8936d4b012d83c6b7b0f8e2728934a0413a08.mp3
+ D ../../../assets/audio/heart/d216ebad6f39a158c4b6493face04fb365e2103219fee4975f998ccfb9e0d25e.mp3
+ D ../../../assets/audio/heart/d3666494c1bec1de9e92740bb868919ab8285ad6eac7b31f5d2ca46b4e57f160.mp3
+ D ../../../assets/audio/heart/d3da1a4d2487c5fc996a03798590823f340c09f9becda209b67738e2c2e835f6.mp3
+ D ../../../assets/audio/heart/d64c2f51c8c5efc50a525f9f4184352c7723057e7756f968f11e868c1af623a2.mp3
+ D ../../../assets/audio/heart/d7274384b02615b7951c5c511439806e19a2bd6f359add23f795810511cf5026.mp3
+ D ../../../assets/audio/heart/d798b121246f312dedfb9d163fb9379c26c3d0d23e4d123e2ad2d2734c8cb5c3.mp3
+ D ../../../assets/audio/heart/d89c98b233a25b26794f6e43aa803962973bd723a83387700c75ee800629bad4.mp3
+ D ../../../assets/audio/heart/d9358a0ad08066a05b58499d40c161e7f9299754110f234c088e621a0fa94ffe.mp3
+ D ../../../assets/audio/heart/d9e4eed248140daaea2d4485d5d7b4e5a58bde8fd861f4a49190697906780a27.mp3
+ D ../../../assets/audio/heart/dafcb7c37cc1017e3b61235cfab6f24d6ca70cc09d83ffcb5ff81f6b3b95e60c.mp3
+ D ../../../assets/audio/heart/db1ad6392451635675748ac0a699aa64836e4af291c83036b7add0b1dd3e537e.mp3
+ D ../../../assets/audio/heart/dc458ee64e1a2a56625252d4aca232e0add25292315cf0005db0c439418d7464.mp3
+ D ../../../assets/audio/heart/e0949cc52c72ee28649f8feccb0cfd69d10579e9a6627e931ee471f0d0318561.mp3
+ D ../../../assets/audio/heart/e31e904133838d3cd97abdafd9f536875387cf9cee26f2af2091cd30d61cc129.mp3
+ D ../../../assets/audio/heart/e5c12fe8256ed09bed942467b5c148214453e9d15ebfe89475b097758411b788.mp3
+ D ../../../assets/audio/heart/e623816ca2f636454051acb19e756c2b2edc2a2d605769dd93970b48a3190885.mp3
+ D ../../../assets/audio/heart/e6384f0c45c7a11178dc6ea96ab02a8c0b85258f4b754dc76635825569e78e7e.mp3
+ D ../../../assets/audio/heart/e63dad03526955ed9ec5ee0a756960f5d84752ea9f2b6248ebbcd15bd3e2ef30.mp3
+ D ../../../assets/audio/heart/e6e722d18c15c443f83b55a210f1b1f6d12064f75287f6caba693f8ae41982a2.mp3
+ D ../../../assets/audio/heart/e8f060cb1e61bc56d8be7094d43ec1640218c1ba2b94d7892743c409640411d8.mp3
+ D ../../../assets/audio/heart/e9d36f74edb5c4256f89aa337e30ede75433f611abe5d6a22157a77179dfa21f.mp3
+ D ../../../assets/audio/heart/ea65244f6965442059399cf50c7414e9d4295ed624b803a17dedb4be7e1d80d6.mp3
+ D ../../../assets/audio/heart/ea922c521aa1626a9be7ee9ffb98c3b83cb38cbd39d76ff0400eb0a71a92533e.mp3
+ D ../../../assets/audio/heart/eb2c090c94fa1de0a9880efac3a1b9685b7f8ea5234d9584a480fb64ad2ee044.mp3
+ D ../../../assets/audio/heart/eb2f71e9bc5ebf59a9c05e1691c6ab281eee2c3da1d77b394aba030bc9a6b853.mp3
+ D ../../../assets/audio/heart/eb8148ae1306a95349374da413322643a4f28d0177f0eeb855db0570dc909a4b.mp3
+ D ../../../assets/audio/heart/ed58b4a42618a468136c614247d8c008f621c5712da3dd459c024b9d022ef266.mp3
+ D ../../../assets/audio/heart/ed7977f26b1c87ce0f6a470c3c6202890b75a494852a438ad69eaa1f166fc538.mp3
+ D ../../../assets/audio/heart/ee202609edf59edc78a2279a043915a49ad2bcf688142eb9ba95f603ec1062ea.mp3
+ D ../../../assets/audio/heart/ee3d71f1a5d4f6b2da31889a17bc60c08330406eae992983ccd973d40840055f.mp3
+ D ../../../assets/audio/heart/ef7f72edc549c2b7e716bb470762c536f83557341d8fe911d54d85b449b76817.mp3
+ D ../../../assets/audio/heart/f0db6c535bebe100cd1f5f14b2aa49460c45bad1d4f6c2887badd5c852a43da9.mp3
+ D ../../../assets/audio/heart/f398888646ef5ae8f2742308660555b30fb5c28df0fb817ef0c837453a9c0449.mp3
+ D ../../../assets/audio/heart/f39a8e3239d7dc6cf1e9ab81948f001c1c8ed7e6f11fa87f13fb45543954d730.mp3
+ D ../../../assets/audio/heart/f4ab6eb23d6340f52374520f9b4873d36aa0309911330711225c9be769f94ec7.mp3
+ D ../../../assets/audio/heart/f529483a72a8d9f23e6b210c32f58995e1e3570b554676c25a58944f1bd34543.mp3
+ D ../../../assets/audio/heart/f5831763a7527b41324ef7992b2a5932ca286017b08bcf1f2829922dffc0615f.mp3
+ D ../../../assets/audio/heart/f5973d0752bdbfa16d39d6858f334fa1a3f0dff984cd9f2ee43ff3a32ee2b32e.mp3
+ D ../../../assets/audio/heart/f5e2a2a3c3bff452bacf2a7bbac6af968524881035ae2bb9997f2bbbab1e8a84.mp3
+ D ../../../assets/audio/heart/f640b1901217f9cb49773612d6636ed7f9add2515ca440b2173f1f6e728090a2.mp3
+ D ../../../assets/audio/heart/fac7a635736698b977b2bcbfbf0c0e13d80c26c775574572b93bd51d782d2977.mp3
+ D ../../../assets/audio/heart/fb5eb6329dcd5d95fe69301f4846aa1bdbecf4e668cdfca7be349dc2ac3894f5.mp3
+ D ../../../assets/audio/heart/fc25fc3c85d96678ad6c9275f4cfd5082683acb688c8057243be9adad50891dc.mp3
+ D ../../../assets/audio/heart/fffb400682606e2b8748dda580135af0729edad7732310e1ba50a599dd7b0a76.mp3
+ D ../../../assets/painted/landing/safari/giraffe-browse.webp
+ D ../../../assets/painted/landing/safari/jeep-photo.webp
+ M ../../../src/audio/heart-manifest.json
+ M ../../../src/core/game-engine.js
+ M ../../../src/core/landing-savanna.js
+ M ../../../src/topics/narration-lines.js
+ M ../../../src/topics/painted-art.js
+ M ../../../tools/voice/build.mjs
+?? ../../../assets/audio/heart/019767b57165a25c2a74af02de726a1098a060d7e9c437de9363cf4090b02505.mp3
+?? ../../../assets/audio/heart/02803dfd7ad8e367fe0fe51fbaf13a94d8214a1f537ba5ece6caffe44a56c91b.mp3
+?? ../../../assets/audio/heart/0361be3374fb814b672c51f4cdff9ec635783ff4795d2b8c0663c47171572072.mp3
+?? ../../../assets/audio/heart/038b1fd06a39d4acb39db38dce7c1d3d958b3a3bebb90ef3a15633e6febdd559.mp3
+?? ../../../assets/audio/heart/054edb0be4f1d303dd27f5b926fd216ffcd481ed488fb584f7b66044c9207dcc.mp3
+?? ../../../assets/audio/heart/060889adac20ec68fb1d7957e1f47f4bcb3141bd2b490e9cfb291e5cdd955166.mp3
+?? ../../../assets/audio/heart/06da85054abb93d7c608d128f8024dd065194a35eee9df55d401f97056ac308b.mp3
+?? ../../../assets/audio/heart/087dc6c6abb854ba0dbdc2589e31753e9cbe338dd4128166c078ed1fe403d636.mp3
+?? ../../../assets/audio/heart/094715e638532f7e2ddbdf3ec72388cc28fb90b4a7585a9dd612644a9578ae83.mp3
+?? ../../../assets/audio/heart/098371b991a72abdd0dffa13d8bcadcaf5458f9655ce5c57455da70aad1c8cb6.mp3
+?? ../../../assets/audio/heart/0b5cfeea970253962d32924cbf9a24a7081d76391c6045be2d02370af044cb17.mp3
+?? ../../../assets/audio/heart/0b61715f917119a752cb79297f11523f2fbbca2c4a718d4c53cbc1c8e97e4e23.mp3
+?? ../../../assets/audio/heart/0b73fcb3b55c380c80c4fdec545083cf0a1846a3732d3e632ba56328d3538895.mp3
+?? ../../../assets/audio/heart/0bdf660a6e5c03cba4b935b59eb04ecc22108da423487ef843dc14700c382cef.mp3
+?? ../../../assets/audio/heart/0c9d2b7764ba97be180a3ac60279830525f3e2efec05c7074ef732a7ed8be586.mp3
+?? ../../../assets/audio/heart/0e7f7910ac18614c2cc5a60750015a8c21c434e6d2df762b5c06484510f4d9df.mp3
+?? ../../../assets/audio/heart/0f59c0f7a9ed58648b9cb621443fee36227575674c2ebb80d9f0e9ca4da72f3a.mp3
+?? ../../../assets/audio/heart/11272e33887baec6b42675bc41fd958cfb198e69db481bf9f4fb880c96864686.mp3
+?? ../../../assets/audio/heart/12799856cee54b466fbb5a14bc4ba304b716077c3281c26bcf579176d24b6319.mp3
+?? ../../../assets/audio/heart/12e33201800eef676cdf59414f19c0e89fc648f6d635265c2d930caa78e62c5f.mp3
+?? ../../../assets/audio/heart/1410dbfcb04447a771f1e615f652edcd82c676a2a470317e9c771a890e4fd800.mp3
+?? ../../../assets/audio/heart/1485b86e725410fa26b5adba56888c062c3a43a03816584ad92993dc85f2f700.mp3
+?? ../../../assets/audio/heart/1656b1ad146674e3c5e695557d09d733a1d88b92ca7bb32f53bc15d2c2d601a6.mp3
+?? ../../../assets/audio/heart/176c9d558b41c94b8108c21db4497d6b18b1fe152cbdd4fe6a19ac9d34f50732.mp3
+?? ../../../assets/audio/heart/19270b2a50d77844047c8cf805012df6cae37a2c3a1ad2ca55e22b26d1a5d162.mp3
+?? ../../../assets/audio/heart/1aa911d4ec66d6015a6f73f1af6af0df6d7f98c4661b9a008e8fbe34cd809b50.mp3
+?? ../../../assets/audio/heart/1b64e97d02dc11019f266a7c9f40535e7fb893f4d7906e2685d283b5c7e8dc99.mp3
+?? ../../../assets/audio/heart/1b9840a7f328431a93857f8987a3d71617c6696739ca709c01b6351c2242c462.mp3
+?? ../../../assets/audio/heart/1c58eb20d30363a17e6a913feabfcdb89233230a97848e112ed341b184c56732.mp3
+?? ../../../assets/audio/heart/1d1d9f357b0e8e311fd23a6c1e8d3b4045d3e3e3f8e9bd37186a6b6d6e1925c6.mp3
+?? ../../../assets/audio/heart/1d8d2f7af1b6e5ae74e5eac24172d229b4ab38e16ad1824ee03d9a79cafec7ad.mp3
+?? ../../../assets/audio/heart/1e7c562bbff2a447b2fd76f1e4d32d494b60fd550e5155a2fab0bb70965c67da.mp3
+?? ../../../assets/audio/heart/1f221eafc28445d5cfebc198f0f8f7f7f6c60f9e5a3a677a43f862dae0ff3b68.mp3
+?? ../../../assets/audio/heart/21b5d8af52119fc9a9206ceb1d67d1eaeead751f5d652cac546347c4e7f232fc.mp3
+?? ../../../assets/audio/heart/22cbbeab98da1fb455888e14866ab5d3c607ee6c120c8e172be2e974b0a31184.mp3
+?? ../../../assets/audio/heart/246e5f13272887f2fab47527b5b5dc10098ebcd7d3ecceb8367f9fadc680af78.mp3
+?? ../../../assets/audio/heart/267476c2b97a4a0b1f838f8830ce9bde0f0bb4212e10532ce2e79927c267c9bf.mp3
+?? ../../../assets/audio/heart/26c0c4f234f8dcac02a0ff1e8063d5c1d853874af0e351601cb3dfe370927b49.mp3
+?? ../../../assets/audio/heart/276e2bbc480b8935dd2401a6840b9adf80084ae68da7d591dfa921019e08f013.mp3
+?? ../../../assets/audio/heart/27ec3c122073ead1fdc615e280fa1a6148b602efb42e29b0f92ad188caba4139.mp3
+?? ../../../assets/audio/heart/280113bce244d3375e1462ee65b689dd93a0e9e0be491f50a0dbafb44a430c33.mp3
+?? ../../../assets/audio/heart/2812fead784f27b71cf5b7bc88f00e9ce9b1b674903c3ca1edf1887b90b12727.mp3
+?? ../../../assets/audio/heart/2a6bbf0e2de29f909fe4699ed2a59cd726a7b52c3077cb60d4e87ed0413ccc18.mp3
+?? ../../../assets/audio/heart/2ada01f4c610ba6c1ad685f679d9e401234d3e238b941d4360416f4e93918ea8.mp3
+?? ../../../assets/audio/heart/2bf68a7979d2e3016def494235770f795fa608fe3c165c3aed756a5c541f93b1.mp3
+?? ../../../assets/audio/heart/2d8bc5ef6b5913e2f3f408d8b78b2258b02302f3b81cba974ecf42e6d895a6d9.mp3
+?? ../../../assets/audio/heart/2f12cf5dea0c94e283c58fdc903c4c644e543b4914c2ccbd97a2bb374b82707e.mp3
+?? ../../../assets/audio/heart/2fe519626ec77354e9253a00eb626091f69872f392c6fff60997b0be1dc77873.mp3
+?? ../../../assets/audio/heart/30090542bdc3180b334bc93bd0ed450190b6b421d12f7137348fa6846d196c3a.mp3
+?? ../../../assets/audio/heart/319f0d222021e14cd24835b4c53c16d4bf7d818e78c08b7f0bf4fa5b9422a247.mp3
+?? ../../../assets/audio/heart/31f9c6bfbcd88ac75ea1eebfb97d93e59a95f269af3567827269f493a8d39ac3.mp3
+?? ../../../assets/audio/heart/32b9830117eaee83aae0f64df8a46e28072abe883593530a2951a8ca48dedb6c.mp3
+?? ../../../assets/audio/heart/32ebbf775bc29beb6bee26171fc00c859a43457a3bad82a1077220b25dd78aa7.mp3
+?? ../../../assets/audio/heart/33396e0098912032e1f0108feb40d75191cb261c1f056232fe0d31c9cc941427.mp3
+?? ../../../assets/audio/heart/3541eec81e96f8a97859cd1c96054a4045191de587589234cecd861b5cfe00f3.mp3
+?? ../../../assets/audio/heart/35e63415c3232ba9f3b182f812a4878e51dbc39a3de4a6819e4f16685eee72a8.mp3
+?? ../../../assets/audio/heart/36d8cf8e13fe702cb1dbc0d5e7393c63e84d5847e1bf948596d5f222e818d2a0.mp3
+?? ../../../assets/audio/heart/36e7280ca146e38552273abc6e287d6436f2f446752d6f089f4227b25711cdfe.mp3
+?? ../../../assets/audio/heart/3735a114bf8814d4a40b5b303278c707557a403265331aebc16594a231548d8a.mp3
+?? ../../../assets/audio/heart/376f5b0345c5e2c99df4efcb006e0d87ead5250c10211eadd75c24145170cb7e.mp3
+?? ../../../assets/audio/heart/3c6071f4ef95b0c3cc52d2d01ad269713fa8a0ead013c71e62d6ee61c6b5e6c2.mp3
+?? ../../../assets/audio/heart/3ca9d52135faf5e1556d9bbb941d2913a231861de8c97c68fe66dd59424d8a89.mp3
+?? ../../../assets/audio/heart/3e796eda864fc0057bc092842991d1d3edeea147cea289cab806d41ea7111977.mp3
+?? ../../../assets/audio/heart/3e986d7296fe9ec7e65ab6e9908601b08bb84902f1a38010ad0dff684ee04e05.mp3
+?? ../../../assets/audio/heart/402b6183c863a6773b2a779538aeaadc2c88343ac4ea7288dcb5469a7fcd189f.mp3
+?? ../../../assets/audio/heart/42deef04120cb6101443d1043bcc532ca7aa936684e891058de907bb44bc924e.mp3
+?? ../../../assets/audio/heart/437e53e7b2c5eaca808aef36af043790821d2e53687c67a8cde20e635db32b3e.mp3
+?? ../../../assets/audio/heart/444fcb20b7932fe1869c5445cc8bdc5f814886b04473eef7a1d0f2dd930b36e9.mp3
+?? ../../../assets/audio/heart/4641a03309fc0fa951f2efcd111bd485f560db244255f8659c0ff48e392d3bfa.mp3
+?? ../../../assets/audio/heart/46ccb97e69167ea93afd161b3a5d36cf4591c919061b3aefcf44140ca30dbc8a.mp3
+?? ../../../assets/audio/heart/47e14f17b38a70aed1d89c8bc44b5f315a05363541c76134db6464b20ee15b08.mp3
+?? ../../../assets/audio/heart/4a160abcde802a62eea2a07e352034977f86475f4c8f83bc18304016bb9b0ef9.mp3
+?? ../../../assets/audio/heart/4c903c885ea7709eee22be70b7c754d7e281ac750bcf98c9c800b93ba26b995d.mp3
+?? ../../../assets/audio/heart/501e1c862dc564f74d74c76a3cea75d97ad295112034465ab11795765deec44c.mp3
+?? ../../../assets/audio/heart/5037ca5bac3348244a3bea970d6ff6f44f04026326240ef4feab3d343696fa94.mp3
+?? ../../../assets/audio/heart/505b42447d12fa22d81c3776588a60f996e2cb01380c50b3ebd274db95a80bcc.mp3
+?? ../../../assets/audio/heart/50f84784f9fe6ef9a1346f7204b9fb7469a97b866d4e15f6d351b2d9a116c119.mp3
+?? ../../../assets/audio/heart/54386f5c8ef5221bae54ca1217ac7c21b01eb884b77dbe34904d11b02e367521.mp3
+?? ../../../assets/audio/heart/54f8a0dcaec4e8f93da0d75f065defbc940d2179bc61332b188ce334cb48aef8.mp3
+?? ../../../assets/audio/heart/5668e204cf3629c02b94f6b4c3e45135c848cd12fa8cc40226f00e4c35f38349.mp3
+?? ../../../assets/audio/heart/58fa4ddef0e51e6225a13556f9db77637c70bd4933dec5db84b153375cfa3631.mp3
+?? ../../../assets/audio/heart/5b1cbd3a0f290493d2c6d7aea784aea5ef9d10d5b257ec1799970d340a28a1f7.mp3
+?? ../../../assets/audio/heart/5b306841f4492b9b9a6ab5f60bace8d13ef943c79d004f3a70fb8b7c5878ea49.mp3
+?? ../../../assets/audio/heart/5c1c4d2378d3a81f8ec7a884fc7f201853e1bdecb1fcbb83a94e726fdb1aebc4.mp3
+?? ../../../assets/audio/heart/5c21328185b9d653418b77ef3f63793d2443df38362adf26454217d61878d0be.mp3
+?? ../../../assets/audio/heart/5c6e3b9600ffb67b26101211b5dafdaf13ec3dab0b758acafbc1515911489abb.mp3
+?? ../../../assets/audio/heart/5cc00f31072653b57ecd6640139e5e4fccbc2f7ca86c2636a93a359723af0881.mp3
+?? ../../../assets/audio/heart/5dd1fa587943168dfca5fbe08256fb57ab02f485ad5d87e8f5cd5bfc257760cb.mp3
+?? ../../../assets/audio/heart/5e704f1f112a6aca2afff5ecdadfc7d93f5685f76f478316b3b5e0ad16b13619.mp3
+?? ../../../assets/audio/heart/61119bc700539b500b36ccc16b2a204a894e0d8ca28b80bb442ef85f8389d15c.mp3
+?? ../../../assets/audio/heart/618dfa1ce27f48e92cad6cfab710b8a3085da6a88c3b946023daff4a256b305b.mp3
+?? ../../../assets/audio/heart/61c4d4208779e34016cfbe41542711d68948f1d4e92c7a54ec1f300b8dab4a45.mp3
+?? ../../../assets/audio/heart/63c7ed46583a0addb1b863f64e846c75bb9e0b4729a890a7adba7595b2cc6fc9.mp3
+?? ../../../assets/audio/heart/65896c102adf2767e9ec5c5cff23f446c0c5f3cdcb3c349f41bc70095701eb91.mp3
+?? ../../../assets/audio/heart/667c21494c29b78d97045d209144329bfe94ec0516da6c58ca80fe695907d9e2.mp3
+?? ../../../assets/audio/heart/6717994f9b2bd45953efc10d2a2bfd88739f66f5a7d04f46ab3d6285e165d5c4.mp3
+?? ../../../assets/audio/heart/674292a001b4b2f7f14a721495cee803a2f4c4f7503cb7e529c0c7a51bc62b2a.mp3
+?? ../../../assets/audio/heart/6751035450b7d67b4356b3343e56969a84a492309773079d73b143a862608f50.mp3
+?? ../../../assets/audio/heart/69587f1cca21a100e82b29e865604b0ce7bf0c8e0aaea156a210fa6122d5e563.mp3
+?? ../../../assets/audio/heart/69dff981acc41ed62713bb5bdcc742b7149f06e55601d6a12c97f3646eca530f.mp3
+?? ../../../assets/audio/heart/6a3eee7b409066422953ac8c96b9911c6dfd323e59dfc1f5481b8e53305d3ea1.mp3
+?? ../../../assets/audio/heart/6a88b122c05eb3efba38d1f2963e1a2b7c3c689f90cf25b2962154f329c7477a.mp3
+?? ../../../assets/audio/heart/6bbb6ea4176ce75ca8fe649ce65afde043a98157855fbbc0212c09ab1f13a427.mp3
+?? ../../../assets/audio/heart/6bfec5a8b3428d46e3e5db8833c9373b6653bbd1846ce5799708dfc0ad3f2e0b.mp3
+?? ../../../assets/audio/heart/6d76a061caba434577b44a047b90acf9986e709219777136035a8cb84ed7f328.mp3
+?? ../../../assets/audio/heart/6e8deb8db8fb41937b68eeaab6cd24a82d20d5318c1bf59561c3fb6af4001015.mp3
+?? ../../../assets/audio/heart/6f6cacfb927f07bb39173ee5eff50fec440707d8bd950dab00bfe24687559a62.mp3
+?? ../../../assets/audio/heart/7132cb26b94d99b597ead5c87601c7aef4242eff0f083d5557e2ef9072e85f31.mp3
+?? ../../../assets/audio/heart/71d72910ffc7c00819d3009b66d0c94b3f8092046df78435a8f253f338f16b47.mp3
+?? ../../../assets/audio/heart/72ccbad91ae1cceec8aa0f741f7c779095c34d65f4255800812b4739f33e3fb7.mp3
+?? ../../../assets/audio/heart/72f8014aa79c91fafaa2e86b6a87ccf3f8cc9753be76d924e5ed9afe96ae162c.mp3
+?? ../../../assets/audio/heart/750599d3e19c919ae11592484fb9898c590eaa1ba2161b7f26cc3aeac87a7c63.mp3
+?? ../../../assets/audio/heart/75e67bcd5b610e1d5300bb9accb6e66e216bcfaef5bda06460a0d271c78094c5.mp3
+?? ../../../assets/audio/heart/776649a47ec7f4ccfaa2e5ab1469d93fd66814f888613321a97e3661e4fcac52.mp3
+?? ../../../assets/audio/heart/776885e72e78f26392fd833aa8e67b338d80ed44f5934d6874f6205001eb0bc4.mp3
+?? ../../../assets/audio/heart/779847474ce57edb751f24960d30d0f47052876b1a1d064364f40fa69a708bbd.mp3
+?? ../../../assets/audio/heart/7855cda6e2e8691219e26c375ea2d4aa0c1ae23acbf98d6145f9064ae11bd345.mp3
+?? ../../../assets/audio/heart/78b75188915659eea32c9e113292648cc797c0116e219134aaf478faca4fdaeb.mp3
+?? ../../../assets/audio/heart/78cf4c55d8225504dea7ac5459cc28daedd1b83dfa8218f66ba4d417df70e379.mp3
+?? ../../../assets/audio/heart/7b09c273deb17bff74bd847c87a6cc46493275d36e9f246b7de26910c02c5621.mp3
+?? ../../../assets/audio/heart/7dc7170581d07beb21c498a08f38ce61add41532f4436f38cb0041f8ecf13f85.mp3
+?? ../../../assets/audio/heart/7fbb3ef829dc2e2ce243fc8f734670ec887425b03159967d66c6464e8779cbb5.mp3
+?? ../../../assets/audio/heart/801f71d6f62d3f1bdc14ef0841f115bd08908bd9d9bb6f7d777f32611ec68911.mp3
+?? ../../../assets/audio/heart/816c702480e4ee375a1918e8754ea039fc8ababc1e61031161f910cef9780a9d.mp3
+?? ../../../assets/audio/heart/81a98c3607645919df007b4477c2e96232d12f2fcc05cf578c64fb8ce4b63493.mp3
+?? ../../../assets/audio/heart/81ff11acae604e4f1e2608d449336f60d215465f4078ad9f2aa062cbc5ff5885.mp3
+?? ../../../assets/audio/heart/8224f8b0c38caf13c241dc82595a1fe5ff55d0a73a731631a9107c6e3e8e3671.mp3
+?? ../../../assets/audio/heart/822ce08b6bf68be9812272f100c68adcd4e99d1b3c39efbda39f3279e622b993.mp3
+?? ../../../assets/audio/heart/8299365cd7f486dc8cf0756d8984154c9b84db394cbca9d4d211870fdbb21b11.mp3
+?? ../../../assets/audio/heart/82a6c745f34e3de19ec7ff2a6d24198d3821fc4f125d33ec0ef53ad4bd851ab5.mp3
+?? ../../../assets/audio/heart/83d47f0413a2a53039c940c52d9907b09631c430e646810f09e319ea2ccf3890.mp3
+?? ../../../assets/audio/heart/84c4b85d00acdc656891b6c922c1f86aed206b0b7d750469ea06045c14861123.mp3
+?? ../../../assets/audio/heart/87d7c5e8152b3d4884569505ed2b7501160a5ce894496f6e66b5c309dfcaeec0.mp3
+?? ../../../assets/audio/heart/8938f34025dc374b90db3dd084ba8578f51e887fbfe282171bfdcccc3b0723f1.mp3
+?? ../../../assets/audio/heart/8b641b82b5a0e605300d12d2481d773f364ecc5ab225f2862037ef1374e16e7b.mp3
+?? ../../../assets/audio/heart/8bc88ffc38baf942356573697b6fda3b1013f28fe4ee5323b56467d18914ccdf.mp3
+?? ../../../assets/audio/heart/8be2c827f404d1478311aaf8a5ebd008e72670374e85e307e8e6571417af85ce.mp3
+?? ../../../assets/audio/heart/8c4f68e88fd65b2ce9bd364a9d37a717fb87f586b886ac482104ad1d805968ed.mp3
+?? ../../../assets/audio/heart/8ce6932bca889434f2694cc12763bf52cdd297af560ffea357a3d4bc68c021c4.mp3
+?? ../../../assets/audio/heart/8e86fada9be264b50cc6c49f91f79a5a8a834eb0d5ae6078ca5de5b6a54fe235.mp3
+?? ../../../assets/audio/heart/8ec463ed86e0e40148184aa60117dacafc82d08f309d69e52798411227ac1136.mp3
+?? ../../../assets/audio/heart/904527b17eb2108cbbb31d86147147664cb69f528b879dae4966ab6f97aff46e.mp3
+?? ../../../assets/audio/heart/9056dfc4af479964292b8a956c28b3bc0011590c4336c10ba99a1d8e6b52b717.mp3
+?? ../../../assets/audio/heart/9151e013514c2d81ff7729bf7c1460225972605805bf98734a2e7237bbeae5cd.mp3
+?? ../../../assets/audio/heart/96eeddc57152f005040f90da08a9b5e17b1b3a17f9247167726410828d1c48ce.mp3
+?? ../../../assets/audio/heart/978bb8fbcb475f8651e05a13174e815e7cec5ecd6840235b966ae3c3a5111ff9.mp3
+?? ../../../assets/audio/heart/97ebde21f45e07f6c40982b733e4699110fad93bc6c6e5814fe63ba6caab00e1.mp3
+?? ../../../assets/audio/heart/98f543357b8ba0308b586d55f4fe0d9357b0cde5cd8bac261c017606134f91ca.mp3
+?? ../../../assets/audio/heart/98fd6a2a5e94c5fa6674520d342a44f70a45d6ba3d3480e6d5d8298551615e7b.mp3
+?? ../../../assets/audio/heart/992616584fada5aaba41ae158bb8e5920dc3a0c000b85a1c02325dd9d1c2e1db.mp3
+?? ../../../assets/audio/heart/996e266af19b552619787a59f08273b2bf83fd5a254ebae960ac207ff1ea7da8.mp3
+?? ../../../assets/audio/heart/99adf1ae8ffe32bcbda4b7d6c200f44b44684243e0b09d6222862355bcfc3c12.mp3
+?? ../../../assets/audio/heart/9a9ac5b30a5e9f9baef2403ff8a694cc185a51a6f3f4cc7a72551fc9e6fe77ae.mp3
+?? ../../../assets/audio/heart/9e314ffa5b5070c6603365c88fb641c779d8b7493de19efb116c61226ccdaa93.mp3
+?? ../../../assets/audio/heart/9eb3ea685e9472f6d3db2d7580b7279854b9ee60faa0a41c4908973954dd60d1.mp3
+?? ../../../assets/audio/heart/9ed7867cae6b5509ca6b818429f4721da9d76097da586a3762750fc4ced07478.mp3
+?? ../../../assets/audio/heart/9f4ead132e423fe723ee7238570d7472c45e1aa401ad75e9782c6300af6b70f4.mp3
+?? ../../../assets/audio/heart/9fde3f00f28d223f8ba3a4b4e9b306d6dbe82c3d50ceba9c11c4a440716a1245.mp3
+?? ../../../assets/audio/heart/a4a6a421065d96fedc751b12322fda786d01bdbf30f4b26ca0d261f92860c04d.mp3
+?? ../../../assets/audio/heart/a60867924c2985045437e0e1057a4d3c30b6bc94863f3c1c574848a89043f66d.mp3
+?? ../../../assets/audio/heart/a791b2e7462c80c555203b436897bf5591e4e1b1a89f3f30434491ec1cafc5fe.mp3
+?? ../../../assets/audio/heart/a81082bea8933984577a7c43b0da94eae81a1e1587678a3aaa357d0b3d7b84f4.mp3
+?? ../../../assets/audio/heart/a90ad1e3a47e17d1c7f9033bedfc1e4bccfb57cbecf50dc75bf697a0f8af31dd.mp3
+?? ../../../assets/audio/heart/a93d6ada54182c83b8362c3876bb0550830a81aff95a73ebd0693d97f660e2a4.mp3
+?? ../../../assets/audio/heart/aad5d8525253901119bc48d5c3e2329be2d879b1b0369d019e0dae018a019876.mp3
+?? ../../../assets/audio/heart/acb424c9da23283fa3982f3e2ad83964ee75ecdc01b5af1f0e33a9905dd4e33f.mp3
+?? ../../../assets/audio/heart/ace9eba3178f37bc24c77e432b801c0d3ced44a8f134d2585709b4b5241f40f4.mp3
+?? ../../../assets/audio/heart/af27db81d303a274e727ee339e29ed2c4ffbdcad9f975fb38c136d9879b1fa73.mp3
+?? ../../../assets/audio/heart/af88abe7de2baa902f4b0b111182ca729481e7d7c78bb9330d6301cd506acef2.mp3
+?? ../../../assets/audio/heart/b1ec0d325abe91684123abc832b9d25b25532b11b91d1cf0970aaf0b61ff214d.mp3
+?? ../../../assets/audio/heart/b23a5185b458b52a8e4ba380a3ac15b75ef3365c68a1e314208b34d205aa0445.mp3
+?? ../../../assets/audio/heart/b39ad7931a368c80d7ead9d861514c42aea6c60c4767d5a4aaf804e584da4acb.mp3
+?? ../../../assets/audio/heart/b3a8402a97c1bf412f768f313634e598cef9fdfc357188c830f60893d4df41f6.mp3
+?? ../../../assets/audio/heart/b3b377f0d38332697514633fd098e42ab65eb5647e616046a5387cc56b2c38b9.mp3
+?? ../../../assets/audio/heart/b411619b80ba5b3c488579be634458d3f065709ecfce1d615ef3046760ad7b44.mp3
+?? ../../../assets/audio/heart/b41499afcf095b309db20c1f4e8b5a1ab1f1e2e3812b273c3d995bb73f50c6f8.mp3
+?? ../../../assets/audio/heart/b42dc340aa12e5ce3578f6c71eeecaae66b93ff533f0db0c3b129b95e6246be4.mp3
+?? ../../../assets/audio/heart/b490d5347f34da9acfff120fc8f14a566365ba70237c25bc836ba3b3254c9a22.mp3
+?? ../../../assets/audio/heart/b554d80b2c8335b59b0fe4d1af6beef983da48ed60563c79c65e1a844602b534.mp3
+?? ../../../assets/audio/heart/b5d3cb63861246f21cfee9aa4f0147c4c212cb0abbe40c4278f6f3b120038a9c.mp3
+?? ../../../assets/audio/heart/b6b4628aced2e2a809b3a4275791bf9dbacfc5858258d8c73f29972762c18fbe.mp3
+?? ../../../assets/audio/heart/b6e43c1ed2f27a584d828f903439bfa55bb9827dbe720a7d1b4cd6ce72480c62.mp3
+?? ../../../assets/audio/heart/b7fd61e3accec7a52ae2b6781362f7d33e59bbab05a6414f78ae310ec9ef088f.mp3
+?? ../../../assets/audio/heart/b83c47d432536e3ab038a49020e6138245953ff198235c9b8371071d54e2880d.mp3
+?? ../../../assets/audio/heart/ba5bacdc2aad24c8d8eb930e4383dec3532e5ab4ddbac0651c86c2617cb00f12.mp3
+?? ../../../assets/audio/heart/bad0f9abe8c386baa07a497eba44538f5218b1e90b263544de97b14ed79ce868.mp3
+?? ../../../assets/audio/heart/bb8c3826e03c28dd2758e3e28c16b59031772e2d24c2854a7228315cd9432a46.mp3
+?? ../../../assets/audio/heart/bbe7fc55e7e1761480e93ac473c3a68864da0f79dae02eb758b23bf9970c4544.mp3
+?? ../../../assets/audio/heart/bc891b9d2b147a2f0a59ba07c4b6c24c9a9e9ba598725e5671bc30edc9fd5ff7.mp3
+?? ../../../assets/audio/heart/bed0a77cbcbbc85a3d6cdec7459d022b1f67da4fc86ef38cef69cec3d5d45f9b.mp3
+?? ../../../assets/audio/heart/bf35993b60e40c7b8107865e3c0fc8db8f052d2137999155029d2adb845ffdba.mp3
+?? ../../../assets/audio/heart/bfb5bfed5b100cc041260ed614640eefbafcf4d04cabd823a601c069129bb688.mp3
+?? ../../../assets/audio/heart/c1713574d7934e62a9db616f40002dc93a4d292f51c9b16c6fe7cf84d96299c7.mp3
+?? ../../../assets/audio/heart/c2806f2f03b02b6ee1fcb325e26d6f3df2c32c398051e10a1282886df5092899.mp3
+?? ../../../assets/audio/heart/c2cc5ca394ee82cc89378659f06df035be7311f31543f8e8885da6ce689b1bc8.mp3
+?? ../../../assets/audio/heart/c3196157666217bddc53f4e558c036ce8bf09870c2a6a8721334e4925e5e18ac.mp3
+?? ../../../assets/audio/heart/c4a7bf8620583826f78f5cf7349a505c36990f24acbe410f80b7f18b05ef998f.mp3
+?? ../../../assets/audio/heart/c4d0d79d5b3f53025f09a95fb996effad1d6a2efeb013ff3955f6547c7bd1187.mp3
+?? ../../../assets/audio/heart/c6329fa822206be14b1a99e006f510af775c6f822d8ed596828ca8076f09d539.mp3
+?? ../../../assets/audio/heart/c6be69f09ca68c2eea62a80ba259df167a5494062c1b385c4a1301dffc31ff8c.mp3
+?? ../../../assets/audio/heart/c6db4e473bd98ce180acab36686b33803bd3d79b3f2e5e8f230f7a372025a423.mp3
+?? ../../../assets/audio/heart/c6faec30c3f10be7a9d0511ff23a630c5091d8a210a9c6839ab94eab140d5a36.mp3
+?? ../../../assets/audio/heart/c6fcc00a0065cff9ed8e87ff0a2ee81d0c766550e319427e734e9c5b4fa8cb73.mp3
+?? ../../../assets/audio/heart/c76e3c2ab615f4b509d5c8ad27955b094b118d050e999ca26a07f0428d773bd0.mp3
+?? ../../../assets/audio/heart/c7d7fadc75edb00f48312722cfebd367b2be71936177ff279f7c33226e2f0a7c.mp3
+?? ../../../assets/audio/heart/c888eb7e791895db7b92daa19a1043855b10d47a7f031f26954ae5b6e111d156.mp3
+?? ../../../assets/audio/heart/c951097eff63b2425aead124ad13848c36ce34f1dcdaf3e132474db8436bb35b.mp3
+?? ../../../assets/audio/heart/c9d97ed4d19e0972b6bf3c6f7b00bddad86c4a59061d242abf2b0f59528b2ce8.mp3
+?? ../../../assets/audio/heart/cec69031fda21f02226de9008866920c8e726fb6f25c71a2cd055bb31ada08f7.mp3
+?? ../../../assets/audio/heart/cf568c07f9a83dd5bc5745118cead7bbeb76d843d34a29fe298243db86a4307a.mp3
+?? ../../../assets/audio/heart/cf5882bc0655d434c5f3cee8e8db1e5fb70dc99f26b3537200728aa836ed162b.mp3
+?? ../../../assets/audio/heart/d0880bafa86a267020055059215e97d01bc8b44abf8380130c1679f77fa3cf09.mp3
+?? ../../../assets/audio/heart/d115652182e80203e209657ca58040914aa9031ebd1eb87fca002ee884ad17c6.mp3
+?? ../../../assets/audio/heart/d16444f8b1e4baaf90ab60241a7510fec0c9cfd87fb6c392fa68055defbe312d.mp3
+?? ../../../assets/audio/heart/d22a5db92de867a414fff54ca79af226554ea980a1629a76d0b22c845837d57b.mp3
+?? ../../../assets/audio/heart/d25b38b6c5c2aaaaf80d4f5a3458304937ca864f955f381d049f9baeb17d690c.mp3
+?? ../../../assets/audio/heart/d265a151e514f25ae0c3842da7b0ee147579badcb9814a0a2bbf24f2e48b8a04.mp3
+?? ../../../assets/audio/heart/d405c5d341cadb1fb49501a46fe59e8a8667ec3ec303d33fa4f3b3081d2fa5b8.mp3
+?? ../../../assets/audio/heart/d44fe79104c32256462eca941a7d6f2db2e88dfffc6b2c3dd0a7163f9948492e.mp3
+?? ../../../assets/audio/heart/d58dbb7da261e0f5e603fc718505ca272a620921007b50a2bd7820b38b66e514.mp3
+?? ../../../assets/audio/heart/d666f4715542522f881eec669eaf26f8e4e65489ab70ca295c45dd18f07e9de3.mp3
+?? ../../../assets/audio/heart/d7faadfc84b902cc372125f4e16baff2e133ecadca9644697057264df2e67ef8.mp3
+?? ../../../assets/audio/heart/d9ca55e7e698b332d5dde20ee4f97c69ca91640bfdbf27d4a875877170c0175c.mp3
+?? ../../../assets/audio/heart/d9f8a291d9c5298bdcfbabd48938ad55dd9a5d950f54ca958fea946714928353.mp3
+?? ../../../assets/audio/heart/db9ea6fcc9d728a1884efe045fd1c59ff8eb691d5977efe3cd66535f9f70529d.mp3
+?? ../../../assets/audio/heart/dd021b473d61f5bc0b6399394f29cec9ad2cf5304061789ef970227c016afff2.mp3
+?? ../../../assets/audio/heart/ddb0a2019c2e0f68e18044409c639f9e6c6a94bc806f4bdc947b56f0771682a3.mp3
+?? ../../../assets/audio/heart/ddd714df007ff7736c984b1384993ab2103681870323d7e173c66261880f8a6b.mp3
+?? ../../../assets/audio/heart/df2b8290c23e6e3283a634beff9e25863e025a9c746e6056beb02d3123e013d0.mp3
+?? ../../../assets/audio/heart/df4af73d3c73b8b97a2e474b9a544a34d390afe038432b7156629bcd02fa3fbe.mp3
+?? ../../../assets/audio/heart/df63242b0dd9b61db4bf0979f106f70649044c2be8f7c65d4ab19f92646daba0.mp3
+?? ../../../assets/audio/heart/df80c2b4e58bc5e7e59c2d3fd3be71d59f50e10da5f82f285cddcc6286f8ec8b.mp3
+?? ../../../assets/audio/heart/e267d9646af7d7dea8f0b3c1320b3c65e5985aa35791e8542783911cab74863d.mp3
+?? ../../../assets/audio/heart/e3bc45dac7b4b7cd6986472f2fccd3bc97d5febce43f1f089b8247f2acfd637e.mp3
+?? ../../../assets/audio/heart/e52ce67c00158d47e18926ac070a438f73b6559b2e92067b944f817d7917cc6b.mp3
+?? ../../../assets/audio/heart/e5925b59b398780c1c57b4b89317dd40309818e09ed1da1b5ebb543949ca1fca.mp3
+?? ../../../assets/audio/heart/e5b7ae14b807fd4bfcbe335e4d4718ffa33d13b8d304042aa750c276718a8bde.mp3
+?? ../../../assets/audio/heart/e6cc6df9e94b2e3107ede67d296ddc9f8aafc9c3a47b415c9b398e5b9cb14a12.mp3
+?? ../../../assets/audio/heart/e91aa929a1bed40d05d7d067421b2bdd3a454ca1acb23b72739b388e23d2887d.mp3
+?? ../../../assets/audio/heart/e9af3cf08478b9728203825dbe2fa20f79951c67db0945e48c231061244585b6.mp3
+?? ../../../assets/audio/heart/eae3d6122f5989f66fbe53548e5b52f10f1b97eb3d02ebf73a3af712bc1cf47f.mp3
+?? ../../../assets/audio/heart/eb4b2e0a37ddfc7f0821f7d33d2c3d345677f96354a2ae3537c20be6bec0a716.mp3
+?? ../../../assets/audio/heart/ebabf28a7d59827e9fbafe0f77924cf3ade278380f9878fd8c5a0fea10f65da2.mp3
+?? ../../../assets/audio/heart/ebae67cd5f53216b8b063d95e4ce643eeb0ee4ca66a1ca16e4483a3663b1e659.mp3
+?? ../../../assets/audio/heart/ebf9a84c600c3ee77e16fb662fe5cca55c3a7cec7c167b9335fcd8a4e1a96b2e.mp3
+?? ../../../assets/audio/heart/ec7f05b46bd8d12a49e45692a7e96863cb1bb05df98f179fa8f601908efe8fd4.mp3
+?? ../../../assets/audio/heart/ed2e9c4a7ba4afb9943c1d7e33ab44291c15f4c4114ddd68faab7b0a49c8ca08.mp3
+?? ../../../assets/audio/heart/ee9496ea976928b44fb22fd22a267a1d2ef218c59397678eacb2f94ff9eea5be.mp3
+?? ../../../assets/audio/heart/ef33043120cba479aecc2ecb19a554336f56d7ed5fa694febab4e080a34a55e0.mp3
+?? ../../../assets/audio/heart/f03b65da426ada5ad1acf3a7de85edffb6bfbec6b471dafc78c37e461a5ee99d.mp3
+?? ../../../assets/audio/heart/f0c878a1142ac3f6232f8b58f8b20f7ae00eed809b94811c0410122aab1bc070.mp3
+?? ../../../assets/audio/heart/f0f43c538b9ba3e73e2f191bdb27a2a076976260cfc21ff761ecc9bae3a70439.mp3
+?? ../../../assets/audio/heart/f10eb79fff1a51762227f935309da92058f91c6e6035a921a981ad5ef278ae8c.mp3
+?? ../../../assets/audio/heart/f2a08cf286dcb7208d794c7df14cd5a889c48c2dad05c9e998fc7ec39c8d20c9.mp3
+?? ../../../assets/audio/heart/f2c47996cc6e8a4f364fd84a0fb15dfbe780dffad80a1eef5e84979ef92140c1.mp3
+?? ../../../assets/audio/heart/f33280ad0035cd32ca5b2ea267f2a1a38771119768255889b1ed8bbda74a3e22.mp3
+?? ../../../assets/audio/heart/f3b811cf27875482caf0e17d0ee42212f3025cf900e78b7d30ac37b1107ee09e.mp3
+?? ../../../assets/audio/heart/f442b19b8a416259823ec0d358d93687585cbc6db46b41152795d7afb6b297f6.mp3
+?? ../../../assets/audio/heart/f4513474af4baf17211e65fbe65978773a326933a4557578b29c95a44682b16d.mp3
+?? ../../../assets/audio/heart/f570e8d0b89a4dd661e82543aab5681e6faa0cb8e88afacfdf35c0805a5e63b0.mp3
+?? ../../../assets/audio/heart/f68fd690f848c433cb3465b3b1066a3ee245717c7ab166fd528f17fcd39eaf58.mp3
+?? ../../../assets/audio/heart/f69f26b433d3bae359166007e09f9c6c6f46f08ebbad6717478c51e77572a552.mp3
+?? ../../../assets/audio/heart/f87985000487ae29a4252be746b022ac25515b7dc8f500f9f2c1e75202b0d25e.mp3
+?? ../../../assets/audio/heart/f912887fa8d2344b44dbc4140e6d2185d5c1dd348e6f4c1a2d86dd7abea36180.mp3
+?? ../../../assets/audio/heart/f9f18fb1a54ef8663107f037766445def03f570728c842260181f5754624c5e8.mp3
+?? ../../../assets/audio/heart/fc1c0b93f6401a49e327c4a5d5880738199952ca28a63134f76b04ddcb4797b7.mp3
+?? ../../../assets/audio/heart/fc4ce01f346506ec8dab46c3b290af36a487aaaefbb584a26ec58c5f197b2a76.mp3
+?? ../../../assets/audio/heart/fe763c918415e400311cf48b4122324b04a1bb956b381299bbec1f8f0fed1291.mp3
+?? ../../../assets/painted/landing/safari/giraffe-browse-v2.webp
+?? ../../../assets/painted/landing/safari/jeep-photo-v2.webp
+?? ../../../assets/painted/landing/safari/lion-cub-play.webp
+?? ../../../assets/painted/landing/safari/lion-female-rest.webp
+?? ../../../assets/painted/landing/safari/lion-male-rest.webp
+?? ../../../assets/painted/landing/safari/lion-rock.webp
+?? BRIEF-big-five.md
+?? BRIEF-lion-rock-v2.md
+?? BRIEF-lions-giraffe.md
+?? codex-big-five-log.txt
+?? codex-lions-log-failed.txt
+?? codex-lions-log-unsaved.txt
+?? codex-lions-log.txt
+?? codex-rock-v2-log.txt
+?? sprites/big-five-contact.png
+?? sprites/big-five-size-check.png
+?? sprites/buffalo-drink.png
+?? sprites/cheetah-run.png
+?? sprites/giraffe-browse-v2.png
+?? sprites/jeep-photo-v2.png
+?? sprites/leopard-branch.png
+?? sprites/lion-cub-play.png
+?? sprites/lion-female-rest.png
+?? sprites/lion-male-rest.png
+?? sprites/lion-rock.png
+?? sprites/lions-giraffe-contact.png
+?? sprites/lions-size-check.png
+Name                        Length 
+----                        ------ 
+sprites                            
+BRIEF-big-five.md           3288   
+BRIEF-lion-rock-v2.md       2633   
+BRIEF-lions-giraffe.md      5134   
+BRIEF-sprites.md            4977   
+BRIEF-trees.md              2201   
+BRIEF-walks.md              3189   
+BRIEF.md                    3101   
+check.png                   2116988
+codex-big-five-log.txt      108294 
+codex-lions-log-failed.txt  1939   
+codex-lions-log-unsaved.txt 63143  
+codex-lions-log.txt         229584 
+codex-log.txt               36657  
+codex-rock-v2-log.txt       3494   
+codex-sprites-log.txt       158630 
+codex-trees-log.txt         66446  
+codex-walks-log.txt         109904 
+ground-preview.jpg          303699 
+ground-v1.png               5414284
+ground.png                  5755086
+landing-pc-walks.mp4        428523 
+landing-pc.mp4              1999101
+layout-guide.png            18559  
+make-guide.py               1948   
+make-hoof-guide.py          2712   
+mockup.png                  2483402
+style-animals.png           1247647
+style-ground.png            5886816
+trees-guide.png             2040371
+walks-feet-check.png        869282 
+old-walks                          
+big-five-contact.png        945911 
+big-five-size-check.png     3229118
+buffalo-drink.png           407849 
+calf-play.png               238276 
+cheetah-run.png             377878 
+contact-sheet.png           2076763
+elephant-drink.png          791510 
+giraffe-browse-v2.png       439568 
+giraffe-browse.png          388902 
+jeep-drive.png              106469 
+jeep-photo-v2.png           230964 
+jeep-photo.png              129426 
+leopard-branch.png          264762 
+lion-cub-play.png           154775 
+lion-female-rest.png        209549 
+lion-male-rest.png          486455 
+lion-rock.png               145306 
+lions-giraffe-contact.png   1545642
+lions-size-check.png        2838045
+rhino-graze.png             266766 
+size-check.png              2043431
+walks-check.png             2007679
+warthog-walk-hoof-chart.png 448518 
+warthog-walk-hooves.json    3701   
+warthog-walk.png            73395  
+zebra-walk-hoof-chart.png   1311607
+zebra-walk-hooves.json      3791   
+zebra-walk.png              223616 
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/User/.codex/skills/.system/imagegen/references/prompting.md' -TotalCount 170" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'BRIEF-lions-giraffe.md' -Raw; Get-Command python | Select-Object Source; python -c \"import PIL; import numpy; print(PIL.__version__, numpy.__version__)\"" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 672ms:
+# Prompting best practices
+
+These prompting principles are shared by both top-level modes of the skill:
+- built-in `image_gen` tool (default)
+- explicit `scripts/image_gen.py` CLI fallback
+
+This file is about prompt structure, specificity, and iteration. Fallback-only execution controls such as `quality`, `input_fidelity`, masks, output format, and output paths live in the fallback docs.
+
+## Contents
+- [Structure](#structure)
+- [Specificity policy](#specificity-policy)
+- [Allowed and disallowed augmentation](#allowed-and-disallowed-augmentation)
+- [Composition and layout](#composition-and-layout)
+- [Constraints and invariants](#constraints-and-invariants)
+- [Text in images](#text-in-images)
+- [Input images and references](#input-images-and-references)
+- [Iterate deliberately](#iterate-deliberately)
+- [Transparent images](#transparent-images)
+- [Fallback-only execution controls](#fallback-only-execution-controls)
+- [Use-case tips](#use-case-tips)
+- [Where to find copy/paste recipes](#where-to-find-copypaste-recipes)
+
+## Structure
+- Use a consistent order: scene/backdrop -> subject -> key details -> constraints -> output intent.
+- Include intended use (ad, UI mock, infographic) to set the level of polish.
+- For complex requests, use short labeled lines instead of one long paragraph.
+
+## Specificity policy
+- If the user prompt is already specific and detailed, normalize it into a clean spec without adding creative requirements.
+- If the prompt is generic, you may add tasteful detail when it materially improves the output.
+- Treat examples in `sample-prompts.md` as fully-authored recipes, not as the default amount of augmentation to add to every request.
+- For photorealism, include `photorealistic` directly when that is the goal, plus concrete real-world texture such as pores, wrinkles, fabric wear, material grain, or imperfect everyday detail.
+
+## Allowed and disallowed augmentation
+
+Allowed augmentation for generic prompts:
+- composition and framing cues
+- intended-use or polish-level hints
+- practical layout guidance
+- reasonable scene concreteness that supports the request
+
+Do not add:
+- extra characters, props, or objects that are not implied
+- brand palettes, slogans, or story beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Composition and layout
+- Specify framing and viewpoint (close-up, wide, top-down) and placement only when it materially helps.
+- Call out negative space if the asset clearly needs room for UI or copy.
+- Avoid making left/right layout decisions unless the user or surrounding layout supports them.
+- For people, describe body framing, scale, gaze, and object interactions when they matter (`full body visible`, `looking down at the book`, `hands naturally gripping the handlebars`).
+
+## Constraints and invariants
+- State what must not change (`keep background unchanged`).
+- For edits, say `change only X; keep Y unchanged` and repeat invariants on every iteration to reduce drift.
+
+## Text in images
+- Put literal text in quotes or ALL CAPS and specify typography (font style, size, color, placement).
+- Spell uncommon words letter-by-letter if accuracy matters.
+- For in-image copy, require verbatim rendering and no extra characters.
+- In CLI fallback mode, use `medium` or `high` quality for small text, dense infographics, data-heavy slides, multi-font layouts, legends, axes, and footnotes.
+
+## Input images and references
+- Do not assume that every provided image is an edit target.
+- Label each image by index and role (`Image 1: edit target`, `Image 2: style reference`).
+- If the user provides images for style, composition, or mood guidance and does not ask to modify them, treat the request as generation with references.
+- If the user asks to preserve an existing image while changing specific parts, treat the request as an edit.
+- For compositing, describe how the images interact (`place the subject from Image 2 into Image 1`).
+
+## Iterate deliberately
+- Start with a clean base prompt, then make small single-change edits.
+- Re-specify critical constraints when you iterate.
+- Prefer one targeted follow-up at a time over rewriting the whole prompt.
+
+## Transparent images
+- Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Fallback-only execution controls
+- `quality`, `input_fidelity`, explicit masks, output format, and output paths are fallback-only execution controls.
+- Do not assume they are built-in `image_gen` tool arguments.
+- If the user explicitly chooses CLI fallback, see `references/cli.md` and `references/image-api.md` for those controls.
+- In CLI fallback mode, `gpt-image-2` is the default. It supports `quality=low|medium|high|auto`; use `low` for fast drafts and thumbnails, and move to `medium`, `high`, or `auto` for final assets.
+- `gpt-image-2` always uses high fidelity for image inputs, so do not set `input_fidelity` with that model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- If the user asks for 4K-style output with `gpt-image-2`, use `3840x2160` for landscape or `2160x3840` for portrait.
+
+## Use-case tips
+Generate:
+- photorealistic-natural: Prompt as if a real photo is captured in the moment; use photography language (lens, lighting, framing); call for real texture; avoid over-stylized polish unless requested.
+- product-mockup: Describe the product/packaging and materials; ensure clean silhouette and label clarity; if in-image text is needed, require verbatim rendering and specify typography.
+- ui-mockup: Describe the target fidelity first (shippable mockup or low-fi wireframe), then focus on layout, hierarchy, and practical UI elements; avoid concept-art language.
+- infographic-diagram: Define the audience and layout flow; label parts explicitly; require verbatim text; prefer higher quality in CLI mode for dense labels.
+- logo-brand: Keep it simple and scalable; ask for a strong silhouette and balanced negative space; avoid decorative flourishes unless requested.
+- ads-marketing: Write like a creative brief; include brand positioning, audience, desired vibe, scene, and exact tagline if text must appear.
+- productivity-visual: Name the exact artifact (slide, chart, workflow diagram), define the canvas and hierarchy, provide real labels/data, and ask for readable typography and polished spacing.
+- scientific-educational: Define audience, lesson objective, required labels, scientific constraints, arrows, and scan-friendly whitespace.
+- illustration-story: Define panels or scene beats; keep each action concrete.
+- stylized-concept: Specify style cues, material finish, and rendering approach (3D, painterly, clay) without inventing new story elements.
+- historical-scene: State the location/date and required period accuracy; constrain clothing, props, and environment to match the era.
+
+Edit:
+- text-localization: Change only the text; preserve layout, typography, spacing, and hierarchy; no extra words or reflow unless needed.
+- identity-preserve: Lock identity (face, body, pose, hair, expression); change only the specified elements; match lighting and shadows.
+- precise-object-edit: Specify exactly what to remove/replace; preserve surrounding texture and lighting; keep everything else unchanged.
+- lighting-weather: Change only environmental conditions (light, shadows, atmosphere, precipitation); keep geometry, framing, and subject identity.
+- background-extraction: Request a clean cutout on a genuinely transparent background; preserve fine edges and label text; no halos or restyling.
+- style-transfer: Specify style cues to preserve (palette, texture, brushwork) and what must change; add `no extra elements` to prevent drift.
+- compositing: Reference inputs by index; specify what moves where; match lighting, perspective, and scale; keep the base framing unchanged.
+- sketch-to-render: Preserve layout, proportions, and perspective; choose materials and lighting that support the supplied sketch without adding new elements.
+
+## Where to find copy/paste recipes
+For copy/paste prompt specs (examples only), see `references/sample-prompts.md`. This file focuses on principles, specificity, and iteration patterns.
+
+ exited 1 in 4696ms:
+# Safari landing, batch 4: lions on a rock, and a trial giraffe (30 November 2026, Codex, images only)
+
+The owner likes the safari landing and wants two additions. Read `BRIEF-sprites.md` first: the style, camera, light, strip format, locked framing, transparency and overlay check there all apply here unchanged. Match the existing strips in `sprites/` (see `sprites/contact-sheet.png`) so the new animals sit in the same world.
+
+Save everything in `sprites/` in this folder. Edit no other file. Do not overwrite any existing strip.
+
+## 1. Lions resting on a rock (new)
+
+A pride resting in the open middle of the meadow, calm and sleepy, nothing scary (children aged 4 to 7: no teeth bared, no roaring, no prey).
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `lion-rock.png` | 1 | 480 x 260 | A single still picture, no animals: a low, flat-topped granite kopje (warm grey-brown, rounded, a few cracks, a tuft of dry grass at its foot), about 420 px wide and about 120 px tall at its highest. Its flat top is a ledge about 300 px wide where the lions lie. Same ground-line rule: the rock's base sits 6 px above the bottom of the cell. No shadow (the app adds one). |
+| `lion-male-rest.png` | 12 | 256 x 176 | An adult male lion with a full golden-brown mane, lying on his belly (sphinx pose) facing LEFT, turned slightly towards the viewer. Body about 190 px long. Loop: slow breathing, a big lazy blink, ears flick (frames 1 to 6), head turns a little towards the viewer and back (7 to 12). Paws and body stay put. |
+| `lion-female-rest.png` | 12 | 224 x 144 | A lioness lying on her side facing RIGHT, relaxed, about 170 px long. Loop: slow breathing, tail tip flicks, a gentle yawn with mouth only slightly open (frames 5 to 9, no teeth showing). Body stays put. |
+| `lion-cub-play.png` | 12 | 144 x 112 | A lion cub about 90 px long, facing LEFT, sitting then pouncing playfully on the spot at its mother's tail and settling again. Loop is seamless. Feet return to the same spot. |
+
+In these strips the ground line is the bottom of the lion's body where it lies on the rock (6 px above the cell bottom), so the app can stand each lion on the rock's ledge.
+
+## 2. A trial giraffe (owner: "repaint a new one just to check")
+
+The current `giraffe-browse.png` reads young and thin. Paint a second version to compare. Keep the old one.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `giraffe-browse-v2.png` | 16 | 176 x 288 | The same animation as `giraffe-browse.png` (neck stretches up and slightly left to nibble leaves, chews, lowers a little, tail swishes, feet planted), but a **full-grown adult giraffe**: about 260 px tall, a deeper chest and sturdier legs, a thicker, longer neck, darker and larger reticulated patches with clean pale lines, small ossicones with dark tufts, a dark tail tassel. Same framing as the old strip (same cell, same ground line, same body centre x) so it can swap in directly. |
+
+## 3. The photo strip: the child photographs the animals, not the road ahead
+
+In the current `jeep-photo.png` the child raises the camera facing forward (LEFT, along the road). On screen the animals are on the **far side of the jeep**, up into the meadow behind it (the camera looks down from about 60 degrees, so "far side" means up the screen). The owner says it looks like the child is photographing the empty road.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `jeep-photo-v2.png` | 8 | 320 x 224 | The same parked jeep, pixel-identical to frame 1 of `jeep-drive.png` except for the people. The child **turns in the seat towards the far side of the jeep** (away from the viewer, mostly the back of the head and sun hat seen, a little of the face in profile), and lifts the camera **pointing up and away into the scene** (frames 1 to 3), holds it (4 to 6), lowers it and turns back (7 to 8). The ranger turns their head to look the same way and points with one arm (frames 2 to 6). Frame 8 leads back into `jeep-drive.png` frame 1. |
+
+Report the camera lens position in frame 5 in cell pixels, measured from the cell's centre x and its ground line, so the app can put the flash on the lens.
+
+## Checks to save
+- `sprites/lions-giraffe-contact.png`: each new strip on a light background, labelled, and the old and new giraffe side by side at the same scale.
+- `sprites/lions-size-check.png`: `ground.png` scaled to 1672 x 941 (half size) with these at half size:
+  - the rock with its base at (2330, 1060) full size;
+  - the male on the left part of the ledge, the lioness on the right part, the cub at the rock's foot to the left at about (2150, 1065);
+  - the elephant from `elephant-drink.png` frame 1 at (900, 470) for scale;
+  - the old giraffe at (660, 1280) and the new one at (840, 1300).
+  It must show the lions are true to size against the elephant and lie right on the ledge. Report the ledge's height above the rock base in cell pixels, and the x range of the ledge, so the app can place the lions.
+
+## Rules
+- Afterwards, list anything you are unhappy with, and report the overlay check for each strip (fixed contours within 3 px).
+
+Get-Command : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:57
++ ... LiteralPath 'BRIEF-lions-giraffe.md' -Raw; Get-Command python | Selec ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand
+ 
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:100
++ ... e.md' -Raw; Get-Command python | Select-Object Source; python -c "imp ...
++                                                            ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -LiteralPath 'codex-lions-log.txt' -Pattern 'ledge' | Select-Object -Last 12 | ForEach-Object { if ("'$_.Line.Length -lt 320) { $_.Line } }; git status --short -- .' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 5719ms:
+- **Rock ledge** â€” The front edge is about **47 px above the base**, spanning **x = 90â€“390** from the left edge of the cell. The size check places the male at `(162, 192)` and the lioness at `(342, 203)` in rock-cell coordinates.
+In these strips the ground line is the bottom of the lion's body where it lies on the rock (6 px above the cell bottom), so the app can stand each lion on the rock's ledge.
+  - the male on the left part of the ledge, the lioness on the right part, the cub at the rock's foot to the left at about (2150, 1065);
+  It must show the lions are true to size against the elephant and lie right on the ledge. Report the ledge's height above the rock base in cell pixels, and the x range of the ledge, so the app can place the lions.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+text({summary,validation,old,qaDimensions:{contact:[sheet.w,sheet.h],size:[1672,941]},lens:[244,88],ledge:[90,390,207]});
+store("qa",{summary,validation,lens:[244,88],ledge:[90,390,207]});
+- **Rock ledge** — The front edge spans approximately **x = 90–390** from the left edge of the cell and sits **47 px above the base**. The size check anchors the male at `(162, 192)` and the lioness at `(342, 203)` in rock-cell coordinates.
+- **Rock ledge** — The front edge spans approximately **x = 90–390** from the left edge of the cell and sits **47 px above the base**. The size check anchors the male at `(162, 192)` and the lioness at `(342, 203)` in rock-cell coordinates.
+?? BRIEF-big-five.md
+?? BRIEF-lion-rock-v2.md
+?? BRIEF-lions-giraffe.md
+?? codex-big-five-log.txt
+?? codex-lions-log-failed.txt
+?? codex-lions-log-unsaved.txt
+?? codex-lions-log.txt
+?? codex-rock-v2-log.txt
+?? sprites/big-five-contact.png
+?? sprites/big-five-size-check.png
+?? sprites/buffalo-drink.png
+?? sprites/cheetah-run.png
+?? sprites/giraffe-browse-v2.png
+?? sprites/jeep-photo-v2.png
+?? sprites/leopard-branch.png
+?? sprites/lion-cub-play.png
+?? sprites/lion-female-rest.png
+?? sprites/lion-male-rest.png
+?? sprites/lion-rock.png
+?? sprites/lions-giraffe-contact.png
+?? sprites/lions-size-check.png
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command py,node,magick,ffmpeg,dotnet -ErrorAction SilentlyContinue | Select-Object Name,Source; Get-ChildItem -LiteralPath 'C:/Users/User/AppData/Local/Programs' -Name -ErrorAction SilentlyContinue; Get-Item -LiteralPath 'C:/Users/User/.codex/generated_images/01a22aee-e1fa-7210-b7f2-792972ae7d09/exec-7bd54d9c-a3ef-49b0-8b15-30dd810e5cb3.png' | Select-Object FullName,Length" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 9228ms:
+
+Name       Source                                  
+----       ------                                  
+node.exe   C:\Program Files\nodejs\node.exe        
+dotnet.exe C:\Program Files (x86)\dotnet\dotnet.exe
+                                                   
+
+
+
+codex
+The grey repaint is ready. I’ll fit it to the 640 × 340 cell, refine the sand’s alpha fade, and build the full-size comparison.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$paths=@('"'C:/Users/User/.codex/generated_images/01a22aee-e1fa-7210-b7f2-792972ae7d09/exec-7bd54d9c-a3ef-49b0-8b15-30dd810e5cb3.png','ground.png','sprites/lion-rock.png','sprites/lion-male-rest.png','sprites/lion-female-rest.png','sprites/lion-cub-play.png')
+foreach ("'$p in $paths) { $resolved=(Resolve-Path -LiteralPath $p).Path; $im=[Drawing.Bitmap]::new($resolved); Write-Output ('"'{0} {1} x {2} {3}' -f "'$p,$im.Width,$im.Height,$im.PixelFormat); $im.Dispose() }
+Write-Output ('"'Targets exist: {0} {1}' -f (Test-Path -LiteralPath 'sprites/lion-rock-v2.png'),(Test-Path -LiteralPath 'sprites/lion-rock-v2-check.png'))" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1628ms:
+C:/Users/User/.codex/generated_images/01a22aee-e1fa-7210-b7f2-792972ae7d09/exec-7bd54d9c-a3ef-49b0-8b15-30dd810e5cb3.png 1721 x 914 Format32bppArgb
+ground.png 3344 x 1882 Format24bppRgb
+sprites/lion-rock.png 480 x 260 Format32bppArgb
+sprites/lion-male-rest.png 3072 x 176 Format32bppArgb
+sprites/lion-female-rest.png 2688 x 144 Format32bppArgb
+sprites/lion-cub-play.png 1728 x 112 Format32bppArgb
+Targets exist: False False
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'
+Add-Type -AssemblyName System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+public static class RockImages {
+    static readonly int[] XCell = {20, 110, 530, 620};
+    static readonly int[] XSource = {24, 236, 1460, 1747};
+    static readonly Point[] Stone = {
+        new Point(236,590), new Point(253,530), new Point(287,476), new Point(349,420),
+        new Point(383,396), new Point(423,365), new Point(483,342), new Point(574,332),
+        new Point(623,340), new Point(655,357), new Point(751,361), new Point(794,370),
+        new Point(913,357), new Point(996,370), new Point(1113,362), new Point(1174,355),
+        new Point(1239,373), new Point(1280,373), new Point(1340,409), new Point(1388,463),
+        new Point(1435,526), new Point(1460,574), new Point(1462,618), new Point(1432,651),
+        new Point(1347,676), new Point(1251,698), new Point(1146,706), new Point(950,714),
+        new Point(787,715), new Point(618,712), new Point(495,702), new Point(400,685),
+        new Point(331,668), new Point(270,638), new Point(240,613)
+    };
+    static double Clamp(double n, double min, double max) { return Math.Min(max, Math.Max(min, n)); }
+    static double Smooth(double value) { double t = Clamp(value, 0, 1); return t*t*(3-2*t); }
+    static double MapX(double x) {
+        int interval = x < 110 ? 0 : x < 530 ? 1 : 2;
+        double t = (x - XCell[interval]) / (XCell[interval+1] - XCell[interval]);
+        return XSource[interval] + t * (XSource[interval+1] - XSource[interval]);
+    }
+    static double MapY(double y) {
+        return y <= 270 ? 334 + (y-150)*377/120 : 711 + (y-270)*163/61;
+    }
+    static byte[] ReadPixels(Bitmap bitmap) {
+        var data = bitmap.LockBits(new Rectangle(0,0,bitmap.Width,bitmap.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+        try {
+            var pixels = new byte[bitmap.Width*bitmap.Height*4];
+            for(int y=0;y<bitmap.Height;y++) Marshal.Copy(IntPtr.Add(data.Scan0,y*data.Stride),pixels,y*bitmap.Width*4,bitmap.Width*4);
+            return pixels;
+        } finally {bitmap.UnlockBits(data);}
+    }
+    static Bitmap WritePixels(int width,int height,byte[] pixels) {
+        var bitmap = new Bitmap(width,height,PixelFormat.Format32bppArgb);
+        var data = bitmap.LockBits(new Rectangle(0,0,width,height),ImageLockMode.WriteOnly,PixelFormat.Format32bppArgb);
+        try {
+            for(int y=0;y<height;y++) Marshal.Copy(pixels,y*width*4,IntPtr.Add(data.Scan0,y*data.Stride),width*4);
+        } finally {bitmap.UnlockBits(data);}
+        return bitmap;
+    }
+    static void Sample(byte[] source,int width,int height,double x,double y,double weight, double[] channel) {
+        int left=(int)Math.Floor(x), top=(int)Math.Floor(y);
+        if(left<0 || top<0 || left+1>=width || top+1>=height) return;
+        double dx=x-left, dy=y-top;
+        for(int row=0;row<2;row++) for(int col=0;col<2;col++) {
+            int i=((top+row)*width+left+col)*4;
+            double opacity=source[i+3]*weight*(row==0?1-dy:dy)*(col==0?1-dx:dx);
+            for(int c=0;c<3;c++) channel[c]+=source[i+c]*opacity;
+            channel[3]+=opacity;
+        }
+    }
+    static double RockProtection(double x,double y) {
+        bool inside=false;
+        double distanceSquared=Double.MaxValue;
+        for(int i=0,j=Stone.Length-1;i<Stone.Length;j=i++) {
+            Point a=Stone[j], b=Stone[i];
+            if((a.Y>y)"'!=(b.Y>y) && x < (b.X-a.X)*(y-a.Y)/(b.Y-a.Y)+a.X) inside=!inside;
+            double dx=b.X-a.X,dy=b.Y-a.Y;
+            double q=Clamp(((x-a.X)*dx+(y-a.Y)*dy)/(dx*dx+dy*dy),0,1);
+            double ex=x-a.X-q*dx,ey=y-a.Y-q*dy;
+            distanceSquared=Math.Min(distanceSquared,ex*ex+ey*ey);
+        }
+        return inside ? 1 : 1-Smooth((Math.Sqrt(distanceSquared)-5)/23);
+    }
+    static double[] DistanceFromEdge(byte[] pixels,int width,int height) {
+        var distances = new double[width*height];
+        for(int i=0;i<distances.Length;i++) distances[i]=pixels[i*4+3]<128 ? 0 : 10000;
+        double diag=Math.Sqrt(2);
+        for(int y=1;y<height-1;y++) for(int x=1;x<width-1;x++) {
+            int i=y*width+x;
+            distances[i]=Math.Min(distances[i],Math.Min(
+                Math.Min(distances[i-1],distances[i-width])+1,
+                Math.Min(distances[i-width-1],distances[i-width+1])+diag));
+        }
+        for(int y=height-2;y>=1;y--) for(int x=width-2;x>=1;x--) {
+            int i=y*width+x;
+            distances[i]=Math.Min(distances[i],Math.Min(
+                Math.Min(distances[i+1],distances[i+width])+1,
+                Math.Min(distances[i+width-1],distances[i+width+1])+diag));
+        }
+        return distances;
+    }
+    public static Bitmap Fit(string path) {
+        const int width=640,height=340;
+        using(var raw=new Bitmap(path)) {
+            Console.WriteLine("Generated PNG {0}x{1}",raw.Width,raw.Height);
+            var source=ReadPixels(raw);
+            var target=new byte[width*height*4];
+            var channel=new double[4];
+            for(int y=0;y<height;y++) for(int x=0;x<width;x++) {
+                int i=(y*width+x)*4;
+                Array.Clear(channel,0,4);
+                for(int sy=0;sy<3;sy++) for(int sx=0;sx<3;sx++) {
+                    double bx=MapX(x+(sx-1)/3.0),by=MapY(y+(sy-1)/3.0);
+                    Sample(source,raw.Width,raw.Height,bx,by,1.0/9,channel);
+                }
+                if(channel[3]<=0) continue;
+                for(int c=0;c<3;c++) target[i+c]=(byte) Math.Round(Clamp(channel[c]/channel[3],0,255));
+                target[i+3]=(byte)Math.Round(Clamp(channel[3],0,255));
+            }
+            double[] depth=DistanceFromEdge(target,width,height);
+            for(int y=0;y<height;y++) for(int x=0;x<width;x++) {
+                int p=y*width+x, i=p*4;
+                double alpha=target[i+3];
+                if(alpha<=10) { Array.Clear(target,i,4); continue; }
+                double protection=RockProtection(MapX(x),MapY(y));
+                double feather=48+4*Math.Sin(.058*x+.061*y)+3*Math.Cos(.13*x-.087*y);
+                double dust=Smooth((depth[p]+1)/feather);
+                double edge=protection+(1-protection)*dust;
+                byte outputAlpha=(byte) Math.Round(255*Clamp((alpha-10)/243,0,1)*edge);
+                if(outputAlpha==0) Array.Clear(target,i,4);
+                else target[i+3]=outputAlpha;
+            }
+            return WritePixels(width,height,target);
+        }
+    }
+    static Rectangle Bounds(Bitmap image,int minAlpha) {
+        var pixels=ReadPixels(image);
+        int left=image.Width,right=-1,top=image.Height,bottom=-1;
+        for(int y=0;y<image.Height;y++) for(int x=0;x<image.Width;x++) if(pixels[(y*image.Width+x)*4+3]>=minAlpha) {
+            left=Math.Min(left,x); right=Math.Max(right,x);
+            top=Math.Min(top,y); bottom=Math.Max(bottom,y);
+        }
+        return Rectangle.FromLTRB(left,top,right+1,bottom+1);
+    }
+    static void ConfigureQuality(Graphics g) {
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        g.CompositingQuality=CompositingQuality.HighQuality;
+        g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+    }
+    static int Scaled(double v) { return (int)Math.Round(v*1.15,MidpointRounding.AwayFromZero); }
+    static void PlaceLion(Graphics graphics,Bitmap strip,int cellWidth,int x,int y) {
+        using(var frame=strip.Clone(new Rectangle(0,0,cellWidth,strip.Height),PixelFormat.Format32bppArgb)) {
+            int w=Scaled(frame.Width),h=Scaled(frame.Height);
+            var rect=new Rectangle(x-w/2,y-Scaled(frame.Height-6),w,h);
+            graphics.DrawImage(frame,rect,0,0,frame.Width,frame.Height,GraphicsUnit.Pixel);
+        }
+    }
+    public static void Inspect(Bitmap sprite,string working) {
+        Console.WriteLine("Sprite alpha bounds at 1, 8, 32, 128: {0}; {1}; {2}; {3}",Bounds(sprite,1),Bounds(sprite,8),Bounds(sprite,32),Bounds(sprite,128));
+        foreach(int y in new int[]{235,285,293,301,309,317,325,332}) {
+            Console.Write("Alpha y="+y+":");
+            foreach(int x in new int[]{20,30,40,50,60,70,80,90,110,140,220,320,420,500,550,570,580,590,600,610,620}) Console.Write(" "+sprite.GetPixel(x,y).A);
+            Console.WriteLine();
+        }
+        foreach(string name in new string[]{"lion-male-rest","lion-female-rest","lion-cub-play","lion-rock"}) {
+            using(var strip=new Bitmap(Path.Combine(working,"sprites",name+".png")))
+            using(var cell=strip.Clone(new Rectangle(0,0,name=="lion-rock"?strip.Width:strip.Width/12,strip.Height),PixelFormat.Format32bppArgb))
+                Console.WriteLine(name+" first-frame bounds at alpha 32: "+Bounds(cell,32));
+        }
+    }
+    public static Bitmap Comparison(Bitmap sprite,string working,int[] current,int[] prior) {
+        const int w=900,h=520;
+        const int baseX=450,baseY=320;
+        using(var ground=new Bitmap(Path.Combine(working,"ground.png")))
+        using(var crop=ground.Clone(new Rectangle(1880,740,w,h),PixelFormat.Format24bppRgb))
+        using(var old=new Bitmap(Path.Combine(working,"sprites","lion-rock.png")))
+        using(var male=new Bitmap(Path.Combine(working,"sprites","lion-male-rest.png")))
+        using(var female=new Bitmap(Path.Combine(working,"sprites","lion-female-rest.png")))
+        using(var cub=new Bitmap(Path.Combine(working,"sprites","lion-cub-play.png"))) {
+            var check=new Bitmap(w*2,h,PixelFormat.Format24bppRgb);
+            using(var g=Graphics.FromImage(check)) {
+                ConfigureQuality(g);
+                g.DrawImageUnscaled(crop,0,0);
+                g.DrawImageUnscaled(crop,w,0);
+                for(int side=0;side<2;side++) {
+                    bool updated=side==0;
+                    Bitmap rock=updated?sprite:old;
+                    int[] anchors=updated?current:prior;
+                    int originX=side*w+baseX-(updated?320:240),originY=baseY-(updated?270:254);
+                    g.DrawImageUnscaled(rock,originX,originY);
+                    PlaceLion(g,male,256,originX+anchors[0],originY+anchors[1]);
+                    PlaceLion(g,female,224,originX+anchors[2],originY+anchors[3]);
+                    PlaceLion(g,cub,144,originX+anchors[4],originY+anchors[5]);
+                }
+            }
+            return check;
+        }
+    }
+}
+'"'@
+"'$sourcePath='"'C:/Users/User/.codex/generated_images/01a22aee-e1fa-7210-b7f2-792972ae7d09/exec-364e2e86-5e77-4237-a319-acab593adbd1.png'
+"'$root=(Get-Location).Path
+$sprite=[RockImages]::Fit($sourcePath)
+[RockImages]::Inspect($sprite,$root)
+$check=[RockImages]::Comparison($sprite,$root,[int[]]@(234,199,409,216,95,281),[int[]]@(154,192,329,203,15,265))
+$tempDir=[IO.Path]::GetTempPath()
+$asset=[IO.Path]::Combine($tempDir,'"'safari-lion-rock-v2-01a22aee-preview.png')
+"'$plate=[IO.Path]::Combine($tempDir,'"'safari-lion-rock-v2-01a22aee-check-preview.png')
+"'$sprite.Save($asset,[Drawing.Imaging.ImageFormat]::Png)
+$check.Save($plate,[Drawing.Imaging.ImageFormat]::Png)
+$sprite.Dispose()
+$check.Dispose()
+Write-Output $asset
+Write-Output $plate' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 4157ms:
+Generated PNG 1774x887
+Sprite alpha bounds at 1, 8, 32, 128: {X=44,Y=151,Width=551,Height=168}; {X=56,Y=151,Width=534,Height=164}; {X=65,Y=151,Width=520,Height=159}; {X=84,Y=152,Width=485,Height=148}
+Alpha y=235: 0 0 0 0 1 19 75 139 255 255 255 255 255 255 131 95 44 3 0 0 0
+Alpha y=285: 0 0 0 0 0 0 0 0 4 39 128 233 149 52 0 0 0 0 0 0 0
+Alpha y=293: 0 0 0 0 0 0 0 0 0 5 57 184 91 10 0 0 0 0 0 0 0
+Alpha y=301: 0 0 0 0 0 0 0 0 0 0 8 108 30 0 0 0 0 0 0 0 0
+Alpha y=309: 0 0 0 0 0 0 0 0 0 0 0 38 0 0 0 0 0 0 0 0 0
+Alpha y=317: 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+Alpha y=325: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Alpha y=332: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+lion-male-rest first-frame bounds at alpha 32: {X=32,Y=42,Width=191,Height=128}
+lion-female-rest first-frame bounds at alpha 32: {X=27,Y=56,Width=170,Height=83}
+lion-cub-play first-frame bounds at alpha 32: {X=37,Y=17,Width=66,Height=89}
+lion-rock first-frame bounds at alpha 32: {X=30,Y=134,Width=420,Height=120}
+C:\Users\User\AppData\Local\Temp\safari-lion-rock-v2-01a22aee-preview.png
+C:\Users\User\AppData\Local\Temp\safari-lion-rock-v2-01a22aee-check-preview.png
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'
+Add-Type -AssemblyName System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+public static class RockImages {
+    static readonly int[] XCell = {-8, 110, 530, 644};
+    static readonly int[] XSource = {24, 236, 1460, 1747};
+    static readonly Point[] Stone = {
+        new Point(236,590), new Point(253,530), new Point(287,476), new Point(349,420),
+        new Point(383,396), new Point(423,365), new Point(483,342), new Point(574,332),
+        new Point(623,340), new Point(655,357), new Point(751,361), new Point(794,370),
+        new Point(913,357), new Point(996,370), new Point(1113,362), new Point(1174,355),
+        new Point(1239,373), new Point(1280,373), new Point(1340,409), new Point(1388,463),
+        new Point(1435,526), new Point(1460,574), new Point(1462,618), new Point(1432,651),
+        new Point(1347,676), new Point(1251,698), new Point(1146,706), new Point(950,714),
+        new Point(787,715), new Point(618,712), new Point(495,702), new Point(400,685),
+        new Point(331,668), new Point(270,638), new Point(240,613)
+    };
+    static double Clamp(double n, double min, double max) { return Math.Min(max, Math.Max(min, n)); }
+    static double Smooth(double value) { double t = Clamp(value, 0, 1); return t*t*(3-2*t); }
+    static double MapX(double x) {
+        int interval = x < 110 ? 0 : x < 530 ? 1 : 2;
+        double t = (x - XCell[interval]) / (XCell[interval+1] - XCell[interval]);
+        return XSource[interval] + t * (XSource[interval+1] - XSource[interval]);
+    }
+    static double MapY(double y) {
+        return y <= 270 ? 334 + (y-150)*377/120 : 711 + (y-270)*163/75;
+    }
+    static byte[] ReadPixels(Bitmap bitmap) {
+        var data = bitmap.LockBits(new Rectangle(0,0,bitmap.Width,bitmap.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+        try {
+            var pixels = new byte[bitmap.Width*bitmap.Height*4];
+            for(int y=0;y<bitmap.Height;y++) Marshal.Copy(IntPtr.Add(data.Scan0,y*data.Stride),pixels,y*bitmap.Width*4,bitmap.Width*4);
+            return pixels;
+        } finally {bitmap.UnlockBits(data);}
+    }
+    static Bitmap WritePixels(int width,int height,byte[] pixels) {
+        var bitmap = new Bitmap(width,height,PixelFormat.Format32bppArgb);
+        var data = bitmap.LockBits(new Rectangle(0,0,width,height),ImageLockMode.WriteOnly,PixelFormat.Format32bppArgb);
+        try {
+            for(int y=0;y<height;y++) Marshal.Copy(pixels,y*width*4,IntPtr.Add(data.Scan0,y*data.Stride),width*4);
+        } finally {bitmap.UnlockBits(data);}
+        return bitmap;
+    }
+    static void Sample(byte[] source,int width,int height,double x,double y,double weight, double[] channel) {
+        int left=(int)Math.Floor(x), top=(int)Math.Floor(y);
+        if(left<0 || top<0 || left+1>=width || top+1>=height) return;
+        double dx=x-left, dy=y-top;
+        for(int row=0;row<2;row++) for(int col=0;col<2;col++) {
+            int i=((top+row)*width+left+col)*4;
+            double opacity=source[i+3]*weight*(row==0?1-dy:dy)*(col==0?1-dx:dx);
+            for(int c=0;c<3;c++) channel[c]+=source[i+c]*opacity;
+            channel[3]+=opacity;
+        }
+    }
+    static double RockProtection(double x,double y) {
+        bool inside=false;
+        double distanceSquared=Double.MaxValue;
+        for(int i=0,j=Stone.Length-1;i<Stone.Length;j=i++) {
+            Point a=Stone[j], b=Stone[i];
+            if((a.Y>y)"'!=(b.Y>y) && x < (b.X-a.X)*(y-a.Y)/(b.Y-a.Y)+a.X) inside=!inside;
+            double dx=b.X-a.X,dy=b.Y-a.Y;
+            double q=Clamp(((x-a.X)*dx+(y-a.Y)*dy)/(dx*dx+dy*dy),0,1);
+            double ex=x-a.X-q*dx,ey=y-a.Y-q*dy;
+            distanceSquared=Math.Min(distanceSquared,ex*ex+ey*ey);
+        }
+        return inside ? 1 : 1-Smooth((Math.Sqrt(distanceSquared)-5)/23);
+    }
+    static double[] DistanceFromEdge(byte[] pixels,int width,int height) {
+        var distances = new double[width*height];
+        for(int i=0;i<distances.Length;i++) distances[i]=pixels[i*4+3]<128 ? 0 : 10000;
+        double diag=Math.Sqrt(2);
+        for(int y=1;y<height-1;y++) for(int x=1;x<width-1;x++) {
+            int i=y*width+x;
+            distances[i]=Math.Min(distances[i],Math.Min(
+                Math.Min(distances[i-1],distances[i-width])+1,
+                Math.Min(distances[i-width-1],distances[i-width+1])+diag));
+        }
+        for(int y=height-2;y>=1;y--) for(int x=width-2;x>=1;x--) {
+            int i=y*width+x;
+            distances[i]=Math.Min(distances[i],Math.Min(
+                Math.Min(distances[i+1],distances[i+width])+1,
+                Math.Min(distances[i+width-1],distances[i+width+1])+diag));
+        }
+        return distances;
+    }
+    public static Bitmap Fit(string path) {
+        const int width=640,height=340;
+        using(var raw=new Bitmap(path)) {
+            Console.WriteLine("Generated PNG {0}x{1}",raw.Width,raw.Height);
+            var source=ReadPixels(raw);
+            var target=new byte[width*height*4];
+            var channel=new double[4];
+            for(int y=0;y<height;y++) for(int x=0;x<width;x++) {
+                int i=(y*width+x)*4;
+                Array.Clear(channel,0,4);
+                for(int sy=0;sy<3;sy++) for(int sx=0;sx<3;sx++) {
+                    double bx=MapX(x+(sx-1)/3.0),by=MapY(y+(sy-1)/3.0);
+                    Sample(source,raw.Width,raw.Height,bx,by,1.0/9,channel);
+                }
+                if(channel[3]<=0) continue;
+                for(int c=0;c<3;c++) target[i+c]=(byte) Math.Round(Clamp(channel[c]/channel[3],0,255));
+                target[i+3]=(byte)Math.Round(Clamp(channel[3],0,255));
+            }
+            double[] depth=DistanceFromEdge(target,width,height);
+            for(int y=0;y<height;y++) for(int x=0;x<width;x++) {
+                int p=y*width+x, i=p*4;
+                double alpha=target[i+3];
+                if(alpha<=10) { Array.Clear(target,i,4); continue; }
+                double protection=RockProtection(MapX(x),MapY(y));
+                double feather=48+4*Math.Sin(.058*x+.061*y)+3*Math.Cos(.13*x-.087*y);
+                double dust=Smooth((depth[p]+1)/feather);
+                double edge=protection+(1-protection)*dust;
+                byte outputAlpha=(byte) Math.Round(255*Clamp((alpha-10)/243,0,1)*edge);
+                if(outputAlpha==0) Array.Clear(target,i,4);
+                else target[i+3]=outputAlpha;
+            }
+            return WritePixels(width,height,target);
+        }
+    }
+    static Rectangle Bounds(Bitmap image,int minAlpha) {
+        var pixels=ReadPixels(image);
+        int left=image.Width,right=-1,top=image.Height,bottom=-1;
+        for(int y=0;y<image.Height;y++) for(int x=0;x<image.Width;x++) if(pixels[(y*image.Width+x)*4+3]>=minAlpha) {
+            left=Math.Min(left,x); right=Math.Max(right,x);
+            top=Math.Min(top,y); bottom=Math.Max(bottom,y);
+        }
+        return Rectangle.FromLTRB(left,top,right+1,bottom+1);
+    }
+    static void ConfigureQuality(Graphics g) {
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        g.CompositingQuality=CompositingQuality.HighQuality;
+        g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+    }
+    static int Scaled(double v) { return (int)Math.Round(v*1.15,MidpointRounding.AwayFromZero); }
+    static void PlaceLion(Graphics graphics,Bitmap strip,int cellWidth,int x,int y) {
+        using(var frame=strip.Clone(new Rectangle(0,0,cellWidth,strip.Height),PixelFormat.Format32bppArgb)) {
+            int w=Scaled(frame.Width),h=Scaled(frame.Height);
+            var rect=new Rectangle(x-w/2,y-Scaled(frame.Height-6),w,h);
+            graphics.DrawImage(frame,rect,0,0,frame.Width,frame.Height,GraphicsUnit.Pixel);
+        }
+    }
+    public static void Inspect(Bitmap sprite,string working) {
+        Console.WriteLine("Sprite alpha bounds at 1, 8, 32, 128: {0}; {1}; {2}; {3}",Bounds(sprite,1),Bounds(sprite,8),Bounds(sprite,32),Bounds(sprite,128));
+        foreach(int y in new int[]{235,285,293,301,309,317,325,332}) {
+            Console.Write("Alpha y="+y+":");
+            foreach(int x in new int[]{20,30,40,50,60,70,80,90,110,140,220,320,420,500,550,570,580,590,600,610,620}) Console.Write(" "+sprite.GetPixel(x,y).A);
+            Console.WriteLine();
+        }
+        foreach(string name in new string[]{"lion-male-rest","lion-female-rest","lion-cub-play","lion-rock"}) {
+            using(var strip=new Bitmap(Path.Combine(working,"sprites",name+".png")))
+            using(var cell=strip.Clone(new Rectangle(0,0,name=="lion-rock"?strip.Width:strip.Width/12,strip.Height),PixelFormat.Format32bppArgb))
+                Console.WriteLine(name+" first-frame bounds at alpha 32: "+Bounds(cell,32));
+        }
+    }
+    public static Bitmap Comparison(Bitmap sprite,string working,int[] current,int[] prior) {
+        const int w=900,h=520;
+        const int baseX=450,baseY=320;
+        using(var ground=new Bitmap(Path.Combine(working,"ground.png")))
+        using(var crop=ground.Clone(new Rectangle(1880,740,w,h),PixelFormat.Format24bppRgb))
+        using(var old=new Bitmap(Path.Combine(working,"sprites","lion-rock.png")))
+        using(var male=new Bitmap(Path.Combine(working,"sprites","lion-male-rest.png")))
+        using(var female=new Bitmap(Path.Combine(working,"sprites","lion-female-rest.png")))
+        using(var cub=new Bitmap(Path.Combine(working,"sprites","lion-cub-play.png"))) {
+            var check=new Bitmap(w*2,h,PixelFormat.Format24bppRgb);
+            using(var g=Graphics.FromImage(check)) {
+                ConfigureQuality(g);
+                g.DrawImageUnscaled(crop,0,0);
+                g.DrawImageUnscaled(crop,w,0);
+                for(int side=0;side<2;side++) {
+                    bool updated=side==0;
+                    Bitmap rock=updated?sprite:old;
+                    int[] anchors=updated?current:prior;
+                    int originX=side*w+baseX-(updated?320:240),originY=baseY-(updated?270:254);
+                    g.DrawImageUnscaled(rock,originX,originY);
+                    PlaceLion(g,male,256,originX+anchors[0],originY+anchors[1]);
+                    PlaceLion(g,female,224,originX+anchors[2],originY+anchors[3]);
+                    PlaceLion(g,cub,144,originX+anchors[4],originY+anchors[5]);
+                }
+            }
+            return check;
+        }
+    }
+}
+'"'@
+"'$sourcePath='"'C:/Users/User/.codex/generated_images/01a22aee-e1fa-7210-b7f2-792972ae7d09/exec-364e2e86-5e77-4237-a319-acab593adbd1.png'
+"'$root=(Get-Location).Path
+$sprite=[RockImages]::Fit($sourcePath)
+[RockImages]::Inspect($sprite,$root)
+$check=[RockImages]::Comparison($sprite,$root,[int[]]@(234,199,409,216,102,274),[int[]]@(154,192,329,203,22,258))
+$tempDir=[IO.Path]::GetTempPath()
+$asset=[IO.Path]::Combine($tempDir,'"'safari-lion-rock-v2-01a22aee-preview.png')
+"'$plate=[IO.Path]::Combine($tempDir,'"'safari-lion-rock-v2-01a22aee-check-preview.png')
+"'$sprite.Save($asset,[Drawing.Imaging.ImageFormat]::Png)
+$check.Save($plate,[Drawing.Imaging.ImageFormat]::Png)
+$sprite.Dispose()
+$check.Dispose()
+Write-Output $asset
+Write-Output $plate' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 2368ms:
+Generated PNG 1774x887
+Sprite alpha bounds at 1, 8, 32, 128: {X=23,Y=151,Width=589,Height=179}; {X=38,Y=151,Width=569,Height=175}; {X=46,Y=151,Width=555,Height=169}; {X=71,Y=152,Width=510,Height=157}
+Alpha y=235: 0 0 0 10 33 90 146 168 255 255 255 255 255 255 173 134 97 68 18 0 0
+Alpha y=285: 0 0 0 0 0 0 0 0 2 70 200 255 217 98 7 0 0 0 0 0 0
+Alpha y=293: 0 0 0 0 0 0 0 0 0 27 129 250 170 42 0 0 0 0 0 0 0
+Alpha y=301: 0 0 0 0 0 0 0 0 0 2 54 203 101 4 0 0 0 0 0 0 0
+Alpha y=309: 0 0 0 0 0 0 0 0 0 0 7 122 33 0 0 0 0 0 0 0 0
+Alpha y=317: 0 0 0 0 0 0 0 0 0 0 0 50 1 0 0 0 0 0 0 0 0
+Alpha y=325: 0 0 0 0 0 0 0 0 0 0 0 7 0 0 0 0 0 0 0 0 0
+Alpha y=332: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+lion-male-rest first-frame bounds at alpha 32: {X=32,Y=42,Width=191,Height=128}
+lion-female-rest first-frame bounds at alpha 32: {X=27,Y=56,Width=170,Height=83}
+lion-cub-play first-frame bounds at alpha 32: {X=37,Y=17,Width=66,Height=89}
+lion-rock first-frame bounds at alpha 32: {X=30,Y=134,Width=420,Height=120}
+C:\Users\User\AppData\Local\Temp\safari-lion-rock-v2-01a22aee-preview.png
+C:\Users\User\AppData\Local\Temp\safari-lion-rock-v2-01a22aee-check-preview.png
+
+codex
+The comparison shows the lions more clearly against the grey rock. I’ve checked the sand fade against the meadow and will now save and verify the two PNGs in `sprites/`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference='"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$tempDir=[IO.Path]::GetTempPath()
+$targetDir=(Resolve-Path -LiteralPath '"'sprites').Path
+"'$assets=@(
+    @{Source='"'safari-lion-rock-v2-01a22aee-preview.png'; Name='lion-rock-v2.png'; Width=640; Height=340},
+    @{Source='safari-lion-rock-v2-01a22aee-check-preview.png'; Name='lion-rock-v2-check.png'; Width=1800; Height=520}
+)
+foreach ("'$asset in $assets) {
+    $from=[IO.Path]::Combine($tempDir,$asset.Source)
+    $to=[IO.Path]::Combine($targetDir,$asset.Name)
+    if (![IO.File]::Exists($from) -or [IO.File]::Exists($to)) { throw ('"'Cannot create ' + "'$to) }
+    $bitmap=[Drawing.Bitmap]::new($from)
+    try { if ($bitmap.Width -ne $asset.Width -or $bitmap.Height -ne $asset.Height) { throw ('"'Unexpected size for ' + "'$asset.Name) } } finally { $bitmap.Dispose() }
+}
+foreach ($asset in $assets) {
+    $from=[IO.Path]::Combine($tempDir,$asset.Source)
+    $to=[IO.Path]::Combine($targetDir,$asset.Name)
+    [IO.File]::Copy($from,$to,$false)
+    if ((Get-FileHash -LiteralPath $from).Hash -ne (Get-FileHash -LiteralPath $to).Hash) { throw ('"'Saved byte mismatch for ' + "'$asset.Name) }
+    $bitmap=[Drawing.Bitmap]::new($to)
+    try { Write-Output ('"'Verified {0} | {1}x{2} | {3} | {4} bytes' -f "'$to,$bitmap.Width,$bitmap.Height,$bitmap.PixelFormat,(Get-Item -LiteralPath $to).Length) } finally { $bitmap.Dispose() }
+}
+$ground=[Drawing.Bitmap]::new((Resolve-Path -LiteralPath '"'ground.png').Path)
+"'$comparison=[Drawing.Bitmap]::new([IO.Path]::Combine($targetDir,'"'lion-rock-v2-check.png'))
+"'$sprite=[Drawing.Bitmap]::new([IO.Path]::Combine($targetDir,'"'lion-rock-v2.png'))
+try {
+    if ("'$sprite.GetPixel(320,0).A -ne 0 -or $sprite.GetPixel(320,250).A -ne 255 -or $sprite.GetPixel(320,317).A -notin (1..254)) { throw '"'Sprite alpha check failed' }
+    for ("'$y=0; $y -lt 90; $y+=7) {
+        for ($x=0; $x -lt 900; $x+=13) {
+            $expected=$ground.GetPixel(1880+$x,740+$y).ToArgb()
+            if ($comparison.GetPixel($x,$y).ToArgb() -ne $expected -or $comparison.GetPixel($x+900,$y).ToArgb() -ne $expected) { throw "Unscaled crop failed at ($x,$y)" }
+        }
+    }
+    '"'True sprite alpha and matching full-resolution background pixels verified for both panels.'
+} finally { "'$ground.Dispose(); $comparison.Dispose(); $sprite.Dispose() }
+Get-ChildItem -LiteralPath $targetDir -Filter '"'lion-rock-v2*.png' | Select-Object -ExpandProperty Name" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1397ms:
+Verified C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\lion-rock-v2.png | 640x340 | Format32bppArgb | 225852 bytes
+Verified C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\lion-rock-v2-check.png | 1800x520 | Format24bppRgb | 916545 bytes
+True sprite alpha and matching full-resolution background pixels verified for both panels.
+lion-rock-v2-check.png
+lion-rock-v2.png
+
+codex
+Saved and verified both PNGs in `sprites/`.
+
+- [lion-rock-v2.png](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/lion-rock-v2.png) — 640 × 340 RGBA sprite.
+- [lion-rock-v2-check.png](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/lion-rock-v2-check.png) — two full-size 900 × 520 crops, with the new rock on the left and the batch 4 rock on the right. Both use frame 1 of the original lions at 1.15× scale.
+
+**Placement in sprite pixels**, measured from the top left. The rock base is at `(320, 270)`. The ledge spans approximately `x = 170–480`, and its front rim is about **45 px above the base**. The comparison uses ground-line anchors of `(234, 199)` for the male, `(409, 216)` for the lioness, and `(102, 274)` for the cub.
+
+I used built-in image generation with a repaint prompt for cool grey granite, pale lichen, upper-left midday light, and an irregular ochre sand patch that fades to transparent.
+
+**Art note** — The visible sand reads shallower than the requested 200 px, especially behind the rock.
+tokens used
+79,853
+Saved and verified both PNGs in `sprites/`.
+
+- [lion-rock-v2.png](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/lion-rock-v2.png) — 640 × 340 RGBA sprite.
+- [lion-rock-v2-check.png](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/lion-rock-v2-check.png) — two full-size 900 × 520 crops, with the new rock on the left and the batch 4 rock on the right. Both use frame 1 of the original lions at 1.15× scale.
+
+**Placement in sprite pixels**, measured from the top left. The rock base is at `(320, 270)`. The ledge spans approximately `x = 170–480`, and its front rim is about **45 px above the base**. The comparison uses ground-line anchors of `(234, 199)` for the male, `(409, 216)` for the lioness, and `(102, 274)` for the cub.
+
+I used built-in image generation with a repaint prompt for cool grey granite, pale lichen, upper-left midday light, and an irregular ochre sand patch that fades to transparent.
+
+**Art note** — The visible sand reads shallower than the requested 200 px, especially behind the rock.

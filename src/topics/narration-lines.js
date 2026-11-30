@@ -33,7 +33,7 @@ export function narrationLines() {
     add(w.definition, `meaning:${w.id}`);
     add(w.sentence, `sentence:${w.id}`);
     add(`Meet the word: ${w.name}`, `meet-title:${w.id}`);
-    add(`Find the picture for ${w.name}.`, `find-title:${w.id}`);
+    add(`Which one is ${w.name}?`, `find-title:${w.id}`);
   }
   for (const rule of sortingRules) for (const w of sortingPool(rule, words)) add(`${rule.question} ${capital(w.name)}.`, `sort:${rule.id}:${w.id}`);
   for (const q of knowledgeBank) add(q.prompt, `question:${q.id}`);

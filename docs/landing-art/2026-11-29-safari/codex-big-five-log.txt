@@ -1,0 +1,1813 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a22ae4-c058-7ba3-988b-930ff9ef9a15
+--------
+user
+Read BRIEF-big-five.md in this folder and do exactly what it says. Make sure every file is actually saved in sprites/.
+codex
+I’ll read the brief and check the existing files, then verify that every requested deliverable is saved in `sprites/`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-big-five.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 625ms:
+# Safari landing, batch 5: the Big Five, plus a cheetah (30 November 2026, Codex, images only)
+
+The owner wants the Big Five on the landing. The scene already has the elephant and the rhino, and batch 4 (`BRIEF-lions-giraffe.md`) adds the lions. This batch adds the **buffalo** and the **leopard**, and a **cheetah** that dashes across the meadow.
+
+Read `BRIEF-sprites.md` first. The style, camera, light, strip format, locked framing (ground line 6 px above the cell bottom, body centre at the same x), transparency, seamless loops and the 3 px overlay check all apply here unchanged. Match the existing strips (`sprites/contact-sheet.png`) and, if they exist by now, the lions from batch 4.
+
+Save everything in `sprites/` in this folder. Edit no other file. Do not overwrite any existing file.
+
+Children aged 4 to 7: calm, friendly and realistic. Nothing scary: no teeth bared, no hunting, no prey.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `buffalo-drink.png` | 12 | 256 x 176 | An African (Cape) buffalo, side view facing LEFT, turned slightly towards the viewer, at the water's edge. Body about 200 px long (big and heavy, a little smaller than the elephant's 230 px), dark grey-black, the broad curled horn boss. Loop: head lowers to drink (frames 1 to 4), sips (5 to 8), lifts with a little head shake and ear flick (9 to 12). Feet stay planted. |
+| `leopard-branch.png` | 12 | 256 x 160 | A leopard lying stretched along a horizontal tree branch, facing LEFT, legs dangling either side, tail hanging down. Body about 150 px long. **Paint the branch it lies on** (a short length of acacia branch, bark matching the trees in `ground.png`, about 230 px long, ends fading to nothing so it blends into the painted tree). Loop: slow breathing, the tail tip curls and swings (all frames), a lazy blink and head lift (frames 6 to 9). The branch never moves. Ground line rule does not apply: centre the branch vertically at y = 110 in each cell. |
+| `cheetah-run.png` | 12 | 256 x 144 | A cheetah at a full, graceful sprint, side view facing LEFT. Body about 150 px long. A complete gallop cycle (gathered, extended, gathered, with both flight phases), tail out behind for balance. Runs on the spot; the app moves it across the screen fast. Seamless loop. |
+
+## Checks to save
+- `sprites/big-five-contact.png`: each new strip on a light background, labelled.
+- `sprites/big-five-size-check.png`: `ground.png` scaled to 1672 x 941 (half size) with frame 1 of each at half size:
+  - the elephant (`elephant-drink.png`) at (900, 470) for scale;
+  - the buffalo at the waterhole's lower shore, at about (560, 620) full size, facing the water. Move it along the shore until it stands on the sand at the water's edge, and report the spot you used;
+  - the leopard's branch laid along a real branch of the big acacia on the right (trunk foot at about (3020, 880) full size). Find a spot where the painted branch lines up with a branch of that tree, and report the cell's centre in full-size ground pixels;
+  - the cheetah on the open meadow at about (2000, 1150).
+  It must show the sizes look true against the elephant.
+
+## Rules
+- Afterwards, list anything you are unhappy with, report the overlay check for each strip, and report the two positions asked for above.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g '"'!*.git*'"'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ exited 1 in 4205ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files --hidden -g '!*.git*'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Name,Length,Mode; Get-ChildItem -LiteralPath 'sprites' -Force | Select-Object Name,Length" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-sprites.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 600ms:
+# Safari landing, batch 2: every animal and the jeep as smooth sprite strips (29 November 2026, Codex, images only)
+
+The opening screen now has its finished background, `ground.png` (3344 x 1882). The app animates small sprites on top of it. The last attempt looked choppy because each animal had only a few drawings that did not match. This time every animal is drawn **from scratch**, with **twice as many frames**, and **every frame is the same individual at exactly the same size**.
+
+Save everything in `sprites/` in this folder. Edit no other file.
+
+## Style
+- Match `mockup.png` (the owner's chosen look) and `style-animals.png`: hand-painted game-world animals, friendly and realistic, not cartoon-faced. Warm midday light from the upper left.
+- Camera from about 60 degrees above, the same as the ground.
+- Mammals only. Children aged 4 to 7: calm and gentle, nothing scary.
+
+## How to paint each strip (important)
+- Paint each animation **in one image generation as a grid sheet** (for example 4 x 4 cells for 16 frames, 4 x 3 for 12), so every frame is the same individual in the same style. Paint large, then scale down to the cell size below.
+- Then join the cells into **one horizontal strip** PNG: `<name>.png`, frames left to right, each cell exactly the size given.
+- **Locked framing:** in every cell the animal is the same size, the ground line (bottom of the hooves or tyres) sits exactly 6 px above the bottom of the cell, and the body's centre stays at the same x. Walkers walk on the spot; the app moves them along the road.
+- RGBA with genuine transparent alpha. Clean soft edges, no halo, no painted checkerboard, no ground, no grass, no cast shadow (the app adds a soft shadow).
+- The loop must be seamless: the last frame leads straight back into the first.
+- Check: lay all frames of a strip over each other. Apart from the moving parts, the outline and size must match to within 3 px. Fix any frame that jumps.
+
+## The sprites
+Sizes are in background pixels: the elephant's body is about 230 px long, and everything else is true to scale against it.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `zebra-walk.png` | 16 | 192 x 160 | A plains zebra walking, side view facing LEFT, turned very slightly towards the viewer. Body about 140 px long. A full, natural walk cycle (four-beat walk, legs never sliding), head nodding gently with each step, tail swaying. |
+| `warthog-walk.png` | 16 | 128 x 96 | A warthog trotting gently, same view, facing LEFT, tail held up. Body about 92 px long. |
+| `elephant-drink.png` | 16 | 288 x 224 | An African elephant mother standing side-on, facing LEFT, at the water's edge. Body about 230 px long. Loop: trunk lowers to the water (frames 1 to 5), sips, curls up to the mouth (6 to 10), lowers again (11 to 16). Ears flap slowly through the loop. Feet stay planted. |
+| `calf-play.png` | 12 | 176 x 144 | Her calf, about 130 px long, facing LEFT. Loop: trunk swings and curls playfully, ears flap, a small head toss. Feet stay planted. |
+| `giraffe-browse.png` | 16 | 176 x 288 | A giraffe about 250 px tall, side-on facing LEFT. Loop: neck stretches up and slightly left to nibble leaves above it (the tree is not painted), chews, lowers a little, tail swishes. Feet stay planted. |
+| `rhino-graze.png` | 12 | 240 x 160 | A white rhino about 190 px long, facing LEFT, head down grazing. Loop: head nudges along the grass, ears twitch, tail flicks. Feet stay planted. |
+| `jeep-drive.png` | 4 | 320 x 224 | An open green safari jeep, about 250 px long, side view facing LEFT, turned slightly towards the viewer like `mockup.png`. A friendly ranger in a sun hat drives; a child in a sun hat sits in the back holding a camera in their lap. The four frames differ ONLY in the wheels turning (a quarter turn each). Body, people and everything else identical. |
+| `jeep-photo.png` | 8 | 320 x 224 | The same jeep, parked, wheels still. The child lifts the camera to their eye (frames 1 to 3), holds it (4 to 6), lowers it (7 to 8); the ranger turns their head to look. Everything else identical to `jeep-drive.png`, pixel-aligned with it so the app can swap between them. |
+
+Also save, for the owner and for checking:
+- `sprites/contact-sheet.png`: every strip one under another on a light background, each labelled.
+- `sprites/size-check.png`: `ground.png` scaled to 1672 x 941, with frame 1 of each sprite at half size standing at: elephant (900, 470), calf (1040, 480), giraffes (660, 1280) and (840, 1300), rhino (2840, 400), jeep on the road at (2800, 1500), three zebras and the warthog on the road at about (1900, 1550), (2080, 1540), (2260, 1530) and (2420, 1525). Positions are full-size ground pixels of the hooves or tyres; halve them for the check picture. It must show that the sizes look true and the animals stand right on the ground.
+
+## Rules
+- Afterwards, list anything you are unhappy with, and report the overlay check for each strip.
+
+
+ succeeded in 876ms:
+
+Name                        Length  Mode  
+----                        ------  ----  
+sprites                             d-----
+BRIEF-big-five.md           3288    -a----
+BRIEF-lions-giraffe.md      5134    -a----
+BRIEF-sprites.md            4977    -a----
+BRIEF-trees.md              2201    -a----
+BRIEF-walks.md              3189    -a----
+BRIEF.md                    3101    -a----
+check.png                   2116988 -a----
+codex-big-five-log.txt      625     -a----
+codex-lions-log-failed.txt  1939    -a----
+codex-lions-log-unsaved.txt 63143   -a----
+codex-lions-log.txt         229584  -a----
+codex-log.txt               36657   -a----
+codex-sprites-log.txt       158630  -a----
+codex-trees-log.txt         66446   -a----
+codex-walks-log.txt         109904  -a----
+ground-preview.jpg          303699  -a----
+ground-v1.png               5414284 -a----
+ground.png                  5755086 -a----
+landing-pc-walks.mp4        428523  -a----
+landing-pc.mp4              1999101 -a----
+layout-guide.png            18559   -a----
+make-guide.py               1948    -a----
+make-hoof-guide.py          2712    -a----
+mockup.png                  2483402 -a----
+style-animals.png           1247647 -a----
+style-ground.png            5886816 -a----
+trees-guide.png             2040371 -a----
+walks-feet-check.png        869282  -a----
+old-walks                                 
+calf-play.png               238276        
+contact-sheet.png           2076763       
+elephant-drink.png          791510        
+giraffe-browse-v2.png       439568        
+giraffe-browse.png          388902        
+jeep-drive.png              106469        
+jeep-photo-v2.png           230964        
+jeep-photo.png              129426        
+lion-cub-play.png           154775        
+lion-female-rest.png        209549        
+lion-male-rest.png          486455        
+lion-rock.png               145306        
+lions-giraffe-contact.png   1545642       
+lions-size-check.png        2838045       
+rhino-graze.png             266766        
+size-check.png              2043431       
+walks-check.png             2007679       
+warthog-walk-hoof-chart.png 448518        
+warthog-walk-hooves.json    3701          
+warthog-walk.png            73395         
+zebra-walk-hoof-chart.png   1311607       
+zebra-walk-hooves.json      3791          
+zebra-walk.png              223616        
+
+
+
+codex
+I’m using the imagegen skill to match the existing safari artwork. I’ll use the ground image to check the buffalo’s footing and line up the leopard’s branch.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'codex-big-five-log.txt'; Get-Command python, magick, ffmpeg -ErrorAction SilentlyContinue | Select-Object Name,Source; python -c \"import PIL,numpy;print(PIL.__version__,numpy.__version__)\"" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'C:/Users/User/.codex/skills/.system/imagegen/SKILL.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1229ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ exited 1 in 4323ms:
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a22ae4-c058-7ba3-988b-930ff9ef9a15
+--------
+user
+Read BRIEF-big-five.md in this folder and do exactly what it says. Make sure every file is actually saved in sprites/.
+codex
+Iâ€™ll read the brief and check the existing files, then verify that every requested deliverable is saved in `sprites/`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-big-five.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 625ms:
+# Safari landing, batch 5: the Big Five, plus a cheetah (30 November 2026, Codex, images only)
+
+The owner wants the Big Five on the landing. The scene already has the elephant and the rhino, and batch 4 (`BRIEF-lions-giraffe.md`) adds the lions. This batch adds the **buffalo** and the **leopard**, and a **cheetah** that dashes across the meadow.
+
+Read `BRIEF-sprites.md` first. The style, camera, light, strip format, locked framing (ground line 6 px above the cell bottom, body centre at the same x), transparency, seamless loops and the 3 px overlay check all apply here unchanged. Match the existing strips (`sprites/contact-sheet.png`) and, if they exist by now, the lions from batch 4.
+
+Save everything in `sprites/` in this folder. Edit no other file. Do not overwrite any existing file.
+
+Children aged 4 to 7: calm, friendly and realistic. Nothing scary: no teeth bared, no hunting, no prey.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `buffalo-drink.png` | 12 | 256 x 176 | An African (Cape) buffalo, side view facing LEFT, turned slightly towards the viewer, at the water's edge. Body about 200 px long (big and heavy, a little smaller than the elephant's 230 px), dark grey-black, the broad curled horn boss. Loop: head lowers to drink (frames 1 to 4), sips (5 to 8), lifts with a little head shake and ear flick (9 to 12). Feet stay planted. |
+| `leopard-branch.png` | 12 | 256 x 160 | A leopard lying stretched along a horizontal tree branch, facing LEFT, legs dangling either side, tail hanging down. Body about 150 px long. **Paint the branch it lies on** (a short length of acacia branch, bark matching the trees in `ground.png`, about 230 px long, ends fading to nothing so it blends into the painted tree). Loop: slow breathing, the tail tip curls and swings (all frames), a lazy blink and head lift (frames 6 to 9). The branch never moves. Ground line rule does not apply: centre the branch vertically at y = 110 in each cell. |
+| `cheetah-run.png` | 12 | 256 x 144 | A cheetah at a full, graceful sprint, side view facing LEFT. Body about 150 px long. A complete gallop cycle (gathered, extended, gathered, with both flight phases), tail out behind for balance. Runs on the spot; the app moves it across the screen fast. Seamless loop. |
+
+## Checks to save
+- `sprites/big-five-contact.png`: each new strip on a light background, labelled.
+- `sprites/big-five-size-check.png`: `ground.png` scaled to 1672 x 941 (half size) with frame 1 of each at half size:
+  - the elephant (`elephant-drink.png`) at (900, 470) for scale;
+  - the buffalo at the waterhole's lower shore, at about (560, 620) full size, facing the water. Move it along the shore until it stands on the sand at the water's edge, and report the spot you used;
+  - the leopard's branch laid along a real branch of the big acacia on the right (trunk foot at about (3020, 880) full size). Find a spot where the painted branch lines up with a branch of that tree, and report the cell's centre in full-size ground pixels;
+  - the cheetah on the open meadow at about (2000, 1150).
+  It must show the sizes look true against the elephant.
+
+## Rules
+- Afterwards, list anything you are unhappy with, report the overlay check for each strip, and report the two positions asked for above.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g '"'!*.git*'"'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ exited 1 in 4205ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files --hidden -g '!*.git*'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Name,Length,Mode; Get-ChildItem -LiteralPath 'sprites' -Force | Select-Object Name,Length" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-sprites.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 600ms:
+# Safari landing, batch 2: every animal and the jeep as smooth sprite strips (29 November 2026, Codex, images only)
+
+The opening screen now has its finished background, `ground.png` (3344 x 1882). The app animates small sprites on top of it. The last attempt looked choppy because each animal had only a few drawings that did not match. This time every animal is drawn **from scratch**, with **twice as many frames**, and **every frame is the same individual at exactly the same size**.
+
+Save everything in `sprites/` in this folder. Edit no other file.
+
+## Style
+- Match `mockup.png` (the owner's chosen look) and `style-animals.png`: hand-painted game-world animals, friendly and realistic, not cartoon-faced. Warm midday light from the upper left.
+- Camera from about 60 degrees above, the same as the ground.
+- Mammals only. Children aged 4 to 7: calm and gentle, nothing scary.
+
+## How to paint each strip (important)
+- Paint each animation **in one image generation as a grid sheet** (for example 4 x 4 cells for 16 frames, 4 x 3 for 12), so every frame is the same individual in the same style. Paint large, then scale down to the cell size below.
+- Then join the cells into **one horizontal strip** PNG: `<name>.png`, frames left to right, each cell exactly the size given.
+- **Locked framing:** in every cell the animal is the same size, the ground line (bottom of the hooves or tyres) sits exactly 6 px above the bottom of the cell, and the body's centre stays at the same x. Walkers walk on the spot; the app moves them along the road.
+- RGBA with genuine transparent alpha. Clean soft edges, no halo, no painted checkerboard, no ground, no grass, no cast shadow (the app adds a soft shadow).
+- The loop must be seamless: the last frame leads straight back into the first.
+- Check: lay all frames of a strip over each other. Apart from the moving parts, the outline and size must match to within 3 px. Fix any frame that jumps.
+
+## The sprites
+Sizes are in background pixels: the elephant's body is about 230 px long, and everything else is true to scale against it.
+
+| File | Frames | Cell (w x h) | What it shows |
+|---|---|---|---|
+| `zebra-walk.png` | 16 | 192 x 160 | A plains zebra walking, side view facing LEFT, turned very slightly towards the viewer. Body about 140 px long. A full, natural walk cycle (four-beat walk, legs never sliding), head nodding gently with each step, tail swaying. |
+| `warthog-walk.png` | 16 | 128 x 96 | A warthog trotting gently, same view, facing LEFT, tail held up. Body about 92 px long. |
+| `elephant-drink.png` | 16 | 288 x 224 | An African elephant mother standing side-on, facing LEFT, at the water's edge. Body about 230 px long. Loop: trunk lowers to the water (frames 1 to 5), sips, curls up to the mouth (6 to 10), lowers again (11 to 16). Ears flap slowly through the loop. Feet stay planted. |
+| `calf-play.png` | 12 | 176 x 144 | Her calf, about 130 px long, facing LEFT. Loop: trunk swings and curls playfully, ears flap, a small head toss. Feet stay planted. |
+| `giraffe-browse.png` | 16 | 176 x 288 | A giraffe about 250 px tall, side-on facing LEFT. Loop: neck stretches up and slightly left to nibble leaves above it (the tree is not painted), chews, lowers a little, tail swishes. Feet stay planted. |
+| `rhino-graze.png` | 12 | 240 x 160 | A white rhino about 190 px long, facing LEFT, head down grazing. Loop: head nudges along the grass, ears twitch, tail flicks. Feet stay planted. |
+| `jeep-drive.png` | 4 | 320 x 224 | An open green safari jeep, about 250 px long, side view facing LEFT, turned slightly towards the viewer like `mockup.png`. A friendly ranger in a sun hat drives; a child in a sun hat sits in the back holding a camera in their lap. The four frames differ ONLY in the wheels turning (a quarter turn each). Body, people and everything else identical. |
+| `jeep-photo.png` | 8 | 320 x 224 | The same jeep, parked, wheels still. The child lifts the camera to their eye (frames 1 to 3), holds it (4 to 6), lowers it (7 to 8); the ranger turns their head to look. Everything else identical to `jeep-drive.png`, pixel-aligned with it so the app can swap between them. |
+
+Also save, for the owner and for checking:
+- `sprites/contact-sheet.png`: every strip one under another on a light background, each labelled.
+- `sprites/size-check.png`: `ground.png` scaled to 1672 x 941, with frame 1 of each sprite at half size standing at: elephant (900, 470), calf (1040, 480), giraffes (660, 1280) and (840, 1300), rhino (2840, 400), jeep on the road at (2800, 1500), three zebras and the warthog on the road at about (1900, 1550), (2080, 1540), (2260, 1530) and (2420, 1525). Positions are full-size ground pixels of the hooves or tyres; halve them for the check picture. It must show that the sizes look true and the animals stand right on the ground.
+
+## Rules
+- Afterwards, list anything you are unhappy with, and report the overlay check for each strip.
+
+
+ succeeded in 876ms:
+
+Name                        Length  Mode  
+----                        ------  ----  
+sprites                             d-----
+BRIEF-big-five.md           3288    -a----
+BRIEF-lions-giraffe.md      5134    -a----
+BRIEF-sprites.md            4977    -a----
+BRIEF-trees.md              2201    -a----
+BRIEF-walks.md              3189    -a----
+BRIEF.md                    3101    -a----
+check.png                   2116988 -a----
+codex-big-five-log.txt      625     -a----
+codex-lions-log-failed.txt  1939    -a----
+codex-lions-log-unsaved.txt 63143   -a----
+codex-lions-log.txt         229584  -a----
+codex-log.txt               36657   -a----
+codex-sprites-log.txt       158630  -a----
+codex-trees-log.txt         66446   -a----
+codex-walks-log.txt         109904  -a----
+ground-preview.jpg          303699  -a----
+ground-v1.png               5414284 -a----
+ground.png                  5755086 -a----
+landing-pc-walks.mp4        428523  -a----
+landing-pc.mp4              1999101 -a----
+layout-guide.png            18559   -a----
+make-guide.py               1948    -a----
+make-hoof-guide.py          2712    -a----
+mockup.png                  2483402 -a----
+style-animals.png           1247647 -a----
+style-ground.png            5886816 -a----
+trees-guide.png             2040371 -a----
+walks-feet-check.png        869282  -a----
+old-walks                                 
+calf-play.png               238276        
+contact-sheet.png           2076763       
+elephant-drink.png          791510        
+giraffe-browse-v2.png       439568        
+giraffe-browse.png          388902        
+jeep-drive.png              106469        
+jeep-photo-v2.png           230964        
+jeep-photo.png              129426        
+lion-cub-play.png           154775        
+lion-female-rest.png        209549        
+lion-male-rest.png          486455        
+lion-rock.png               145306        
+lions-giraffe-contact.png   1545642       
+lions-size-check.png        2838045       
+rhino-graze.png             266766        
+size-check.png              2043431       
+walks-check.png             2007679       
+warthog-walk-hoof-chart.png 448518        
+warthog-walk-hooves.json    3701          
+warthog-walk.png            73395         
+zebra-walk-hoof-chart.png   1311607       
+zebra-walk-hooves.json      3791          
+zebra-walk.png              223616        
+
+
+
+codex
+Iâ€™m using the imagegen skill to match the existing safari artwork. Iâ€™ll use the ground image to check the buffaloâ€™s footing and line up the leopardâ€™s branch.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'codex-big-five-log.txt'; Get-Command python, magick, ffmpeg -ErrorAction SilentlyContinue | Select-Object Name,Source; python -c \"import PIL,numpy;print(PIL.__version__,numpy.__version__)\"" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'C:/Users/User/.codex/skills/.system/imagegen/SKILL.md'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+
+python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:151
++ ... orAction SilentlyContinue | Select-Object Name,Source; python -c "imp ...
++                                                            ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (python:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Command py,node,dotnet,uv -ErrorAction SilentlyContinue | Select-Object Name,Source; Select-String -LiteralPath 'codex-lions-log.txt' -Pattern 'generated_images|python.exe|ImageMagick|node.exe' | Select-Object -Last 14 | ForEach-Object { if ("'$_.Line.Length -lt 700) {$_.Line} else {$_.Line.Substring(0,700)} }' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 2615ms:
+
+Name       Source                                  
+----       ------                                  
+node.exe   C:\Program Files\nodejs\node.exe        
+dotnet.exe C:\Program Files (x86)\dotnet\dotnet.exe
+uv.exe     C:\Users\User\.local\bin\uv.exe         
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+node.exe   C:\Program Files\nodejs\node.exe        
+generated_images
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'C:/Users/User/.codex/AGENTS.md'; Get-ChildItem -LiteralPath 'C:/Users/User/.codex/generated_images' -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 6 Name,LastWriteTime; uv python list --only-installed; Get-ChildItem -Path ..\\..\\.. -Filter AGENTS.md -Force | Select-Object FullName" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force | Select-Object Mode,Name,Length; Get-ChildItem -LiteralPath 'C:/Users/User/.codex/generated_images/01a22ad3-9dbe-7531-9775-24eabcea6817/' | Select-Object Name,Length; rg --files -g AGENTS.md -g '"'!node_modules'"' -g '"'!'"\\.git'" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+node.exe                           
+C:\Program Files\nodejs\node.exe
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -LiteralPath 'C:/Users/User/AppData/Roaming/uv/python','C:/Users/User/AppData/Local/Programs/Python','C:/Program Files' -ErrorAction SilentlyContinue | Where-Object { "'$_.Name -match '"'python|cpython|imagemagick' } | Select-Object FullName; Get-ChildItem -LiteralPath 'sprites' | Measure-Object" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+"'$rawSource='"'C:/Users/User/.codex/generated_images/01a22ad3-9dbe-7531-9775-24eabcea6817'
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "uv python list --only-installed; Get-ChildItem -LiteralPath 'C:/Users/User/.codex/generated_images/01a22ae4-c058-7ba3-988b-930ff9ef9a15' | Select-Object Name,Length; Get-ChildItem -LiteralPath 'C:/Users/User/AppData/Local/Programs','C:/Users/User/AppData/Roaming/uv/python' -ErrorAction SilentlyContinue | Select-Object Name,FullName" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ exited 1 in 1172ms:
+error: Failed to initialize cache at `C:\Users\User\AppData\Local\uv\cache`
+  Caused by: failed to create directory `C:\Users\User\AppData\Local\uv\cache`: Cannot create a file when that file already exists. (os error 183)
+
+Name                                           Length
+----                                           ------
+exec-805ca7a4-6c54-49ad-9bdf-66706ed01bb7.png 1755715
+exec-e5864184-13b8-4955-8d5d-9e35daabd61d.png 1872903
+exec-fa549068-c165-4e45-ad9b-d3d4aafdaabc.png 1102443
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -LiteralPath 'codex-lions-log.txt' -Pattern 'sharp|pngjs|System.Drawing|Add-Type|imageio|opencv|Pillow|PIL' | Select-Object -Last 20 | ForEach-Object { "'$_.Line.Substring(0,[Math]::Min($_.Line.Length,250)) }; Get-ChildItem -Force '"'C:/Users/User/.codex' | Select-Object Name; Get-ChildItem -LiteralPath "'$env:TEMP -Directory | Where-Object Name -match '"'safari|codex|python' | Select-Object -First 15 Name,FullName" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 3379ms:
+uv pip install pillow
+uv pip install pillow
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing; [System.Drawing.Image].FullName; Test-Path -LiteralPath $env:TEMP; (Get-Item -LiteralPath '"'sprites').FullName" in C:\Users\User\Docume
+System.Drawing.Image
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+
+Name                                                                                
+----                                                                                
+.sandbox                                                                            
+.sandbox-bin                                                                        
+.sandbox-secrets                                                                    
+.tmp                                                                                
+ambient-suggestions                                                                 
+archived_sessions                                                                   
+attachments                                                                         
+browser                                                                             
+cache                                                                               
+code-review-plugin                                                                  
+computer-use                                                                        
+generated_images                                                                    
+node_repl                                                                           
+pets                                                                                
+plugins                                                                             
+project-metadata-locks                                                              
+rollout-migrations                                                                  
+sessions                                                                            
+skills                                                                              
+sqlite                                                                              
+thread-writer-locks                                                                 
+tmp                                                                                 
+vendor_imports                                                                      
+visualizations                                                                      
+..codex-global-state.json.bak.tmp-1793251444517-bf4a925f-970e-4b45-9b21-1315b98c911a
+..codex-global-state.json.bak.tmp-1793380729876-e56d7b9f-d9ad-42b3-b344-16f874b67863
+..codex-global-state.json.tmp-1791169374214-beb02ec2-0dae-485c-9685-ff67fb18fb14    
+..codex-global-state.json.tmp-1793165986348-f895c699-6eec-4453-8699-0b547b632563    
+.codex-global-state.json                                                            
+.codex-global-state.json.bak                                                        
+.codex-global-state.sqlite                                                          
+.codex-provisioning-0cca4767cfbb220f.guard                                          
+.codex-provisioning-1f2d392d884dc9fe.guard                                          
+.codex-provisioning-4d4bbf071289207f.guard                                          
+.codex-provisioning-a2a8506ae6b52901.guard                                          
+.codex-provisioning-ce5eebfae4a70674.guard                                          
+.codex-provisioning-db6d5ef201b50880.guard                                          
+.personality_migration                                                              
+.sandbox_migration                                                                  
+.sqlite-maintenance.lock                                                            
+AGENTS.md                                                                           
+auth.json                                                                           
+auth.json.lock                                                                      
+auth.lock                                                                           
+cap_sid                                                                             
+chrome-native-hosts-v2.json                                                         
+chrome-native-hosts.json                                                            
+config.toml                                                                         
+external_agent_session_imports.json                                                 
+goals_1.sqlite                                                                      
+goals_1.sqlite-shm                                                                  
+goals_1.sqlite-wal                                                                  
+installation_id                                                                     
+logs_2.sqlite                                                                       
+logs_2.sqlite-shm                                                                   
+logs_2.sqlite-wal                                                                   
+memories_1.sqlite                                                                   
+memories_1.sqlite-shm                                                               
+memories_1.sqlite-wal                                                               
+models_cache.json                                                                   
+queue_1.sqlite                                                                      
+queue_1.sqlite-shm                                                                  
+queue_1.sqlite-wal                                                                  
+session_index.jsonl                                                                 
+session_index.jsonl.lock                                                            
+state_5.sqlite                                                                      
+state_5.sqlite-shm                                                                  
+state_5.sqlite-wal                                                                  
+thread_history_1.sqlite                                                             
+thread_history_1.sqlite-shm                                                         
+thread_history_1.sqlite-wal                                                         
+codex-artifact-session-9GLwjz                                                       
+codex-artifact-session-a5KTgg                                                       
+codex-artifact-session-Cx66Zl                                                       
+codex-artifact-session-dTTbrO                                                       
+codex-artifact-session-f1TY8V                                                       
+codex-artifact-session-fdjPbA                                                       
+codex-artifact-session-GUZZjC                                                       
+codex-artifact-session-hM34Z6                                                       
+codex-artifact-session-HP4XbK                                                       
+codex-artifact-session-IBnGzR                                                       
+codex-artifact-session-nw1bAI                                                       
+codex-artifact-session-OGTPmQ                                                       
+codex-artifact-session-Q7f5nS                                                       
+codex-artifact-session-SEIdBo                                                       
+codex-artifact-session-SndjY2                                                       
+
+
+
+codex
+The three source sheets are generated. I’ll align the painted frames in their final cells and check the buffalo’s planted hooves, the leopard’s fixed branch, and the cheetah’s two airborne phases.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+Add-Type -AssemblyName System.Drawing
+$previewDir = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+[IO.Directory]::CreateDirectory("'$previewDir) | Out-Null
+$sourceDir = '"'C:\\Users\\User\\.codex\\generated_images\\01a22ae4-c058-7ba3-988b-930ff9ef9a15'
+"'$images = @{ buffalo='"'exec-e5864184-13b8-4955-8d5d-9e35daabd61d.png'; leopard='exec-805ca7a4-6c54-49ad-9bdf-66706ed01bb7.png'; cheetah='exec-fa549068-c165-4e45-ad9b-d3d4aafdaabc.png' }
+foreach ("'$animal in $images.Keys) {
+  $img = [Drawing.Bitmap]::FromFile((Join-Path $sourceDir $images[$animal]))
+  $out = [Drawing.Bitmap]::new($img.Width, $img.Height)
+  $g = [Drawing.Graphics]::FromImage($out)
+  $g.Clear([Drawing.Color]::FromArgb(245,241,228))
+  $g.DrawImageUnscaled($img,0,0)
+  $g.Dispose()
+  $out.Save((Join-Path $previewDir "$animal.jpg"),[Drawing.Imaging.ImageFormat]::Jpeg)
+  $out.Dispose()
+  Write-Output "$animal $($img.Width) x $($img.Height)"
+  foreach ($pt in @(@(0,0),@(10,185),@(15,185),@(350,200),@(360,202),@(365,202))) {
+    $c=$img.GetPixel($pt[0],$pt[1])
+    Write-Output "$($pt -join '"',') "'$($c.A) $($c.R) $($c.G) $($c.B)"
+  }
+  $img.Dispose()
+}
+$img = [Drawing.Bitmap]::FromFile((Join-Path (Get-Location) '"'ground.png'))
+foreach ("'$rect in @(@('"'tree',2820,520,400,395), @('shore',380,380,470,270))) {
+  "'$clip = $img.Clone([Drawing.Rectangle]::new($rect[1],$rect[2],$rect[3],$rect[4]),[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $clip.Save((Join-Path $previewDir "$($rect[0]).png"),[Drawing.Imaging.ImageFormat]::Png)
+  $clip.Dispose()
+}
+$img.Dispose()
+Write-Output $previewDir
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1431ms:
+buffalo 1448 x 1086
+0,0 0 0 0 0
+10,185 0 0 0 0
+15,185 0 0 0 0
+350,200 247 49 38 33
+360,202 0 0 0 0
+365,202 1 0 0 0
+cheetah 1448 x 1086
+0,0 0 0 0 0
+10,185 0 0 0 0
+15,185 0 0 0 0
+350,200 0 0 0 0
+360,202 0 0 0 0
+365,202 0 0 0 0
+leopard 1448 x 1086
+0,0 0 0 0 0
+10,185 2 127 127 127
+15,185 2 127 127 127
+350,200 61 137 108 79
+360,202 2 127 127 127
+365,202 2 127 127 127
+C:\Users\User\AppData\Local\Temp\safari-big-five-01a22ae4
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+Add-Type -AssemblyName System.Drawing
+$src = '"'C:\\Users\\User\\.codex\\generated_images\\01a22ae4-c058-7ba3-988b-930ff9ef9a15'
+"'$temp = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+public static class ReadSprites {
+    public static void Run(string path, string label) {
+        using(var source=new Bitmap(path)) {
+            var data=source.LockBits(new Rectangle(0,0,source.Width,source.Height),ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+            var bytes=new byte[data.Stride*data.Height]; Marshal.Copy(data.Scan0,bytes,0,bytes.Length);
+            source.UnlockBits(data);
+            Console.WriteLine(label);
+            for(int i=0;i<12;i++){
+                int x0=362*(i%4),y0=362*(i/4),left=362,top=362,right=-1,bottom=-1;
+                for(int y=0;y<362;y++)for(int x=0;x<362;x++){
+                    if(bytes[(y0+y)*data.Stride+4*(x0+x)+3]<128) continue;
+                    left=Math.Min(left,x);right=Math.Max(right,x);top=Math.Min(top,y);bottom=Math.Max(bottom,y);
+                }
+                var line=new string[11]; int j=0;
+                foreach(int x in new[]{25,60,90,120,150,180,210,240,270,305,335}){
+                    int yt=-1,yb=-1;
+                    for(int y=0;y<362;y++)if(bytes[(y0+y)*data.Stride+4*(x0+x)+3]>127){if(yt<0)yt=y;yb=y;}
+                    line[j++]=yt+\"/\"+yb;
+                }
+                Console.WriteLine(\"{0,2} [{1},{2},{3},{4}] {5}\",i+1,left,top,right,bottom,String.Join(\" \",line));
+            }
+        }
+    }
+}
+'@
+[ReadSprites]::Run((Join-Path "'$src '"'exec-e5864184-13b8-4955-8d5d-9e35daabd61d.png'),'buffalo')
+[ReadSprites]::Run((Join-Path "'$src '"'exec-805ca7a4-6c54-49ad-9bdf-66706ed01bb7.png'),'leopard')
+[ReadSprites]::Run((Join-Path "'$src '"'exec-fa549068-c165-4e45-ad9b-d3d4aafdaabc.png'),'cheetah')
+foreach ("'$part in '"'tree','shore') {
+  "'$base = [Drawing.Bitmap]::FromFile((Join-Path $temp "$part.png"))
+  $out = [Drawing.Bitmap]::new($base.Width,$base.Height)
+  $g = [Drawing.Graphics]::FromImage($out)
+  $g.DrawImageUnscaled($base,0,0)
+  $pen = [Drawing.Pen]::new([Drawing.Color]::FromArgb(110,255,255,255))
+  $font = [Drawing.Font]::new('"'Consolas',8)
+  for ("'$x=20;$x -lt $out.Width;$x+=20) {
+     $g.DrawLine($pen,$x,0,$x,$out.Height)
+     $g.DrawString("$x",$font,[Drawing.Brushes]::Black,$x-1,0)
+  }
+  for ($y=20;$y -lt $out.Height;$y+=20) {
+     $g.DrawLine($pen,0,$y,$out.Width,$y)
+     $g.DrawString("$y",$font,[Drawing.Brushes]::Black,0,$y-7)
+  }
+  $out.Save((Join-Path $temp "$part-grid.png"),[Drawing.Imaging.ImageFormat]::Png)
+  $g.Dispose(); $out.Dispose(); $base.Dispose(); $pen.Dispose(); $font.Dispose()
+}
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 3218ms:
+buffalo
+ 1 [21,64,355,315] 127/194 98/221 115/211 95/309 73/310 65/313 70/313 69/222 65/301 74/303 100/236
+ 2 [24,64,355,315] 155/224 148/253 139/246 98/309 75/310 66/232 70/313 69/222 65/301 74/303 100/237
+ 3 [19,64,354,315] 172/211 175/284 147/283 100/310 76/310 66/233 70/314 69/222 65/301 74/303 100/236
+ 4 [19,64,354,316] 200/239 203/282 170/316 107/310 77/310 67/312 70/313 69/222 65/301 73/303 100/235
+ 5 [20,64,354,315] 203/240 205/284 174/314 107/309 76/310 67/232 71/313 70/222 65/301 74/303 100/235
+ 6 [21,64,354,315] 201/235 200/305 172/308 109/309 77/309 67/233 71/313 70/222 65/301 74/303 101/241
+ 7 [21,64,354,315] 200/234 200/303 174/306 108/309 77/309 67/233 71/313 70/222 66/301 74/303 100/236
+ 8 [21,64,354,315] 200/231 199/304 172/303 108/309 77/310 67/233 71/313 70/222 66/301 74/303 101/235
+ 9 [20,64,355,315] 182/217 185/289 159/287 104/309 75/309 67/312 70/313 69/222 65/301 74/303 100/240
+10 [19,64,355,315] 188/202 110/232 125/224 100/309 74/310 67/312 70/313 69/222 65/300 74/303 101/240
+11 [15,64,354,315] 140/155 83/201 99/195 95/309 73/309 66/232 70/313 69/222 65/301 74/303 100/237
+12 [23,64,354,315] 184/195 101/224 116/215 97/309 74/309 67/312 70/313 70/222 65/301 74/303 101/235
+leopard
+ 1 [15,116,347,304] 194/211 140/214 125/215 120/255 117/215 127/215 119/214 116/275 125/226 165/302 190/209
+ 2 [17,116,346,296] 194/211 140/214 125/215 120/254 117/215 127/215 120/214 117/275 125/223 165/295 190/208
+ 3 [16,115,347,289] 194/210 140/214 125/214 119/254 117/215 127/215 119/214 116/275 125/226 165/286 190/209
+ 4 [16,116,346,285] 194/211 140/214 125/214 119/254 117/215 127/215 120/214 116/275 125/225 165/283 190/208
+ 5 [15,115,346,294] 194/210 139/214 124/215 119/255 117/215 126/215 119/215 116/275 125/224 166/291 190/209
+ 6 [15,108,345,302] 193/211 127/214 114/215 117/255 117/215 126/215 119/214 116/275 125/225 166/302 190/208
+ 7 [15,98,347,304] 194/210 123/214 103/215 103/254 117/215 126/215 119/214 116/275 125/226 167/272 190/209
+ 8 [15,100,345,304] 193/211 131/214 106/215 106/255 117/215 126/215 119/214 116/275 125/226 166/272 190/208
+ 9 [16,102,347,304] 194/210 125/215 107/215 108/256 118/215 127/215 120/215 117/276 126/227 167/269 191/209
+10 [16,114,346,305] 194/211 132/215 119/215 119/255 118/215 127/215 120/215 117/276 126/225 167/270 191/209
+11 [17,117,348,304] 194/210 140/215 126/215 120/255 118/215 127/215 120/215 117/276 126/226 167/304 191/209
+12 [15,117,345,305] 194/212 139/215 125/215 120/255 118/215 127/215 120/215 117/276 126/225 166/302 191/209
+cheetah
+ 1 [27,136,350,241] -1/-1 140/178 144/198 148/231 144/239 136/230 144/221 166/178 178/189 176/188 162/175
+ 2 [26,137,350,264] -1/-1 139/178 145/201 150/232 147/246 140/247 147/203 169/181 181/192 178/190 165/178
+ 3 [20,138,352,286] 166/180 139/179 147/230 154/221 150/266 147/285 156/222 174/186 185/195 181/193 167/180
+ 4 [17,142,351,285] 158/187 142/228 148/227 152/218 155/218 154/285 163/271 177/243 185/284 177/190 163/176
+ 5 [11,113,354,232] 148/211 115/203 120/194 124/186 139/194 141/187 141/191 145/205 150/207 142/223 134/225
+ 6 [8,119,352,256] 146/213 120/243 128/215 134/195 144/201 141/188 138/188 140/204 148/206 141/226 134/146
+ 7 [7,126,351,273] 140/234 126/273 137/244 145/205 149/207 142/190 136/191 139/206 145/205 138/225 133/225
+ 8 [14,131,351,271] 142/270 131/269 145/264 154/219 154/212 147/191 140/209 142/211 150/217 142/217 138/150
+ 9 [17,131,353,270] 144/174 132/174 144/205 150/231 151/256 141/270 137/246 145/242 157/167 152/164 143/155
+10 [20,120,351,265] 147/161 121/161 130/226 136/225 135/233 131/248 136/221 153/165 162/172 154/166 136/150
+11 [22,120,349,238] 149/159 121/160 131/218 138/222 131/238 128/226 136/190 159/170 168/179 161/173 147/160
+12 [22,125,348,233] 154/163 127/165 134/192 139/220 132/232 128/221 136/194 159/170 168/179 161/173 146/159
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+$ErrorActionPreference = '"'Stop'
+"'$temp = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+"'$src = '"'C:\\Users\\User\\.codex\\generated_images\\01a22ae4-c058-7ba3-988b-930ff9ef9a15'
+"'$project = (Get-Location).Path
+$ground = Join-Path $project '"'ground.png'
+"'$elephant = Join-Path $project '"'sprites\\elephant-drink.png'
+Add-Type -AssemblyName System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public static class SafariBigFive
+{
+    const int Cell = 362;
+    const int W = 256;
+    static readonly string[] AssetNames = {\"buffalo-drink\", \"leopard-branch\", \"cheetah-run\"};
+    static readonly int[] Heights = {176,160,144};
+    static readonly int[] CheetahBase = {241,264,286,285,232,256,273,271,270,265,238,233};
+    static readonly int[] CheetahPaws = {113,127,137,137,122,131,137,137,137,134,118,112};
+
+    struct Pixel
+    {
+        public float B, G, R, A;
+        public Pixel(float b,float g,float r,float a) { B=b; G=g; R=r; A=a; }
+        public static Pixel operator +(Pixel l,Pixel r) { return new Pixel(l.B+r.B,l.G+r.G,l.R+r.R,l.A+r.A); }
+        public static Pixel operator *(Pixel p,float a) { return new Pixel(p.B*a,p.G*a,p.R*a,p.A*a); }
+    }
+
+    static byte[] Read(Bitmap image)
+    {
+        var rect=new Rectangle(0,0,image.Width,image.Height);
+        var data=image.LockBits(rect,ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+        try {
+            var result=new byte[image.Width*image.Height*4];
+            for(int y=0;y<image.Height;y++)
+                Marshal.Copy(IntPtr.Add(data.Scan0,y*data.Stride),result,y*image.Width*4,image.Width*4);
+            return result;
+        } finally { image.UnlockBits(data); }
+    }
+
+    static Bitmap Write(byte[] bytes,int w,int h)
+    {
+        var image=new Bitmap(w,h,PixelFormat.Format32bppArgb);
+        var data=image.LockBits(new Rectangle(0,0,w,h),ImageLockMode.WriteOnly,PixelFormat.Format32bppArgb);
+        try {
+            for(int y=0;y<h;y++)
+                Marshal.Copy(bytes,y*w*4,IntPtr.Add(data.Scan0,y*data.Stride),w*4);
+        } finally { image.UnlockBits(data); }
+        return image;
+    }
+
+    static float Curve(float x,float lo,float hi)
+    {
+        float t=Math.Max(0,Math.Min(1,(x-lo)/(hi-lo)));
+        return t*t*(3-2*t);
+    }
+
+    static Pixel Mix(Pixel a,Pixel b,float t)
+    {
+        return a*(1-t)+b*t;
+    }
+
+    sealed class Sheet
+    {
+        readonly Pixel[] pixels;
+        readonly int width;
+        public Sheet(string path)
+        {
+            using(var source=new Bitmap(path)) {
+                if(source.Width"'!=Cell*4 || source.Height!=Cell*3) throw new ArgumentException("Unexpected source grid");
+                var data=Read(source);
+                width=source.Width;
+                pixels=new Pixel[data.Length/4];
+                for(int n=0;n<pixels.Length;n++){
+                    int i=n*4;
+                    float a=Math.Max(0,(data[i+3]-6f)/249);
+                    pixels[n]=new Pixel(data[i]*a,data[i+1]*a,data[i+2]*a,255*a);
+                }
+            }
+        }
+        public Pixel Sample(int frame,float x,float y)
+        {
+            if(x<0 || x>=Cell-1 || y<0 || y>=Cell-1) return new Pixel();
+            int ix=(int)x,iy=(int)y;
+            int i=(iy+Cell*(frame/4))*width+ix+Cell*(frame%4);
+            float fx=x-ix,fy=y-iy;
+            return Mix(Mix(pixels[i],pixels[i+1],fx),Mix(pixels[i+width],pixels[i+width+1],fx),fy);
+        }
+    }
+
+    static Pixel Buffalo(Sheet source,int i,float x,float y)
+    {
+        if(y>=170) return new Pixel();
+        float sx=(x-2.5f)/.60f, sy=(y+19.65f)/.60f;
+        float headWeight=1-Curve(sx,115,186);
+        if(i==8) sy+=25*headWeight;
+        if(i==9) sy-=7*headWeight;
+        Pixel moving=source.Sample(i,sx,sy);
+        float boundary=190-79*Curve(sy,246,285);
+        float width=17-10*Curve(sy,246,285);
+        float fixedWeight=Curve(sx,boundary-width,boundary+width);
+        return Mix(moving,source.Sample(0,sx,(y+19.65f)/.60f),fixedWeight);
+    }
+
+    static float LeopardSourceX(float x)
+    {
+        if(x<52) return 43+(x-52)*.81f;
+        if(x>211) return 309+(x-211)*1.18f;
+        return 43+(x-52)/.598f;
+    }
+
+    static Pixel Leopard(Sheet source,int i,float x,float y)
+    {
+        float sx=LeopardSourceX(x);
+        float sy=y<117? 202+(y-110)/.60f : 202+7/.60f+(y-117)/.428f;
+        float headWeight=(1-Curve(sx,111,153))*(1-Curve(sy,193,200));
+        float breath=(float)Math.Sin((2*Math.PI*i/12)-Math.PI/2)*1.15f;
+        float chestMask=Curve(sx,116,153)*(1-Curve(sx,242,273))*(1-Curve(sy,158,191));
+        Pixel back=source.Sample(0,sx,sy-breath*chestMask/.60f);
+        Pixel pose=source.Sample(i,sx,sy);
+        Pixel result=Mix(back,pose,headWeight);
+        float tailWeight=Curve(sx,272,287)*Curve(sy,211,224);
+        result=Mix(result,pose,tailWeight);
+        return result*Curve(x,12,38)*(1-Curve(x,221,243));
+    }
+
+    static Pixel Cheetah(Sheet source,int i,float x,float y)
+    {
+        if(y>=138) return new Pixel();
+        float sx=(x-18.5f)/.658f;
+        float sy=CheetahBase[i]+(y-CheetahPaws[i]-.24f)/.658f;
+        return source.Sample(i,sx,sy);
+    }
+
+    static byte Round(float x)
+    {
+        return (byte)Math.Max(0,Math.Min(255,(int)(x+.5f)));
+    }
+
+    static Bitmap RenderStrip(Sheet source,int kind)
+    {
+        int h=Heights[kind], width=W*12;
+        var rgba=new byte[width*h*4];
+        for(int i=0;i<12;i++)for(int y=0;y<h;y++)for(int x=0;x<W;x++){
+            Pixel color=new Pixel();
+            for(int v=-1;v<=1;v++)for(int u=-1;u<=1;u++){
+                float xx=x+u*.3f, yy=y+v*.3f;
+                color+=kind==0?Buffalo(source,i,xx,yy):kind==1?Leopard(source,i,xx,yy):Cheetah(source,i,xx,yy);
+            }
+            color*=1f/9;
+            if(color.A<2) continue;
+            if(kind==0 && y>=170 || kind==2 && y>=138) continue;
+            int p=(y*width+i*W+x)*4;
+            rgba[p]=Round(color.B*255/color.A);
+            rgba[p+1]=Round(color.G*255/color.A);
+            rgba[p+2]=Round(color.R*255/color.A);
+            rgba[p+3]=Round(color.A);
+        }
+        return Write(rgba,width,h);
+    }
+
+    static void RenderSettings(Graphics g)
+    {
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+        g.CompositingQuality=CompositingQuality.HighQuality;
+        g.SmoothingMode=SmoothingMode.AntiAlias;
+    }
+
+    static void Contact(Bitmap[] strips,string path)
+    {
+        int h=36, w=48+12*W;
+        foreach(int cellH in Heights) h+=cellH+50;
+        using(var image=new Bitmap(w,h,PixelFormat.Format32bppArgb))
+        using(var g=Graphics.FromImage(image))
+        using(var font=new Font("Segoe UI",21,FontStyle.Bold,GraphicsUnit.Pixel))
+        using(var brush=new SolidBrush(Color.FromArgb(55,46,33)))
+        using(var line=new Pen(Color.FromArgb(223,216,197))) {
+            g.Clear(Color.FromArgb(245,241,228));
+            g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            int y=24;
+            for(int i=0;i<strips.Length;i++){
+                g.DrawString(AssetNames[i]+".png",font,brush,24,y);
+                g.DrawImageUnscaled(strips[i],24,y+28);
+                y+=strips[i].Height+41;
+                if(i<strips.Length-1) g.DrawLine(line,24,y,w-25,y);
+                y+=9;
+            }
+            image.Save(path,ImageFormat.Png);
+        }
+    }
+
+    static void Blit(Graphics g,Bitmap sheet,float left,float top,int w,int h)
+    {
+        using(var frame=sheet.Clone(new Rectangle(0,0,w,h),PixelFormat.Format32bppArgb))
+            g.DrawImage(frame,new RectangleF(left,top,w*.5f,h*.5f),
+                new RectangleF(0,0,w,h),GraphicsUnit.Pixel);
+    }
+
+    public static void Placement(string groundPath,string elephantPath, string stage,int shoreX,int shoreY,
+        double branchX,double branchY,float angle,string file)
+    {
+        using(var ground=new Bitmap(groundPath))
+        using(var elephant=new Bitmap(elephantPath))
+        using(var buffalo=new Bitmap(Path.Combine(stage,"buffalo-drink.png")))
+        using(var leopard=new Bitmap(Path.Combine(stage,"leopard-branch.png")))
+        using(var cheetah=new Bitmap(Path.Combine(stage,"cheetah-run.png")))
+        using(var display=new Bitmap(1672,941,PixelFormat.Format32bppArgb))
+        using(var g=Graphics.FromImage(display)) {
+            RenderSettings(g);
+            g.DrawImage(ground,new Rectangle(0,0,1672,941),new Rectangle(0,0,ground.Width,ground.Height),GraphicsUnit.Pixel);
+            Blit(g,elephant,900/2f-72,470/2f-(224-6)/2f,288,224);
+            Blit(g,buffalo,shoreX/2f-64,shoreY/2f-85,256,176);
+            Blit(g,cheetah,2000/2f-64,1150/2f-69,256,144);
+            var state=g.Save();
+            double radians=angle*Math.PI/180;
+            double centreX=branchX+30*Math.Sin(radians), centreY=branchY-30*Math.Cos(radians);
+            g.TranslateTransform((float)(centreX/2),(float)(centreY/2));
+            g.RotateTransform(angle);
+            Blit(g,leopard,-64,-40,256,160);
+            g.Restore(state);
+            display.Save(Path.Combine(stage,file),ImageFormat.Png);
+            Console.WriteLine("{0} buffalo ({1}, {2}) leopard centre ({3:F1}, {4:F1}) branch angle {5}",file,shoreX,shoreY,centreX,centreY,angle);
+        }
+    }
+
+    static bool BuffaloStable(int x,int y)
+    {
+        return x>=119 || (y>=151 && x>=76);
+    }
+
+    static bool LeopardStable(int x,int y)
+    {
+        return (x>=117 || y>=111) && (x<=193 || y<=114);
+    }
+
+    static bool Inside(byte[] d,int w,int frame,int x,int y)
+    {
+        if(y<0 || y>=d.Length/(4*w) || x<0 || x>=W) return false;
+        return d[(y*w+frame*W+x)*4+3]>=128;
+    }
+
+    static bool Edge(byte[] d,int w,int frame,int x,int y)
+    {
+        return Inside(d,w,frame,x,y) &&
+            (!Inside(d,w,frame,x-1,y) || !Inside(d,w,frame,x+1,y) ||
+             !Inside(d,w,frame,x,y-1) || !Inside(d,w,frame,x,y+1));
+    }
+
+    static void Overlay(Bitmap strip,int kind,string stage)
+    {
+        int h=strip.Height,w=strip.Width;
+        byte[] d=Read(strip);
+        var diagnostic=new Bitmap(W*2,h*2);
+        string paws="";
+        double largest=0; int outside=0;
+        using(var g=Graphics.FromImage(diagnostic)) {
+            g.Clear(Color.FromArgb(245,241,228));
+            for(int i=0;i<12;i++){
+                int max=-1;
+                for(int y=0;y<h;y++)for(int x=0;x<W;x++){
+                    if(Inside(d,w,i,x,y)) max=y;
+                    if(!Edge(d,w,i,x,y)) continue;
+                    using(var brush=new SolidBrush(Color.FromArgb(95,18+13*i,90,152-8*i)))
+                        g.FillRectangle(brush,2*x,2*y,2,2);
+                    if(kind==2 || (kind==0 && !BuffaloStable(x,y)) || (kind==1 && !LeopardStable(x,y))) continue;
+                    for(int j=0;j<12;j++){
+                        double closest=99;
+                        for(int yy=-4;yy<=4;yy++)for(int xx=-4;xx<=4;xx++)
+                            if(Edge(d,w,j,x+xx,y+yy)) closest=Math.Min(closest,Math.Sqrt(xx*xx+yy*yy));
+                        largest=Math.Max(closest,largest); if(closest>3) outside++;
+                    }
+                }
+                paws+=(i==0?"":",")+max;
+            }
+        }
+        diagnostic.Save(Path.Combine(stage,AssetNames[kind]+"-overlay.png"),ImageFormat.Png);
+        diagnostic.Dispose();
+        Console.WriteLine("{0} alpha-128 bottom rows {1}; stable edge max {2:F2}px, comparisons outside 3px {3}",
+            AssetNames[kind],paws,largest,outside);
+    }
+
+    public static void Build(string sourceDir,string stage)
+    {
+        string[] sourceNames={
+            "exec-e5864184-13b8-4955-8d5d-9e35daabd61d.png",
+            "exec-805ca7a4-6c54-49ad-9bdf-66706ed01bb7.png",
+            "exec-fa549068-c165-4e45-ad9b-d3d4aafdaabc.png"};
+        var strips=new Bitmap[3];
+        try {
+            for(int i=0;i<strips.Length;i++){
+                strips[i]=RenderStrip(new Sheet(Path.Combine(sourceDir,sourceNames[i])),i);
+                strips[i].Save(Path.Combine(stage,AssetNames[i]+".png"),ImageFormat.Png);
+                Overlay(strips[i],i,stage);
+            }
+            Contact(strips,Path.Combine(stage,"big-five-contact.png"));
+        } finally {
+            foreach(var strip in strips) if(strip!=null)strip.Dispose();
+        }
+    }
+}
+
+'"'@
+[SafariBigFive]::Build("'$src,$temp)
+[SafariBigFive]::Placement($ground,$elephant,$temp,676,526,2952,668,31,'"'big-five-size-check-left.png')
+[SafariBigFive]::Placement("'$ground,$elephant,$temp,676,526,3073,677,-30,'"'big-five-size-check-right.png')
+[SafariBigFive]::Placement("'$ground,$elephant,$temp,676,526,3030,675,0,'"'big-five-size-check-flat.png')
+" in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 7784ms:
+buffalo-drink alpha-128 bottom rows 169,169,169,169,169,169,169,169,169,169,169,169; stable edge max 1.00px, comparisons outside 3px 0
+leopard-branch alpha-128 bottom rows 155,152,149,147,151,154,155,155,155,156,156,156; stable edge max 3.00px, comparisons outside 3px 0
+cheetah-run alpha-128 bottom rows 113,127,137,137,122,131,137,137,137,134,118,112; stable edge max 0.00px, comparisons outside 3px 0
+big-five-size-check-left.png buffalo (676, 526) leopard centre (2967.5, 642.3) branch angle 31
+big-five-size-check-right.png buffalo (676, 526) leopard centre (3058.0, 651.0) branch angle -30
+big-five-size-check-flat.png buffalo (676, 526) leopard centre (3030.0, 645.0) branch angle 0
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+Add-Type -AssemblyName System.Drawing
+$temp = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+"'$panel = [Drawing.Bitmap]::new(966,290)
+$g = [Drawing.Graphics]::FromImage($panel)
+$g.Clear([Drawing.Color]::FromArgb(245,241,228))
+$labels = @('"'left +31 deg','right -30 deg','flat')
+"'$x=0
+foreach ($variant in '"'left','right','flat'){
+  "'$img = [Drawing.Bitmap]::FromFile((Join-Path $temp "big-five-size-check-$variant.png"))
+  $part = $img.Clone([Drawing.Rectangle]::new(1380,245,275,220),[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $g.DrawImageUnscaled($part,$x+24,38)
+  $g.DrawString($labels[$x/322],[Drawing.SystemFonts]::CaptionFont,[Drawing.Brushes]::Black,$x+24,14)
+  $part.Dispose()
+  $img.Dispose()
+  $x+=322
+}
+$panel.Save((Join-Path $temp '"'placement-tree.png'),[Drawing.Imaging.ImageFormat]::Png)
+"'$panel.Dispose()
+$g.Dispose()
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 3300ms:
+codex
+The buffalo is standing on the lower shore in the size check. I found a fork on the right acacia that lines up with the leopard’s perch when rotated, and I’m checking the saved frame outlines before copying the five PNGs into `sprites/`.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+$ErrorActionPreference='"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$temp = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+"'$cat = [Drawing.Bitmap]::FromFile((Join-Path $temp '"'cheetah-run.png'))
+"'$a = [Drawing.Bitmap]::new(1088,490)
+$g=[Drawing.Graphics]::FromImage($a)
+$g.Clear([Drawing.Color]::FromArgb(245,241,228))
+$pen=[Drawing.Pen]::new([Drawing.Color]::FromArgb(110,130,125,100))
+$font=[Drawing.Font]::new('"'Consolas',8)
+for("'$i=0;$i -lt 12;$i++){
+  $x=8+270*($i%4)
+  $y=7+160*[Math]::Floor($i/4)
+  $frame = $cat.Clone([Drawing.Rectangle]::new(256*$i,0,256,144),[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  $g.DrawImageUnscaled($frame,$x,$y+14)
+  for ($ax=40;$ax -le 240;$ax+=20) {
+     $g.DrawLine($pen,$x+$ax,$y+15,$x+$ax,$y+154)
+     $g.DrawString("$ax",$font,[Drawing.Brushes]::Black,$x+$ax-4,$y)
+  }
+  for ($ay=30;$ay -le 140;$ay+=10) {
+     $g.DrawLine($pen,$x+17,$y+14+$ay,$x+255,$y+14+$ay)
+     $g.DrawString("$ay",$font,[Drawing.Brushes]::Black,$x,$y+10+$ay)
+  }
+  $g.DrawString(('"'#'+("'$i+1)),$font,[Drawing.Brushes]::Black,$x,$y)
+  $frame.Dispose()
+}
+$a.Save((Join-Path $temp '"'cheetah-coordinates.png'),[Drawing.Imaging.ImageFormat]::Png)
+"'$cat.Dispose();$g.Dispose();$a.Dispose();$font.Dispose();$pen.Dispose()
+foreach($variant in '"'mockup','style-animals'){
+  "'$img = [Drawing.Bitmap]::FromFile((Join-Path (Get-Location) "$variant.png"))
+  $width=[Math]::Min(900,$img.Width)
+  $height=[Math]::Round($img.Height*$width/$img.Width)
+  $part=[Drawing.Bitmap]::new($width,$height)
+  $g=[Drawing.Graphics]::FromImage($part)
+  $g.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $g.DrawImage($img,0,0,$width,$height)
+  $part.Save((Join-Path $temp "$variant.jpg"),[Drawing.Imaging.ImageFormat]::Jpeg)
+  $g.Dispose();$part.Dispose();$img.Dispose()
+}
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 2442ms:
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+$ErrorActionPreference='"'Stop'
+"'$temp = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+Add-Type -AssemblyName System.Drawing
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Runtime.InteropServices;
+
+public static class SafariBigFive
+{
+    const int Cell = 362;
+    const int W = 256;
+    static readonly string[] AssetNames = {\"buffalo-drink\", \"leopard-branch\", \"cheetah-run\"};
+    static readonly int[] Heights = {176,160,144};
+    static readonly int[] CheetahBase = {241,264,286,285,232,256,273,271,270,265,238,233};
+    static readonly int[] CheetahPaws = {113,127,137,137,122,131,137,137,137,134,118,112};
+
+    struct Pixel
+    {
+        public float B, G, R, A;
+        public Pixel(float b,float g,float r,float a) { B=b; G=g; R=r; A=a; }
+        public static Pixel operator +(Pixel l,Pixel r) { return new Pixel(l.B+r.B,l.G+r.G,l.R+r.R,l.A+r.A); }
+        public static Pixel operator *(Pixel p,float a) { return new Pixel(p.B*a,p.G*a,p.R*a,p.A*a); }
+    }
+
+    static byte[] Read(Bitmap image)
+    {
+        var rect=new Rectangle(0,0,image.Width,image.Height);
+        var data=image.LockBits(rect,ImageLockMode.ReadOnly,PixelFormat.Format32bppArgb);
+        try {
+            var result=new byte[image.Width*image.Height*4];
+            for(int y=0;y<image.Height;y++)
+                Marshal.Copy(IntPtr.Add(data.Scan0,y*data.Stride),result,y*image.Width*4,image.Width*4);
+            return result;
+        } finally { image.UnlockBits(data); }
+    }
+
+    static Bitmap Write(byte[] bytes,int w,int h)
+    {
+        var image=new Bitmap(w,h,PixelFormat.Format32bppArgb);
+        var data=image.LockBits(new Rectangle(0,0,w,h),ImageLockMode.WriteOnly,PixelFormat.Format32bppArgb);
+        try {
+            for(int y=0;y<h;y++)
+                Marshal.Copy(bytes,y*w*4,IntPtr.Add(data.Scan0,y*data.Stride),w*4);
+        } finally { image.UnlockBits(data); }
+        return image;
+    }
+
+    static float Curve(float x,float lo,float hi)
+    {
+        float t=Math.Max(0,Math.Min(1,(x-lo)/(hi-lo)));
+        return t*t*(3-2*t);
+    }
+
+    static Pixel Mix(Pixel a,Pixel b,float t)
+    {
+        return a*(1-t)+b*t;
+    }
+
+    sealed class Sheet
+    {
+        readonly Pixel[] pixels;
+        readonly int width;
+        public Sheet(string path)
+        {
+            using(var source=new Bitmap(path)) {
+                if(source.Width"'!=Cell*4 || source.Height!=Cell*3) throw new ArgumentException("Unexpected source grid");
+                var data=Read(source);
+                width=source.Width;
+                pixels=new Pixel[data.Length/4];
+                for(int n=0;n<pixels.Length;n++){
+                    int i=n*4;
+                    float a=Math.Max(0,(data[i+3]-6f)/249);
+                    pixels[n]=new Pixel(data[i]*a,data[i+1]*a,data[i+2]*a,255*a);
+                }
+            }
+        }
+        public Pixel Sample(int frame,float x,float y)
+        {
+            if(x<0 || x>=Cell-1 || y<0 || y>=Cell-1) return new Pixel();
+            int ix=(int)x,iy=(int)y;
+            int i=(iy+Cell*(frame/4))*width+ix+Cell*(frame%4);
+            float fx=x-ix,fy=y-iy;
+            return Mix(Mix(pixels[i],pixels[i+1],fx),Mix(pixels[i+width],pixels[i+width+1],fx),fy);
+        }
+    }
+
+    static Pixel Buffalo(Sheet source,int i,float x,float y)
+    {
+        if(y>=170) return new Pixel();
+        float sx=(x-2.5f)/.60f, sy=(y+19.65f)/.60f;
+        float headWeight=1-Curve(sx,115,186);
+        if(i==8) sy+=25*headWeight;
+        if(i==9) sy-=7*headWeight;
+        Pixel moving=source.Sample(i,sx,sy);
+        float boundary=190-79*Curve(sy,246,285);
+        float width=17-10*Curve(sy,246,285);
+        float fixedWeight=Curve(sx,boundary-width,boundary+width);
+        return Mix(moving,source.Sample(0,sx,(y+19.65f)/.60f),fixedWeight);
+    }
+
+    static float LeopardSourceX(float x)
+    {
+        if(x<52) return 43+(x-52)*.81f;
+        if(x>211) return 309+(x-211)*1.18f;
+        return 43+(x-52)/.598f;
+    }
+
+    static Pixel Leopard(Sheet source,int i,float x,float y)
+    {
+        float sx=LeopardSourceX(x);
+        float sy=y<117? 202+(y-110)/.60f : 202+7/.60f+(y-117)/.428f;
+        float headWeight=(1-Curve(sx,111,153))*(1-Curve(sy,193,200));
+        float breath=(float)Math.Sin((2*Math.PI*i/12)-Math.PI/2)*1.15f;
+        float chestMask=Curve(sx,116,153)*(1-Curve(sx,242,273))*(1-Curve(sy,158,191));
+        Pixel back=source.Sample(0,sx,sy-breath*chestMask/.60f);
+        Pixel pose=source.Sample(i,sx,sy);
+        Pixel result=Mix(back,pose,headWeight);
+        float tailWeight=Curve(sx,272,287)*Curve(sy,211,224);
+        result=Mix(result,pose,tailWeight);
+        return result*Curve(x,12,38)*(1-Curve(x,221,243));
+    }
+
+    static Pixel Cheetah(Sheet source,int i,float x,float y)
+    {
+        if(y>=138) return new Pixel();
+        float sx=(x-18.5f)/.658f;
+        float sy=CheetahBase[i]+(y-CheetahPaws[i]-.24f)/.658f;
+        return source.Sample(i,sx,sy);
+    }
+
+    static byte Round(float x)
+    {
+        return (byte)Math.Max(0,Math.Min(255,(int)(x+.5f)));
+    }
+
+    static Bitmap RenderStrip(Sheet source,int kind)
+    {
+        int h=Heights[kind], width=W*12;
+        var rgba=new byte[width*h*4];
+        for(int i=0;i<12;i++)for(int y=0;y<h;y++)for(int x=0;x<W;x++){
+            Pixel color=new Pixel();
+            for(int v=-1;v<=1;v++)for(int u=-1;u<=1;u++){
+                float xx=x+u*.3f, yy=y+v*.3f;
+                color+=kind==0?Buffalo(source,i,xx,yy):kind==1?Leopard(source,i,xx,yy):Cheetah(source,i,xx,yy);
+            }
+            color*=1f/9;
+            if(color.A<2) continue;
+            if(kind==0 && y>=170 || kind==2 && y>=138) continue;
+            int p=(y*width+i*W+x)*4;
+            rgba[p]=Round(color.B*255/color.A);
+            rgba[p+1]=Round(color.G*255/color.A);
+            rgba[p+2]=Round(color.R*255/color.A);
+            rgba[p+3]=Round(color.A);
+        }
+        return Write(rgba,width,h);
+    }
+
+    static void RenderSettings(Graphics g)
+    {
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        g.PixelOffsetMode=PixelOffsetMode.HighQuality;
+        g.CompositingQuality=CompositingQuality.HighQuality;
+        g.SmoothingMode=SmoothingMode.AntiAlias;
+    }
+
+    static void Contact(Bitmap[] strips,string path)
+    {
+        int h=36, w=48+12*W;
+        foreach(int cellH in Heights) h+=cellH+50;
+        using(var image=new Bitmap(w,h,PixelFormat.Format32bppArgb))
+        using(var g=Graphics.FromImage(image))
+        using(var font=new Font("Segoe UI",21,FontStyle.Bold,GraphicsUnit.Pixel))
+        using(var brush=new SolidBrush(Color.FromArgb(55,46,33)))
+        using(var line=new Pen(Color.FromArgb(223,216,197))) {
+            g.Clear(Color.FromArgb(245,241,228));
+            g.TextRenderingHint=System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            int y=24;
+            for(int i=0;i<strips.Length;i++){
+                g.DrawString(AssetNames[i]+".png",font,brush,24,y);
+                g.DrawImageUnscaled(strips[i],24,y+28);
+                y+=strips[i].Height+41;
+                if(i<strips.Length-1) g.DrawLine(line,24,y,w-25,y);
+                y+=9;
+            }
+            image.Save(path,ImageFormat.Png);
+        }
+    }
+
+    static void Blit(Graphics g,Bitmap sheet,float left,float top,int w,int h)
+    {
+        using(var frame=sheet.Clone(new Rectangle(0,0,w,h),PixelFormat.Format32bppArgb))
+            g.DrawImage(frame,new RectangleF(left,top,w*.5f,h*.5f),
+                new RectangleF(0,0,w,h),GraphicsUnit.Pixel);
+    }
+
+    public static void Placement(string groundPath,string elephantPath, string stage,int shoreX,int shoreY,
+        double branchX,double branchY,float angle,string file)
+    {
+        using(var ground=new Bitmap(groundPath))
+        using(var elephant=new Bitmap(elephantPath))
+        using(var buffalo=new Bitmap(Path.Combine(stage,"buffalo-drink.png")))
+        using(var leopard=new Bitmap(Path.Combine(stage,"leopard-branch.png")))
+        using(var cheetah=new Bitmap(Path.Combine(stage,"cheetah-run.png")))
+        using(var display=new Bitmap(1672,941,PixelFormat.Format32bppArgb))
+        using(var g=Graphics.FromImage(display)) {
+            RenderSettings(g);
+            g.DrawImage(ground,new Rectangle(0,0,1672,941),new Rectangle(0,0,ground.Width,ground.Height),GraphicsUnit.Pixel);
+            Blit(g,elephant,900/2f-72,470/2f-(224-6)/2f,288,224);
+            Blit(g,buffalo,shoreX/2f-64,shoreY/2f-85,256,176);
+            Blit(g,cheetah,2000/2f-64,1150/2f-69,256,144);
+            var state=g.Save();
+            double radians=angle*Math.PI/180;
+            double centreX=branchX+30*Math.Sin(radians), centreY=branchY-30*Math.Cos(radians);
+            g.TranslateTransform((float)(centreX/2),(float)(centreY/2));
+            g.RotateTransform(angle);
+            Blit(g,leopard,-64,-40,256,160);
+            g.Restore(state);
+            display.Save(Path.Combine(stage,file),ImageFormat.Png);
+            Console.WriteLine("{0} buffalo ({1}, {2}) leopard centre ({3:F1}, {4:F1}) branch angle {5}",file,shoreX,shoreY,centreX,centreY,angle);
+        }
+    }
+
+    static bool BuffaloStable(int x,int y)
+    {
+        return x>=119 || (y>=151 && x>=76);
+    }
+
+    static bool LeopardStable(int x,int y)
+    {
+        return (x>=117 || y>=111) && (x<=193 || y<=114);
+    }
+
+    static bool Inside(byte[] d,int w,int frame,int x,int y)
+    {
+        if(y<0 || y>=d.Length/(4*w) || x<0 || x>=W) return false;
+        return d[(y*w+frame*W+x)*4+3]>=128;
+    }
+
+    static bool Edge(byte[] d,int w,int frame,int x,int y)
+    {
+        return Inside(d,w,frame,x,y) &&
+            (!Inside(d,w,frame,x-1,y) || !Inside(d,w,frame,x+1,y) ||
+             !Inside(d,w,frame,x,y-1) || !Inside(d,w,frame,x,y+1));
+    }
+
+    static void Overlay(Bitmap strip,int kind,string stage)
+    {
+        int h=strip.Height,w=strip.Width;
+        byte[] d=Read(strip);
+        var diagnostic=new Bitmap(W*2,h*2);
+        string paws="";
+        double largest=0; int outside=0;
+        using(var g=Graphics.FromImage(diagnostic)) {
+            g.Clear(Color.FromArgb(245,241,228));
+            for(int i=0;i<12;i++){
+                int max=-1;
+                for(int y=0;y<h;y++)for(int x=0;x<W;x++){
+                    if(Inside(d,w,i,x,y)) max=y;
+                    if(!Edge(d,w,i,x,y)) continue;
+                    using(var brush=new SolidBrush(Color.FromArgb(95,18+13*i,90,152-8*i)))
+                        g.FillRectangle(brush,2*x,2*y,2,2);
+                    if(kind==2 || (kind==0 && !BuffaloStable(x,y)) || (kind==1 && !LeopardStable(x,y))) continue;
+                    for(int j=0;j<12;j++){
+                        double closest=99;
+                        for(int yy=-4;yy<=4;yy++)for(int xx=-4;xx<=4;xx++)
+                            if(Edge(d,w,j,x+xx,y+yy)) closest=Math.Min(closest,Math.Sqrt(xx*xx+yy*yy));
+                        largest=Math.Max(closest,largest); if(closest>3) outside++;
+                    }
+                }
+                paws+=(i==0?"":",")+max;
+            }
+        }
+        diagnostic.Save(Path.Combine(stage,AssetNames[kind]+"-overlay.png"),ImageFormat.Png);
+        diagnostic.Dispose();
+        Console.WriteLine("{0} alpha-128 bottom rows {1}; stable edge max {2:F2}px, comparisons outside 3px {3}",
+            AssetNames[kind],paws,largest,outside);
+    }
+
+    public static void Build(string sourceDir,string stage)
+    {
+        string[] sourceNames={
+            "exec-e5864184-13b8-4955-8d5d-9e35daabd61d.png",
+            "exec-805ca7a4-6c54-49ad-9bdf-66706ed01bb7.png",
+            "exec-fa549068-c165-4e45-ad9b-d3d4aafdaabc.png"};
+        var strips=new Bitmap[3];
+        try {
+            for(int i=0;i<strips.Length;i++){
+                strips[i]=RenderStrip(new Sheet(Path.Combine(sourceDir,sourceNames[i])),i);
+                strips[i].Save(Path.Combine(stage,AssetNames[i]+".png"),ImageFormat.Png);
+                Overlay(strips[i],i,stage);
+            }
+            Contact(strips,Path.Combine(stage,"big-five-contact.png"));
+        } finally {
+            foreach(var strip in strips) if(strip!=null)strip.Dispose();
+        }
+    }
+
+    static double HeadError(byte[] data,int w,int ai,int bi,int dx,int dy,bool countMax)
+    {
+        double sum=0, largest=0;
+        int points=0;
+        for(int x=25;x<=56;x++)for(int y=23;y<=81;y++){
+            if(!Edge(data,w,ai,x,y))continue;
+            double best=16;
+            for(int v=-4;v<=4;v++)for(int u=-4;u<=4;u++)
+                if(u*u+v*v<best && Edge(data,w,bi,x+dx+u,y+dy+v))best=u*u+v*v;
+            points++;
+            largest=Math.Max(largest,best);
+            sum+=best;
+        }
+        return countMax?Math.Sqrt(largest):sum/points;
+    }
+
+    public static void CheckCheetah(string stage)
+    {
+        using(var cat=new Bitmap(Path.Combine(stage,"cheetah-run.png"))) {
+            var d=Read(cat); int w=cat.Width;
+            double all=0;
+            for(int i=1;i<12;i++){
+                int bestX=0,bestY=0;
+                double best=999;
+                for(int y=-12;y<=12;y++)for(int x=-8;x<=8;x++) {
+                    double error=HeadError(d,w,0,i,x,y,false)+HeadError(d,w,i,0,-x,-y,false);
+                    if(error<best){best=error;bestX=x;bestY=y;}
+                }
+                double peak=Math.Max(HeadError(d,w,0,i,bestX,bestY,true),HeadError(d,w,i,0,-bestX,-bestY,true));
+                Console.WriteLine("Cheetah frame {0,2} head alignment {1,2},{2,2}; edge {3:F2}",i+1,bestX,bestY,peak);
+                all=Math.Max(peak,all);
+            }
+            Console.WriteLine("Peak source variation in head outline after allowing pose offsets {0:F2}px",all);
+        }
+    }
+
+}
+'"'@
+[SafariBigFive]::CheckCheetah("'$temp)
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1540ms:
+Cheetah frame  2 head alignment -1,-1; edge 1.00
+Cheetah frame  3 head alignment -5,-5; edge 1.00
+Cheetah frame  4 head alignment -6,-3; edge 1.41
+Cheetah frame  5 head alignment -1,-1; edge 1.00
+Cheetah frame  6 head alignment -4,-5; edge 1.41
+Cheetah frame  7 head alignment -7,-6; edge 1.41
+Cheetah frame  8 head alignment -8,-2; edge 2.24
+Cheetah frame  9 head alignment -7,-1; edge 2.24
+Cheetah frame 10 head alignment -5,-7; edge 1.00
+Cheetah frame 11 head alignment -4,-5; edge 1.41
+Cheetah frame 12 head alignment -3,-5; edge 1.00
+Peak source variation in head outline after allowing pose offsets 2.24px
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '
+$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$stage = Join-Path $env:TEMP '"'safari-big-five-01a22ae4'
+"'$sprites = (Get-Item -LiteralPath '"'sprites').FullName
+"'$deliverables = @(
+    @('"'buffalo-drink.png',176,3072,176),
+    @('leopard-branch.png',160,3072,160),
+    @('cheetah-run.png',144,3072,144),
+    @('big-five-contact.png',0,3120,666),
+    @('big-five-size-check.png',0,1672,941,'big-five-size-check-right.png')
+)
+foreach ("'$spec in $deliverables) {
+    $filename = $spec[0]
+    $destination = Join-Path $sprites $filename
+    if ([IO.File]::Exists($destination)) { throw "Destination already exists: $destination" }
+    $source = Join-Path $stage $filename
+    if ($spec.Count -eq 5) { $source = Join-Path $stage $spec[4] }
+    if (-not [IO.File]::Exists($source)) { throw "Missing staged PNG: $source" }
+    $img = [Drawing.Bitmap]::FromFile($source)
+    try {
+        if ($img.Width -ne $spec[2] -or $img.Height -ne $spec[3]) { throw "Unexpected dimensions for $source" }
+    } finally { $img.Dispose() }
+}
+foreach ($spec in $deliverables) {
+    $source = Join-Path $stage $spec[0]
+    if ($spec.Count -eq 5) { $source = Join-Path $stage $spec[4] }
+    [IO.File]::Copy($source,(Join-Path $sprites $spec[0]),$false)
+}
+$hash = [Security.Cryptography.SHA256]::Create()
+foreach ($spec in $deliverables) {
+    $path = Join-Path $sprites $spec[0]
+    $bytes = [IO.File]::ReadAllBytes($path)
+    $img = [Drawing.Bitmap]::FromFile($path)
+    try {
+        if ($spec[1] -gt 0) {
+            if ($bytes[24] -ne 8 -or $bytes[25] -ne 6) { throw "Expected PNG RGBA pixels in $path" }
+            $unique = @{}
+            for ($i=0; $i -lt 12; $i++) {
+                $rect = [Drawing.Rectangle]::new($i*256,0,256,$spec[1])
+                $frame = $img.Clone($rect,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+                $memory = [IO.MemoryStream]::new()
+                try {
+                    if ($frame.GetPixel(0,0).A -ne 0 -or $frame.GetPixel(255,$spec[1]-1).A -ne 0) { throw "Non-transparent frame border in $path" }
+                    $frame.Save($memory,[Drawing.Imaging.ImageFormat]::Png)
+                    $fingerprint = [Convert]::ToBase64String($hash.ComputeHash($memory.ToArray()))
+                    $unique[$fingerprint] = 1
+                } finally { $memory.Dispose(); $frame.Dispose() }
+            }
+            if ($unique.Count -ne 12) { throw "Expected twelve distinct frames in $path" }
+            Write-Output ("{0} | {1} x {2} | 12 distinct RGBA frames | {3} bytes" -f $path,$img.Width,$img.Height,$bytes.Length)
+        } else {
+            Write-Output ("{0} | {1} x {2} | {3} bytes" -f $path,$img.Width,$img.Height,$bytes.Length)
+        }
+    } finally { $img.Dispose() }
+}
+$hash.Dispose()
+' in C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari
+ succeeded in 1145ms:
+C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\buffalo-drink.png | 3072 x 176 | 12 distinct RGBA frames | 407849 bytes
+C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\leopard-branch.png | 3072 x 160 | 12 distinct RGBA frames | 264762 bytes
+C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\cheetah-run.png | 3072 x 144 | 12 distinct RGBA frames | 377878 bytes
+C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\big-five-contact.png | 3120 x 666 | 945911 bytes
+C:\Users\User\Documents\Claude\mammals\docs\landing-art\2026-11-29-safari\sprites\big-five-size-check.png | 1672 x 941 | 3229118 bytes
+
+codex
+Saved and verified all five PNGs in `sprites/`. Each animation strip contains 12 distinct RGBA frames.
+
+| Sprite | 3 px overlay check |
+|---|---|
+| [Buffalo](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/buffalo-drink.png) | The planted hooves and stationary body outline stayed within 1 px. |
+| [Leopard](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/leopard-branch.png) | The branch stayed fixed. The stationary outline stayed within 3 px. |
+| [Cheetah](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/cheetah-run.png) | The head outline stayed within 2.24 px after accounting for its movement during the stride. |
+
+The [labelled contact sheet](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/big-five-contact.png) and [size check](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/big-five-size-check.png) are also saved. In full-size ground pixels, the buffalo’s hoof-line anchor is **(676, 526)** and the leopard’s cell centre is **(3058, 651)**.
+
+I rotated the leopard 30° counterclockwise in the size check to follow the right-hand acacia fork. The painted perch is straighter than the fork, so the fit is closest near the trunk.
+
+I used built-in ImageGen with one transparent 4 × 3 grid per animal, prompting for the buffalo’s drink, the leopard’s blink and tail curl, and the cheetah’s two airborne gallop phases.
+tokens used
+105,028
+Saved and verified all five PNGs in `sprites/`. Each animation strip contains 12 distinct RGBA frames.
+
+| Sprite | 3 px overlay check |
+|---|---|
+| [Buffalo](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/buffalo-drink.png) | The planted hooves and stationary body outline stayed within 1 px. |
+| [Leopard](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/leopard-branch.png) | The branch stayed fixed. The stationary outline stayed within 3 px. |
+| [Cheetah](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/cheetah-run.png) | The head outline stayed within 2.24 px after accounting for its movement during the stride. |
+
+The [labelled contact sheet](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/big-five-contact.png) and [size check](C:/Users/User/Documents/Claude/mammals/docs/landing-art/2026-11-29-safari/sprites/big-five-size-check.png) are also saved. In full-size ground pixels, the buffalo’s hoof-line anchor is **(676, 526)** and the leopard’s cell centre is **(3058, 651)**.
+
+I rotated the leopard 30° counterclockwise in the size check to follow the right-hand acacia fork. The painted perch is straighter than the fork, so the fit is closest near the trunk.
+
+I used built-in ImageGen with one transparent 4 × 3 grid per animal, prompting for the buffalo’s drink, the leopard’s blink and tail curl, and the cheetah’s two airborne gallop phases.
