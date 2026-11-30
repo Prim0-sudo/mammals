@@ -1,5 +1,18 @@
 # Continue here — 24 November 2026
 
+## Start here tonight (30 Nov 2026): what Mammals still lacks against Insects
+
+Compared file by file with Insects (pulled 30 Nov, af8c1eb). Everything else matches or goes further (6 topic games against 3, the safari landing).
+
+1. **Storybook videos and narrated mini-lessons (the big one).** Insects: 15 storybooks in Media > Videos and 11 lessons under Presentation (78 files in assets/media). Mammals: none, `src/topics/story-videos.js` is empty. Made in Prim0-sudo/ludimi-video-production (see item 12 below). A session card "Mammals storybook videos and mini-lessons" was proposed with the full brief.
+2. **Craft step paintings.** Insects paints each of its 6 crafts: a finished picture plus 5-6 step pictures (assets/crafts/<id>-v1.webp, <id>-step-<n>-v1.webp, `art: true`). Mammals has the 6 crafts (paper plate lion, tube rabbit, paper plate hedgehog, kangaroo pouch, paper whale, sock elephant) but no assets/crafts: every step shows the word picture. Needs a Codex brief, then `art: true` per craft in `src/topics/crafts.js`.
+3. **Insects 28-29 Nov shared fixes not yet in Mammals** (port and check in the browser; they are shared screens):
+   - Colouring: `.colour-pick { width:10rem; white-space:nowrap; }` so the button never resizes (Insects 04dc011, src/styles/draw-trace.css).
+   - The 29 Nov audit (Insects 94af9f2): one green button look (#247b41, 3px border, 5px shadow) on Arts, dialogs, popout close and phonics nav (Mammals has it in shell.css and part of phonics.css only); Draw & Trace upright grid four across in three rows; phonics tiles keep their width while pictures load; on upright tablets the word card copy keeps one height, Activities tiles cap at 290px, the magnifier sits bottom right clear of Listen, and the sort picture never overflows its frame; the launch emblem smaller on small circles. Skip the Insects-only parts (look-alike kinds, insect game labels, draw-trace plans).
+4. **Landing on a phone:** the lions sit behind the Explore badge (item 13 below).
+5. Same as Insects, not gaps: Books and Songs say coming soon in both apps.
+
+
 Mammals is being rebuilt to the Insects benchmark (blueprint v7.0); the gap table is docs/UPGRADE-PLAN.md. Deadline about **30 November 2026**.
 
 ## Where it stands
