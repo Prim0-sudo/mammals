@@ -690,6 +690,7 @@ a { text-decoration: none; color: inherit; }
 /* Sort It symbols (tick, cross, 6, 8, house, plate, body, arrow) in place of animal pictures. */
 #app .sort-icon { display:flex; align-items:center; justify-content:center; }
 #app .sort-icon svg { width:100%; height:100%; display:block; }
+#app .sort-icon img { width:100%; height:100%; display:block; object-fit:contain; }
 
 /* Folder titles (Activities) match the card titles of every other section (20 November). */
 .folder-heading h1 { font-size: 35.8px; }
