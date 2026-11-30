@@ -56,9 +56,7 @@ History: the waterhole (round 2, commit 284a244) was replaced. The owner found r
 - Explore badge: a meerkat (emblem.webp). Owner rule: the badge never shows an animal that is in the landing scene.
 
 ## Next
-Finish item 2, Topic Games:
-1. Push the bat and otter fixes once the owner says so.
-2. Wire in the scenery art as Art delivers and the owner approves it (SCENERY-BRIEF.md).
+Topic Games are finished: all scenery is approved, wired in and pushed (30 Nov). Next: craft step paintings, then the media rebuild, then storybook videos last, then the blueprint update.
 
 ---
 
