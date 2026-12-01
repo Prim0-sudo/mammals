@@ -1,0 +1,1116 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a22fd1-03cc-7541-92fa-117785d837b9
+--------
+user
+Read BRIEF.md in this folder and do exactly what it says.
+codex
+I’ll read `BRIEF.md` and check the folder for any files it references.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content -Raw -LiteralPath BRIEF.md' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1106ms:
+# Codex brief: themed More Topics tile for Mammals (1 Dec 2026)
+
+The More Topics tile on Home links back to the Ludimi website. Plants and Insects each have a themed version: the word **LUDIMI** in leafy letters over a folded explorer's map, with that theme's creatures on it. Mammals needs its own version. This job makes **1 picture**.
+
+## Reference pictures (in `refs/`)
+- `plants-more-topics.png`: the original. Copy its layout, letter shapes, map, colours and finish closely.
+- `insects-more-topics.png`: the Insects version. Same letters and map; only the little creatures changed.
+- `mammals-style-learn.png`: the Mammals painting style (warm naturalist watercolour with fine brown ink lines, red squirrel, oak leaves and acorns).
+
+## The picture
+- The word **LUDIMI** in big friendly capitals, spelled exactly L-U-D-I-M-I. It has six letters, each clear and readable, and the two I's look the same. Match the Plants letter shapes: twisted vines and twigs with leaves.
+- For Mammals, mix a few **oak leaves and small acorns** in with the leaves and tiny flowers on the letters.
+- **The creatures, instead of the ladybird and bee:**
+  - A **red squirrel** sits on top of the first L, holding an acorn.
+  - A small **hedgehog** peeks out from the leaves at the bottom right corner of the map.
+  - Both are anatomically right, painted in the Mammals naturalist style, and small, about the size the ladybird and bee were.
+- The word sits over a slightly open, folded explorer's map, like the Plants one: green hills, little trees, two red map pins.
+- On the dotted path across the map, use **small paw prints** in place of the dashes.
+- No other text, letters or numbers anywhere.
+
+## Size and finish
+- 1360 x 877, like the Plants file. Use real transparent alpha with no background colour, no matte and no halo, except the soft warm glow the Plants picture has behind the letters.
+- Save it as `out/home-more-topics-ludimi-v1.png`. If the tool returns another size, resize it to 1360 x 877 and keep the alpha.
+- Make a contact sheet `out/check.jpg` that shows the picture on a dark green (#1d4a35) background and on cream (#fbf3dc), side by side.
+- Write `out/NOTES.md` with the prompt you used and anything you could not do.
+
+## Checks before delivering
+- The word reads LUDIMI, with no missing, extra or back-to-front letters. Redo it if not.
+- The squirrel has 4 legs and a bushy tail. The hedgehog has a pointed snout and spines.
+- It reads clearly at 200 px wide.
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files --hidden -g '"'!.git'"'" in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ exited 1 in 5767ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files --hidden -g '!.git'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+codex
+I’ll use the imagegen skill for the tile, then check the lettering, anatomy, and transparency against the references.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force; Get-ChildItem -Force -LiteralPath refs; Get-Command python,magick,node,git -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'C:/Users/User/.codex/skills/.system/imagegen/SKILL.md'" in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1289ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+ exited 1 in 5680ms:
+
+
+    Directory: C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----         12/1/2026  11:15 AM                out                                                                  
+d-----         12/1/2026  11:15 AM                refs                                                                 
+-a----         12/1/2026  11:15 AM           2473 BRIEF.md                                                             
+-a----         12/1/2026  11:16 AM            518 codex-log.txt                                                        
+
+
+    Directory: C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics\refs
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----         12/1/2026  11:15 AM        1454119 insects-more-topics.png                                              
+-a----         12/1/2026  11:15 AM        2339634 mammals-style-learn.png                                              
+-a----         12/1/2026  11:15 AM        1967635 plants-more-topics.png                                               
+
+Name   : node.exe
+Source : C:\Program Files\nodejs\node.exe
+
+
+Name   : git.exe
+Source : C:\Program Files\Git\mingw64\bin\git.exe
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force -LiteralPath out; Get-Command py,ffmpeg,msbuild,csc -ErrorAction SilentlyContinue | Select-Object Name,Source' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ exited 1 in 5288ms:
+codex
+The first proof reads “LUDIMI” and places both animals where the brief specifies. I’ll check the glow and painted edges on green and cream, then inspect the squirrel’s paws at full size.
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$taskImages = @('"'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-5a2bcffb-9877-4848-85a3-5be9befb3346.png', (Resolve-Path -LiteralPath 'refs/plants-more-topics.png').Path, (Resolve-Path -LiteralPath 'refs/insects-more-topics.png').Path)
+foreach ("'$taskPath in $taskImages) {
+  $taskBitmap = [Drawing.Bitmap]::new($taskPath)
+  try {
+    $taskColors = foreach ($taskV in @(0.01,0.05,0.10,0.18,0.28,0.38,0.48,0.55,0.95,0.99)) {
+      $taskAlphas = foreach ($taskU in @(0.01,0.1,0.18,0.2,0.3,0.45,0.5,0.6,0.7,0.85,0.98)) {
+        $taskBitmap.GetPixel([int](($taskBitmap.Width-1)*$taskU),[int](($taskBitmap.Height-1)*$taskV)).A
+      }
+      "$taskV : $($taskAlphas -join '"',')\"
+    }
+    [pscustomobject]@{
+      File = [IO.Path]::GetFileName("'$taskPath)
+      Width = $taskBitmap.Width
+      Height = $taskBitmap.Height
+      Format = $taskBitmap.PixelFormat
+      Alphas = ($taskColors -join [Environment]::NewLine)
+    } | Format-List
+  } finally { $taskBitmap.Dispose() }
+}' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1187ms:
+
+
+File   : exec-5a2bcffb-9877-4848-85a3-5be9befb3346.png
+Width  : 1562
+Height : 1007
+Format : Format32bppArgb
+Alphas : 0.01 : 0,0,0,0,0,0,0,0,0,0,0
+         0.05 : 0,252,0,0,0,0,1,0,0,0,0
+         0.1 : 0,252,0,0,1,251,14,250,248,251,0
+         0.18 : 0,252,248,7,32,251,252,252,252,252,0
+         0.28 : 0,252,1,22,90,252,128,252,252,251,1
+         0.38 : 0,252,251,251,251,251,252,252,251,252,1
+         0.48 : 0,5,251,251,250,252,108,252,252,251,0
+         0.55 : 0,252,252,252,252,252,253,252,252,252,0
+         0.95 : 0,0,0,0,0,0,1,0,0,242,0
+         0.99 : 0,0,0,0,0,0,0,0,0,0,0
+
+
+
+
+
+File   : plants-more-topics.png
+Width  : 1360
+Height : 877
+Format : Format32bppArgb
+Alphas : 0.01 : 0,0,0,0,0,0,0,0,0,0,0
+         0.05 : 0,255,0,0,0,0,0,0,0,0,0
+         0.1 : 0,47,0,0,0,255,0,255,0,168,0
+         0.18 : 0,255,0,0,0,255,255,255,255,255,0
+         0.28 : 86,255,0,0,0,255,255,255,255,255,0
+         0.38 : 0,255,255,255,255,255,255,255,255,255,0
+         0.48 : 0,0,209,108,255,255,0,255,255,141,0
+         0.55 : 0,255,255,255,255,255,255,255,255,255,0
+         0.95 : 0,0,0,0,0,0,0,0,255,0,0
+         0.99 : 0,0,0,0,0,0,0,0,0,0,0
+
+
+
+
+
+File   : insects-more-topics.png
+Width  : 1008
+Height : 689
+Format : Format32bppArgb
+Alphas : 0.01 : 0,0,0,0,0,0,0,0,0,0,0
+         0.05 : 0,0,0,0,1,4,1,14,3,0,0
+         0.1 : 0,252,7,4,192,251,203,252,236,29,1
+         0.18 : 0,252,252,252,252,253,252,252,252,252,1
+         0.28 : 0,252,253,253,253,252,253,253,252,253,1
+         0.38 : 0,253,252,252,253,252,253,253,252,253,3
+         0.48 : 0,252,252,253,252,252,253,252,252,252,1
+         0.55 : 0,253,252,252,252,252,253,253,252,253,9
+         0.95 : 0,0,2,7,53,97,96,99,85,1,0
+         0.99 : 0,0,0,0,0,0,0,0,0,0,0
+
+
+
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$taskProofPath = Join-Path ([IO.Path]::GetTempPath()) ('"'mammals-tile-' + [guid]::NewGuid().ToString('N'))
+& {
+param([string] "'$SourcePath, [string] $Destination)
+$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$null = [IO.Directory]::CreateDirectory($Destination)
+$taskWidth = 1360
+$taskHeight = 877
+
+function New-ArtBitmap([int] $Width, [int] $Height, [Drawing.Imaging.PixelFormat] $Format) {
+  $bitmap = [Drawing.Bitmap]::new($Width, $Height, $Format)
+  $bitmap.SetResolution(96,96)
+  $bitmap
+}
+
+function Set-RenderQuality([Drawing.Graphics] $Graphics) {
+  $Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $Graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $Graphics.CompositingQuality = [Drawing.Drawing2D.CompositingQuality]::HighQuality
+}
+
+function New-ContactSheet([Drawing.Bitmap] $Art, [int] $PanelWidth, [int] $PanelHeight) {
+  $sheet = New-ArtBitmap (2 * $PanelWidth) $PanelHeight Format24bppRgb
+  $graphics = [Drawing.Graphics]::FromImage($sheet)
+  $green = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(29,74,53))
+  $cream = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(251,243,220))
+  try {
+    Set-RenderQuality $graphics
+    $graphics.FillRectangle($green,0,0,$PanelWidth,$PanelHeight)
+    $graphics.FillRectangle($cream,$PanelWidth,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,0,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,$PanelWidth,0,$PanelWidth,$PanelHeight)
+  } finally {
+    $cream.Dispose()
+    $green.Dispose()
+    $graphics.Dispose()
+  }
+  $sheet
+}
+
+$original = [Drawing.Bitmap]::new($SourcePath)
+$art = New-ArtBitmap $taskWidth $taskHeight Format32bppArgb
+try {
+  $graphics = [Drawing.Graphics]::FromImage($art)
+  $attributes = [Drawing.Imaging.ImageAttributes]::new()
+  try {
+    Set-RenderQuality $graphics
+    $graphics.CompositingMode = [Drawing.Drawing2D.CompositingMode]::SourceCopy
+    $attributes.SetWrapMode([Drawing.Drawing2D.WrapMode]::TileFlipXY)
+    $bounds = [Drawing.Rectangle]::new(0,0,$taskWidth,$taskHeight)
+    $graphics.DrawImage($original,$bounds,0,0,$original.Width,$original.Height,[Drawing.GraphicsUnit]::Pixel,$attributes)
+  } finally {
+    $attributes.Dispose()
+    $graphics.Dispose()
+  }
+
+  $art.Save([IO.Path]::Combine($Destination,'"'home-more-topics-ludimi-v1.png'), [Drawing.Imaging.ImageFormat]::Png)
+
+  "'$sheet = New-ContactSheet $art $taskWidth $taskHeight
+  $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq '"'image/jpeg' | Select-Object -First 1
+  "'$encoderParameters = [Drawing.Imaging.EncoderParameters]::new(1)
+  $encoderParameters.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality,[long]96)
+  try {
+    $sheet.Save([IO.Path]::Combine($Destination,'"'check.jpg'),"'$codec,$encoderParameters)
+  } finally {
+    $encoderParameters.Dispose()
+    $sheet.Dispose()
+  }
+
+  foreach ($proofWidth in @(610,200)) {
+    $proof = New-ContactSheet $art $proofWidth ([int][Math]::Round($proofWidth*$taskHeight/$taskWidth))
+    try {
+      $proof.Save([IO.Path]::Combine($Destination,"proof-$proofWidth.png"), [Drawing.Imaging.ImageFormat]::Png)
+    } finally {
+      $proof.Dispose()
+    }
+  }
+
+  $crop = $original.Clone([Drawing.Rectangle]::new(40,0,245,198), [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  try {
+    $crop.Save([IO.Path]::Combine($Destination,'"'squirrel.png'),[Drawing.Imaging.ImageFormat]::Png)
+  } finally {
+    "'$crop.Dispose()
+  }
+} finally {
+  $art.Dispose()
+  $original.Dispose()
+}
+} '"'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-5a2bcffb-9877-4848-85a3-5be9befb3346.png' "'$taskProofPath
+$taskProofPath' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 2152ms:
+C:\Users\User\AppData\Local\Temp\mammals-tile-242b053ce4074dee9ec2f78559ff32b5
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$taskProofPath = Join-Path ([IO.Path]::GetTempPath()) ('"'mammals-tile-' + [guid]::NewGuid().ToString('N'))
+& {
+param([string] "'$SourcePath, [string] $Destination)
+$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$null = [IO.Directory]::CreateDirectory($Destination)
+$taskWidth = 1360
+$taskHeight = 877
+
+function New-ArtBitmap([int] $Width, [int] $Height, [Drawing.Imaging.PixelFormat] $Format) {
+  $bitmap = [Drawing.Bitmap]::new($Width, $Height, $Format)
+  $bitmap.SetResolution(96,96)
+  $bitmap
+}
+
+function Set-RenderQuality([Drawing.Graphics] $Graphics) {
+  $Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $Graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $Graphics.CompositingQuality = [Drawing.Drawing2D.CompositingQuality]::HighQuality
+}
+
+function New-ContactSheet([Drawing.Bitmap] $Art, [int] $PanelWidth, [int] $PanelHeight) {
+  $sheet = New-ArtBitmap (2 * $PanelWidth) $PanelHeight Format24bppRgb
+  $graphics = [Drawing.Graphics]::FromImage($sheet)
+  $green = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(29,74,53))
+  $cream = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(251,243,220))
+  try {
+    Set-RenderQuality $graphics
+    $graphics.FillRectangle($green,0,0,$PanelWidth,$PanelHeight)
+    $graphics.FillRectangle($cream,$PanelWidth,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,0,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,$PanelWidth,0,$PanelWidth,$PanelHeight)
+  } finally {
+    $cream.Dispose()
+    $green.Dispose()
+    $graphics.Dispose()
+  }
+  $sheet
+}
+
+$original = [Drawing.Bitmap]::new($SourcePath)
+$art = New-ArtBitmap $taskWidth $taskHeight Format32bppArgb
+try {
+  $graphics = [Drawing.Graphics]::FromImage($art)
+  $attributes = [Drawing.Imaging.ImageAttributes]::new()
+  try {
+    Set-RenderQuality $graphics
+    $graphics.CompositingMode = [Drawing.Drawing2D.CompositingMode]::SourceCopy
+    $attributes.SetWrapMode([Drawing.Drawing2D.WrapMode]::TileFlipXY)
+    $bounds = [Drawing.Rectangle]::new(0,0,$taskWidth,$taskHeight)
+    $graphics.DrawImage($original,$bounds,0,0,$original.Width,$original.Height,[Drawing.GraphicsUnit]::Pixel,$attributes)
+  } finally {
+    $attributes.Dispose()
+    $graphics.Dispose()
+  }
+
+  $art.Save([IO.Path]::Combine($Destination,'"'home-more-topics-ludimi-v1.png'), [Drawing.Imaging.ImageFormat]::Png)
+
+  "'$sheet = New-ContactSheet $art $taskWidth $taskHeight
+  $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq '"'image/jpeg' | Select-Object -First 1
+  "'$encoderParameters = [Drawing.Imaging.EncoderParameters]::new(1)
+  $encoderParameters.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality,[long]96)
+  try {
+    $sheet.Save([IO.Path]::Combine($Destination,'"'check.jpg'),"'$codec,$encoderParameters)
+  } finally {
+    $encoderParameters.Dispose()
+    $sheet.Dispose()
+  }
+
+  foreach ($proofWidth in @(610,200)) {
+    $proof = New-ContactSheet $art $proofWidth ([int][Math]::Round($proofWidth*$taskHeight/$taskWidth))
+    try {
+      $proof.Save([IO.Path]::Combine($Destination,"proof-$proofWidth.png"), [Drawing.Imaging.ImageFormat]::Png)
+    } finally {
+      $proof.Dispose()
+    }
+  }
+
+  $crop = $original.Clone([Drawing.Rectangle]::new(40,0,245,198), [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  try {
+    $crop.Save([IO.Path]::Combine($Destination,'"'squirrel.png'),[Drawing.Imaging.ImageFormat]::Png)
+  } finally {
+    "'$crop.Dispose()
+  }
+} finally {
+  $art.Dispose()
+  $original.Dispose()
+}
+} '"'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-b40e400b-b530-43b8-be88-aa6fc15a1281.png' "'$taskProofPath
+$taskProofPath' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 3195ms:
+C:\Users\User\AppData\Local\Temp\mammals-tile-f4d4b9122566433485d281c2f9557872
+
+codex
+The revised proof has a fainter glow, and all six letters remain readable at 200 px on both backgrounds. I’ll save that version and verify the exported PNG’s dimensions and alpha.
+apply patch
+patch: completed
+C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics\out\NOTES.md
+diff --git a/docs/menu-art/2026-12-01-more-topics/out/NOTES.md b/docs/menu-art/2026-12-01-more-topics/out/NOTES.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..e93f8f9c56000d4b8a84e075b71a314c50686c1a
+--- /dev/null
++++ b/docs/menu-art/2026-12-01-more-topics/out/NOTES.md
+@@ -0,0 +1,26 @@
++# Mammals More Topics tile
++
++The final illustration was made with built-in ImageGen using the three supplied references, then resized from 1562 × 1007 to 1360 × 877 with its transparent alpha channel preserved. The contact sheet shows dark green `#1d4a35` on the left and cream `#fbf3dc` on the right.
++
++Both 200 px previews read **LUDIMI**. The two I stems share the same general shape and have hand-painted variations in their leaves and flowers. The squirrel has both hind feet on the perch and holds the acorn in its forepaws, with the far forepaw partly hidden by the acorn. The hedgehog has a pointed snout and visible spines.
++
++ImageGen supplied a larger source canvas, so the final dimensions were set during export.
++
++## ImageGen prompt
++
++```text
++Use case: precise-object-edit.
++Asset: Mammals Home “More Topics” game menu tile, a transparent standalone illustration in a wide 1360:877 frame.
++Use the first attached image (Plants) as the composition and lettering master. Closely retain its silhouette, layout, letter shapes, folded map, painted paper, golden borders, green hills and tiny evergreen trees, two red pins, rich green leaves, and cream/yellow/pink flowers. The second image (Insects) shows how small the theme creatures should be and is the visual example of a soft, localized warm golden glow. The third image (Mammals Learn) supplies the model for the Eurasian red squirrel, lobed oak leaves, acorns, and warm naturalist watercolor with fine brown ink. Use only the map layout from the first image.
++The only text is “LUDIMI”, spelled L–U–D–I–M–I, exactly six large and readily separated capitals in one horizontal row. Build the glyphs with the same intertwining vines and woody twigs as the Plants master. Match the two narrow straight vertical I stems to each other and keep their silhouettes distinguishable from the M, whose central valley is distinct. Keep the rounded D clearly open in its center. Retain the large readable scale at a 200 px thumbnail.
++Sit one very small red squirrel atop the first L, perched on its upper leaf-and-twig cluster. Make it an anatomically correct miniature like the third reference: two front paws holding a single little acorn, two separate rear feet on the perch, tufted ears, cream underside and a bushy raised tail. At the lower right corner, a small European hedgehog with a pointed pale snout, dark nose, and fine short brown spines peeks from between oak leaves at the outside of the map. The creatures are minor accents, comparable to the insects in the second reference. Keep them clear of the glyphs and preserve their silhouettes, with a small top and side margin. Mix a few lobed oak leaves and small acorns in with the existing leaf shapes and little flowers.
++Replace the dashed trail with a winding series of tiny ochre paw prints, each with a distinct pad and toe marks, following the same course between the two red map pins. The map is slightly open with four accordion panels and two small, unlettered compass stars as in the Plants master.
++Use genuine transparent alpha throughout the background and corners, also in open spaces between the objects. The only translucent background effect should be a very subtle, soft warm glow immediately behind the letters, fading smoothly to zero. Clean painted edges, no white matte, no halo around the map and leaves, no checkerboard, no backdrop, and no other text, numerals, insects or signatures.
++```
++
++## Glow refinement prompt
++
++```text
++Use case: lighting-weather. Refine the transparency of this existing Mammals “More Topics” illustration. Preserve the artwork, arrangement, scale, and placement exactly from input 1, the edit target: six large twisted-vine capitals reading “LUDIMI” (L–U–D–I–M–I), little red squirrel with a bushy tail holding an acorn on the first L, little pointed-snouted hedgehog at the lower right, lobed oak leaves, acorns, flowers, an accordion-fold landscape map, two red pins and a winding paw-print trail. Preserve the artwork’s naturalist watercolor, colors, and fine details. Keep both of the I stems similarly slim and readable. No other text.
++Change only the background effect. On a dark green compositing background, the current glow reads as a broad whitish haze, most visibly in the center of the U and D. Replace it with a much fainter, smoothly fading warm golden glow immediately behind the letter cluster, so a dark green background still shows through almost entirely in the negative space, including the counters, and the leaf, squirrel, hedgehog, and map edges remain clean. The glow should be warm golden at very low alpha. Keep true zero-alpha clear space beyond the localized glow. No solid fill, no pale matte, no white, grey or bright-yellow edge fringe. Maintain the exact wide framing and keep all content fully in frame.
++```
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$taskProofPath = '"'C:\\Users\\User\\AppData\\Local\\Temp\\mammals-tile-f4d4b9122566433485d281c2f9557872'
+"'$taskOutputPath = (Resolve-Path -LiteralPath '"'out').Path
+Copy-Item -LiteralPath (Join-Path "'$taskProofPath '"'home-more-topics-ludimi-v1.png'), (Join-Path "'$taskProofPath '"'check.jpg') -Destination "'$taskOutputPath
+Add-Type -AssemblyName System.Drawing
+$taskTile = [Drawing.Bitmap]::new((Join-Path $taskOutputPath '"'home-more-topics-ludimi-v1.png'))
+"'$taskSheet = [Drawing.Bitmap]::new((Join-Path $taskOutputPath '"'check.jpg'))
+try {
+  if ("'$taskTile.Width -ne 1360 -or $taskTile.Height -ne 877 -or $taskTile.PixelFormat -ne '"'Format32bppArgb') { throw 'Unexpected PNG dimensions or pixel format' }
+  if ("'$taskSheet.Width -ne 2720 -or $taskSheet.Height -ne 877) { throw '"'Unexpected contact sheet dimensions' }
+  "'$taskCorners = @($taskTile.GetPixel(0,0).A, $taskTile.GetPixel(1359,0).A, $taskTile.GetPixel(0,876).A, $taskTile.GetPixel(1359,876).A)
+  if ($taskCorners | Where-Object { $_ -ne 0 }) { throw '"'PNG corners were expected to be fully transparent' }
+  "'$taskGreen = $taskSheet.GetPixel(10,10)
+  $taskCream = $taskSheet.GetPixel(1370,10)
+  [pscustomobject]@{
+    Png = "$($taskTile.Width) x $($taskTile.Height), $($taskTile.PixelFormat)"
+    CornerAlphas = ($taskCorners -join '"', ')
+    MapAlpha = "'$taskTile.GetPixel(680,608).A
+    ContactSheet = "$($taskSheet.Width) x $($taskSheet.Height)"
+    JpegGreen = ('"'#{0:X2}{1:X2}{2:X2}' -f "'$taskGreen.R,$taskGreen.G,$taskGreen.B)
+    JpegCream = ('"'#{0:X2}{1:X2}{2:X2}' -f "'$taskCream.R,$taskCream.G,$taskCream.B)
+  } | Format-List
+} finally {
+  $taskSheet.Dispose()
+  $taskTile.Dispose()
+}
+Get-ChildItem -LiteralPath $taskOutputPath | Select-Object Name,Length
+$taskNotes = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $taskOutputPath '"'NOTES.md')
+if ("'!$taskNotes.Contains('"'## ImageGen prompt') -or "'!$taskNotes.Contains('"'## Glow refinement prompt')) { throw 'Expected both prompts in NOTES.md' }" in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ exited 1 in 1980ms:
+PNG corners were expected to be fully transparent
+At line:13 char:51
++ ...  -ne 0 }) { throw 'PNG corners were expected to be fully transparent' ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (PNG corners wer...lly transparent:String) [], RuntimeException
+    + FullyQualifiedErrorId : PNG corners were expected to be fully transparent
+ 
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$taskFiles = @('"'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-5a2bcffb-9877-4848-85a3-5be9befb3346.png', 'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-b40e400b-b530-43b8-be88-aa6fc15a1281.png', (Resolve-Path -LiteralPath 'out/home-more-topics-ludimi-v1.png').Path, (Resolve-Path -LiteralPath 'out/check.jpg').Path)
+foreach ("'$taskFile in $taskFiles) {
+  $bitmap = [Drawing.Bitmap]::new($taskFile)
+  try {
+    "[{0}] {1}x{2} {3}" -f ([IO.Path]::GetFileName($taskFile)), $bitmap.Width, $bitmap.Height, $bitmap.PixelFormat
+    foreach ($taskPoint in @(@(0,0),@(1,1),@(.001,.001),@(1,0),@(.999,.001),@(0,1),@(.001,.999),@(1,1),@(.999,.999),@(.1,.001),@(.4,.001),@(.5,.02),@(.76,.02),@(.99,.4),@(.01,.7),@(.5,.62),@(.3,.29),@(.47,.27),@(.004,.01),@(.504,.01))) {
+      $x = [int][Math]::Round($taskPoint[0]*($bitmap.Width-1))
+      $y = [int][Math]::Round($taskPoint[1]*($bitmap.Height-1))
+      $color = $bitmap.GetPixel($x,$y)
+      "({0},{1}) rgba({2},{3},{4},{5})" -f $x,$y,$color.R,$color.G,$color.B,$color.A
+    }
+  } finally {
+    $bitmap.Dispose()
+  }
+}' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1817ms:
+[exec-5a2bcffb-9877-4848-85a3-5be9befb3346.png] 1562x1007 Format32bppArgb
+(0,0) rgba(0,0,0,0)
+(1561,1006) rgba(0,0,0,0)
+(2,1) rgba(0,0,0,0)
+(1561,0) rgba(0,0,0,0)
+(1559,1) rgba(0,0,0,0)
+(0,1006) rgba(0,0,0,0)
+(2,1005) rgba(0,0,0,0)
+(1561,1006) rgba(0,0,0,0)
+(1559,1005) rgba(0,0,0,0)
+(156,1) rgba(0,0,0,0)
+(624,1) rgba(0,0,0,0)
+(780,20) rgba(0,0,0,0)
+(1186,20) rgba(0,0,0,0)
+(1545,402) rgba(0,0,0,0)
+(16,704) rgba(0,0,0,0)
+(780,624) rgba(194,180,78,252)
+(468,292) rgba(246,230,187,95)
+(734,272) rgba(244,228,187,143)
+(6,10) rgba(0,0,0,0)
+(787,10) rgba(0,0,0,0)
+[exec-b40e400b-b530-43b8-be88-aa6fc15a1281.png] 1562x1007 Format32bppArgb
+(0,0) rgba(0,0,0,0)
+(1561,1006) rgba(0,0,0,0)
+(2,1) rgba(0,0,0,0)
+(1561,0) rgba(0,0,0,0)
+(1559,1) rgba(0,0,0,0)
+(0,1006) rgba(0,0,0,1)
+(2,1005) rgba(0,0,0,0)
+(1561,1006) rgba(0,0,0,0)
+(1559,1005) rgba(0,0,0,0)
+(156,1) rgba(255,255,0,1)
+(624,1) rgba(0,0,0,0)
+(780,20) rgba(0,0,0,1)
+(1186,20) rgba(0,0,0,0)
+(1545,402) rgba(255,255,0,1)
+(16,704) rgba(0,0,0,0)
+(780,624) rgba(192,181,82,252)
+(468,292) rgba(72,77,5,46)
+(734,272) rgba(88,94,5,46)
+(6,10) rgba(0,0,0,0)
+(787,10) rgba(0,0,0,1)
+[home-more-topics-ludimi-v1.png] 1360x877 Format32bppArgb
+(0,0) rgba(0,0,0,0)
+(1359,876) rgba(0,0,0,0)
+(1,1) rgba(0,0,0,0)
+(1359,0) rgba(0,0,0,0)
+(1358,1) rgba(0,0,0,0)
+(0,876) rgba(0,0,0,1)
+(1,875) rgba(0,0,0,0)
+(1359,876) rgba(0,0,0,0)
+(1358,875) rgba(0,0,0,0)
+(136,1) rgba(255,255,0,1)
+(544,1) rgba(0,0,0,0)
+(680,18) rgba(0,0,0,1)
+(1033,18) rgba(0,0,0,0)
+(1345,350) rgba(255,255,0,1)
+(14,613) rgba(0,0,0,0)
+(680,543) rgba(176,169,72,252)
+(408,254) rgba(70,75,5,47)
+(639,237) rgba(88,94,5,46)
+(5,9) rgba(0,0,0,0)
+(685,9) rgba(0,0,0,1)
+[check.jpg] 2720x877 Format24bppRgb
+(0,0) rgba(29,74,53,255)
+(2719,876) rgba(251,243,220,255)
+(3,1) rgba(29,74,53,255)
+(2719,0) rgba(251,243,220,255)
+(2716,1) rgba(251,243,220,255)
+(0,876) rgba(29,74,53,255)
+(3,875) rgba(29,74,53,255)
+(2719,876) rgba(251,243,220,255)
+(2716,875) rgba(251,243,220,255)
+(272,1) rgba(29,74,53,255)
+(1088,1) rgba(29,74,53,255)
+(1360,18) rgba(242,247,225,255)
+(2066,18) rgba(251,243,220,255)
+(2692,350) rgba(251,243,220,255)
+(27,613) rgba(29,74,53,255)
+(1360,543) rgba(242,247,225,255)
+(816,254) rgba(101,119,1,255)
+(1278,237) rgba(250,201,2,255)
+(11,9) rgba(29,74,53,255)
+(1370,9) rgba(251,243,220,255)
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$taskProofPath = Join-Path ([IO.Path]::GetTempPath()) ('"'mammals-tile-' + [guid]::NewGuid().ToString('N'))
+& {
+param([string] "'$SourcePath, [string] $Destination)
+$ErrorActionPreference = '"'Stop'
+Add-Type -AssemblyName System.Drawing
+"'$null = [IO.Directory]::CreateDirectory($Destination)
+$taskWidth = 1360
+$taskHeight = 877
+
+function New-ArtBitmap([int] $Width, [int] $Height, [Drawing.Imaging.PixelFormat] $Format) {
+  $bitmap = [Drawing.Bitmap]::new($Width, $Height, $Format)
+  $bitmap.SetResolution(96,96)
+  $bitmap
+}
+
+function Set-RenderQuality([Drawing.Graphics] $Graphics) {
+  $Graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+  $Graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+  $Graphics.CompositingQuality = [Drawing.Drawing2D.CompositingQuality]::HighQuality
+}
+
+function New-ContactSheet([Drawing.Bitmap] $Art, [int] $PanelWidth, [int] $PanelHeight) {
+  $sheet = New-ArtBitmap (2 * $PanelWidth) $PanelHeight Format24bppRgb
+  $graphics = [Drawing.Graphics]::FromImage($sheet)
+  $green = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(29,74,53))
+  $cream = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(251,243,220))
+  try {
+    Set-RenderQuality $graphics
+    $graphics.FillRectangle($green,0,0,$PanelWidth,$PanelHeight)
+    $graphics.FillRectangle($cream,$PanelWidth,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,0,0,$PanelWidth,$PanelHeight)
+    $graphics.DrawImage($Art,$PanelWidth,0,$PanelWidth,$PanelHeight)
+  } finally {
+    $cream.Dispose()
+    $green.Dispose()
+    $graphics.Dispose()
+  }
+  $sheet
+}
+
+$original = [Drawing.Bitmap]::new($SourcePath)
+$art = New-ArtBitmap $taskWidth $taskHeight Format32bppArgb
+try {
+  $graphics = [Drawing.Graphics]::FromImage($art)
+  $attributes = [Drawing.Imaging.ImageAttributes]::new()
+  try {
+    Set-RenderQuality $graphics
+    $graphics.CompositingMode = [Drawing.Drawing2D.CompositingMode]::SourceCopy
+    $attributes.SetWrapMode([Drawing.Drawing2D.WrapMode]::TileFlipXY)
+    $bounds = [Drawing.Rectangle]::new(0,0,$taskWidth,$taskHeight)
+    $graphics.DrawImage($original,$bounds,0,0,$original.Width,$original.Height,[Drawing.GraphicsUnit]::Pixel,$attributes)
+  } finally {
+    $attributes.Dispose()
+    $graphics.Dispose()
+  }
+
+  $art.Save([IO.Path]::Combine($Destination,'"'home-more-topics-ludimi-v1.png'), [Drawing.Imaging.ImageFormat]::Png)
+
+  "'$sheet = New-ContactSheet $art $taskWidth $taskHeight
+  $codec = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq '"'image/jpeg' | Select-Object -First 1
+  "'$encoderParameters = [Drawing.Imaging.EncoderParameters]::new(1)
+  $encoderParameters.Param[0] = [Drawing.Imaging.EncoderParameter]::new([Drawing.Imaging.Encoder]::Quality,[long]96)
+  try {
+    $sheet.Save([IO.Path]::Combine($Destination,'"'check.jpg'),"'$codec,$encoderParameters)
+  } finally {
+    $encoderParameters.Dispose()
+    $sheet.Dispose()
+  }
+
+  foreach ($proofWidth in @(610,200)) {
+    $proof = New-ContactSheet $art $proofWidth ([int][Math]::Round($proofWidth*$taskHeight/$taskWidth))
+    try {
+      $proof.Save([IO.Path]::Combine($Destination,"proof-$proofWidth.png"), [Drawing.Imaging.ImageFormat]::Png)
+    } finally {
+      $proof.Dispose()
+    }
+  }
+
+  $crop = $original.Clone([Drawing.Rectangle]::new(40,0,245,198), [Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  try {
+    $crop.Save([IO.Path]::Combine($Destination,'"'squirrel.png'),[Drawing.Imaging.ImageFormat]::Png)
+  } finally {
+    "'$crop.Dispose()
+  }
+} finally {
+  $art.Dispose()
+  $original.Dispose()
+}
+} '"'C:/Users/User/.codex/generated_images/01a22fd1-03cc-7541-92fa-117785d837b9/exec-9825557d-0450-4124-8279-b2ddf1f3c1e0.png' "'$taskProofPath
+$taskProofPath' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1742ms:
+C:\Users\User\AppData\Local\Temp\mammals-tile-493a65b5743149378047d128d486e9a3
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Add-Type -AssemblyName System.Drawing
+$taskOutput = [Drawing.Bitmap]::new('"'C:\\Users\\User\\AppData\\Local\\Temp\\mammals-tile-493a65b5743149378047d128d486e9a3\\home-more-topics-ludimi-v1.png')
+try {
+  "'$taskOutput.Width
+  $taskOutput.Height
+  $taskOutput.PixelFormat
+  @($taskOutput.GetPixel(0,0).A, $taskOutput.GetPixel(1359,0).A, $taskOutput.GetPixel(0,876).A, $taskOutput.GetPixel(1359,876).A) -join '"','
+  "'$taskOutput.GetPixel(408,254)
+  $taskOutput.GetPixel(639,237)
+} finally { $taskOutput.Dispose() }' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 717ms:
+1360
+877
+Format32bppArgb
+0,0,0,0
+
+
+R             : 255
+G             : 255
+B             : 0
+A             : 1
+IsKnownColor  : False
+IsEmpty       : False
+IsNamedColor  : False
+IsSystemColor : False
+Name          : 1ffff00
+
+R             : 127
+G             : 127
+B             : 0
+A             : 2
+IsKnownColor  : False
+IsEmpty       : False
+IsNamedColor  : False
+IsSystemColor : False
+Name          : 27f7f00
+
+
+
+
+apply patch
+patch: completed
+C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics\out\NOTES.md
+diff --git a/docs/menu-art/2026-12-01-more-topics/out/NOTES.md b/docs/menu-art/2026-12-01-more-topics/out/NOTES.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..4231091cdaa077c608f2c9098e831441cffbd88e
+--- /dev/null
++++ b/docs/menu-art/2026-12-01-more-topics/out/NOTES.md
+@@ -0,0 +1,31 @@
++# Mammals More Topics tile
++
++The final illustration was made with built-in ImageGen using the three supplied references, then resized from 1562 × 1007 to 1360 × 877 with its transparent alpha channel preserved. The contact sheet shows dark green `#1d4a35` on the left and cream `#fbf3dc` on the right.
++
++Both 200 px previews read **LUDIMI**. The two I stems share the same general shape and have hand-painted variations in their leaves and flowers. The squirrel has both hind feet on the perch and holds the acorn in its forepaws, with the far forepaw partly hidden by the acorn. The hedgehog has a pointed snout and visible spines.
++
++## ImageGen prompt
++
++```text
++Use case: precise-object-edit.
++Asset: Mammals Home “More Topics” game menu tile, a transparent standalone illustration in a wide 1360:877 frame.
++Use the first attached image (Plants) as the composition and lettering master. Closely retain its silhouette, layout, letter shapes, folded map, painted paper, golden borders, green hills and tiny evergreen trees, two red pins, rich green leaves, and cream/yellow/pink flowers. The second image (Insects) shows how small the theme creatures should be and is the visual example of a soft, localized warm golden glow. The third image (Mammals Learn) supplies the model for the Eurasian red squirrel, lobed oak leaves, acorns, and warm naturalist watercolor with fine brown ink. Use only the map layout from the first image.
++The only text is “LUDIMI”, spelled L–U–D–I–M–I, exactly six large and readily separated capitals in one horizontal row. Build the glyphs with the same intertwining vines and woody twigs as the Plants master. Match the two narrow straight vertical I stems to each other and keep their silhouettes distinguishable from the M, whose central valley is distinct. Keep the rounded D clearly open in its center. Retain the large readable scale at a 200 px thumbnail.
++Sit one very small red squirrel atop the first L, perched on its upper leaf-and-twig cluster. Make it an anatomically correct miniature like the third reference: two front paws holding a single little acorn, two separate rear feet on the perch, tufted ears, cream underside and a bushy raised tail. At the lower right corner, a small European hedgehog with a pointed pale snout, dark nose, and fine short brown spines peeks from between oak leaves at the outside of the map. The creatures are minor accents, comparable to the insects in the second reference. Keep them clear of the glyphs and preserve their silhouettes, with a small top and side margin. Mix a few lobed oak leaves and small acorns in with the existing leaf shapes and little flowers.
++Replace the dashed trail with a winding series of tiny ochre paw prints, each with a distinct pad and toe marks, following the same course between the two red map pins. The map is slightly open with four accordion panels and two small, unlettered compass stars as in the Plants master.
++Use genuine transparent alpha throughout the background and corners, also in open spaces between the objects. The only translucent background effect should be a very subtle, soft warm glow immediately behind the letters, fading smoothly to zero. Clean painted edges, no white matte, no halo around the map and leaves, no checkerboard, no backdrop, and no other text, numerals, insects or signatures.
++```
++
++## Glow refinement prompt
++
++```text
++Use case: lighting-weather. Refine the transparency of this existing Mammals “More Topics” illustration. Preserve the artwork, arrangement, scale, and placement exactly from input 1, the edit target: six large twisted-vine capitals reading “LUDIMI” (L–U–D–I–M–I), little red squirrel with a bushy tail holding an acorn on the first L, little pointed-snouted hedgehog at the lower right, lobed oak leaves, acorns, flowers, an accordion-fold landscape map, two red pins and a winding paw-print trail. Preserve the artwork’s naturalist watercolor, colors, and fine details. Keep both of the I stems similarly slim and readable. No other text.
++Change only the background effect. On a dark green compositing background, the current glow reads as a broad whitish haze, most visibly in the center of the U and D. Replace it with a much fainter, smoothly fading warm golden glow immediately behind the letter cluster, so a dark green background still shows through almost entirely in the negative space, including the counters, and the leaf, squirrel, hedgehog, and map edges remain clean. The glow should be warm golden at very low alpha. Keep true zero-alpha clear space beyond the localized glow. No solid fill, no pale matte, no white, grey or bright-yellow edge fringe. Maintain the exact wide framing and keep all content fully in frame.
++```
++
++## Alpha cleanup prompt
++
++```text
++Use case: background-extraction. Make a precise alpha-only cleanup of this Mammals “More Topics” illustration. The attached artwork is the edit target. Preserve the six large twisted-vine capitals spelling exactly “LUDIMI”, the matching narrow I stems, every leaf and acorn, the squirrel on the first L, the small hedgehog at the bottom right, the map, both red pins, and the paw-print trail. Keep the same watercolor brushwork, color, placement, and wide, uncropped framing. Keep the squirrel's two little hind feet, two forepaws around an acorn, and bushy tail legible. No new objects or text.
++Ensure the outer background and all four corners are entirely clear, with alpha exactly zero. Cut out the background all the way up to clean painted edges on the map and surrounding foliage, and preserve delicate antialiasing on the actual art. The sole allowed atmospheric effect is a very subtle warm honey-gold translucent glow in a tight band directly behind the vine-letter row. The glow should tint both dark green and cream very slightly toward warm golden yellow. It should be smooth and nearly transparent, with only 5 to 10 percent opacity at its strongest and a soft, rapid fade into entirely clear pixels. Avoid opaque background color, olive or gray haze, speckles and residual border alpha.
++```
+
+exec
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference = '"'Stop'
+"'$taskProofPath = '"'C:\\Users\\User\\AppData\\Local\\Temp\\mammals-tile-493a65b5743149378047d128d486e9a3'
+"'$taskOutputPath = (Resolve-Path -LiteralPath '"'out').Path
+Copy-Item -Force -LiteralPath (Join-Path "'$taskProofPath '"'home-more-topics-ludimi-v1.png'), (Join-Path "'$taskProofPath '"'check.jpg') -Destination "'$taskOutputPath
+Add-Type -AssemblyName System.Drawing
+$taskTile = [Drawing.Bitmap]::new((Join-Path $taskOutputPath '"'home-more-topics-ludimi-v1.png'))
+"'$taskSheet = [Drawing.Bitmap]::new((Join-Path $taskOutputPath '"'check.jpg'))
+try {
+  if ("'$taskTile.Width -ne 1360 -or $taskTile.Height -ne 877 -or $taskTile.PixelFormat -ne '"'Format32bppArgb') { throw 'Unexpected PNG dimensions or pixel format' }
+  if ("'$taskSheet.Width -ne 2720 -or $taskSheet.Height -ne 877) { throw '"'Unexpected contact sheet dimensions' }
+  "'$taskCorners = @($taskTile.GetPixel(0,0).A, $taskTile.GetPixel(1359,0).A, $taskTile.GetPixel(0,876).A, $taskTile.GetPixel(1359,876).A)
+  if ($taskCorners | Where-Object { $_ -ne 0 }) { throw '"'PNG corners were expected to be fully transparent' }
+  "'$taskGreen = $taskSheet.GetPixel(10,10)
+  $taskCream = $taskSheet.GetPixel(1370,10)
+  $taskGreenHex = '"'#{0:X2}{1:X2}{2:X2}' -f "'$taskGreen.R,$taskGreen.G,$taskGreen.B
+  $taskCreamHex = '"'#{0:X2}{1:X2}{2:X2}' -f "'$taskCream.R,$taskCream.G,$taskCream.B
+  if ($taskGreenHex -ne '"'#1d4a35' -or "'$taskCreamHex -ne '"'#fbf3dc') { throw 'Unexpected proof background colors' }
+  [pscustomobject]@{
+    Png = \""'$($taskTile.Width) x $($taskTile.Height), $($taskTile.PixelFormat)"
+    CornerAlphas = ($taskCorners -join '"', ')
+    MapAlpha = "'$taskTile.GetPixel(680,608).A
+    ContactSheet = "$($taskSheet.Width) x $($taskSheet.Height)"
+    JpegGreen = $taskGreenHex
+    JpegCream = $taskCreamHex
+  } | Format-List
+} finally {
+  $taskSheet.Dispose()
+  $taskTile.Dispose()
+}
+$taskNotes = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $taskOutputPath '"'NOTES.md')
+if ("'!$taskNotes.Contains('"'## ImageGen prompt') -or "'!$taskNotes.Contains('"'## Glow refinement prompt') -or "'!$taskNotes.Contains('"'## Alpha cleanup prompt')) { throw 'Expected all three prompts in NOTES.md' }
+Get-ChildItem -LiteralPath "'$taskOutputPath | Select-Object Name,Length' in C:\Users\User\Documents\Claude\mammals\docs\menu-art\2026-12-01-more-topics
+ succeeded in 1993ms:
+
+
+Png          : 1360 x 877, Format32bppArgb
+CornerAlphas : 0, 0, 0, 0
+MapAlpha     : 253
+ContactSheet : 2720 x 877
+JpegGreen    : #1D4A35
+JpegCream    : #FBF3DC
+
+
+
+
+Name                            Length
+----                            ------
+check.jpg                      1095971
+home-more-topics-ludimi-v1.png 2793170
+NOTES.md                          6092
+
+
+
+codex
+Created the Mammals More Topics tile with ImageGen and resized it to 1360 × 877, preserving transparency. Verified that **LUDIMI** reads clearly at 200 px on both backgrounds.
+
+- [Transparent tile PNG](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/home-more-topics-ludimi-v1.png)
+- [Dark green and cream contact sheet](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/check.jpg)
+- [Prompts and verification notes](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/NOTES.md)
+tokens used
+80,124
+Created the Mammals More Topics tile with ImageGen and resized it to 1360 × 877, preserving transparency. Verified that **LUDIMI** reads clearly at 200 px on both backgrounds.
+
+- [Transparent tile PNG](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/home-more-topics-ludimi-v1.png)
+- [Dark green and cream contact sheet](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/check.jpg)
+- [Prompts and verification notes](C:/Users/User/Documents/Claude/mammals/docs/menu-art/2026-12-01-more-topics/out/NOTES.md)
