@@ -1,0 +1,19 @@
+Webbed feet remake | Mammal Discovery Club
+
+The first ImageGen render had an extra planted paw. The second showed four
+legs and four feet, but only four toe tips on the raised foot. A targeted
+edit of the second render produced the delivered cutout.
+
+At full size, two forefeet and one hind foot rest on the wet stone. The
+raised hind foot connects to the fourth leg and shows five separate
+short-clawed toes, dark webbing between them and brown sole pads. The
+stone, whiskers and tail fit inside the frame.
+
+The 1254 px render was centred on a 1024 × 1024 RGBA canvas. The subject
+spans 871 px, about 85% of the square. Near-zero alpha noise was cleared,
+and the soft edges around the fur and whiskers were retained.
+
+The final PNG was inspected at full size against light grey and dark navy.
+Its margins and the gaps between the legs are transparent. No matte, halo
+or grey box was visible. The contact sheet shows the full-size cutout and
+its 120 px preview, where the body and raised foot are still distinct.

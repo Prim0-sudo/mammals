@@ -1,0 +1,713 @@
+Reading additional input from stdin...
+OpenAI Codex v0.171.0-alpha.13.2
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a23278-c0d7-7ec1-831f-436bbde695f5
+--------
+user
+Read BRIEF-fixes-2.md in this folder and do exactly what it says.
+2026-12-01T16:38:24.532129Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-12-01T16:38:25.067350Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+2026-12-01T16:38:25.522911Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+codex
+I’ll read `BRIEF-fixes-2.md` first, then carry out and verify the requested fixes.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -LiteralPath 'BRIEF-fixes-2.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 0ms:
+# Codex brief: webbed-feet remake (1 December 2026)
+
+The owner spotted that the batch 8 `webbed-feet.png` is wrong: the otter has three front paws, and its hind foot is a flat, duck-like foot. Remake only `webbed-feet`, in the same studio-photo look as the other pictures in batch 8. Leave `batch-8/` and `fixes-1/` alone.
+
+Deliver to `fixes-2/webbed-feet.png` (inside this folder, `docs/word-art-redo/2026-11-22-new/`), with `notes.txt`, `prompts.md` and `contact-sheet.png` alongside.
+
+## `webbed-feet.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Eurasian otter, whole body, seen from the side and a little from above, standing on a small flat wet stone at the water's edge. Exactly four legs: two front legs and two hind legs, each with one foot. The near hind foot is lifted and turned slightly towards the viewer so its sole shows: five separate furry toes with short claws, joined by a thin, dark, slightly see-through skin web between the toes, spread wide like a paddle. The foot is the same brown as the otter and clearly attached to the end of its hind leg; it is an otter's foot, not a bird's or a duck's foot. The other three feet stand on the stone with their toes visible. Thick tapering tail, small ears, whiskers, wet glossy fur.
+```
+
+Check before delivering, looking at the picture at full size:
+- count the legs and feet: exactly four legs and four feet, each foot on the end of a leg, no extra paws;
+- the raised hind foot shows five toes with webbing between them and looks like a mammal's foot;
+- the stone is small and stays inside the frame; real transparent alpha, no matte, halo or grey box.
+If any check fails, remake it before delivering.
+
+
+codex
+I’ll use the imagegen skill to remake the otter in the batch 8 studio-photo style, then inspect its feet and transparent edges at full size.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -Name; rg --files -g 'AGENTS.md' -g 'notes.txt' -g 'prompts.md' -g 'webbed-feet.png' -g 'contact-sheet.png' ." in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ exited 1 in 53ms:
+batch-5
+batch-6
+batch-7
+batch-8
+batch-9
+fixes-1
+fixes-2
+BRIEF-fixes-2.md
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:29
++ Get-ChildItem -Force -Name; rg --files -g 'AGENTS.md' -g 'notes.txt'  ...
++                             ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -LiteralPath 'batch-8','fixes-1','fixes-2' | Select-Object Directory,Name,Length | Format-Table -AutoSize
+Get-Content -Raw -Encoding UTF8 -LiteralPath 'BRIEF-fixes-2.md'" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 47ms:
+
+Directory                                                                       Name               Length
+---------                                                                       ----               ------
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 baby.png          1464658
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 bamboo.png         669844
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 berries.png       1123604
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 bill.png          1037951
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 born.png          1149064
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 contact-sheet.png  983808
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 egg.png            696859
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 fawn.png          1271381
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 fin.png            550658
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 gnaw.png           962548
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 graze.png          944294
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 hay.png           1267316
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 hump.png           698134
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 krill.png          631166
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 litter.png        1237027
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 meat-eater.png     945752
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 mother.png        1222630
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 notes.txt             921
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 nuts.png          1004978
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 piglet.png         763833
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 plant-eater.png   1153553
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 predator.png      1168067
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 prey.png           680241
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 prompts.md          40366
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 pup.png           1000069
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 snout.png         1215679
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 spines.png        1203637
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 spots.png         1278243
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 stripes.png       1156659
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 webbed-feet.png   1190177
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\batch-8 wool.png          1227833
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\fixes-1 contact-sheet.png  942333
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\fixes-1 fawn.png          1109878
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\fixes-1 notes.txt             805
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\fixes-1 prompts.md           1973
+E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new\fixes-2 codex-log.txt        1688
+
+
+# Codex brief: webbed-feet remake (1 December 2026)
+
+The owner spotted that the batch 8 `webbed-feet.png` is wrong: the otter has three front paws, and its hind foot is a flat, duck-like foot. Remake only `webbed-feet`, in the same studio-photo look as the other pictures in batch 8. Leave `batch-8/` and `fixes-1/` alone.
+
+Deliver to `fixes-2/webbed-feet.png` (inside this folder, `docs/word-art-redo/2026-11-22-new/`), with `notes.txt`, `prompts.md` and `contact-sheet.png` alongside.
+
+## `webbed-feet.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A Eurasian otter, whole body, seen from the side and a little from above, standing on a small flat wet stone at the water's edge. Exactly four legs: two front legs and two hind legs, each with one foot. The near hind foot is lifted and turned slightly towards the viewer so its sole shows: five separate furry toes with short claws, joined by a thin, dark, slightly see-through skin web between the toes, spread wide like a paddle. The foot is the same brown as the otter and clearly attached to the end of its hind leg; it is an otter's foot, not a bird's or a duck's foot. The other three feet stand on the stone with their toes visible. Thick tapering tail, small ears, whiskers, wet glossy fur.
+```
+
+Check before delivering, looking at the picture at full size:
+- count the legs and feet: exactly four legs and four feet, each foot on the end of a leg, no extra paws;
+- the raised hind foot shows five toes with webbing between them and looks like a mammal's foot;
+- the stone is small and stays inside the frame; real transparent alpha, no matte, halo or grey box.
+If any check fails, remake it before delivering.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Raw -Encoding UTF8 -LiteralPath 'fixes-1/notes.txt','fixes-1/prompts.md'; Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ exited 1 in 897ms:
+Fawn remake | Mammal Discovery Club
+
+The selected render used the brief's exact prompt and two style-only references.
+An initial prompt-loading error produced an unrelated dog render, which was
+discarded. Two later deer variants were also discarded.
+
+The selected 1254 x 1254 render was centred and sized to 85% of the final
+1024 x 1024 RGBA PNG. Near-zero alpha noise was cleared and the nearly
+opaque deer interiors were normalised to full opacity. Fine fur and
+grass edges retain antialiasing.
+
+The complete doe stands behind the spotted fawn and looks down at it. All
+four of her legs are visible, with grass partly covering the hooves.
+
+Checked the final PNG on dark navy (#151b2b) at 1024 px and 120 px. The doe
+reads as solid, with no visible matte, halo, grey box or ghostly fade.
+
+# Fawn remake prompts
+
+Built-in image tool with transparent background enabled. Both attachments
+were used for style only.
+
+- 2026-11-21-style-pilot/kangaroo-studio.png
+- 2026-11-21-redo/batch-3/lamb.png
+
+## Delivered render and repeat attempt
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True species anatomy, faithful natural colors, realistic fur and skin texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout of the real animal, natural fur sheen and microtexture, soft directional studio light, neutral colour balance, subtle optical depth of field on whiskers and fur tips.
+
+A spotted roe deer fawn with clear white spots standing in a small patch of long grass, in front of its mother. The mother roe deer is shown whole and solid, head, ears, neck, body and all four legs, standing just behind and a little above the fawn and looking down towards it; no fading, no cut-off parts. The fawn is the main subject, sharp and nearest the viewer, and the mother is slightly softer in focus but fully opaque. Both animals and the grass patch fit inside the frame with clear margin.
+
+Both attached images are style-only references.
+```
+
+## Follow-up attempt
+
+The follow-up appended this instruction to the same prompt and used the same
+attachments. It was discarded because the doe had an extra leg.
+
+```text
+Keep the doe offset just far enough behind the fawn for all four of her legs to be separately visible down to the hooves. Keep the grass patch low at the hooves, with true transparent gaps between legs and individual grass tips. Use clean natural-coloured edges with no coloured spill, matte or halo.
+```
+
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+
+
+
+codex
+The first render has an extra planted paw and only four visible toes on the raised foot. I’ll remake it with a clearer pose so each leg can be counted.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from collections import Counter
+from pathlib import Path
+from PIL import Image
+from tempfile import gettempdir
+
+source = Path(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a23278-c0d7-7ec1-831f-436bbde695f5\\exec-118bad12-cc2f-4007-8e21-37beba007dbf.png\")
+im = Image.open(source)
+alpha = im.getchannel(\"A\")
+print(im.size, im.mode)
+for t in (0, 2, 8, 16, 32, 64, 128, 200, 248):
+    print(t, alpha.point(lambda p: 255 if p > t else 0).getbbox())
+for x in (0, 1, 5, 10, 20, im.width-1):
+    a = alpha.crop((x, 0, x+1, im.height))
+    print(\"x\", x, \"max\", a.getextrema()[1], \"count > 32\", sum(a.histogram()[33:]))
+print(\"fixes-1 sheet\", Image.open(\"fixes-1/contact-sheet.png\").size)
+for name, color in ((\"dark\", \"#22272e\"), (\"light\", \"#f1f3f5\")):
+    bg = Image.new(\"RGBA\", im.size, color)
+    bg.alpha_composite(im)
+    out = Path(gettempdir()) / (\"mammals-fixes2-source-\" + name + \".png\")
+    bg.convert(\"RGB\").save(out)
+    print(out)
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 276ms:
+(1254, 1254) RGBA
+0 (0, 0, 1254, 1254)
+2 (0, 286, 1254, 979)
+8 (7, 288, 1246, 976)
+16 (10, 288, 1246, 976)
+32 (14, 288, 1246, 976)
+64 (17, 289, 1245, 976)
+128 (24, 289, 1245, 975)
+200 (33, 290, 1244, 975)
+248 (38, 290, 1243, 974)
+x 0 max 3 count > 32 0
+x 1 max 3 count > 32 0
+x 5 max 5 count > 32 0
+x 10 max 19 count > 32 0
+x 20 max 94 count > 32 8
+x 1253 max 3 count > 32 0
+fixes-1 sheet (1232, 1100)
+C:\Users\ADMINI~1\AppData\Local\Temp\mammals-fixes2-source-dark.png
+C:\Users\ADMINI~1\AppData\Local\Temp\mammals-fixes2-source-light.png
+
+codex
+The revised otter has four traceable legs and five distinct toes on the raised hind foot. I’ve inspected the cutout on light and dark backgrounds and will now prepare the 1024 px PNG and 120 px preview.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$source = '"'C:\\Users\\Administrator\\.codex\\generated_images\\01a23278-c0d7-7ec1-831f-436bbde695f5\\exec-118bad12-cc2f-4007-8e21-37beba007dbf.png'
+"'$target = Join-Path (Get-Location).Path '"'fixes-2\\webbed-feet.png'
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @'
+using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+
+public static class OtterPngExport
+{
+    public static void Export(string sourcePath, string outputPath)
+    {
+        const int canvasSize = 1024;
+        const int subjectWidth = 870;
+        using (Bitmap source = new Bitmap(sourcePath))
+        {
+            Rectangle bounds = PrepareAlpha(source);
+            double scale = (double)subjectWidth / bounds.Width;
+            int size = (int)Math.Round(source.Width * scale);
+            int x = (int)Math.Round(canvasSize / 2.0 - (bounds.Left + bounds.Width / 2.0) * scale);
+            int y = (int)Math.Round(canvasSize / 2.0 - (bounds.Top + bounds.Height / 2.0) * scale);
+            using (Bitmap output = new Bitmap(canvasSize, canvasSize, PixelFormat.Format32bppArgb))
+            {
+                using (Graphics g = Graphics.FromImage(output))
+                using (ImageAttributes attributes = new ImageAttributes())
+                {
+                    g.Clear(Color.Transparent);
+                    g.CompositingMode = CompositingMode.SourceCopy;
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                    attributes.SetWrapMode(WrapMode.TileFlipXY);
+                    g.DrawImage(source, new Rectangle(x, y, size, size), 0, 0, source.Width, source.Height, GraphicsUnit.Pixel, attributes);
+                }
+                output.Save(outputPath, ImageFormat.Png);
+            }
+        }
+    }
+
+    private static Rectangle PrepareAlpha(Bitmap image)
+    {
+        BitmapData data = image.LockBits(new Rectangle(0, 0, image.Width, image.Height), ImageLockMode.ReadWrite, PixelFormat.Format32bppArgb);
+        int left = image.Width;
+        int right = 0;
+        int top = image.Height;
+        int bottom = 0;
+        try
+        {
+            byte[] row = new byte[image.Width * 4];
+            for (int y = 0; y < image.Height; y++)
+            {
+                IntPtr rowPointer = IntPtr.Add(data.Scan0, y * data.Stride);
+                Marshal.Copy(rowPointer, row, 0, row.Length);
+                for (int x = 0; x < image.Width; x++)
+                {
+                    int offset = x * 4;
+                    byte alpha = row[offset + 3];
+                    if (alpha <= 3)
+                    {
+                        Array.Clear(row, offset, 4);
+                    }
+                    if (alpha > 8)
+                    {
+                        left = Math.Min(left, x);
+                        right = Math.Max(right, x + 1);
+                        top = Math.Min(top, y);
+                        bottom = Math.Max(bottom, y + 1);
+                    }
+                }
+                Marshal.Copy(row, 0, rowPointer, row.Length);
+            }
+        }
+        finally
+        {
+            image.UnlockBits(data);
+        }
+        return Rectangle.FromLTRB(left, top, right, bottom);
+    }
+}
+'@
+[OtterPngExport]::Export("'$source, $target)' in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 565ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from tempfile import gettempdir
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path(\"fixes-2\")
+with Image.open(folder / \"webbed-feet.png\") as source:
+    artwork = source.copy()
+
+alpha = artwork.getchannel(\"A\")
+histogram = alpha.histogram()
+bounds = alpha.point(lambda a: 255 if a > 8 else 0).getbbox()
+assert artwork.mode == \"RGBA\" and artwork.size == (1024, 1024)
+assert 860 <= bounds[2] - bounds[0] <= 880
+assert all(a == 0 for a in (
+    alpha.crop((0, 0, 1024, 50)).getextrema()[1],
+    alpha.crop((0, 974, 1024, 1024)).getextrema()[1],
+    alpha.crop((0, 0, 50, 1024)).getextrema()[1],
+    alpha.crop((974, 0, 1024, 1024)).getextrema()[1],
+))
+assert histogram[255] > 0 and sum(histogram[1:255]) > 0
+print(f\"{artwork.size} {artwork.mode}, subject bounds {bounds}, {histogram[0]:,} transparent pixels\")
+
+sheet = Image.new(\"RGBA\", (1232, 1100), \"#151b2b\")
+sheet.alpha_composite(artwork, (32, 60))
+preview = artwork.resize((120, 120), Image.Resampling.LANCZOS)
+sheet.alpha_composite(preview, (1077, 108))
+font_dir = Path(r\"C:\\Windows\\Fonts\")
+regular = ImageFont.truetype(str(font_dir / \"segoeui.ttf\"), 16)
+bold = ImageFont.truetype(str(font_dir / \"segoeuib.ttf\"), 24)
+draw = ImageDraw.Draw(sheet)
+label = \"Webbed feet\"
+draw.text((32, 28), label, font=bold, fill=\"#f1f3fa\")
+draw.text((32 + round(draw.textlength(label, font=bold)) + 8, 35), \"1024 px\", font=regular, fill=\"#bac5da\")
+draw.text((1137, 80), \"120 px preview\", font=regular, fill=\"#bac5da\", anchor=\"mt\")
+sheet.convert(\"RGB\").save(folder / \"contact-sheet.png\", optimize=True)
+
+light = Image.new(\"RGBA\", artwork.size, \"#f1f3f5\")
+light.alpha_composite(artwork)
+light.convert(\"RGB\").save(Path(gettempdir()) / \"mammals-fixes2-final-light.png\")
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 226ms:
+(1024, 1024) RGBA, subject bounds (77, 270, 948, 754), 801,603 transparent pixels
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "[IO.File]::WriteAllBytes((Join-Path (Get-Location).Path 'fixes-2/prompts.md'), [Convert]::FromBase64String('IyBXZWJiZWQgZmVldCByZW1ha2UgcHJvbXB0cwoKQWxsIHRocmVlIHBhc3NlcyB1c2VkIGJ1aWx0LWluIEltYWdlR2VuIHdpdGggdHJhbnNwYXJlbnQgYmFja2dyb3VuZCBlbmFibGVkLiBUaGUgYmF0Y2ggOCBjb250YWN0IHNoZWV0IHdhcyByZXZpZXdlZCBmb3Igc3R5bGUuIFRoZSB0aGlyZCBwYXNzIHVzZWQgdGhlIHNlY29uZCByZW5kZXIgYXMgaXRzIGVkaXQgaW5wdXQuCgojIyBGaXJzdCByZW5kZXIKCmBgYHRleHQKU2NpZW50aWZpYyBlZHVjYXRpb25hbCB3b3JkIHBpY3R1cmUgZm9yIE1hbW1hbCBEaXNjb3ZlcnkgQ2x1YiwgYWdlcyA04oCTNy4gT25lIGlzb2xhdGVkIHN1YmplY3QgaW4gYSAxMDI0IMOXIDEwMjQgc3F1YXJlIHdpdGggcmVhbCB0cmFuc3BhcmVudCBhbHBoYS4gQ2VudGVyIHRoZSBjb21wbGV0ZSBpbnRlbmRlZCBzdWJqZWN0LCByb3VnaGx5IDg1JSBvZiB0aGUgc3F1YXJlIGFsb25nIGl0cyBsb25nZXN0IGRpbWVuc2lvbiwgd2l0aCBjbGVhciBtYXJnaW4gYW5kIGEgc2lsaG91ZXR0ZSBsZWdpYmxlIGF0IDEyMCBweC4gVHJ1ZSBzcGVjaWVzIGFuYXRvbXksIGZhaXRoZnVsIG5hdHVyYWwgY29sb3JzLCByZWFsaXN0aWMgZnVyIGFuZCBza2luIHRleHR1cmUsIG5vIGluayBvdXRsaW5lcywgYW50aHJvcG9tb3JwaGlzbSwgdGV4dCwgd2F0ZXJtYXJrLCBiYWNrZ3JvdW5kIG9yIGdyb3VuZCBzaGFkb3cuCgpMaWZlbGlrZSBzdHVkaW8gcGhvdG9ncmFwaCBjdXRvdXQgb2YgdGhlIHJlYWwgYW5pbWFsLCBuYXR1cmFsIGZ1ciBzaGVlbiBhbmQgbWljcm90ZXh0dXJlLCBzb2Z0IGRpcmVjdGlvbmFsIHN0dWRpbyBsaWdodCwgbmV1dHJhbCBjb2xvdXIgYmFsYW5jZSwgc3VidGxlIG9wdGljYWwgZGVwdGggb2YgZmllbGQgb24gd2hpc2tlcnMgYW5kIGZ1ciB0aXBzLgoKQSBFdXJhc2lhbiBvdHRlciwgd2hvbGUgYm9keSwgc2VlbiBmcm9tIHRoZSBzaWRlIGFuZCBhIGxpdHRsZSBmcm9tIGFib3ZlLCBzdGFuZGluZyBvbiBhIHNtYWxsIGZsYXQgd2V0IHN0b25lIGF0IHRoZSB3YXRlcidzIGVkZ2UuIEV4YWN0bHkgZm91ciBsZWdzOiB0d28gZnJvbnQgbGVncyBhbmQgdHdvIGhpbmQgbGVncywgZWFjaCB3aXRoIG9uZSBmb290LiBUaGUgbmVhciBoaW5kIGZvb3QgaXMgbGlmdGVkIGFuZCB0dXJuZWQgc2xpZ2h0bHkgdG93YXJkcyB0aGUgdmlld2VyIHNvIGl0cyBzb2xlIHNob3dzOiBmaXZlIHNlcGFyYXRlIGZ1cnJ5IHRvZXMgd2l0aCBzaG9ydCBjbGF3cywgam9pbmVkIGJ5IGEgdGhpbiwgZGFyaywgc2xpZ2h0bHkgc2VlLXRocm91Z2ggc2tpbiB3ZWIgYmV0d2VlbiB0aGUgdG9lcywgc3ByZWFkIHdpZGUgbGlrZSBhIHBhZGRsZS4gVGhlIGZvb3QgaXMgdGhlIHNhbWUgYnJvd24gYXMgdGhlIG90dGVyIGFuZCBjbGVhcmx5IGF0dGFjaGVkIHRvIHRoZSBlbmQgb2YgaXRzIGhpbmQgbGVnOyBpdCBpcyBhbiBvdHRlcidzIGZvb3QsIG5vdCBhIGJpcmQncyBvciBhIGR1Y2sncyBmb290LiBUaGUgb3RoZXIgdGhyZWUgZmVldCBzdGFuZCBvbiB0aGUgc3RvbmUgd2l0aCB0aGVpciB0b2VzIHZpc2libGUuIFRoaWNrIHRhcGVyaW5nIHRhaWwsIHNtYWxsIGVhcnMsIHdoaXNrZXJzLCB3ZXQgZ2xvc3N5IGZ1ci4KClBvc2UgdGhpcyBhcyBhIGNhbmRpZCBtaWQtc3RlcDogdGhlIGZhciBmcm9udCBwYXcsIG5lYXIgZnJvbnQgcGF3IGFuZCBmYXIgaGluZCBwYXcgYXJlIGNsZWFybHkgc3RhZ2dlcmVkIG9uIHRoZSBzbWFsbCBzdG9uZSwgd2l0aCBlYWNoIGxpbWIgdHJhY2VhYmxlIHRvIHRoZSBib2R5LiBLZWVwIHRoZSByYWlzZWQgbmVhciBoaW5kIGZvb3Qgc2VwYXJhdGUgZnJvbSB0aG9zZSB0aHJlZSBwYXdzIGFuZCB0aGUgdGFpbC4gU2hvdyBleGFjdGx5IGZpdmUgZGlzdGluY3Qgcm91bmRlZCBicm93biBmdXJyeSB0b2UgdGlwcywgZWFjaCB3aXRoIG9uZSBzbWFsbCBjbGF3LCBhbmQgZm91ciBzaGFsbG93IHdlYmJlZCB2YWxsZXlzLiBHaXZlIHRoZSBzb2xlIG5hdHVyYWwgYnJvd24gbWFtbWFsaWFuIHRvZSBwYWRzIGFuZCBoZWVsLCBhbmQgdXNlIHJlc3RyYWluZWQgd2ViYmluZyBjb250YWluZWQgYmV0d2VlbiB0aGUgdG9lcy4gS2VlcCBhIGNsZWFyIHNpbGhvdWV0dGUgYXJvdW5kIHRoZSB3aG9sZSBhbmltYWwsIHRhaWwgYW5kIHN0b25lLiBUaGUgc3RvbmUgYWxvbmUgc3VnZ2VzdHMgdGhlIHdhdGVyJ3MgZWRnZS4KYGBgCgojIyBTZWNvbmQgcmVuZGVyCgpgYGB0ZXh0ClNjaWVudGlmaWMgZWR1Y2F0aW9uYWwgd29yZCBwaWN0dXJlIGZvciBNYW1tYWwgRGlzY292ZXJ5IENsdWIsIGFnZXMgNOKAkzcuIE9uZSBpc29sYXRlZCBzdWJqZWN0IGluIGEgMTAyNCDDlyAxMDI0IHNxdWFyZSB3aXRoIHJlYWwgdHJhbnNwYXJlbnQgYWxwaGEuIENlbnRlciB0aGUgY29tcGxldGUgaW50ZW5kZWQgc3ViamVjdCwgcm91Z2hseSA4NSUgb2YgdGhlIHNxdWFyZSBhbG9uZyBpdHMgbG9uZ2VzdCBkaW1lbnNpb24sIHdpdGggY2xlYXIgbWFyZ2luIGFuZCBhIHNpbGhvdWV0dGUgbGVnaWJsZSBhdCAxMjAgcHguIFRydWUgc3BlY2llcyBhbmF0b215LCBmYWl0aGZ1bCBuYXR1cmFsIGNvbG9ycywgcmVhbGlzdGljIGZ1ciBhbmQgc2tpbiB0ZXh0dXJlLCBubyBpbmsgb3V0bGluZXMsIGFudGhyb3BvbW9ycGhpc20sIHRleHQsIHdhdGVybWFyaywgYmFja2dyb3VuZCBvciBncm91bmQgc2hhZG93LgoKTGlmZWxpa2Ugc3R1ZGlvIHBob3RvZ3JhcGggY3V0b3V0IG9mIHRoZSByZWFsIGFuaW1hbCwgbmF0dXJhbCBmdXIgc2hlZW4gYW5kIG1pY3JvdGV4dHVyZSwgc29mdCBkaXJlY3Rpb25hbCBzdHVkaW8gbGlnaHQsIG5ldXRyYWwgY29sb3VyIGJhbGFuY2UsIHN1YnRsZSBvcHRpY2FsIGRlcHRoIG9mIGZpZWxkIG9uIHdoaXNrZXJzIGFuZCBmdXIgdGlwcy4KCkEgRXVyYXNpYW4gb3R0ZXIsIHdob2xlIGJvZHksIHNlZW4gZnJvbSB0aGUgc2lkZSBhbmQgYSBsaXR0bGUgZnJvbSBhYm92ZSwgc3RhbmRpbmcgb24gYSBzbWFsbCBmbGF0IHdldCBzdG9uZSBhdCB0aGUgd2F0ZXIncyBlZGdlLiBFeGFjdGx5IGZvdXIgbGVnczogdHdvIGZyb250IGxlZ3MgYW5kIHR3byBoaW5kIGxlZ3MsIGVhY2ggd2l0aCBvbmUgZm9vdC4gVGhlIG5lYXIgaGluZCBmb290IGlzIGxpZnRlZCBhbmQgdHVybmVkIHNsaWdodGx5IHRvd2FyZHMgdGhlIHZpZXdlciBzbyBpdHMgc29sZSBzaG93czogZml2ZSBzZXBhcmF0ZSBmdXJyeSB0b2VzIHdpdGggc2hvcnQgY2xhd3MsIGpvaW5lZCBieSBhIHRoaW4sIGRhcmssIHNsaWdodGx5IHNlZS10aHJvdWdoIHNraW4gd2ViIGJldHdlZW4gdGhlIHRvZXMsIHNwcmVhZCB3aWRlIGxpa2UgYSBwYWRkbGUuIFRoZSBmb290IGlzIHRoZSBzYW1lIGJyb3duIGFzIHRoZSBvdHRlciBhbmQgY2xlYXJseSBhdHRhY2hlZCB0byB0aGUgZW5kIG9mIGl0cyBoaW5kIGxlZzsgaXQgaXMgYW4gb3R0ZXIncyBmb290LCBub3QgYSBiaXJkJ3Mgb3IgYSBkdWNrJ3MgZm9vdC4gVGhlIG90aGVyIHRocmVlIGZlZXQgc3RhbmQgb24gdGhlIHN0b25lIHdpdGggdGhlaXIgdG9lcyB2aXNpYmxlLiBUaGljayB0YXBlcmluZyB0YWlsLCBzbWFsbCBlYXJzLCB3aGlza2Vycywgd2V0IGdsb3NzeSBmdXIuCgpVc2UgYSBzaWRlLXByb2ZpbGUgd2Fsa2luZyBwb3NlIHRoYXQgY2FuIGJlIGNvdW50ZWQgYXQgYSBnbGFuY2UuIFN0YXJ0aW5nIGF0IHRoZSBoZWFkIGVuZCwgc2hvdyB0aGUgdHdvIGZvcmVsZWdzIGRlc2NlbmRpbmcgZGlzdGluY3RseSB1bmRlciB0aGUgc2hvdWxkZXJzLCBib3RoIHBsYW50ZWQuIExlYXZlIGEgY2xlYXIsIHdpZGUgb3BlbmluZyBiZW5lYXRoIHRoZSBhYmRvbWVuLiBBdCB0aGUgdGFpbCBlbmQgc2hvdyBvbmUgZmFyIGhpbmQgbGVnIHBsYW50ZWQgYmVsb3cgdGhlIGhpcCBhbmQgdGhlIG9uZSBuZWFyIGhpbmQgbGVnIGJlbnQgYmFja3dhcmQgYXQgdGhlIGhvY2ssIHRvZXMgcG9pbnRpbmcgb3V0d2FyZCBhbmQgdGhlIHNvbGUgdHVybmVkIGRpYWdvbmFsbHkgdG93YXJkIGNhbWVyYS4gVGhlIGNvbXBsZXRlIGh1bWFuLXJlYWRhYmxlIGNvdW50IGlzIHRocmVlIHBhd3Mgb24gdGhlIHN0b25lIHBsdXMgb25lIGxpZnRlZCBoaW5kIHBhdy4gR2l2ZSB0aGUgbGlmdGVkIHBhdyBhIGJyb3duIGZ1cnJ5IGFua2xlLCBjb21wYWN0IGRhcmsgbWFtbWFsIHBhZHMsIGFuZCBmaXZlIGluZGl2aWR1YWxseSBjb3VudGFibGUgcm91bmRlZCB0b2UgdGlwcyB3aXRoIGZpdmUgc2hvcnQgY2xhd3MgYW5kIGZvdXIgc3VidGxlIHdlYnMuIEFuZ2xlIHRoZSBsb25nIHRhcGVyaW5nIHRhaWwgYXdheSBiZWhpbmQgdGhlIHJ1bXAgd2l0aCBhIGdhcCBmcm9tIHRoZSB0b2VzLiBGcmFtZSBmYXJ0aGVyIGJhY2sgdG8gYWxsb3cgdHJhbnNwYXJlbnQgYnJlYXRoaW5nIHJvb20gYmV5b25kIGJvdGggd2hpc2tlcnMgYW5kIHRhaWwgdGlwLiBUaGUgc3RvbmUgaXMgYSB0aGluLCBzbWFsbCBpc29sYXRlZCBzbGFiLgpgYGAKCiMjIFNlbGVjdGVkIHJlbmRlcgoKYGBgdGV4dApFZGl0IHRoZSBzdXBwbGllZCB0cmFuc3BhcmVudCBzdHVkaW8gcGhvdG9ncmFwaCBvZiBhIEV1cmFzaWFuIG90dGVyIGZvciBhbiBlZHVjYXRpb25hbCBjYXJkIG9uIHdlYmJlZCBmZWV0LiBQcmVzZXJ2ZSB0aGUgZXhpc3Rpbmcgc2lkZS1wcm9maWxlIGNvbXBvc2l0aW9uLCBuYXR1cmFsIGJyb3duIGdsb3NzeSBmdXIsIGFuaW1hbCBpZGVudGl0eSwgdGhyZWUgZGlzdGluY3QgbGVncyBhbmQgcGF3cyBmaXJtbHkgcGxhbnRlZCBvbiB0aGUgc21hbGwgZmxhdCB3ZXQgc3RvbmUsIHRoZSBjbGVhciBnYXAgYmVuZWF0aCBpdHMgYmVsbHksIGFuZCBpdHMgdGFwZXJpbmcgdGFpbC4gVGhlIGZvdXJ0aCBsZWcgaXMgdGhlIGJlbnQgbmVhciBoaW5kIGxlZyByYWlzaW5nIGEgcGF3IGJlbG93IHRoZSBydW1wLCB0byB0aGUgcmlnaHQgb2YgdGhlIHBsYW50ZWQgaGluZCBsZWcuCgpDb3JyZWN0IHRoYXQgb25lIHJhaXNlZCBoaW5kIHBhdy4gSXQgY3VycmVudGx5IHNob3dzIGZvdXIgc21hbGwgY2xhd3MuIFJlZHJhdyB0aGUgcmFpc2VkIHBhdyBhcyBhIG5hdHVyYWwgRXVyYXNpYW4gb3R0ZXIgaGluZCBmb290IHdpdGggZml2ZSB2aXNpYmx5IHNlcGFyYXRlIGZ1cnJ5IGJyb3duIHRvZXMsIGV4YWN0bHkgZml2ZSBzaG9ydCBjbGF3cywgYW5kIGZvdXIgdGhpbiBkYXJrIGJyb3duIGludGVyZGlnaXRhbCB3ZWJzLiBDb3VudCBmaXZlIHBsYWlubHkgZGlzdGluZ3Vpc2hhYmxlIHJvdW5kZWQgZnVycnkgdG9lIGVuZHMgaW4gdGhlIGZhbiwgaW5jbHVkaW5nIHRoZSBzbWFsbCBvdXRlciB0b2UuIFRoZSB3ZWJzIGVuZCBzaG9ydCBvZiB0aGUgcm91bmRlZCB0b2UgdGlwcywgc28gYWxsIGZpdmUgdGlwcyBhbmQgY2xhd3Mgc3RheSBkaXN0aW5jdC4gVHVybiB0aGUgc29sZSBzbGlnaHRseSB0b3dhcmQgdGhlIGNhbWVyYSB0byByZXZlYWwgaXRzIGNvbXBhY3QgZGFyayBtYW1tYWxpYW4gcGFkcywgaGFpcnkgbWFyZ2lucywgYW5kIHNtb290aCBtZW1icmFuZXMuIFRoZSBicm93biBmdXJyeSBhbmtsZSBhbmQgcmFpc2VkIGxlZyByZW1haW4gY29udGludW91cyB3aXRoIHRoZSBib2R5LiBLZWVwIHRoZSBmb3VyIGRpc3RpbmN0IGxlZ3MgYW5kIGZvdXIgdG90YWwgcGF3cyBpbiB0aGUgc2FtZSBwbGFjZXMuIFNob3cgb25seSBvbmUgb3R0ZXIsIHRoZSBpc29sYXRlZCB3ZXQgc3RvbmUsIGFuZCB0cnVlIHRyYW5zcGFyZW50IGFscGhhIGV2ZXJ5d2hlcmUgZWxzZS4gR2l2ZSB0aGUgY29tcGxldGUgb3R0ZXIsIHdoaXNrZXJzLCB0YWlsIGFuZCBzdG9uZSBhIGNsZWFyIG1hcmdpbiBpbnNpZGUgdGhlIHNxdWFyZS4gTm8gbWF0dGUsIGNvbG91ciBzcGlsbCwgcGVyaW1ldGVyIGdsb3csIHRleHQsIG9yIHNoYWRvd3Mgb3V0c2lkZSB0aGUgY3V0b3V0LgpgYGAK'))
+[IO.File]::WriteAllBytes((Join-Path (Get-Location).Path 'fixes-2/notes.txt'), [Convert]::FromBase64String('V2ViYmVkIGZlZXQgcmVtYWtlIHwgTWFtbWFsIERpc2NvdmVyeSBDbHViCgpUaGUgZmlyc3QgSW1hZ2VHZW4gcmVuZGVyIGhhZCBhbiBleHRyYSBwbGFudGVkIHBhdy4gVGhlIHNlY29uZCBzaG93ZWQgZm91cgpsZWdzIGFuZCBmb3VyIGZlZXQsIGJ1dCBvbmx5IGZvdXIgdG9lIHRpcHMgb24gdGhlIHJhaXNlZCBmb290LiBBIHRhcmdldGVkCmVkaXQgb2YgdGhlIHNlY29uZCByZW5kZXIgcHJvZHVjZWQgdGhlIGRlbGl2ZXJlZCBjdXRvdXQuCgpBdCBmdWxsIHNpemUsIHR3byBmb3JlZmVldCBhbmQgb25lIGhpbmQgZm9vdCByZXN0IG9uIHRoZSB3ZXQgc3RvbmUuIFRoZQpyYWlzZWQgaGluZCBmb290IGNvbm5lY3RzIHRvIHRoZSBmb3VydGggbGVnIGFuZCBzaG93cyBmaXZlIHNlcGFyYXRlCnNob3J0LWNsYXdlZCB0b2VzLCBkYXJrIHdlYmJpbmcgYmV0d2VlbiB0aGVtIGFuZCBicm93biBzb2xlIHBhZHMuIFRoZQpzdG9uZSwgd2hpc2tlcnMgYW5kIHRhaWwgZml0IGluc2lkZSB0aGUgZnJhbWUuCgpUaGUgMTI1NCBweCByZW5kZXIgd2FzIGNlbnRyZWQgb24gYSAxMDI0IMOXIDEwMjQgUkdCQSBjYW52YXMuIFRoZSBzdWJqZWN0CnNwYW5zIDg3MSBweCwgYWJvdXQgODUlIG9mIHRoZSBzcXVhcmUuIE5lYXItemVybyBhbHBoYSBub2lzZSB3YXMgY2xlYXJlZCwKYW5kIHRoZSBzb2Z0IGVkZ2VzIGFyb3VuZCB0aGUgZnVyIGFuZCB3aGlza2VycyB3ZXJlIHJldGFpbmVkLgoKVGhlIGZpbmFsIFBORyB3YXMgaW5zcGVjdGVkIGF0IGZ1bGwgc2l6ZSBhZ2FpbnN0IGxpZ2h0IGdyZXkgYW5kIGRhcmsgbmF2eS4KSXRzIG1hcmdpbnMgYW5kIHRoZSBnYXBzIGJldHdlZW4gdGhlIGxlZ3MgYXJlIHRyYW5zcGFyZW50LiBObyBtYXR0ZSwgaGFsbwpvciBncmV5IGJveCB3YXMgdmlzaWJsZS4gVGhlIGNvbnRhY3Qgc2hlZXQgc2hvd3MgdGhlIGZ1bGwtc2l6ZSBjdXRvdXQgYW5kCml0cyAxMjAgcHggcHJldmlldywgd2hlcmUgdGhlIGJvZHkgYW5kIHJhaXNlZCBmb290IGFyZSBzdGlsbCBkaXN0aW5jdC4K'))
+Get-Item -LiteralPath 'fixes-2/webbed-feet.png','fixes-2/notes.txt','fixes-2/prompts.md','fixes-2/contact-sheet.png' | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-11-22-new
+ succeeded in 73ms:
+
+Name              Length
+----              ------
+webbed-feet.png   798343
+notes.txt           1014
+prompts.md          5838
+contact-sheet.png 583743
+
+
+
+codex
+Remade [webbed-feet.png](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/webbed-feet.png) with ImageGen. Verified at full size that the otter has four legs and four feet, with five distinct webbed toes on the raised hind foot. The stone fits inside the 1024 × 1024 frame, and the background is fully transparent.
+
+The [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/contact-sheet.png) includes a 120 px preview. The [notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/notes.txt) and [prompts](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/prompts.md) are alongside it.
+tokens used
+56,267
+Remade [webbed-feet.png](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/webbed-feet.png) with ImageGen. Verified at full size that the otter has four legs and four feet, with five distinct webbed toes on the raised hind foot. The stone fits inside the 1024 × 1024 frame, and the background is fully transparent.
+
+The [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/contact-sheet.png) includes a 120 px preview. The [notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/notes.txt) and [prompts](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-11-22-new/fixes-2/prompts.md) are alongside it.
