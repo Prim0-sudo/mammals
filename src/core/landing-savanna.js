@@ -177,7 +177,7 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
     const el = document.createElement("div");
     el.className = "landing-dust";
     const r = 26 * fit.s;
-    const [x, y] = toScreen(at.x + 92, at.y + spec.jeep.lane - 4);
+    const [x, y] = toScreen(at.x + 92 * (spec.jeep.scale || 1), at.y + spec.jeep.lane - 4);
     Object.assign(el.style, { width: `${r * 2}px`, height: `${r}px`, transform: `translate3d(${x - r}px,${y - r / 2}px,0)` });
     plane.append(el);
     puffs.add(el);

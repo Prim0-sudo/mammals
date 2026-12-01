@@ -46,9 +46,9 @@ export const crafts = [
   { id: 'paper-whale', name: 'Spouting paper whale', art: true, fallback: word('whale'),
     need: ['Blue paper', 'White paper or tissue paper', 'A pen', 'Glue', 'Scissors'],
     steps: [
-      { text: 'Fold the blue paper in half and draw half a whale against the fold.' },
-      { text: 'Cut it out and open it up.', grownUp: true },
-      { text: 'Draw an eye and a smile.' },
+      { text: 'Draw a big whale on the blue paper, with a round head and a tail.' },
+      { text: 'Cut out the whale. Cut a small flipper from the leftover paper.', grownUp: true },
+      { text: 'Glue on the flipper, then draw an eye and a smile.' },
       { text: 'Cut thin strips of white paper and glue them to the top of the head. This is the spout from the blowhole.' },
       { text: 'A whale breathes air through its blowhole, then dives back down.' }
     ] },

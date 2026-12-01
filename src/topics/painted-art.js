@@ -85,7 +85,8 @@ export const LANDING_SAVANNA = {
   // Road order (owner, 30 Nov): the jeep comes first and stops for a photo at each of `stops` (distance
   // along the road: under the open middle, then in front of the giraffes) and drives off; then the zebras
   // walk the road; only once they have gone does the jeep drive straight through again.
-  jeep: { drive: strip("jeep-drive"), photo: strip("jeep-photo-v2"), driveFrames: 4, photoFrames: 8, cell: [320, 224], wheel: 36, stops: [1250, 3050], lane: 8, camera: [84, -130] },
+  // At 0.8 the jeep sits true to life against the elephant (owner, 1 Dec); wheel, camera and dust scale with it.
+  jeep: { drive: strip("jeep-drive"), photo: strip("jeep-photo-v2"), driveFrames: 4, photoFrames: 8, cell: [320, 224], scale: 0.8, wheel: 29, stops: [1250, 3050], lane: 8, camera: [67, -104] },
   // Under reduced motion the group, the jeep and each rover stand at these distances along their paths.
   still: { group: 2100, jeep: 1250, rover: 1500 },
 };
