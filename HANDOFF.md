@@ -1,5 +1,8 @@
 # Continue here — 24 November 2026
 
+## Work PC pull (1 Dec 2026)
+main is pushed with the craft paintings (fdc020a and this note). On the work PC: `git checkout main`, then `git pull`. That brings about 55 MB of new art (assets/crafts plus the PNG originals in docs/craft-art). Then `npm test`, `npm run check` and `npm run build`. The browser suites need `node scripts/serve.mjs` running first. Local-only branches (art/bat-extras, art/otter-scenery, audit/image-audit-2026-11-26, landing/savanna-round3-alt) are old saved work and are not needed. Codex and the voice tools use paths on the home PC (Codex under %LOCALAPPDATA%\OpenAI\Codexin), so check them before running art or narration jobs at work.
+
 ## Start here tonight (30 Nov 2026): what Mammals still lacks against Insects
 
 Compared file by file with Insects (pulled 30 Nov, af8c1eb). Everything else matches or goes further (6 topic games against 3, the safari landing).
