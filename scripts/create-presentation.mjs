@@ -104,8 +104,43 @@ add("recap", "What we learned", "Look back at each topic. Ask the class to name 
 add("keep-exploring", "Keep exploring", "Finish by planning a wildlife walk: where will you look, what signs will you look for, and how will you keep the animals safe?",
   darkSlide(`<p style="font-size:28px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${C.sun}">Well done, wildlife watchers</p>`, "Keep exploring", "Look for footprints in the mud, nibbled nuts and burrows. Be quiet, watch from far away, and leave every animal in peace.", "", pic("footprint"), byId.get("footprint").imageAlt));
 
+
+// Start here (owner, 1 Dec 2026): a short deck that says what a mammal IS before any words are taught.
+// The clues, then "Is it a mammal?" checks (the answer pops on the second click), then a recap that
+// points on to the whole topic. General facts may name a kind ("a bat"); word cards still name species.
+const intro = [];
+const addIntro = (id, title, notes, html) => intro.push({ id, title, notes, html });
+const w = (id) => byId.get(id);
+const clue = (n, title, text, example, id) => addIntro(`clue-${n}`, title,
+  `Clue ${n}. ${text} ${example}`,
+  page(C.mint, `<div style="display:flex;flex-direction:row;align-items:center;gap:72px;flex:1"><div style="flex:1;display:flex;flex-direction:column;gap:28px"><p style="font-size:28px;font-weight:700;color:${C.dark};background:${C.sun};padding:10px 24px;border-radius:999px;align-self:start">Clue ${n} of 5</p><h2 style="font-size:96px;font-weight:600;line-height:1.05;color:${C.head}">${esc(title)}</h2><p style="font-size:44px;line-height:1.3">${esc(text)}</p><p style="font-size:34px;line-height:1.3;color:${C.label}">${esc(example)}</p></div><div style="display:flex;align-items:center;justify-content:center;background:${C.cream};border:2px solid ${C.line};border-radius:40px;padding:30px">${img(pic(id), w(id).imageAlt, 620)}</div></div>`));
+const isIt = (id, label, yes, why) => addIntro(`is-it-${id}`, `Is ${label} a mammal?`,
+  `Ask the class to vote: thumbs up for yes, thumbs down for no. Click once to reveal. ${yes ? "Yes" : "No"}: ${why}`,
+  `<section style="background:${C.mint};color:${C.ink};font-family:${FONT};padding:128px;display:flex;flex-direction:row;align-items:center;gap:80px"><div style="display:flex;align-items:center;justify-content:center;background:${C.cream};border:2px solid ${C.line};border-radius:40px;padding:30px">${img(pic(id), w(id).imageAlt, 640)}</div><div style="flex:1;display:flex;flex-direction:column;gap:32px"><p style="font-size:28px;font-weight:700;color:${C.dark};background:${C.sun};padding:10px 24px;border-radius:999px;align-self:start">Is it a mammal?</p><h2 style="font-size:84px;font-weight:600;line-height:1.1;color:${C.head}">Is ${esc(label)} a mammal?</h2><div data-build-in="pop" style="display:flex;flex-direction:column;gap:8px;background:${yes ? C.answer : C.letter};border-radius:28px;padding:28px 36px"><p style="font-size:56px;font-weight:700;color:${C.cream}">${yes ? "Yes!" : "No!"}</p><p style="font-size:34px;line-height:1.3;color:${C.cream}">${esc(why)}</p></div></div></section>`);
+
+addIntro("start-here", "Start here: What is a mammal?", "Use this short lesson first, before the words. Ask: who knows what a mammal is? Take a few ideas. By the end, everyone will know the five clues that tell us an animal is a mammal.",
+  darkSlide(`<p style="font-size:28px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:${C.sun}">Start here</p>`, "What is a mammal?", "Five clues help us tell if an animal is a mammal.", "Use this lesson before the whole topic", pic("mother"), w("mother").imageAlt));
+addIntro("animal-groups", "Animals come in groups", "Scientists sort animals into groups by what their bodies are like. Point to each one. Mammals are one group. Birds have feathers, fish have scales and gills, reptiles have dry scaly skin, and insects have six legs.",
+  page(C.paper, heading("Sorting animals", "Animals come in groups") + tiles([["fox", "Mammals"], ["bird", "Birds"], ["fish", "Fish"], ["lizard", "Reptiles"], ["frog", "Amphibians"], ["ladybird", "Insects"]].map(([id, label]) => [pic(id), label]), 440, 260)));
+clue(1, "Hair or fur", "Every mammal has hair or fur on its body, even if it is only a little.", "A fox has thick fur. A whale has a few hairs when it is born.", "fur");
+clue(2, "Babies drink milk", "Mammal mothers feed their babies on milk from their own bodies.", "This is the clue that gives mammals their name.", "milk");
+clue(3, "Breathes air", "Mammals breathe air with lungs, even the ones that live in the sea.", "A whale comes up to breathe through its blowhole.", "blowhole");
+clue(4, "A backbone", "Mammals have a backbone and a skeleton inside their bodies.", "Feel your own back: you have a backbone too.", "backbone");
+clue(5, "Warm-blooded", "A mammal keeps its body warm inside, even when the weather is cold.", "The arctic fox stays warm in the snow.", "arctic-fox");
+addIntro("most-are-born", "Most mammal babies are born", "Most mammal babies grow inside their mother and are born, not hatched from an egg. Two kinds are a surprise: the platypus and the echidna lay eggs, but they still feed their babies on milk and have fur, so they are mammals.",
+  page(C.paper, heading("Babies", "Most mammal babies are born") + tiles([["baby", "Most are born"], ["platypus", "A platypus lays eggs, but it is still a mammal"]].map(([id, label]) => [pic(id), label]), 640, 460)));
+isIt("blue-whale", "a whale", true, "A whale breathes air, has a little hair and feeds its baby on milk.");
+isIt("bat", "a bat", true, "A bat has fur and feeds its babies on milk. It is the only mammal that can really fly.");
+isIt("penguin", "a penguin", false, "A penguin is a bird. It has feathers and hatches from an egg.");
+isIt("shark", "a shark", false, "A shark is a fish. It breathes water through its gills.");
+isIt("human", "a person", true, "We are mammals too! We have hair, breathe air, and babies drink milk.");
+addIntro("remember", "Remember the clues", "Say the five clues together. Then open the whole topic to meet all the mammal words.",
+  page(C.mint, heading("Looking back", "A mammal has…") + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[["fur", "Hair or fur"], ["milk", "Babies that drink milk"], ["lungs", "Lungs to breathe air"], ["backbone", "A backbone"], ["arctic-fox", "A warm body"]].map(([id, label]) => `<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:${C.cream};border:2px solid ${C.line};border-radius:24px;padding:16px">${img(pic(id), w(id).imageAlt, 130)}<p style="font-size:40px;font-weight:600;color:${C.head}">${esc(label)}</p></div>`).join("")}<div style="display:flex;align-items:center;justify-content:center;background:${C.dark};border-radius:24px;padding:16px"><p style="font-size:36px;font-weight:700;color:${C.cream};text-align:center">Next: Mammals, the whole topic</p></div></div>`));
+
 const deck = { id: "mammals-full-topic", title: "Mammals: the whole topic", width: 1920, height: 1080, slides };
+const startHere = { id: "mammals-start-here", title: "Start here: What is a mammal?", width: 1920, height: 1080, slides: intro };
 fs.writeFileSync(new URL("../src/topics/presentation.js", import.meta.url),
-  `// Generated by scripts/create-presentation.mjs from the words, groups and question bank (${slides.length} slides, 1920x1080).\n// Each slide is one <section> with inline styles; pictures live in assets/presentation/.\nexport const topicPresentation = ${JSON.stringify(deck, null, 1)};\n`);
-const missing = [...new Set(slides.flatMap((s) => [...s.html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])))].filter((p) => !fs.existsSync(new URL(`../${p}`, import.meta.url)));
-console.log(`${slides.length} slides; missing pictures: ${missing.length ? missing.join(", ") : "none"}`);
+  `// Generated by scripts/create-presentation.mjs from the words, groups and question bank (${slides.length} slides, 1920x1080).\n// Each slide is one <section> with inline styles; pictures live in assets/presentation/.\nexport const topicPresentation = ${JSON.stringify(deck, null, 1)};\n` +
+  `// Start here: the short "What is a mammal?" lesson to use before the whole topic (${intro.length} slides).\nexport const introPresentation = ${JSON.stringify(startHere, null, 1)};\n`);
+const missing = [...new Set([...slides, ...intro].flatMap((s) => [...s.html.matchAll(/src="([^"]+)"/g)].map((m) => m[1])))].filter((p) => !fs.existsSync(new URL(`../${p}`, import.meta.url)));
+console.log(`${slides.length} + ${intro.length} slides; missing pictures: ${missing.length ? missing.join(", ") : "none"}`);

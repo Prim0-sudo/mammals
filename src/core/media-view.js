@@ -4,11 +4,14 @@
 import { topicFlashcards } from "../topics/flashcards.js";
 import { soundMats } from "../topics/sound-mats.js";
 import { tracingPrintables } from "../topics/tracing-printables.js";
-import { topicPresentation } from "../topics/presentation.js";
+import { topicPresentation, introPresentation } from "../topics/presentation.js";
 import { storyVideos, lessonVideos } from "../topics/story-videos.js";
 
 const LAYOUTS = [[1, "A4 · 1 large card"], [2, "A4 · 2 cards"], [4, "A4 · 4 cards"], [8, "A4 landscape · 8 cards"]];
 const SECTIONS = [["printables", "Printables"], ["books", "Books"], ["videos", "Videos"], ["songs", "Songs"], ["presentation", "Presentation"]];
+// Start here (owner, 1 Dec 2026): the short "What is a mammal?" lesson comes before the whole topic,
+// first in Presentation and pinned at the top of Media.
+const DECKS = [["intro", introPresentation, "Start here", "what a mammal is, to use before the words"], ["full", topicPresentation, "Whole topic", "every word, with quick checks and safety"]];
 const EMPTY = { books: ["Mammal books", "words in Meet the Words"], songs: ["Mammal songs", "words in Meet the Words"] };
 // A list with nothing in it yet shows this note in place of its cards (Mammals, 21 November 2026).
 const soon = (what) => `<p class="printables-hint media-soon">${what} are coming soon.</p>`;
@@ -20,14 +23,23 @@ export class MediaView {
   constructor(game, root) {
     this.game = game;
     // Choices survive moving between tabs while the app stays open.
-    const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0 });
-    root.innerHTML = `<nav class="media-sections" aria-label="Media type">${SECTIONS.map(([id, label]) => `<button type="button" data-media-section="${id}" aria-pressed="${id === m.section}">${label}</button>`).join("")}</nav><div class="media-body"></div>`;
+    const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
+    const intro = introPresentation.slides.length && !(m.section === "presentation" && (m.deck ?? "intro") === "intro");
+    const pin = intro ? `<aside class="media-start-here"><p><b>Start here</b> ${esc(introPresentation.title.replace(/^Start here: /, ""))} A short first lesson, ${introPresentation.slides.length} slides.</p><button type="button" data-media-start-here>Open</button></aside>` : "";
+    root.innerHTML = `${pin}<nav class="media-sections" aria-label="Media type">${SECTIONS.map(([id, label]) => `<button type="button" data-media-section="${id}" aria-pressed="${id === m.section}">${label}</button>`).join("")}</nav><div class="media-body"></div>`;
     root.querySelectorAll("[data-media-section]").forEach((b) => (b.onclick = () => {
       if (game.paused || b.dataset.mediaSection === m.section) return;
       m.section = b.dataset.mediaSection;
       game.media();
       game.focus(`[data-media-section="${m.section}"]`);
     }));
+    const open = root.querySelector("[data-media-start-here]");
+    if (open) open.onclick = () => {
+      if (game.paused) return;
+      Object.assign(m, { section: "presentation", deck: "intro" });
+      game.media();
+      game.focus("[data-presentation-stage]");
+    };
     const body = root.querySelector(".media-body");
     this.players = [];
     if (m.section === "presentation") {
@@ -85,13 +97,18 @@ export class MediaView {
     body.innerHTML = `<section class="printables-library media-empty" aria-labelledby="media-empty-title"><h2 id="media-empty-title">${label}</h2><p class="printables-hint">${EMPTY[id][0]} are coming soon. Until then, try the ${EMPTY[id][1]}.</p></section>`;
   }
   presentation(body, m) {
-    const game = this.game, deck = topicPresentation, slides = deck.slides, count = slides.length;
+    const game = this.game;
+    m.deck = DECKS.some(([id, d]) => id === m.deck && d.slides.length) ? m.deck : DECKS.find(([, d]) => d.slides.length)?.[0] ?? "full";
+    m.slides ??= {};
+    const [, deck, , about] = DECKS.find(([id]) => id === m.deck), slides = deck.slides, count = slides.length;
+    const picker = DECKS.filter(([, d]) => d.slides.length).length > 1 ? `<div class="presentation-decks" role="group" aria-label="Lesson">${DECKS.map(([id, , label]) => `<button type="button" data-presentation-deck="${id}" aria-pressed="${id === m.deck}">${label}</button>`).join("")}</div>` : "";
     if (!count) { body.innerHTML = `<section class="printables-library media-empty" aria-labelledby="presentation-title"><h2 id="presentation-title">${esc(deck.title)}</h2>${soon("The slides")}</section>`; return; }
-    let index = Math.max(0, Math.min(count - 1, m.slide | 0));
-    const parts = slides.map((slide, at) => ({ slide, at })).filter(({ slide, at }) => at === 0 || slide.id.endsWith("-intro") || slide.id === "recap");
+    let index = Math.max(0, Math.min(count - 1, (m.deck === "full" ? m.slide : m.slides[m.deck]) | 0));
+    const firstCheck = slides.findIndex((x) => x.id.startsWith("is-it-"));
+    const parts = slides.map((slide, at) => ({ slide, at })).filter(({ slide, at }) => at === 0 || slide.id.endsWith("-intro") || ["recap", "clue-1", "remember"].includes(slide.id) || at === firstCheck);
     body.innerHTML = `<section class="media-presentation" aria-labelledby="presentation-title">
-     <header class="presentation-header"><div><h2 id="presentation-title">${esc(deck.title)}</h2><p>${count} slides · every word, with quick checks and safety</p></div>
-      <label>Jump to <select data-presentation-jump>${parts.map(({ slide, at }) => `<option value="${at}">${at === 0 ? "Start" : esc(slide.title)}</option>`).join("")}</select></label></header>
+     <header class="presentation-header">${picker}<div><h2 id="presentation-title">${esc(deck.title)}</h2><p>${count} slides · ${about}</p></div>
+      <label>Jump to <select data-presentation-jump>${parts.map(({ slide, at }) => `<option value="${at}">${at === 0 ? "Start" : slide.id === "clue-1" ? "The five clues" : at === firstCheck ? "Is it a mammal?" : esc(slide.title)}</option>`).join("")}</select></label></header>
      <div class="presentation-player" data-presentation-player>
       <div class="presentation-stage" data-presentation-stage tabindex="0" role="group" aria-roledescription="slide"><div class="presentation-canvas" style="width:${deck.width}px;height:${deck.height}px"></div></div>
       <nav class="presentation-controls" aria-label="Slides">
@@ -117,7 +134,7 @@ export class MediaView {
     const syncNext = () => { next.textContent = waiting() ? "Show answer" : index === count - 1 ? "Start over" : "Next"; };
     const show = (at) => {
       index = Math.max(0, Math.min(count - 1, at));
-      m.slide = index;
+      if (m.deck === "full") m.slide = index; else m.slides[m.deck] = index;
       const slide = slides[index];
       canvas.innerHTML = slide.html;
       canvas.querySelectorAll("img").forEach((img) => { img.decoding = "async"; img.onerror = () => { img.style.visibility = "hidden"; }; });
@@ -138,6 +155,12 @@ export class MediaView {
       show(index === count - 1 ? 0 : index + 1);
     };
     const back = () => { if (!game.paused && index > 0) show(index - 1); };
+    body.querySelectorAll("[data-presentation-deck]").forEach((b) => (b.onclick = () => {
+      if (game.paused || b.dataset.presentationDeck === m.deck) return;
+      m.deck = b.dataset.presentationDeck;
+      game.media();
+      game.focus(`[data-presentation-deck="${m.deck}"]`);
+    }));
     previous.onclick = back;
     next.onclick = forward;
     jump.onchange = () => { if (!game.paused) show(Number(jump.value)); };

@@ -234,7 +234,10 @@ export function mountLandingSavanna(scene, { gsap = window.gsap, spec = LANDING_
       .to(car, { photo: 3, duration: 0.42, ease: "none" }, at + 0.7)
       .call(snap, null, at + 1.4)
       .to(car, { photo: 5, duration: 0.9, ease: "none" }, at + 1.5)
-      .to(car, { photo: 7, duration: 0.3, ease: "none" }, at + 2.6)
+      // Lowering reuses frame 1 (arm halfway, from the raise) so the arm does not drop from 5 straight to 6.
+      .set(car, { photo: 1 }, at + 2.6)
+      .set(car, { photo: 6 }, at + 2.75)
+      .set(car, { photo: 7 }, at + 2.95)
       .set(car, { photo: -1 }, at + 3.2);
     // First pass: drive in, stop under the open middle, drive on and stop in front of the giraffes,
     // then drive off to the left.

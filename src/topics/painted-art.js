@@ -52,7 +52,7 @@ export const LANDING_SAVANNA = {
     // The Big Five (owner, 30 Nov): the buffalo drinks on the waterhole's north shore (owner, 30 Nov), and the
     // leopard lies along a branch of the big acacia on the right (its strip carries its own bit of branch,
     // turned to follow the fork). Spots come from the Codex size check (BRIEF-big-five.md).
-    { name: "buffalo", src: strip("buffalo-drink"), frames: 12, cell: [256, 176], x: 430, y: 286, scale: 0.6, script: [[0, 3, 6, 0.4], [4, 7, 5, 1.5], [8, 11, 6, 2.2]], delay: 0.9 },
+    { name: "buffalo", src: strip("buffalo-drink"), frames: 12, cell: [256, 176], x: 585, y: 292, scale: 0.6, script: [[0, 3, 6, 0.4], [4, 7, 5, 1.5], [8, 11, 6, 2.2]], delay: 0.9 },
     { name: "leopard", src: strip("leopard-branch"), frames: 12, cell: [256, 160], x: 3049, y: 709, scale: 0.6, rotate: -30, script: [[0, 11, 5, 2.5]], delay: 1.8 },
     // Lions resting in the shade of the small acacia right of the badge (owner, 30 Nov; the rock was out of place).
     // The tree's trunk foot is at (2645, 1150) and its shade falls down-right, so a soft shade patch (a plain

@@ -1517,5 +1517,5 @@ img {
 /* Portrait screens show a narrow strip of the painting: line it up on the right so the jeep's photo
    stop, the rhino and an acacia are in view instead of empty grass. landing-savanna.js reads this position back. */
 @media (max-aspect-ratio: 1/1) {
-  .layered-scene--backdrop .layered-scene__plane { background-position: 90% 50%; }
+  .layered-scene--backdrop .layered-scene__plane { background-position: 93% 50%; }
 }
