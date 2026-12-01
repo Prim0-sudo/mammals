@@ -1,5 +1,38 @@
-// Storybook videos and narrated mini-lessons for Mammal Discovery Club. None are made yet
-// (21 November 2026); the Videos tab and the Narrated lessons list show a "coming soon" note
-// until they are. They are made in ludimi-video-production once the words, art and voice are set.
-export const storyVideos = [];
-export const lessonVideos = [];
+// Storybook videos and narrated mini-lessons (made 1 December 2026, owner's pick "First 14, badgers"),
+// made in ludimi-video-production: exports/m-<id>-A-storybook and exports/mammals-lessons hold the masters.
+// Storybooks are re-encoded (libx264 crf 23, max 4 Mb/s) so every file stays under 25 MB; voice af_heart.
+const credit = "Original Ludimi storybook video.";
+const story = (title, id, summary, v = 1) => ({ title, summary, credit, src: `assets/media/story-${id}-v${v}.mp4`, poster: `assets/media/story-${id}-poster-v${v}.jpg`, captions: `assets/media/story-${id}-v${v}.vtt` });
+const lesson = (title, id, summary, v = 1) => ({ title, summary, credit: "Original Ludimi narrated lesson.", src: `assets/media/${id}-lesson-v${v}.mp4`, poster: `assets/media/${id}-lesson-poster-v${v}.jpg`, captions: `assets/media/${id}-lesson-v${v}.vtt` });
+
+export const storyVideos = [
+  story("What Is a Mammal?", "what-mammal", "A fox shows the clues: fur, breathing air, a backbone, staying warm and drinking milk."),
+  story("Mammal or Not?", "mammal-or-not", "Check the clues: the whale and the bat are mammals, the shark and the penguin are not, and so are you!"),
+  story("Whiskers, Paws and Tails", "whiskers", "A cat explores at dusk with feeling whiskers, quiet paws and a balancing tail."),
+  story("A Joey Grows Up", "joey", "A tiny joey grows in its mother's pouch, peeks out and hops off to explore."),
+  story("Where Is My Mum?", "mum", "A lamb, a foal, a calf and a piglet each find their mother on the farm."),
+  story("Who Eats What?", "who-eats", "The rabbit nibbles grass, the squirrel buries nuts and the otter catches a fish."),
+  story("Home Before Dark", "home-dark", "At sunset the rabbit goes to its burrow, the badger to its sett and the squirrel to its drey."),
+  story("Run, Swim, Climb, Fly", "moving", "The cheetah runs, the dolphin swims, the gibbon swings and the kangaroo hops."),
+  story("Who's Awake at Night?", "night", "A fox, a bat and a hedgehog come out in the garden after dark."),
+  story("Hide and Stay Safe", "hide", "The hare keeps still, the Arctic fox turns white in winter and the hedgehog rolls into a ball."),
+  story("The Hedgehog's Long Sleep", "hedgehog-sleep", "An autumn feast, a nest of leaves, a long winter sleep and a hungry spring wake-up."),
+  story("Hot Places, Cold Places", "hot-cold", "The camel, the polar bear, the orangutan and the whale each fit their home."),
+  story("The Whale and Her Calf", "whale", "A mother whale and her calf come up to breathe, the calf drinks milk and they dive."),
+  story("The Badger Watcher", "watcher", "Sit still and quiet, use binoculars, and watch badger cubs play without touching or feeding."),
+  story("A Year with the Badgers", "badger-year", "One badger sett through the seasons: winter sleep, cubs born, summer play, autumn feasting and home again."),
+];
+
+// One narrated lesson per group, shown under the Presentation like Insects' "Narrated lessons".
+export const lessonVideos = [
+  lesson("What is a mammal?", "what-is-a-mammal", "Fur, a backbone, lungs and milk: the clues that make a mammal."),
+  lesson("Mammal bodies", "mammal-bodies", "Fur, whiskers, paws, hooves, trunks and pouches, and what each one is for."),
+  lesson("Mammal babies", "mammal-babies", "Kittens, lambs, joeys and cubs: how mammal mums look after their young."),
+  lesson("What mammals eat", "what-mammals-eat", "Plant-eaters, meat-eaters, and the water every mammal needs."),
+  lesson("Mammal homes", "mammal-homes", "Warrens, setts, dens, dreys and holts: the homes mammals live in."),
+  lesson("How mammals move", "how-mammals-move", "Run, hop, climb, swim, and the one mammal that can fly."),
+  lesson("Staying safe", "staying-safe", "Sniffing, hiding, camouflage, lookouts and herds: how mammals stay safe."),
+  lesson("Where mammals live", "where-mammals-live", "Forests, deserts, sea ice and oceans: each mammal fits its habitat."),
+  lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals."),
+  lesson("Be a mammal watcher", "be-a-mammal-watcher", "How to watch wild mammals quietly and kindly, with a grown-up."),
+];
