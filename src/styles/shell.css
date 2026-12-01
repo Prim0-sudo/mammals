@@ -79,8 +79,24 @@ a { text-decoration: none; color: inherit; }
   width: 100%; min-height: 132px; flex: none; display: flex; align-items: center; gap: 20px; padding: 12px 26px; text-align: left;
   background: #1d4a35; border: 2px solid var(--honey); border-radius: 18px; box-shadow: 0 4px 0 #826a2c; color: #fff7d2;
 }
+/* Start here sits on the banner's right; it is its own button, so the banner keeps room for it.
+   Same painted style as the featured art, cream type on the banner green, a honey "Start here" pill. */
+.featured-row { position: relative; width: 100%; flex: none; }
+.featured-row:has(.featured-start) .featured-game { padding-right: 380px; }
+.featured-start {
+  position: absolute; right: 14px; top: 12px; bottom: 16px; display: flex; align-items: center; gap: 14px;
+  padding: 6px 16px 6px 10px; background: #245a40; border: 2px solid #c9a54a; border-radius: 14px; color: #fff7d2; text-align: left;
+  transition: background 0.15s ease;
+}
+.featured-start:hover, .featured-start:focus-visible { background: #2d6a4c; }
+.featured-start img { width: 104px; height: 86px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 3px #0005); }
+.featured-start-copy { display: flex; flex-direction: column; gap: 3px; }
+.featured-start-copy b { align-self: start; padding: 2px 12px; border-radius: 999px; background: #f2c94c; color: #1d4a35; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+.featured-start-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.featured-start-copy span { font-size: 14px; opacity: 0.9; }
+.featured-start-go { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: #f2c94c; color: #1d4a35; font-size: 28px; font-weight: 700; line-height: 1; padding-bottom: 3px; }
 .featured-art { width: 150px; height: 104px; flex: none; display: grid; place-items: center; }
-.featured-art img { width: 100%; height: 100%; }
+.featured-art img { width: 100%; height: 100%; max-height: 104px; object-fit: contain; }
 .featured-copy { display: flex; flex-direction: column; gap: 4px; }
 .featured-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 30.7px; font-weight: 700; }
 .featured-copy span { font-size: 16px; }
@@ -541,6 +557,12 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 900px) and (min-height: 700px) {
   #app .learn-layout .learn-copy { min-height: 270px; justify-content: flex-start; }
 }
+/* Under 900px there is no room beside Otter Dive, so Start here becomes its own bar just below the banner. */
+@media (max-width: 900px) {
+  .featured-row:has(.featured-start) .featured-game { padding-right: 26px; }
+  .featured-start { position: static; width: 100%; margin-top: 10px; background: #1d4a35; border-color: var(--honey); border-radius: 18px; box-shadow: 0 4px 0 #826a2c; }
+  .featured-start-copy { flex: 1; }
+}
 /* Phones */
 @media (max-width: 500px) {
   .brand { height: 44px; min-width: 0; padding: 3px 6px; border-radius: 14px; }
@@ -554,6 +576,12 @@ a { text-decoration: none; color: inherit; }
   #app.menu-screen, #app.game-screen, #app.results-screen { padding: 68px 10px 12px; gap: 8px; }
   .home-title, .folder-heading h1 { font-size: 32px; }
   .featured-game { min-height: 92px; padding: 8px 12px; gap: 10px; }
+  .featured-row:has(.featured-start) .featured-game { padding-right: 12px; }
+  .featured-art img { max-height: 70px; }
+  .featured-row:has(.featured-start) .featured-game { padding-right: 12px; }
+  .featured-start { margin-top: 8px; padding: 6px 12px 6px 8px; }
+  .featured-start img { width: 76px; height: 62px; }
+  .featured-start-copy strong { font-size: 20px; }
   .featured-art { width: 90px; height: 70px; }
   .featured-copy strong { font-size: 22px; }
   .featured-copy span { font-size: 16px; line-height: 1.25; }

@@ -26,7 +26,8 @@ import { familyById, familiesOf, familySections, inPick } from "../topics/famili
 import { DetectiveView, REVEAL_KINDS, REVEAL_TIMES, canSilhouette, createReveal, detectiveChoices } from "./detective.js";
 import { drawIcons, setIcon, installHolds, installSettings, installTeacher } from "./shell-controls.js";
 import { PhonicsView, PHONICS_SECTIONS } from "./phonics-view.js";
-import { MediaView } from "./media-view.js";
+import { MediaView, openStartHere } from "./media-view.js";
+import { introPresentation } from "../topics/presentation.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
 import { PlaceholderGameView } from "./placeholder-game-view.js";
 import { View as CheckupView } from "./games/checkup-view.js";
@@ -370,10 +371,15 @@ export class GameEngine {
         ? `<a class="home-tile home-tile--more" href="${esc(ludimiGamesHref())}" target="_top" data-tile="more">${inner}</a>`
         : `<button class="home-tile" type="button" data-tile="${t.id}">${inner}</button>`;
     };
-    this.app.innerHTML = `<h1 class="home-title">${esc(m.title)}</h1><button class="featured-game" type="button" data-tile="${esc(f.target)}"><span class="featured-art"><img src="${esc(f.image)}" alt="" draggable="false"></span><span class="featured-copy"><strong>${esc(f.title)}</strong><span>${esc(f.subtitle)}</span></span></button><div class="home-grid">${m.tiles.map(tile).join("")}</div>`;
+    // Start here (owner, 1 Dec 2026): the short "What is a mammal?" deck, on the banner's right.
+    const intro = introPresentation.slides[0];
+    const start = intro ? `<button class="featured-start" type="button" data-start-here aria-label="Start here: ${esc(introPresentation.title.replace(/^Start here: /, ""))}"><img src="assets/painted/games/card-nursery.webp" alt="" draggable="false"><span class="featured-start-copy"><b>Start here</b><strong>${esc(introPresentation.title.replace(/^Start here: /, ""))}</strong><span>A short first lesson</span></span><span class="featured-start-go" aria-hidden="true">›</span></button>` : "";
+    this.app.innerHTML = `<h1 class="home-title">${esc(m.title)}</h1><div class="featured-row"><button class="featured-game" type="button" data-tile="${esc(f.target)}"><span class="featured-art"><img src="${esc(f.image)}" alt="" draggable="false"></span><span class="featured-copy"><strong>${esc(f.title)}</strong><span>${esc(f.subtitle)}</span></span></button>${start}</div><div class="home-grid">${m.tiles.map(tile).join("")}</div>`;
     this.app
       .querySelectorAll("button[data-tile]")
       .forEach((el) => (el.onclick = () => this.openTile(el.dataset.tile)));
+    const startBtn = this.app.querySelector("[data-start-here]");
+    if (startBtn) startBtn.onclick = () => openStartHere(this);
     this.focus(focusId ? `.home-grid [data-tile="${focusId}"]` : "h1");
   }
   // SCREEN-SPEC: a saved game shows a "Continue" badge top-right on its tile.

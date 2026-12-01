@@ -19,6 +19,14 @@ const esc = (t) => String(t).replaceAll("&", "&amp;").replaceAll("<", "&lt;").re
 const size = (b) => (b < 1e6 ? `${Math.round(b / 1e3)} KB` : `${(b / 1e6).toFixed(1)} MB`);
 const links = (title, path) => `<div class="printable-actions"><a href="${esc(path)}" target="_blank" rel="noopener" aria-label="Open ${esc(title)} PDF, new tab">Open</a><a href="${esc(path)}" download aria-label="Download ${esc(title)} PDF">Download</a></div>`;
 
+// Open Media straight on the Start here deck (from the pinned Media card and the home banner).
+export const openStartHere = (game) => {
+  const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
+  Object.assign(m, { section: "presentation", deck: "intro" });
+  game.media();
+  game.focus("[data-presentation-stage]");
+};
+
 export class MediaView {
   constructor(game, root) {
     this.game = game;
@@ -34,12 +42,7 @@ export class MediaView {
       game.focus(`[data-media-section="${m.section}"]`);
     }));
     const open = root.querySelector("[data-media-start-here]");
-    if (open) open.onclick = () => {
-      if (game.paused) return;
-      Object.assign(m, { section: "presentation", deck: "intro" });
-      game.media();
-      game.focus("[data-presentation-stage]");
-    };
+    if (open) open.onclick = () => !game.paused && openStartHere(game);
     const body = root.querySelector(".media-body");
     this.players = [];
     if (m.section === "presentation") {
