@@ -1213,13 +1213,11 @@ export class GameEngine {
     this.shell(
       `Which one is ${item.name}?`,
       "",
-      `<div class="teacher-tools">${button(s.showAnswers ? "Hide answer pictures" : "Show answer pictures", "answers-toggle", "toggle", `aria-pressed="${!s.showAnswers}"`)}${button(s.showTarget ? "Hide middle picture" : "Show middle picture", "target-toggle", "toggle", `aria-pressed="${!s.showTarget}"`)}</div><div class="identify-target${pic.box} ${s.showTarget ? "" : "concealed"}">${pic.html}</div>${this.answerMarkup(detectiveChoices(item, s.sessionPool || this.pool("identify"), this.pool("identify")))}`,
+      `<div class="teacher-tools">${this.answersToggleButton()}${button(s.showTarget ? "Hide middle picture" : "Show middle picture", "target-toggle", "toggle", `aria-pressed="${!s.showTarget}"`)}</div><div class="identify-target${pic.box} ${s.showTarget ? "" : "concealed"}">${pic.html}</div>${this.answerMarkup(detectiveChoices(item, s.sessionPool || this.pool("identify"), this.pool("identify")))}`,
       s.index + 1,
       s.items.length,
     );
-    this.app
-      .querySelector(".answers")
-      .classList.toggle("conceal-answers", !s.showAnswers);
+    this.bindAnswersToggle();
     this.bind("target-toggle", (el) => {
       s.showTarget = !s.showTarget;
       el.setAttribute("aria-pressed", String(!s.showTarget));
@@ -1228,15 +1226,22 @@ export class GameEngine {
         .querySelector(".identify-target")
         .classList.toggle("concealed", !s.showTarget);
     });
+    this.answerEvents(item.id, `${item.name}: ${item.definition}`);
+  }
+  answersToggleButton() {
+    const on = this.state.showAnswers;
+    return button(on ? "Hide answer pictures" : "Show answer pictures", "answers-toggle", "toggle", `aria-pressed="${!on}"`);
+  }
+  // Hiding the answer pictures makes older children read the words (Which one is it?, Knowledge, Staying Safe).
+  bindAnswersToggle() {
+    const s = this.state, apply = () => this.app.querySelector(".answers")?.classList.toggle("conceal-answers", !s.showAnswers);
+    apply();
     this.bind("answers-toggle", (el) => {
       s.showAnswers = !s.showAnswers;
       el.setAttribute("aria-pressed", String(!s.showAnswers));
       el.textContent = s.showAnswers ? "Hide answer pictures" : "Show answer pictures";
-      this.app
-        .querySelector(".answers")
-        .classList.toggle("conceal-answers", !s.showAnswers);
+      apply();
     });
-    this.answerEvents(item.id, `${item.name}: ${item.definition}`);
   }
   knowledge(q) {
     const s = this.state,
@@ -1244,7 +1249,8 @@ export class GameEngine {
     // Like Plants: each answer shows its word's picture, but only when every answer has one,
     // since a half-pictured set looks broken and can hint at the answer.
     const pictured = q.choices.map((c) => ({ ...c, image: this.itemForChoice(c.label)?.image, imageAlt: "" }));
-    const choices = pictured.every((c) => c.image) ? pictured : q.choices;
+    const hasPictures = pictured.every((c) => c.image);
+    const choices = hasPictures ? pictured : q.choices;
     this.shell(
       q.prompt,
       "",
@@ -1252,6 +1258,11 @@ export class GameEngine {
       s.index + 1,
       s.items.length,
     );
+    // The answer column fills the row here, so the toggle sits in the heading beside Listen.
+    if (hasPictures) {
+      this.app.querySelector(".listen-button")?.insertAdjacentHTML("beforebegin", `<span class="teacher-tools teacher-tools--heading">${this.answersToggleButton()}</span>`);
+      this.bindAnswersToggle();
+    }
     this.answerEvents(q.correctChoiceId, q.explanation);
   }
   feedback(message, onNext, tone = "") {

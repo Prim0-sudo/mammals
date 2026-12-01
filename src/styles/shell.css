@@ -281,6 +281,11 @@ a { text-decoration: none; color: inherit; }
 #app .game-panel[data-game="identify"] > div:not([class]) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 #app .game-panel[data-game="identify"] .feedback { margin-top: 10px; }
 #app .teacher-tools .toggle { border-style: solid; }
+/* Knowledge and Staying Safe: Hide answer pictures sits in the heading, left of Listen. */
+#app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 300px; }
+#app .teacher-tools--heading { position: absolute; top: 0; right: 86px; margin: 0; }
+#app .teacher-tools--heading .toggle { height: 44px; min-height: 0; padding: 6px 14px; white-space: nowrap; }
+#app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: clamp(24px, 2.6vw, 32px); }
 #app .identify-target {
   flex: 0 1 269px; width: auto; height: auto; aspect-ratio: 1; min-height: 110px; margin: 0 auto 16px; padding: 0; display: grid; place-items: center;
   background: linear-gradient(160deg, #fffef2, #e8f8e7); border: 4px solid #fff; border-radius: 28px; box-shadow: 0 7px 0 #cbe6c9;
@@ -593,6 +598,10 @@ a { text-decoration: none; color: inherit; }
   .word-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #app .identify-target { flex-basis: 160px; min-height: 90px; padding: 0; margin-bottom: 10px; }
   #app .teacher-tools { flex-wrap: nowrap; gap: 6px; margin-bottom: 8px; }
+  #app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 82px; }
+  #app .teacher-tools--heading { position: static; justify-content: flex-start; margin: 6px 0 0; }
+  #app .teacher-tools--heading .toggle { height: 36px; }
+  #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: 22px; }
   #app .teacher-tools .toggle { font-size: 12.8px; padding: 6px 9px; min-height: 0; white-space: nowrap; }
   #app .game-panel[data-game="identify"] .answers { grid-template-columns: minmax(0, 1fr); }
   #app .game-panel[data-game="identify"] .answer { height: 82px; flex-direction: row; padding: 6px 12px; border-radius: 17px; }

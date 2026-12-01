@@ -3,6 +3,9 @@
 ## Work PC pull (1 Dec 2026)
 main is pushed with the craft paintings (fdc020a and this note). On the work PC: `git checkout main`, then `git pull`. That brings about 55 MB of new art (assets/crafts plus the PNG originals in docs/craft-art). Then `npm test`, `npm run check` and `npm run build`. The browser suites need `node scripts/serve.mjs` running first. Local-only branches (art/bat-extras, art/otter-scenery, audit/image-audit-2026-11-26, landing/savanna-round3-alt) are old saved work and are not needed. Codex and the voice tools use paths on the home PC (Codex under %LOCALAPPDATA%\OpenAI\Codex\bin), so check them before running art or narration jobs at work.
 
+## Knowledge & Safety: Hide answer pictures (1 Dec 2026)
+Owner asked so older children must read. Knowledge and Staying Safe questions whose answers all have pictures now show the same Hide/Show answer pictures toggle as Which one is it?, in the heading left of Listen (under the title on phones). Hidden, the answers show bigger words only. The choice holds for the rest of the round. Code: answersToggleButton() and bindAnswersToggle() in src/core/game-engine.js (shared with identify), styles in src/styles/shell.css. Not yet sent to Insects or Plants (Insects has the toggle only on Which one is it?).
+
 ## Start here tonight (30 Nov 2026): what Mammals still lacks against Insects
 
 Compared file by file with Insects (pulled 30 Nov, af8c1eb). Everything else matches or goes further (6 topic games against 3, the safari landing).
