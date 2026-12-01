@@ -1,0 +1,14 @@
+Webbed feet remake | Mammal Discovery Club
+
+Generated with built-in ImageGen after reviewing the batch 8 studio-photo cutouts.
+
+The full-size cutout shows four distinct legs, each ending in one paw planted
+flat on the wet stone. All four feet face forward, with their tops visible.
+Each forepaw has five spread, short-clawed toes joined by dark webbing. The
+webbed shape is visible in the 120 px previews. The full otter, its tail and
+whiskers, and the stone fit inside the frame.
+
+The final PNG is 1024 × 1024 RGBA. The cutout spans 870 px, about 85% of the
+canvas. Near-zero alpha noise was removed while retaining the soft edges
+around the fur and whiskers. The cutout was checked at full size against light
+grey and charcoal for unwanted matte, edge halos and background artefacts.

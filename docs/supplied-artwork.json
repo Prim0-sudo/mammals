@@ -4547,15 +4547,15 @@
         0,
         255
       ],
-      "sha256": "4a7e5b0e08d8dbe0f176556be37e3f2bb370aa52c1e5068150406627a8f1cc19",
-      "bytes": 715462,
+      "sha256": "f577cb91dfb98de0cfe5b5892a140a91cdce51abfa5ddd521da05366dfcff37e",
+      "bytes": 1454882,
       "dimensions": [
         1024,
         1024
       ],
       "mode": "RGBA",
       "iccProfile": false,
-      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-11-22-new/fixes-2); checked against docs/word-art-redo/codex-redo-brief.md."
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-11-22-new/fixes-3); checked against docs/word-art-redo/codex-redo-brief.md."
     },
     {
       "id": "wool",
