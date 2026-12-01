@@ -94,7 +94,7 @@ Topic Games are finished: all scenery is approved, wired in and pushed (30 Nov).
   - Pictures fill their box.
   - Use GSAP for coordinated animation, with reduced-motion support.
   - Run Codex one batch at a time.
-  - Owner files go to `G:\My Drive\1.   Coding Hardware Software\Mammals rebuild 2026-11-21\`.
+  - Owner files go to `G:\My Drive\1.   Coding Software [Project]\Ludimi\Mammals\Mammals rebuild 2026-11-21\`. New dated folders go in `...\Ludimi\Mammals\YYYY-MM-DD <what>\` (Drive re-sort, 1 Dec 2026; the old "1.   Coding Hardware Software" folder is retired).
 
 ## What's left (build order from docs/UPGRADE-PLAN.md section 6)
 

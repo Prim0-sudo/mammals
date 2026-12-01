@@ -8,7 +8,7 @@ The owner played the six Topic Games and approved them, with three art changes. 
 
 - Run Codex one job at a time. The codex.exe is under %LOCALAPPDATA%\OpenAI\Codex\bin.
 - Keep the originals in `docs/game-art/originals/`.
-- Send contact sheets to the owner's Drive folder (`G:\My Drive\1.   Coding Hardware Software\Mammals rebuild 2026-11-21\game-art\`) for approval before anything goes into the game.
+- Send contact sheets to the owner's Drive folder (`G:\My Drive\1.   Coding Software [Project]\Ludimi\Mammals\Mammals rebuild 2026-11-21\game-art\`) for approval before anything goes into the game.
 - Main Mammals wires the pictures in after approval. Don't edit game code.
 
 ## 1. Empty homes for Home Before Dark (12 pictures)
