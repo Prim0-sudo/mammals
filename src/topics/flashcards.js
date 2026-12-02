@@ -8,7 +8,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 374,
     "pageCount": 374,
-    "bytes": 23381439,
+    "bytes": 23411421,
     "path": "assets/printables/mammals-flashcards-all-a4-1-v1.pdf"
   },
   {
@@ -30,7 +30,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 32,
-    "bytes": 2005166,
+    "bytes": 2035148,
     "path": "assets/printables/mammals-flashcards-body-a4-1-v1.pdf"
   },
   {
@@ -129,7 +129,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 374,
     "pageCount": 187,
-    "bytes": 23174157,
+    "bytes": 23203118,
     "path": "assets/printables/mammals-flashcards-all-a4-2-v1.pdf"
   },
   {
@@ -151,7 +151,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 16,
-    "bytes": 1999406,
+    "bytes": 2028367,
     "path": "assets/printables/mammals-flashcards-body-a4-2-v1.pdf"
   },
   {
@@ -250,7 +250,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 374,
     "pageCount": 94,
-    "bytes": 14470351,
+    "bytes": 14486034,
     "path": "assets/printables/mammals-flashcards-all-a4-4-v1.pdf"
   },
   {
@@ -272,7 +272,7 @@ export const topicFlashcards = [
     "orientation": "portrait",
     "wordCount": 32,
     "pageCount": 8,
-    "bytes": 1255064,
+    "bytes": 1270747,
     "path": "assets/printables/mammals-flashcards-body-a4-4-v1.pdf"
   },
   {
@@ -371,7 +371,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 374,
     "pageCount": 47,
-    "bytes": 14436115,
+    "bytes": 14451794,
     "path": "assets/printables/mammals-flashcards-all-a4-8-v1.pdf"
   },
   {
@@ -393,7 +393,7 @@ export const topicFlashcards = [
     "orientation": "landscape",
     "wordCount": 32,
     "pageCount": 4,
-    "bytes": 1252160,
+    "bytes": 1267840,
     "path": "assets/printables/mammals-flashcards-body-a4-8-v1.pdf"
   },
   {
