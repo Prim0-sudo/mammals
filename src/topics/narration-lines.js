@@ -8,6 +8,7 @@ import { drawTracePlanned } from "./draw-trace-pictures.js";
 import { voiceLines as checkupLines } from "./games/checkup.js";
 import { voiceLines as homesLines } from "./games/homes.js";
 import { voiceLines as nurseryLines } from "./games/nursery.js";
+import { sightWordLines } from "./sight-words.js";
 
 // Screen titles the Listen button reads (static ones; per-word titles are built below).
 export const SCREEN_LINES = [
@@ -47,5 +48,8 @@ export function narrationLines() {
   for (const text of checkupLines(gameName)) add(text, "game:checkup");
   for (const text of homesLines()) add(text, "game:homes");
   for (const text of nurseryLines()) add(text, "game:nursery");
+  // Weekly sight words: each sight word and family word is said when tapped. A single capital
+  // letter (I) plays the shared alphabet letter name instead.
+  for (const text of sightWordLines()) if (!/^[A-Z]$/.test(text)) add(text, "sight");
   return [...lines].map(([text, sources]) => ({ text, sources }));
 }

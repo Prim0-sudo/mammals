@@ -415,7 +415,7 @@ export class GameEngine {
     this.bind("back", () => this.back());
     this.focus();
   }
-  // Phonics & Sight Words: the six-tile menu, or one section (alphabet, blends, families...).
+  // Phonics & Sight Words: the seven-tile menu, or one section (alphabet, blends, families...).
   phonics(section = null) {
     this.returnUnplayed();
     this.clean();

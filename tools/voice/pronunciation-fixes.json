@@ -1,6 +1,17 @@
 {
   "note": "Kokoro reads spokenText instead of the shown text; the line shown stays the same. Exact text rules replace a whole line. Word rules respell one word everywhere, except inside the listed phrases. Add a rule when a listening check finds a wrong pronunciation.",
-  "rules": [],
+  "rules": [
+    {
+      "text": "Mr",
+      "spokenText": "Mister",
+      "why": "sight word, week 18; owner plan 2 Dec 2026"
+    },
+    {
+      "text": "Mrs",
+      "spokenText": "Missus",
+      "why": "sight word, week 24"
+    }
+  ],
   "wordRules": [
     {
       "word": "live",

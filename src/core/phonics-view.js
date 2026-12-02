@@ -9,6 +9,7 @@ import { blendPictures, familyPictures } from "../topics/sound-pictures.js";
 import { cancelVoice } from "./shared-voice-player.js";
 import { phonicsLife } from "./phonics-life.js";
 import { WordPracticeView } from "./word-practice-view.js";
+import { SightWordsView } from "./sight-words-view.js";
 
 const art = (id) => `assets/topics/mammals/vocabulary/${id}.webp`;
 // Menu order runs simple to hard (blueprint GAME-CONTENTS).
@@ -19,6 +20,8 @@ export const PHONICS_SECTIONS = [
   { id: "families", label: "Sound families", image: art("sheep"), sound: "ee" },
   { id: "words", label: "Sound & Blend", image: art("rabbit"), sound: "rabbit" },
   { id: "reading", label: "Listen & Read", image: art("lion"), sound: "read" },
+  // The weekly class plan: 4 sight words and 1 word family a week (sight-words.js).
+  { id: "sight", label: "Weekly sight words", image: art("meerkat"), sound: "the" },
 ];
 let dataPromise;
 const loadFoundations = () =>
@@ -35,6 +38,7 @@ export class PhonicsView {
     if (!info) this.menu(root);
     else if (info.pending) root.innerHTML = `<div class="hub-empty"><p>${info.pending}</p></div>`;
     else if (section === "cvc" || section === "words" || section === "reading") this.words = new WordPracticeView(game, root, section);
+    else if (section === "sight") this.words = new SightWordsView(game, root);
     else this.foundations(root, section);
     const credits = document.createElement("details");
     credits.className = "foundation-credits";

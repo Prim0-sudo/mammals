@@ -24,7 +24,7 @@ Topic content counts (words, slides, questions) differ by subject and are not ga
 | Sort It icons | Painted (8) | **Drawn SVG** | Word pictures |
 | Flip the Tiles: Pick a group | **Yes** | No | No |
 | Listen & Read speed slider | Yes | Yes (0.6 to 1.2) | No |
-| Sight words section (the tile says "Sight Words") | No | No | No |
+| Sight words section (the tile says "Sight Words") | **Weekly sight words, 25 weeks (2 Dec)** | No | No |
 | Crafts with step paintings | 6 | 6 | 6 |
 | Draw & Trace: Draw my own | Yes | Yes (import/export) | Yes |
 | Media: Books | Coming soon | Coming soon | **3 books** with Hear page |
@@ -76,6 +76,6 @@ Topic content counts (words, slides, questions) differ by subject and are not ga
 10. **Blueprint docs:** bring them from v6.1 up to the current rules.
 
 ### All three
-- **Sight words:** the tile is called "Phonics & Sight Words", but no app has a sight-words section. Either add one (a shared list of high-frequency words) or rename the tile.
+- **Sight words:** Mammals has the Weekly sight words section (2 Dec; owner's plan of 4 sight words, 1 word family and 1 book a week). Insects and Plants copy it once Mammals' books and recordings are in.
 - **Songs:** none anywhere. Keep "coming soon", or drop the tab until there are songs.
 - **Sort It** has no hide-pictures toggle in any app. It is probably not needed, because the sort cards are the pictures.
