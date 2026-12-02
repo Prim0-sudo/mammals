@@ -1,5 +1,11 @@
 # Continue here — 24 November 2026
 
+## To do at home (owner, 2 Dec 2026)
+1. **Commit the storybook and lesson working files in E:/Projects/ludimi-video-production:** the storybook scripts (06-automation/storybook/m-*-A.js), the lesson JSON (04-scripts/mammals-lessons/*.json) and the renderer (06-automation/mammals-lessons/render-mammals-lesson.mjs). Commit only those files, carefully, because another session runs Flow jobs in that repo.
+2. **Make the browser test runner work on any PC:** tools/test/run-browser.mjs imports its CDP helper from E:/Projects/Codex/hunt-club/docs/deck/tools/cdp.mjs, which only exists at home. Copy the helper into tools/test/ and import it from there. (On the work PC on 2 Dec the suites were run in the built-in browser instead: browser 27/27, homeward 8/8, layout clean.)
+
+3. **Tonight, tell StoryLoom: redesign the theme books (owner, 2 Dec 2026).** Media > Books is "coming soon" in Mammals and Insects; Plants has 3 simple books (7, 3 and 5 pages, with a Hear page). Ask the StoryLoom session to redesign the books for all three themes, drawn and narrated in the style the Books repo (Prim0-sudo/storyloom-books, C:/Users/User/Documents/Claude/storyloom-books) made for StoryLoom. Settle with StoryLoom first: that repo's rule is hand-drawn art only, no AI images, and the owner writes the story text. Once the books exist, wire them into Media > Books here (Plants' book reader is the model: src/topics/books.js there). Comparison: docs/THREE-APP-COMPARISON.md.
+
 ## Work PC pull (1 Dec 2026)
 main is pushed with the craft paintings (fdc020a and this note). On the work PC: `git checkout main`, then `git pull`. That brings about 55 MB of new art (assets/crafts plus the PNG originals in docs/craft-art). Then `npm test`, `npm run check` and `npm run build`. The browser suites need `node scripts/serve.mjs` running first. Local-only branches (art/bat-extras, art/otter-scenery, audit/image-audit-2026-11-26, landing/savanna-round3-alt) are old saved work and are not needed. Codex and the voice tools use paths on the home PC (Codex under %LOCALAPPDATA%\OpenAI\Codex\bin), so check them before running art or narration jobs at work.
 
