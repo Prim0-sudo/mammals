@@ -318,9 +318,19 @@ await test("Flip the Tiles plays mixed words or one group or family, and each ke
   click('[data-flip-kind="group"]');
   click('[data-category="mammals"]');
   assert(game.state.stage === "families", "Meet the Mammals does not open its families");
+  // At least 10 words (owner, 2 Dec 2026): a small family alone leaves Play grey and offers a top-up.
+  click('[data-family="sea-cows"]');
+  assert(q("[data-flip-play]").disabled && !q("[data-flip-topup]").hidden && /of 10 words/.test(q(".flip-pick-count").textContent), "A short pick must wait for 10 words");
+  click("[data-flip-topup]");
+  assert(game.state.stage === "flipcount" && game.sessionPool().length === 10, "Top up should fill the board to 10 words");
+  click('[data-action="back"]');
+  assert(game.state.stage === "families", "Back from a pick does not return to the families");
+  click('[data-family="sea-cows"]');
   click('[data-family="cats"]');
+  assert(!q("[data-flip-play]").disabled, "Cats (10 words) should be enough to play");
+  click("[data-flip-play]");
   const cats = game.sessionPool();
-  assert(game.state.stage === "flipcount" && cats.length >= 5 && cats.every((i) => familyMembers("cats").includes(i.id)), "Family words wrong");
+  assert(game.state.stage === "flipcount" && cats.length >= 10 && cats.every((i) => familyMembers("cats").includes(i.id)), "Family words wrong");
   const sizes = qa("[data-count]").map((el) => +el.dataset.count);
   assert(sizes.every((n) => n <= cats.length) && sizes.includes(cats.length) === (cats.length < 30), "Sizes do not fit the family");
   click(`[data-count="${sizes[0]}"]`);
@@ -332,7 +342,7 @@ await test("Flip the Tiles plays mixed words or one group or family, and each ke
   game.saveRound();
   game.start("flip"); click('[data-flip-kind="mixed"]'); click(`[data-count="${sizes[0]}"]`);
   assert(game.state.tiles.map((t) => t.id).join() !== board || game.state.matches === 0, "Mixed game reopened the family board");
-  game.start("flip"); click('[data-flip-kind="group"]'); click('[data-category="mammals"]'); click('[data-family="cats"]'); click(`[data-count="${sizes[0]}"]`);
+  game.start("flip"); click('[data-flip-kind="group"]'); click('[data-category="mammals"]'); click('[data-family="cats"]'); click("[data-flip-play]"); click(`[data-count="${sizes[0]}"]`);
   game.menu();
 });
 await test("Flip completes every pair and exposes results", async () => {

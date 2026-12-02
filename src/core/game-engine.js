@@ -65,6 +65,18 @@ const FAMILY_TITLES = {
   spelling: "Which family shall we spell?",
   flip: "Which family shall we match?",
 };
+// Flip the Tiles needs at least this many different words (owner, 2 Dec 2026; from Insects 66e955d).
+const FLIP_MIN_WORDS = 10;
+// "pick:cats,dogs" or "pick:cats,dogs+mammals" (topped up from the group to the minimum, in a steady
+// hashed order so the size screen and the board agree).
+function flipPick(category, pool) {
+  const [ids, topUp] = category.slice(5).split("+");
+  const picked = pool.filter((i) => ids.split(",").some((id) => inPick(i, id)));
+  if (!topUp || picked.length >= FLIP_MIN_WORDS) return picked;
+  const mix = (id) => [...(id + category)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const extra = pool.filter((i) => inPick(i, topUp) && !picked.includes(i)).sort((a, b) => mix(a.id) - mix(b.id));
+  return [...picked, ...extra.slice(0, FLIP_MIN_WORDS - picked.length)];
+}
 const START_OVER_MODES = ["identify", "spelling"];
 // The Staying Safe card's picture until its own card art arrives.
 const KNOWLEDGE_SAFETY_PICTURE = "sniff";
@@ -593,7 +605,7 @@ export class GameEngine {
     if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Crafts";
     if (s.stage === "play" && COUNT_OPTIONS[s.mode]) return "Word count";
     if (s.mode === "flip" && s.stage === "groups") return "Matching game";
-    if (s.mode === "flip" && s.stage === "flipcount") return s.flipMixed ? "Matching game" : (s.category && (familyById(s.category) || this.familyList(s.category).length)) ? "Families" : "Categories";
+    if (s.mode === "flip" && s.stage === "flipcount") return s.flipMixed ? "Matching game" : (s.category && (s.category.startsWith("pick:") || familyById(s.category) || this.familyList(s.category).length)) ? "Families" : "Categories";
     if (s.stage === "play" && s.mode === "sort") return "Sorting rules";
     if (s.stage === "play" && s.mode === "knowledge") return "Categories";
     if (s.stage === "families") return "Categories";
@@ -746,23 +758,54 @@ export class GameEngine {
     const familyCard = (f) => card(f.id, f.label, this.lookup.get(f.imageId), f.count);
     // Meet the Mammals has 27 families, so they sit under section headings (vocabulary plan v2).
     const sectioned = list.some((f) => f.section !== undefined);
+    const flip = s.mode === "flip", grid = `category-grid${flip ? " flip-pick" : ""}`;
     const body = sectioned
-      ? `<div class="category-grid">${all}</div>` +
+      ? `<div class="${grid}">${all}</div>` +
         familySections
           .map((title, i) => [title, list.filter((f) => f.section === i)])
           .filter(([, fs]) => fs.length)
-          .map(([title, fs]) => `<h3 class="family-section">${esc(title)}</h3><div class="category-grid">${fs.map(familyCard).join("")}</div>`)
+          .map(([title, fs]) => `<h3 class="family-section">${esc(title)}</h3><div class="${grid}">${fs.map(familyCard).join("")}</div>`)
           .join("")
-      : `<div class="category-grid">${[all, ...list.map(familyCard)].join("")}</div>`;
-    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout${sectioned ? " is-sectioned" : ""}">${body}</div>`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
+      : `<div class="${grid}">${[all, ...list.map(familyCard)].join("")}</div>`;
+    const allLabel = `All ${group.label.replace(/^Meet the /, "")}`;
+    const bar = flip ? `<div class="flip-pick-bar"><p class="flip-pick-count" aria-live="polite"></p><button type="button" class="button button--secondary" data-flip-topup>Top up from ${esc(allLabel)}</button><button type="button" class="button" data-flip-play>Play</button></div>` : "";
+    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout${sectioned ? " is-sectioned" : ""}">${body}</div>${bar}`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
     this.centreLastRow();
-    this.app.querySelectorAll("[data-family]").forEach((el) => (el.onclick = () => this.chooseCategory(el.dataset.family)));
+    if (flip) this.flipFamilyPick(groupId);
+    else this.app.querySelectorAll("[data-family]").forEach((el) => (el.onclick = () => this.chooseCategory(el.dataset.family)));
     this.focus();
+  }
+  // Flip the Tiles (owner, 2 Dec 2026, from Insects 66e955d): a board needs at least 10 different words,
+  // so a tap toggles a family (honey ring and tick) until the counter reaches 10; Play stays grey until
+  // then, with no popup. "All …" plays straight away, and a short pick can be topped up from the group.
+  flipFamilyPick(groupId) {
+    const s = this.state, MIN = FLIP_MIN_WORDS;
+    const picked = new Set(s.flipPicked?.group === groupId ? s.flipPicked.ids : []);
+    const count = () => new Set(this.pool("flip").filter((i) => [...picked].some((id) => inPick(i, id))).map((i) => i.id)).size;
+    const play = this.app.querySelector("[data-flip-play]"), topUp = this.app.querySelector("[data-flip-topup]"), note = this.app.querySelector(".flip-pick-count");
+    const sync = () => {
+      const n = count();
+      this.app.querySelectorAll("[data-family]").forEach((el) => el.dataset.family !== groupId && el.setAttribute("aria-pressed", String(picked.has(el.dataset.family))));
+      play.disabled = n < MIN;
+      topUp.hidden = !n || n >= MIN;
+      note.textContent = !n ? `Pick families until you have ${MIN} words` : n < MIN ? `${n} of ${MIN} words, pick another family` : `${n} words, ready to play`;
+      s.flipPicked = { group: groupId, ids: [...picked] };
+    };
+    const start = (category) => { s.familyGroup = groupId; this.chooseCategory(category); };
+    this.app.querySelectorAll("[data-family]").forEach((el) => (el.onclick = () => {
+      const id = el.dataset.family;
+      if (id === groupId) return start(groupId);
+      picked.has(id) ? picked.delete(id) : picked.add(id);
+      sync();
+    }));
+    play.onclick = () => count() >= MIN && start(`pick:${[...picked].join(",")}`);
+    topUp.onclick = () => picked.size && start(`pick:${[...picked].join(",")}+${groupId}`);
+    sync();
   }
   // Back from a game to the picker it came from: the family picker for a family or one of the
   // two animal groups, otherwise the group picker.
   backToPicker(id) {
-    const parent = familyById(id)?.groupId || (this.familyList(id).length ? id : null);
+    const parent = (id?.startsWith("pick:") && this.state.familyGroup) || familyById(id)?.groupId || (this.familyList(id).length ? id : null);
     this.clean();
     const s = this.state;
     s.category = null;
@@ -829,6 +872,7 @@ export class GameEngine {
       pool = this.pool(s.mode);
     if (s.mode === "sort") return sortingPool(sortingRule(s.category), pool);
     if (s.mode === "detective") return s.category === "outline" ? pool.filter(canSilhouette) : pool;
+    if (s.category?.startsWith("pick:")) return flipPick(s.category, pool);
     return s.category && s.category !== "all" ? pool.filter((i) => inPick(i, s.category)) : pool;
   }
   // "How many words?": picture cards for each count smaller than the pool, then All.

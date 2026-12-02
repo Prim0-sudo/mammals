@@ -742,3 +742,20 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 500px) { .folder-heading h1 { font-size: 23.2px; } }
 /* A round label with nothing to add is not drawn. */
 .round-pill:empty { display: none; }
+/* Flip the Tiles family pick (owner, 2 Dec 2026, from Insects 66e955d): pick families until there are 10
+   words. A picked card gets a honey ring and tick; the bar under the grid counts the words and holds Play and Top up. */
+#app .flip-pick .category-card { position: relative; }
+#app .flip-pick .category-card[aria-pressed="true"] { border-color: #e0a800; box-shadow: 0 0 0 3px #f2c94c, 0 5px 0 #b88a00; background: #fff8d6; }
+#app .flip-pick .category-card[aria-pressed="true"]::after { content: "\2713"; position: absolute; top: 6px; left: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2b7a4b; color: #fff; font-weight: 900; font-size: 17px; }
+#app .flip-pick-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; }
+#app .flip-pick-count { margin: 0 auto 0 0; font-size: 18px; font-weight: 800; color: var(--dark-accent); }
+#app .flip-pick-bar .button { min-width: 120px; }
+@media (max-width: 640px) {
+  #app .flip-pick-bar { gap: 6px 8px; margin-top: 8px; }
+  #app .flip-pick-count { flex-basis: 100%; margin: 0; font-size: 16px; text-align: center; }
+  #app .flip-pick-bar .button { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+}
+/* Bigger pictures on every tile (owner, 2 Dec 2026): the picture fills most of the tile, the name stays small. */
+#app .flip-board .tile-front { padding: 4px 3px 3px; gap: 1px; }
+#app .flip-board .tile-art { max-height: calc(var(--tile, 132px) * .74); }
+#app .flip-board .tile-front span { font-size: clamp(8px, calc(var(--tile, 132px) * .085), 12px); }

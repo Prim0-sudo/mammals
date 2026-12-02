@@ -8,6 +8,9 @@
 4. **Record the sight words at home:** `node tools/voice/build.mjs --make` (needs Kokoro, E:/Projects/tools/kokoro-voice). It records the 189 new words (197 sight and family words; 8 already had clips, and I uses the alphabet letter name). Mr and Mrs are respelled Mister and Missus in tools/voice/pronunciation-fixes.json. Listen to a, the and to: if Kokoro reads them oddly alone, add a rule. Then the "still to record" todo in tests/narration.test.js clears by itself.
 5. **Paint the 91 word-family pictures, one Codex batch at a time:** briefs in docs/word-art-redo/2026-12-02-sight-families/BRIEF-batch-1..4.md (generator make-briefs.mjs; Mammals subjects where a word fits, else generic). Install each batch like the 28 Nov phonics pictures (into assets/topics/mammals/phonics-pictures/, WebP twins), then add them to src/topics/sight-word-pictures.js. Until then those cards show the word only, which the no-blanks rule does not allow for long.
 
+## Flip the Tiles: pick to 10 words (2 Dec 2026, ported from Insects 66e955d)
+In the family picker a tap now toggles a family, and Play waits for 10 words; Top up fills a short pick from All Mammals. Tile pictures are bigger. On phones Top up and Play sit side by side. The browser test picks Sea cows (4), tops up, then plays the Cat family.
+
 ## Weekly sight words (2 Dec 2026, built, not committed)
 Owner's class plan: 4 sight words and 1 word family a week for 25 weeks (the First 100 high frequency words in order), and a reader book each week. Phonics & Sight Words has a seventh tile, Weekly sight words, centred under the other six.
 - **Data:** src/topics/sight-words.js holds the 25 weeks and is meant to be identical in every app; src/topics/sight-word-pictures.js holds this app's family pictures (9 so far).
