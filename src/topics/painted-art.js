@@ -90,8 +90,3 @@ export const LANDING_SAVANNA = {
   // Under reduced motion the group, the jeep and each rover stand at these distances along their paths.
   still: { group: 2100, jeep: 1250, rover: 1500 },
 };
-
-// Landing spots where flying animals stop. Mammals has no fliers; the savanna animals walk instead.
-export const LANDING_SPOTS = { layer: "landing/ground", width: 0, height: 0, left: [], right: [] };
-export const spotsReady = (spots = LANDING_SPOTS, source = painted) =>
-  !!(spots.width && spots.height && source(spots.layer) && (spots.left.length || spots.right.length));

@@ -14,19 +14,19 @@ Topic content counts (words, slides, questions) differ by subject and are not ga
 | Animated landing | Savanna, 15 sprites, jeep | Garden parallax, 4 flying bugs | Garden, butterfly and bee, seeds |
 | Start here banner, pin and intro deck | Yes (14 slides) | Yes (15) | Yes (15) |
 | Own More Topics tile | Signpost | Honeycomb | Leafy LUDIMI (the original) |
-| Topic games | **6**, levels, stars, best score saved | 3, levels, stars, best saved, How to play popout | 3, levels in Garden Patrol only, **no stars or best score** |
+| Topic games | **6**, levels, stars, best score saved, How to play popout | 3, levels, stars, best saved, How to play popout | 3, levels in Garden Patrol only, **no stars or best score** |
 | Themed spelling skin | Homeward Trail | The Last Leaf | Dandelion Drift |
 | Picture Pick themed style | Field Basket | Bug Jar | Seed Packet |
 | Meet the Words: Listen, zoom, body-part arrows | All three | All three | Say and Hear only; **no zoom, no arrows** |
 | Knowledge teaching scenes | 15 | 15 | **3** |
-| Knowledge "Show question picture" switch | No | No | Yes |
+| Knowledge question-picture switch | Yes (Hide question picture, 2 Dec) | No | Yes |
 | Hide answer pictures (Knowledge, Which one) | Yes | Yes | Yes |
 | Sort It icons | Painted (8) | **Drawn SVG** | Word pictures |
 | Flip the Tiles: Pick a group | **Yes** | No | No |
-| Listen & Read speed slider | No | Yes (0.6 to 1.2) | No |
+| Listen & Read speed slider | Yes | Yes (0.6 to 1.2) | No |
 | Sight words section (the tile says "Sight Words") | No | No | No |
 | Crafts with step paintings | 6 | 6 | 6 |
-| Draw & Trace: Draw my own | Check | Check | Yes |
+| Draw & Trace: Draw my own | Yes | Yes (import/export) | Yes |
 | Media: Books | Coming soon | Coming soon | **3 books** with Hear page |
 | Media: Songs | Coming soon | Coming soon | Hidden |
 | Media: storybooks / narrated lessons | 15 / 10 | 15 / 11 | 14 / 12 |
@@ -35,21 +35,19 @@ Topic content counts (words, slides, questions) differ by subject and are not ga
 | Voice | Heart, every line has a clip | Heart, every line has a clip | Polly Amy plus some Emma; **a few lines silent** |
 | check.mjs | Contract, art checksums, RGBA, twins, budgets | Same, plus a Last Leaf manifest | **Syntax check only** (audit.mjs separately) |
 | Browser test suites | 3 (dom 27, homeward 8, layout) | 5 | **None** |
-| Blueprint docs in the repo | BLUEPRINT-DELTA only; MASTER-BLUEPRINT.md is stale v4.2 | v6.1 to v7.0 folders, no delta | v6.1 folder only |
-| Dead code | Flying-bugs leftover from Insects | Unused skins (frog-crossing, simple-progress) | Alien-abduction scene, unlinked landing.css |
+| Blueprint docs in the repo | BLUEPRINT-DELTA; the old v4.2 MASTER-BLUEPRINT.md is marked superseded | v6.1 to v7.0 folders, no delta | v6.1 folder only |
+| Dead code | None (flying-bugs leftover removed 2 Dec) | Unused skins (frog-crossing, simple-progress) | Alien-abduction scene, unlinked landing.css |
 
 ## What each app needs
 
-### Mammals (the reference): small gaps
-1. **Books:** Plants has 3 picture books with a Hear page; Mammals says coming soon. This is the biggest content gap, and Insects has it too.
-2. **Listen & Read speed slider** (Insects).
-3. **"How to play" popout** for the topic games (Insects). Check whether Mammals' games explain their rules well enough without one.
-4. **"Show question picture" switch** in Knowledge (Plants). Optional: it makes older children read the question as well.
-5. **Draw my own** in Draw & Trace (Plants). Check whether Mammals has it under another name.
-6. **Housekeeping:**
-   - Remove the leftover flying-bugs code.
-   - Retire or update docs/MASTER-BLUEPRINT.md (v4.2).
-   - Make the browser test runner self-contained (on the home to-do list).
+### Mammals (the reference): done 2 Dec 2026
+1. **Books:** the one real gap. Plants has 3 picture books; Mammals and Insects say coming soon. This is handed to StoryLoom (HANDOFF, To do at home, item 3).
+2. **Already there:** the reading speed slider, the How to play popout and Draw my own. The first inventory missed them.
+3. **Hide question picture** in Knowledge: added 2 Dec. It sits beside Hide answer pictures in the heading, and the two stack when both show.
+4. **Housekeeping:**
+   - The flying-bugs leftover from Insects is removed (src/core/flying-bugs.js, its CSS, landing spots, the build exclusion).
+   - docs/MASTER-BLUEPRINT.md is marked superseded.
+   - Making the test runner self-contained is on the home to-do list.
 
 ### Insects
 1. **Sort It icons:** paint them (they are drawn SVG), as Mammals did on 30 Nov.

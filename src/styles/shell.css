@@ -300,6 +300,9 @@ a { text-decoration: none; color: inherit; }
 /* Knowledge and Staying Safe: Hide answer pictures sits in the heading, left of Listen. */
 #app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 300px; }
 #app .teacher-tools--heading { position: absolute; top: 0; right: 86px; margin: 0; }
+/* Two toggles (question picture and answer pictures) stack in the heading, so the title keeps its width. */
+#app .teacher-tools--heading:has(.toggle + .toggle) { flex-direction: column; align-items: stretch; gap: 6px; }
+#app .sort-clue.concealed { visibility: hidden; }
 #app .teacher-tools--heading .toggle { height: 44px; min-height: 0; padding: 6px 14px; white-space: nowrap; }
 #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: clamp(24px, 2.6vw, 32px); }
 #app .identify-target {

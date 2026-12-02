@@ -18,7 +18,6 @@ export function assetPaths(t) {
       t.launch.logoImage,
       t.launch.backgroundImage,
       t.launch.buttonImage,
-      ...(t.launch.flyingBugs || []).flatMap(bug => [bug.sheet, ...Object.values(bug.turnPoses || {})]),
       ...(t.launch.emblem
         ? [t.launch.emblem.baseImage, ...t.launch.emblem.wings.map((x) => x.image)]
         : []),

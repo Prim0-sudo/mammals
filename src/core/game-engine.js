@@ -18,7 +18,6 @@ import { AudioManager } from "./audio.js";
 import { fireConfetti } from "./confetti.js";
 import { getSkin } from "./skins/index.js";
 import { renderScene } from "./theme.js";
-import { mountFlyingBugs } from "./flying-bugs.js";
 import { createProgress, fromIds } from "./progress.js";
 import { kindOf, kindOfLabel } from "../topics/kind-of.js";
 import { sortingRules, sortingRule, sortingGroup, sortingPool } from "../topics/sorting.js";
@@ -37,7 +36,7 @@ import { View as OtterView } from "./games/otter-view.js";
 import { View as DashView } from "./games/dash-view.js";
 import { View as BatView } from "./games/bat-view.js";
 const GAME_VIEWS = { checkup: CheckupView, homes: HomesView, nursery: NurseryView, otter: OtterView, dash: DashView, bat: BatView };
-import { painted, SCENES, LANDING_SPOTS, spotsReady } from "../topics/painted-art.js";
+import { painted } from "../topics/painted-art.js";
 import { mountScene } from "./layered-scene.js";
 import { installPictureZoom, zoomButton } from "./picture-zoom.js";
 import { ARTS_SECTIONS, ArtsSectionView } from "./arts-crafts-view.js";
@@ -194,10 +193,6 @@ export class GameEngine {
     this.motion = [];
     this.peeks?.destroy();
     this.peeks = null;
-    this.letGoFlyers?.();
-    this.letGoFlyers = null;
-    this.flyers?.destroy();
-    this.flyers = null;
     this.flipObserver?.disconnect();
     this.flipObserver = null;
     this.rowObserver?.disconnect();
@@ -346,14 +341,6 @@ export class GameEngine {
     this.bind("launch", () => this.menu());
     // Savanna waterhole: the animals idle and walk the track (landing only; they stand still under reduced motion).
     if (this.backdrop) this.peeks = mountLandingSavanna(this.backdrop, { reduced: this.reduced() });
-    if (this.topic.launch.flyingBugs) {
-      // Once the landing spots are measured the fliers visit them, riding the plane the spots are on.
-      const layer = LANDING_SPOTS.layer;
-      const plane = spotsReady() && this.backdrop?.root.querySelector(`[data-layer="${layer.split("/").pop()}"]`);
-      this.flyers = mountFlyingBugs(this.app, this.topic.launch.flyingBugs, plane ? { spots: { ...LANDING_SPOTS, plane } } : {});
-      this.flyers.ready.catch(error => console.warn("Landing animation unavailable", error));
-      if (plane) this.letGoFlyers = this.backdrop.attach(this.flyers.layer, SCENES.backdrop.layers.find(([id]) => id === layer)?.[1] ?? 0.5);
-    }
     this.focus('[data-action="launch"]');
   }
   // Home: featured game banner, then the eight tiles (blueprint v6.1).
@@ -1264,10 +1251,22 @@ export class GameEngine {
       s.index + 1,
       s.items.length,
     );
-    // The answer column fills the row here, so the toggle sits in the heading beside Listen.
-    if (hasPictures) {
-      this.app.querySelector(".listen-button")?.insertAdjacentHTML("beforebegin", `<span class="teacher-tools teacher-tools--heading">${this.answersToggleButton()}</span>`);
-      this.bindAnswersToggle();
+    // The answer column fills the row here, so the toggles sit in the heading beside Listen.
+    // Hide question picture (like Plants, 2 Dec 2026): older children read the question without its picture.
+    const clue = !!(q.sceneImage || visual);
+    const clueButton = () => button(s.showTarget ? "Hide question picture" : "Show question picture", "clue-toggle", "toggle", `aria-pressed="${!s.showTarget}"`);
+    if (hasPictures || clue)
+      this.app.querySelector(".listen-button")?.insertAdjacentHTML("beforebegin", `<span class="teacher-tools teacher-tools--heading">${clue ? clueButton() : ""}${hasPictures ? this.answersToggleButton() : ""}</span>`);
+    if (hasPictures) this.bindAnswersToggle();
+    if (clue) {
+      const apply = () => this.app.querySelector(".sort-clue")?.classList.toggle("concealed", !s.showTarget);
+      apply();
+      this.bind("clue-toggle", (el) => {
+        s.showTarget = !s.showTarget;
+        el.setAttribute("aria-pressed", String(!s.showTarget));
+        el.textContent = s.showTarget ? "Hide question picture" : "Show question picture";
+        apply();
+      });
     }
     this.answerEvents(q.correctChoiceId, q.explanation);
   }
