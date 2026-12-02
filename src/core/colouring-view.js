@@ -1,14 +1,14 @@
-import { drawTraceLevels, drawTraceFile, drawTracePicture } from '../topics/draw-trace-pictures.js';
 import { downloadBlob, fileSlug } from './draw-trace-store.js';
 import { colourPickerHtml, ColourPicker } from './colour-picker.js';
 import { worksheets, worksheetsPack } from '../topics/worksheets.js';
+import { tracingPrintables } from '../topics/tracing-printables.js';
 
-// Arts (Arts & Crafts): colouring pages and worksheets. Tabs at the top hold the sections of Arts:
-// Colouring, and Worksheets (printable A4 PDFs). Pick a level and a picture (or a blank page),
-// then tap a space to fill it or pick a brush (Paint, Crayon, Marker, Spray, Glitter) and colour by hand. Undo, Start over and Save picture
-// sit in the bottom dock. The pictures are the Draw & Trace line art.
-// Child-view contract: setPaused(paused) and destroy() with listener cleanup.
-const BLANK = 'blank', UNDO_LIMIT = 25;
+// Colouring moved into Draw & Trace (owner, 2 December 2026): its Colour tab colours the ready-made pictures
+// with every tool, and a child's own traced or drawn picture can be coloured with the brushes but not Fill
+// (hand-drawn lines have gaps, so a fill would leak). ColourBoard is that board; WorksheetsView is what is
+// left of Arts & Sheets: the worksheets and the tracing sheets (moved out of Media), all printable PDFs.
+// Both follow the child-view contract: setPaused(paused) and destroy() with listener cleanup.
+const UNDO_LIMIT = 25;
 // 21 colours in rainbow order, then skin tones and neutrals (owner, 13 November 2026); the rubber stays last.
 const COLOURS = ['#e53935', '#9b1b30', '#fb8c00', '#fdd835', '#c0ca33', '#7cb342', '#2e7d32', '#26a69a', '#4fc3f7', '#1e63b8', '#1a237e', '#8e44ad', '#ce93d8', '#f06292', '#f8bbd0', '#ffcc99', '#d2a679', '#8d5a3b', '#4e342e', '#9e9e9e', '#212121', '#ffffff'];
 const COLOUR_NAMES = ['Red', 'Dark red', 'Orange', 'Yellow', 'Lime', 'Light green', 'Green', 'Turquoise', 'Sky blue', 'Blue', 'Navy', 'Purple', 'Lilac', 'Pink', 'Light pink', 'Peach', 'Tan', 'Brown', 'Dark brown', 'Grey', 'Black', 'Rubber'];
@@ -20,86 +20,38 @@ const RUBBER = '#ffffff', MARKER_ALPHA = .5;
 const rgbOf = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const tint = (hex, k) => `rgb(${rgbOf(hex).map(v => Math.round(v + (255 - v) * k)).join(',')})`;
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const BLANK_THUMB = '<svg viewBox="0 0 100 75" aria-hidden="true" focusable="false"><rect x="18" y="10" width="64" height="55" rx="4" fill="#fff" stroke="#c9c2a4" stroke-width="2"/><path d="M40 37h20M50 27v20" stroke="#2f7d3e" stroke-width="5" stroke-linecap="round"/></svg>';
 
-export class ColouringView {
-  constructor(game) {
-    this.game = game; this.root = game.els.content;
-    // Until outline pictures are ready there are no levels; the blank page is always there.
-    this.prefs = game.state.colouring ||= { level: drawTraceLevels[0]?.id || BLANK, colour: COLOURS[0], tool: 'fill' };
-    if (!TOOLS.some(([id]) => id === this.prefs.tool)) this.prefs.tool = this.prefs.tool === 'brush' ? 'paint' : 'fill';
-    this.grain = new Map();
+/* ================= the colouring board ================= */
+// opts: name, and src (a line-art picture: every tool, Fill included) or drawLines(ctx, w, h) (the child's own
+// lines: brushes only).
+export class ColourBoard {
+  constructor(game, { name, src, drawLines }) {
+    this.game = game; this.root = game.els.content; this.grain = new Map();
+    this.picture = { name }; this.src = src; this.drawLines = drawLines;
+    this.prefs = game.state.colouring ||= { colour: COLOURS[0], tool: 'fill' };
+    if (!TOOLS.some(([id]) => id === this.prefs.tool)) this.prefs.tool = 'fill';
+    this.tools = src ? TOOLS : TOOLS.filter(([id]) => id !== 'fill');
+    this.tool = this.tools.some(([id]) => id === this.prefs.tool) ? this.prefs.tool : 'paint';
     this.onClick = event => {
       if (game.paused) return;
-      const t = event.target.closest('[data-arts-section],[data-arts-paper],[data-colour-level],[data-colour-picture],[data-colour-tool],[data-colour-act]');
+      const t = event.target.closest('[data-colour-tool],[data-colour-act]');
       if (!t) return;
-      if (t.dataset.artsSection) { this.prefs.section = t.dataset.artsSection; this.render(); return; }
-      if (t.dataset.artsPaper) { this.prefs.paper = t.dataset.artsPaper; this.render(); return; }
-      if (t.dataset.colourLevel) { this.prefs.level = t.dataset.colourLevel; this.render(); return; }
-      if (t.dataset.colourPicture) { game.state.colourPicture = t.dataset.colourPicture; this.render(); game.els.title.focus({ preventScroll: true }); return; }
-      if (t.dataset.colourTool) { this.prefs.tool = t.dataset.colourTool; this.paintTools(); return; }
+      if (t.dataset.colourTool) { this.tool = this.prefs.tool = t.dataset.colourTool; this.paintTools(); return; }
       const act = t.dataset.colourAct;
       if (act === 'undo') this.undo();
       else if (act === 'clear') { this.push(); this.fillCtx.clearRect(0, 0, this.w, this.h); this.paintTools(); }
       else if (act === 'save') this.save();
     };
     this.root.addEventListener('click', this.onClick);
-    this.render();
+    game.els.title.hidden = false;
+    this.renderBoard();
   }
-  render() {
-    this.stopBoard();
-    const game = this.game, id = game.state.colourPicture;
-    const picture = id === BLANK ? { id: BLANK, name: 'Blank page' } : drawTracePicture(id);
-    game.state.colourPicture = picture?.id || null;
-    game.refreshBackButton();
-    game.els.helper.hidden = true; game.els.listen.hidden = true; game.els.title.hidden = false;
-    if (picture) { this.renderBoard(picture); return; }
-    game.els.title.textContent = 'Arts & Sheets'; game.els.round.textContent = '';
-    const section = this.prefs.section === 'worksheets' ? 'worksheets' : 'colouring';
-    const tabs = `<div class="media-sections trace-segment" role="group" aria-label="Arts &amp; Sheets">${[['colouring', 'Colouring'], ['worksheets', 'Worksheets']].map(([id, label]) => `<button type="button" class="learn-action" data-arts-section="${id}" aria-pressed="${id === section}">${label}</button>`).join('')}</div>`;
-    if (section === 'worksheets') { this.renderWorksheets(tabs); return; }
-    const level = drawTraceLevels.find(entry => entry.id === this.prefs.level) || drawTraceLevels[0];
-    if (!level) this.prefs.level = BLANK;
-    const levels = [...drawTraceLevels.map(entry => ({ id: entry.id, label: entry.label })), { id: BLANK, label: 'Blank page' }];
-    const card = (pid, thumb, name) => `<button type="button" class="trace-picture" data-colour-picture="${escape(pid)}"><span class="trace-thumb">${thumb}</span><strong>${escape(name)}</strong></button>`;
-    const grid = this.prefs.level === BLANK
-      ? card(BLANK, BLANK_THUMB, 'Blank page')
-      : level.pictures.map(p => card(p.id, `<img src="${escape(drawTraceFile(p))}" alt="" decoding="async"/>`, p.name)).join('');
-    this.root.innerHTML = `<div class="trace-options">
-        ${tabs}
-        <div class="media-sections trace-segment" role="group" aria-label="Level"${drawTraceLevels.length ? '' : ' hidden'}>${levels.map(l => `<button type="button" class="learn-action" data-colour-level="${l.id}" aria-pressed="${l.id === this.prefs.level}">${escape(l.label)}</button>`).join('')}</div>
-      </div><div class="trace-picture-grid">${grid}</div>`;
-  }
-  renderWorksheets(tabs) {
-    // A topic without worksheets keeps the tab, with an honest note (Mammals has seven, 28 November 2026).
-    if (!worksheetsPack) { this.root.innerHTML = `<div class="trace-options">${tabs}</div><section class="printables-library arts-worksheets media-empty" aria-label="Worksheets"><p class="printables-hint media-soon">Worksheets are coming soon. Until then, try a blank colouring page.</p></section>`; return; }
-    const size = bytes => bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    // A4: one worksheet per page. A5: two copies side by side on landscape A4, cut in half.
-    const a5 = this.prefs.paper === 'a5', paper = a5 ? 'A5' : 'A4';
-    const file = sheet => a5 ? sheet.a5Path : sheet.path, bytes = sheet => a5 ? sheet.a5Bytes : sheet.bytes;
-    const card = (sheet, detail, complete) => `<article class="printable-card arts-worksheet${complete ? ' printable-card--complete' : ''}">
-        <div class="printable-details"><h3>${escape(sheet.title)}</h3><p>${escape(detail)}</p></div>
-        <div class="printable-actions">
-          <a href="${escape(file(sheet))}" target="_blank" rel="noopener" aria-label="Open ${escape(sheet.title)} PDF (${paper}), new tab">Open</a>
-          <a href="${escape(file(sheet))}" download aria-label="Download ${escape(sheet.title)} PDF (${paper})">Download</a>
-        </div></article>`;
-    const papers = `<div class="media-sections trace-segment" role="group" aria-label="Paper size">${[['a4', 'A4'], ['a5', 'A5']].map(([id, label]) => `<button type="button" class="learn-action" data-arts-paper="${id}" aria-pressed="${id === (a5 ? 'a5' : 'a4')}">${label}</button>`).join('')}</div>`;
-    this.root.innerHTML = `<div class="trace-options">${tabs}${papers}</div>
-      <section class="printables-library arts-worksheets" aria-label="Worksheets">
-        <p class="printables-hint">${a5 ? 'Two copies on each A4 page. Print in landscape at actual size (100%), then cut in half.' : 'Print on A4 at actual size (100%).'}</p>
-        <div class="printables-grid">
-          ${card(worksheetsPack, `${worksheetsPack.pageCount} worksheets · ${worksheetsPack.pageCount} pages · ${size(bytes(worksheetsPack))}`, true)}
-          ${worksheets.map(sheet => card(sheet, `${sheet.level} · 1 page · ${size(bytes(sheet))}`)).join('')}
-        </div>
-      </section>`;
-  }
-  async renderBoard(picture) {
+  async renderBoard() {
     const game = this.game, token = this.token = {};
-    game.els.title.textContent = picture.name; game.els.round.textContent = 'Colouring';
-    this.picture = picture;
+    game.els.title.textContent = this.picture.name; game.els.round.textContent = 'Colouring';
     this.root.innerHTML = `<div class="colour-play">
       <div class="colour-tools">
-        <div class="media-sections trace-segment" role="group" aria-label="Tool">${TOOLS.map(([id, label]) => `<button type="button" class="learn-action" data-colour-tool="${id}">${label}</button>`).join('')}</div>
+        <div class="media-sections trace-segment" role="group" aria-label="Tool">${this.tools.map(([id, label]) => `<button type="button" class="learn-action" data-colour-tool="${id}">${label}</button>`).join('')}</div>
         ${colourPickerHtml(PALETTE)}
       </div>
       <div class="trace-stage"><div class="trace-board colour-board"><canvas data-colour-fill></canvas><canvas data-colour-wet></canvas><canvas data-colour-lines></canvas></div></div>
@@ -113,8 +65,9 @@ export class ColouringView {
     this.wetCtx = wet.getContext('2d'); wet.style.opacity = MARKER_ALPHA;
     this.mask = new Uint8Array(this.w * this.h);
     this.paintTools();
-    if (picture.id !== BLANK) {
-      const img = await new Promise(resolve => { const i = new Image(); i.onload = () => resolve(i); i.onerror = () => resolve(null); i.src = drawTraceFile(picture); });
+    if (this.drawLines) this.drawLines(this.linesCtx, this.w, this.h);
+    else {
+      const img = await new Promise(resolve => { const i = new Image(); i.onload = () => resolve(i); i.onerror = () => resolve(null); i.src = this.src; });
       if (!img || token !== this.token) return;
       const off = document.createElement('canvas'); off.width = this.w; off.height = this.h;
       const o = off.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, this.w, this.h); o.drawImage(img, 0, 0, this.w, this.h);
@@ -142,7 +95,7 @@ export class ColouringView {
     const [x, y] = this.point(event);
     if (x < 0 || y < 0 || x >= this.w || y >= this.h) return;
     this.push();
-    if (this.prefs.tool === 'fill') { this.flood(x, y); this.paintTools(); return; }
+    if (this.tool === 'fill') { this.flood(x, y); this.paintTools(); return; }
     this.drawing = [x, y]; this.linesEl.setPointerCapture?.(event.pointerId);
     this.stroke(x, y, x + .1, y);
   }
@@ -161,7 +114,7 @@ export class ColouringView {
     this.paintTools();
   }
   stroke(x1, y1, x2, y2) {
-    const colour = this.prefs.colour, tool = colour === RUBBER ? 'rubber' : this.prefs.tool;
+    const colour = this.prefs.colour, tool = colour === RUBBER ? 'rubber' : this.tool;
     const line = (c, style, width) => { c.strokeStyle = style; c.lineWidth = width; c.lineCap = c.lineJoin = 'round'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
     const c = this.fillCtx;
     if (tool === 'rubber') { c.globalCompositeOperation = 'destination-out'; line(c, '#000', 40); c.globalCompositeOperation = 'source-over'; return; }
@@ -234,7 +187,7 @@ export class ColouringView {
   }
   undo() { const last = this.undoStack.pop(); if (last) this.fillCtx.putImageData(last, 0, 0); this.paintTools(); }
   paintTools() {
-    this.root.querySelectorAll('[data-colour-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.colourTool === this.prefs.tool)));
+    this.root.querySelectorAll('[data-colour-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.colourTool === this.tool)));
     this.picker?.show(this.prefs.colour);
     const undo = this.root.querySelector('[data-colour-act="undo"]'); if (undo) undo.disabled = !this.undoStack?.length;
   }
@@ -252,4 +205,61 @@ export class ColouringView {
   }
   setPaused() { this.up(); }
   destroy() { this.stopBoard(); this.root.removeEventListener('click', this.onClick); this.game.els.title.hidden = false; }
+}
+
+/* ================= Worksheets (was Arts & Sheets) ================= */
+// The worksheets and the tracing sheets (moved here from Media, owner 2 December 2026). One paper switch:
+// A4 is one sheet per page; A5 is two side by side on landscape A4, cut in half.
+const size = bytes => bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+export class WorksheetsView {
+  constructor(game) {
+    this.game = game; this.root = game.els.content;
+    this.prefs = game.state.worksheets ||= { paper: 'a4' };
+    this.onClick = event => {
+      const t = event.target.closest('[data-arts-paper]');
+      if (!t || game.paused) return;
+      this.prefs.paper = t.dataset.artsPaper; this.render();
+      this.root.querySelector(`[data-arts-paper="${this.prefs.paper}"]`)?.focus({ preventScroll: true });
+    };
+    this.root.addEventListener('click', this.onClick);
+    this.render();
+  }
+  render() {
+    const game = this.game, a5 = this.prefs.paper === 'a5', paper = a5 ? 'A5' : 'A4';
+    game.refreshBackButton();
+    game.els.helper.hidden = true; game.els.listen.hidden = true; game.els.title.hidden = false;
+    game.els.title.textContent = 'Worksheets'; game.els.round.textContent = '';
+    const card = (title, path, detail, { cover = '', complete = false } = {}) => `<article class="printable-card${cover ? '' : ' arts-worksheet'}${complete ? ' printable-card--complete' : ''}">
+        ${cover ? `<img src="${escape(cover)}" alt="" width="88" height="72" loading="lazy">` : ''}
+        <div class="printable-details"><h3>${escape(title)}</h3><p>${escape(detail)}</p></div>
+        <div class="printable-actions">
+          <a href="${escape(path)}" target="_blank" rel="noopener" aria-label="Open ${escape(title)} PDF (${paper}), new tab">Open</a>
+          <a href="${escape(path)}" download aria-label="Download ${escape(title)} PDF (${paper})">Download</a>
+        </div></article>`;
+    const papers = `<div class="media-sections trace-segment" role="group" aria-label="Paper size">${[['a4', 'A4'], ['a5', 'A5']].map(([id, label]) => `<button type="button" class="learn-action" data-arts-paper="${id}" aria-pressed="${id === (a5 ? 'a5' : 'a4')}">${label}</button>`).join('')}</div>`;
+    const how = a5 ? 'Two on each A4 page. Print in landscape at actual size (100%), then cut in half.' : 'Print on A4 at actual size (100%).';
+    const pack = worksheetsPack;
+    const sheets = pack
+      ? `<div class="printables-grid">
+          ${card(pack.title, a5 ? pack.a5Path : pack.path, `${pack.pageCount} worksheets · ${pack.pageCount} pages · ${size(a5 ? pack.a5Bytes : pack.bytes)}`, { complete: true })}
+          ${worksheets.map(sheet => card(sheet.title, a5 ? sheet.a5Path : sheet.path, `${sheet.level} · 1 page · ${size(a5 ? sheet.a5Bytes : sheet.bytes)}`)).join('')}
+        </div>`
+      : '<p class="printables-hint media-soon">Worksheets are coming soon.</p>';
+    const traces = tracingPrintables.length
+      ? `<p class="printables-hint">Trace the dashes and the word, then colour it in.${a5 ? '' : ' Wide pictures print in landscape.'}</p>
+        <div class="printables-grid">${tracingPrintables.map(p => card(p.title, a5 ? p.a5Path : p.path, `${p.pageCount} pictures · ${a5 ? p.a5PageCount : p.pageCount} pages · ${size(a5 ? p.a5Bytes : p.bytes)}`, { cover: p.cover })).join('')}</div>`
+      : '<p class="printables-hint media-soon">Tracing sheets are coming soon.</p>';
+    this.root.innerHTML = `<div class="trace-options">${papers}</div>
+      <section class="printables-library arts-worksheets" aria-labelledby="worksheets-title">
+        <div class="printables-toolbar"><h2 id="worksheets-title">Worksheets</h2></div>
+        <p class="printables-hint">${how}</p>
+        ${sheets}
+      </section>
+      <section class="printables-library arts-worksheets" aria-labelledby="tracing-title">
+        <div class="printables-toolbar"><h2 id="tracing-title">Tracing sheets</h2></div>
+        ${traces}
+      </section>`;
+  }
+  setPaused() {}
+  destroy() { this.root.removeEventListener('click', this.onClick); }
 }

@@ -1,11 +1,14 @@
 import { convertCached, loadSteps } from './line-art.js';
 import { colourPickerHtml, ColourPicker } from './colour-picker.js';
+import { ColourBoard } from './colouring-view.js';
 import { drawTraceLevels, drawTraceStyles, drawTraceFile, drawTraceSteps, drawTracePicture } from '../topics/draw-trace-pictures.js';
 import { drawTracePlans } from '../topics/draw-trace-plans.js';
 import { drawColours, drawOptions, getSettings, saveSettings, subscribe, myPictures, myPicture, addPicture, loadDraft, saveDraft, cleanDrawing, downloadBlob, fileSlug } from './draw-trace-store.js';
 
-// Draw & Trace (Arts & Crafts): pick a picture, watch the pencil draw each step, then trace it;
-// or draw your own picture and add it to "My pictures".
+// Draw, Trace & Colour (Arts & Crafts): pick a picture, watch the pencil draw each step, then trace it;
+// or draw your own picture and add it to "My pictures". The Colour tab (owner, 2 December 2026) colours the
+// ready-made pictures with every tool; a picture the child traced or drew is coloured with the brushes only
+// ("Colour it in" when it is finished, or My pictures in the Colour tab).
 // DrawTraceView is the picture picker. DrawTracePlay (trace) and DrawOwnPlay (draw my own) share
 // PencilBoard: the SVG board, the pencil replay, finger drawing, Watch mine and Save picture.
 // All follow the child-view contract used by Plant Games: setPaused(paused) and destroy() with
@@ -27,7 +30,7 @@ function rainbowStroke(ctx) {
   return gradient;
 }
 const STAR = 'M17 2L22 12L33 14L25 22L27 33L17 28L7 33L9 22L1 14L12 12Z';
-const OWN = 'own', MINE = 'mine';
+const OWN = 'own', MINE = 'mine', TRACED = 'traced';
 // small snail and hare at the two ends of the pencil speed slider
 const SNAIL = '<svg viewBox="0 0 32 24" width="30" height="22"><path d="M3 20h22c3 0 5-2 5-4l-3 1" fill="none" stroke="#244e3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12" r="7.5" fill="#f0b429" stroke="#244e3b" stroke-width="2.2"/><path d="M15 12m-3 0a3 3 0 1 0 3-3" fill="none" stroke="#244e3b" stroke-width="1.8" stroke-linecap="round"/><path d="M26 17l1-8M29 17l2-7" stroke="#244e3b" stroke-width="1.8" stroke-linecap="round"/></svg>';
 const HARE = '<svg viewBox="0 0 32 24" width="30" height="22"><ellipse cx="14" cy="15" rx="9" ry="6" fill="#d9b68c" stroke="#244e3b" stroke-width="2.2"/><circle cx="24" cy="11" r="4.2" fill="#d9b68c" stroke="#244e3b" stroke-width="2.2"/><path d="M23 7l-2-6M26 7l1-6" stroke="#244e3b" stroke-width="2.4" stroke-linecap="round"/><path d="M5 14l-3-1M8 21l-2 2M18 21l3 2" stroke="#244e3b" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -49,6 +52,14 @@ function makePath(stroke, parent, className) {
   if (className) p.setAttribute('class', className);
   parent.appendChild(p); return p;
 }
+// Paints the child's lines on the colouring board's line layer, in the pen look they were drawn with.
+const strokesPainter = (strokes, pen) => (ctx, w, h) => {
+  ctx.save(); ctx.scale(w / W, h / H); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(PEN_WIDTH[pen] || 6, 6); ctx.globalAlpha = PEN_ALPHA[pen] || 1;
+  const rainbow = pen === 'rainbow' ? rainbowStroke(ctx) : null;
+  for (const stroke of strokes) { ctx.strokeStyle = rainbow || stroke.color; ctx.stroke(new Path2D(pathD(stroke.pts))); }
+  ctx.restore();
+};
 const thumbSvg = drawing => `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${drawing.strokes.map(stroke => `<path d="${pathD(stroke.pts)}" stroke="${stroke.color}" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg>`;
 const OWN_THUMB = '<svg viewBox="0 0 100 75" aria-hidden="true" focusable="false"><g transform="translate(46 38) rotate(40)"><rect x="-6" y="-30" width="12" height="42" fill="#f0b429"/><rect x="-6" y="-30" width="4" height="42" fill="#f7cc5c"/><rect x="-6" y="-37" width="12" height="7" fill="#b8b8ae"/><rect x="-6" y="-46" width="12" height="9" rx="3" fill="#e58aa0"/><polygon points="-6,12 6,12 0,27" fill="#f2d3a2"/><polygon points="-2.2,21.5 2.2,21.5 0,27" fill="#3a3a36"/></g><path d="M72 50h16M80 42v16" stroke="#2f7d3e" stroke-width="4.5" stroke-linecap="round"/></svg>';
 
@@ -90,12 +101,15 @@ export class DrawTraceView {
     this.levels = [...drawTraceLevels, { id: MINE, label: 'My pictures' }];
     this.prefs = game.state.drawTrace = game.drawTracePrefs = {
       level: this.levels.some(level => level.id === saved.level) ? saved.level : this.levels[0].id,
-      style: drawTraceStyles.some(style => style.id === saved.style) ? saved.style : drawTraceStyles[0].id
+      style: drawTraceStyles.some(style => style.id === saved.style) ? saved.style : drawTraceStyles[0].id,
+      tab: saved.tab === 'colour' ? 'colour' : 'trace'
     };
     this.onClick = event => {
       if (this.child || game.paused) return;
-      const button = event.target.closest('[data-trace-level],[data-trace-style],[data-trace-pen],[data-trace-picture]');
+      const button = event.target.closest('[data-trace-tab],[data-trace-level],[data-trace-style],[data-trace-pen],[data-trace-picture],[data-colour-picture]');
       if (!button) return;
+      if (button.dataset.traceTab) { this.prefs.tab = button.dataset.traceTab; this.render(); this.root.querySelector(`[data-trace-tab="${this.prefs.tab}"]`)?.focus({ preventScroll: true }); return; }
+      if (button.dataset.colourPicture) { if (this.colourSource(button.dataset.colourPicture)) { game.state.colourPicture = button.dataset.colourPicture; this.render(); game.els.title.focus({ preventScroll: true }); } return; }
       if (button.dataset.traceLevel) { this.prefs.level = button.dataset.traceLevel; this.paintPicker(); return; }
       if (button.dataset.traceStyle) { this.prefs.style = button.dataset.traceStyle; this.paintPicker(); return; }
       if (button.dataset.tracePen) { saveSettings({ pen: button.dataset.tracePen }); return; }
@@ -119,35 +133,64 @@ export class DrawTraceView {
     const picture = drawTracePicture(id);
     return picture ? { id: picture.id, name: picture.name, say: picture.say, load: () => (picture.steps ? loadSteps(drawTraceSteps(picture), picture.name) : convertCached(drawTraceFile(picture), picture.name, picture.level, drawTracePlans[picture.id])) } : null;
   }
+  // What the Colour board colours: a line-art picture (every tool), one of My pictures, or the picture just
+  // traced or drawn (the child's lines: brushes only).
+  colourSource(id) {
+    const pen = getSettings().pen;
+    if (id === TRACED) { const t = this.game.state.colourTraced; return t?.strokes.length ? { name: t.name, drawLines: strokesPainter(t.strokes, t.pen) } : null; }
+    if (typeof id === 'string' && id.startsWith(`${MINE}:`)) { const d = myPicture(id.slice(MINE.length + 1)); return d ? { name: d.name, drawLines: strokesPainter(d.strokes, pen) } : null; }
+    const picture = drawTracePicture(id);
+    return picture ? { name: picture.name, src: drawTraceFile(picture) } : null;
+  }
+  // A finished trace or drawing goes straight to the Colour board.
+  colourIn(strokes, name) {
+    if (!strokes.length) return;
+    this.game.audio.stop();
+    this.game.state.colourTraced = { name, strokes: strokes.map(stroke => ({ ...stroke, pts: stroke.pts.map(pt => [...pt]) })), pen: getSettings().pen };
+    this.game.state.tracePicture = null; this.game.state.colourPicture = TRACED;
+    this.render(); this.game.els.title.focus({ preventScroll: true });
+  }
   render(focusId) {
     this.child?.destroy(); this.child = null;
     const game = this.game, picture = this.resolve(game.state.tracePicture);
     game.state.tracePicture = picture?.id || null;
+    const colour = !picture && game.state.colourPicture ? this.colourSource(game.state.colourPicture) : null;
+    game.state.colourPicture = colour ? game.state.colourPicture : null;
     game.refreshBackButton();
     game.els.helper.hidden = true; game.els.listen.hidden = true;
     const choose = id => { game.audio.stop(); game.state.tracePicture = null; this.render(id); };
     if (picture?.own) {
-      this.child = new DrawOwnPlay(game, () => choose(OWN), id => { this.prefs.level = MINE; choose(`${MINE}:${id}`); });
+      this.child = new DrawOwnPlay(game, () => choose(OWN), id => { this.prefs.level = MINE; choose(`${MINE}:${id}`); }, strokes => this.colourIn(strokes, 'My drawing'));
       return;
     }
-    if (picture) { this.child = new DrawTracePlay(game, picture, this.prefs.style, () => choose(picture.id)); return; }
-    game.els.title.hidden = false; game.els.title.textContent = 'Draw & Trace'; game.els.round.textContent = '';
+    if (picture) { this.child = new DrawTracePlay(game, picture, this.prefs.style, () => choose(picture.id), strokes => this.colourIn(strokes, picture.name)); return; }
+    if (colour) { this.child = new ColourBoard(game, colour); return; }
+    game.els.title.hidden = false; game.els.title.textContent = 'Draw, Trace & Colour'; game.els.round.textContent = '';
     const segment = (label, key, options, current) => `<div class="media-sections trace-segment" role="group" aria-label="${label}">${options.map(option => `<button type="button" class="learn-action" data-trace-${key}="${option.id}" aria-pressed="${option.id === current}">${escape(option.label)}</button>`).join('')}</div>`;
     const pens = drawOptions.pen.choices.map(([id, label]) => ({ id, label }));
     // Until outline pictures are ready, only My pictures exists: no level or way-to-play switches.
-    const tracing = drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) + segment('How to play', 'style', drawTraceStyles, this.prefs.style) : '';
-    this.root.innerHTML = `<div class="trace-options">${tracing}${segment('Pen look', 'pen', pens, getSettings().pen)}</div><div class="trace-picture-grid" data-trace-grid></div>${drawTraceLevels.length ? '' : '<p class="printables-hint media-soon">Mammal tracing pictures are coming soon. Until then, draw your own.</p>'}`;
+    const colouring = this.prefs.tab === 'colour';
+    const tabs = segment('Draw, Trace & Colour', 'tab', [{ id: 'trace', label: 'Draw & Trace' }, { id: 'colour', label: 'Colour' }], this.prefs.tab);
+    const levels = drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) : '';
+    const tracing = colouring ? '' : (drawTraceLevels.length ? segment('How to play', 'style', drawTraceStyles, this.prefs.style) : '') + segment('Pen look', 'pen', pens, getSettings().pen);
+    this.root.innerHTML = `<div class="trace-options">${tabs}${levels}${tracing}</div><div class="trace-picture-grid" data-trace-grid></div>${drawTraceLevels.length ? '' : '<p class="printables-hint media-soon">Mammal tracing pictures are coming soon. Until then, draw your own.</p>'}`;
     this.paintPicker();
-    if (focusId) (this.root.querySelector(`[data-trace-picture="${focusId}"]`) || game.els.title).focus({ preventScroll: true });
+    if (focusId) (this.root.querySelector(`[data-trace-picture="${focusId}"],[data-colour-picture="${focusId}"]`) || game.els.title).focus({ preventScroll: true });
   }
   paintPicker(force) {
     const grid = this.root.querySelector('[data-trace-grid]'); if (!grid) return;
     const level = this.levels.find(entry => entry.id === this.prefs.level), pen = getSettings().pen;
     const press = (key, value) => this.root.querySelectorAll(`[data-trace-${key}]`).forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute(`data-trace-${key}`) === value)));
     press('level', this.prefs.level); press('style', this.prefs.style); press('pen', pen);
-    if (grid.dataset.level === level.id && !force) return;
-    grid.dataset.level = level.id;
-    const card = (id, thumb, name, extra = '') => `<button type="button" class="trace-picture${extra}" data-trace-picture="${escape(id)}"><span class="trace-thumb">${thumb}</span><strong>${escape(name)}</strong></button>`;
+    const key = `${this.prefs.tab}:${level.id}`;
+    if (grid.dataset.level === key && !force) return;
+    grid.dataset.level = key;
+    const attr = this.prefs.tab === 'colour' ? 'data-colour-picture' : 'data-trace-picture';
+    const card = (id, thumb, name, extra = '') => `<button type="button" class="trace-picture${extra}" ${attr}="${escape(id)}"><span class="trace-thumb">${thumb}</span><strong>${escape(name)}</strong></button>`;
+    if (this.prefs.tab === 'colour' && level.id === MINE) {
+      grid.innerHTML = myPictures().map(drawing => card(`${MINE}:${drawing.id}`, thumbSvg(drawing), drawing.name)).join('') || '<p class="printables-hint media-soon">Draw your own picture in Draw &amp; Trace and add it to the list, then colour it here.</p>';
+      return;
+    }
     grid.innerHTML = level.id === MINE
       ? card(OWN, OWN_THUMB, 'Draw my own', ' trace-picture--own') + myPictures().map(drawing => card(`${MINE}:${drawing.id}`, thumbSvg(drawing), drawing.name)).join('')
       : level.pictures.map(picture => card(picture.id, `<img src="${escape(drawTraceFile(picture))}" alt="" decoding="async"/>`, picture.name)).join('');
@@ -440,19 +483,20 @@ class PencilBoard {
 
 /* ================= watch and trace a picture ================= */
 class DrawTracePlay extends PencilBoard {
-  constructor(game, picture, style, onChoose) {
+  constructor(game, picture, style, onChoose, onColour) {
     super(game, {
       label: picture.name,
       top: '<p class="trace-step" role="status" aria-live="polite" tabindex="-1" data-trace-line><span data-trace-status>Getting the picture ready…</span><span class="trace-ink" data-trace-ink aria-hidden="true"></span></p>',
       dock: `<button type="button" class="learn-action" data-trace-act="show" data-ui-icon="observe" disabled>Show me again</button>
         <button type="button" class="primary-button trace-next" data-trace-act="next" disabled>Next step</button>
         <button type="button" class="learn-action" data-trace-act="undo" disabled>Undo</button>`,
-      finish: `<button type="button" class="learn-action" data-trace-act="mine" data-ui-icon="play">Watch mine</button>
+      finish: `<button type="button" class="primary-button trace-next" data-trace-act="colour">Colour it in</button>
+        <button type="button" class="learn-action" data-trace-act="mine" data-ui-icon="play">Watch mine</button>
         <button type="button" class="learn-action" data-trace-act="save" data-ui-icon="download">Save picture</button>
         <button type="button" class="learn-action" data-trace-act="again" data-ui-icon="restart">Draw again</button>
         <button type="button" class="learn-action" data-trace-act="choose" data-ui-icon="games">Choose picture</button>`
     });
-    this.picture = picture; this.style = style; this.onChoose = onChoose;
+    this.picture = picture; this.style = style; this.onChoose = onChoose; this.onColour = onColour;
     this.drawing = null; this.steps = 0; this.step = 0; this.stepScores = [];
     this.guideStrokes = []; this.score = { pts: [], hit: new Uint8Array(0), hits: 0, on: 0, off: 0, r2: 900, far2: 2304 };
     this.inkDots = this.root.querySelector('[data-trace-ink]');
@@ -483,6 +527,7 @@ class DrawTracePlay extends PencilBoard {
     else if (name === 'undo') this.undo();
     else if (name === 'mine') this.watchMine();
     else if (name === 'save') this.savePicture(this.picture.name);
+    else if (name === 'colour') { this.finishStroke(); this.onColour(this.strokes); }
     else if (name === 'again') { this.begin(); this.line.focus({ preventScroll: true }); }
     else if (name === 'choose') this.onChoose();
   }
@@ -541,7 +586,7 @@ class DrawTracePlay extends PencilBoard {
       this.game.effects.confetti(28);
       if (window.gsap) this.pop = this.hold(window.gsap.from(this.status.querySelectorAll('.trace-stars svg.is-on'), { scale: 0, rotation: -40, transformOrigin: '50% 50%', duration: .45, ease: 'back.out(2.2)', stagger: .16, clearProps: 'transform', onComplete: () => { this.pop = null; } }));
     }
-    (this.strokes.length ? this.buttons.mine : this.buttons.again).focus({ preventScroll: true });
+    (this.strokes.length ? this.buttons.colour : this.buttons.again).focus({ preventScroll: true });
   }
 
   /* ---------- guide + scoring ---------- */
@@ -593,15 +638,15 @@ class DrawTracePlay extends PencilBoard {
 
   paint() {
     if (!this.active || !this.score) return;
-    const { show, next, undo, mine, save, again } = this.buttons, phase = this.phase, tracing = phase === 'trace', watching = phase === 'watch';
+    const { show, next, undo, mine, save, again, colour } = this.buttons, phase = this.phase, tracing = phase === 'trace', watching = phase === 'watch';
     show.disabled = !tracing || !window.gsap;
     undo.disabled = !tracing || !this.strokes.some(stroke => stroke.step === this.step);
     next.disabled = !(tracing || watching);
     const label = watching ? (this.waiting ? 'Next step' : 'Start drawing') : this.steps && this.step >= this.steps - 1 ? 'Finish' : 'Next step';
     if (next.textContent !== label) next.textContent = label;
     this.showFinish(phase === 'done' || phase === 'error');
-    mine.disabled = save.disabled = !this.strokes.length;
-    mine.hidden = save.hidden = again.hidden = phase === 'error';
+    mine.disabled = save.disabled = colour.disabled = !this.strokes.length;
+    mine.hidden = save.hidden = again.hidden = colour.hidden = phase === 'error';
     // A step traced well, or a show waiting for its next step, makes the big button glow.
     this.setReady(next, (tracing && this.percent() >= 60) || (watching && this.waiting));
   }
@@ -609,7 +654,7 @@ class DrawTracePlay extends PencilBoard {
 
 /* ================= draw my own ================= */
 class DrawOwnPlay extends PencilBoard {
-  constructor(game, onChoose, onAdded) {
+  constructor(game, onChoose, onAdded, onColour) {
     super(game, {
       label: 'Draw my own',
       top: `<div class="trace-head"><p class="trace-step" role="status" aria-live="polite" tabindex="-1" data-trace-line><span data-trace-status></span></p>
@@ -621,7 +666,8 @@ class DrawOwnPlay extends PencilBoard {
         <button type="button" class="learn-action" data-trace-act="undo">Undo</button>
         <button type="button" class="primary-button trace-next" data-trace-act="step">Step done</button>
         <button type="button" class="learn-action" data-trace-act="finish">Finish</button>`,
-      finish: `<button type="button" class="learn-action" data-trace-act="mine" data-ui-icon="play">Watch mine</button>
+      finish: `<button type="button" class="primary-button trace-next" data-trace-act="colour">Colour it in</button>
+        <button type="button" class="learn-action" data-trace-act="mine" data-ui-icon="play">Watch mine</button>
         <button type="button" class="learn-action" data-trace-act="save" data-ui-icon="download">Save picture</button>
         <button type="button" class="learn-action" data-trace-act="add">Add to the picture list</button>
         <button type="button" class="learn-action" data-trace-act="more">Keep drawing</button>
@@ -634,7 +680,7 @@ class DrawOwnPlay extends PencilBoard {
           </form>
         </dialog>`
     });
-    this.onChoose = onChoose; this.onAdded = onAdded;
+    this.onChoose = onChoose; this.onAdded = onAdded; this.onColour = onColour;
     this.wrap.classList.add('trace-play--own');
     this.step = 0; this.names = []; this.colour = drawColours[0][0]; this.armed = null;
     this.tools = this.root.querySelector('[data-trace-tools]');
@@ -685,6 +731,7 @@ class DrawOwnPlay extends PencilBoard {
     else if (name === 'more') { this.stopMine(); this.setPhase('draw'); this.paint(); this.line.focus({ preventScroll: true }); }
     else if (name === 'mine') this.watchMine();
     else if (name === 'save') this.savePicture('My drawing');
+    else if (name === 'colour') { this.stopMine(); this.onColour(this.strokes); }
     else if (name === 'add') { this.stopMine(); this.listName.value = ''; this.dialog.showModal(); this.listName.focus(); }
     else if (name === 'add-cancel') { this.dialog.close(); this.buttons.add.focus({ preventScroll: true }); }
     else if (name === 'choose') this.onChoose();
@@ -700,7 +747,7 @@ class DrawOwnPlay extends PencilBoard {
   paint() {
     if (!this.active || !this.ready) return;
     const drawing = this.phase === 'draw', inStep = this.strokes.filter(stroke => stroke.step === this.step).length, any = this.strokes.length > 0;
-    const { step, undo, clear: startOver, finish, mine, save, add } = this.buttons;
+    const { step, undo, clear: startOver, finish, mine, save, add, colour } = this.buttons;
     if (drawing) this.status.textContent = `Step ${this.step + 1}: ${inStep ? `${inStep} ${inStep === 1 ? 'line' : 'lines'}` : any ? 'draw the next part' : 'draw the first part'}`;
     this.tools.hidden = !drawing; if (!drawing) this.picker.close();
     if (document.activeElement !== this.nameInput) this.nameInput.value = this.names[this.step] || '';
@@ -708,7 +755,7 @@ class DrawOwnPlay extends PencilBoard {
     this.picker.show(this.colour); this.picker.open.hidden = this.settings.pen === 'rainbow';   // rainbow picks its own colours
     step.disabled = !inStep; undo.disabled = startOver.disabled = !any && !this.step; finish.disabled = !any;
     if (!any && !this.step) this.disarm();
-    mine.disabled = save.disabled = add.disabled = !any;
+    mine.disabled = save.disabled = add.disabled = colour.disabled = !any;
     this.showFinish(!drawing);
   }
   finishStroke() { const drawing = Boolean(this.pen); super.finishStroke(); if (drawing) this.keep(); }

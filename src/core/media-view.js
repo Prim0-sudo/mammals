@@ -1,9 +1,8 @@
 // Media for Mammal Discovery Club (ported from Plants, the series reference): Printables (flashcards in
-// four A4 layouts, tracing sheets and sound mats), the storybook Videos, and the whole-topic Presentation with the
+// four A4 layouts and sound mats; tracing sheets moved to Arts & Crafts > Worksheets, 2 Dec 2026), the storybook Videos, and the whole-topic Presentation with the
 // narrated lessons below it. Books and Songs tabs show even while empty, with a "coming soon" note (owner, 19 November 2026).
 import { topicFlashcards } from "../topics/flashcards.js";
 import { soundMats } from "../topics/sound-mats.js";
-import { tracingPrintables } from "../topics/tracing-printables.js";
 import { topicPresentation, introPresentation } from "../topics/presentation.js";
 import { storyVideos, lessonVideos } from "../topics/story-videos.js";
 
@@ -59,7 +58,6 @@ export class MediaView {
     art.set("all", game.topic.menu.tiles.find((t) => t.id === "media").image);
     const packs = topicFlashcards.filter((p) => p.cardsPerSheet === m.cards);
     const hint = { 1: "", 2: " Cut along the centre line.", 4: " Trim along the dashed card edges.", 8: " Trim along the dashed card edges." }[m.cards];
-    const traces = tracingPrintables.map((x) => (m.trace === "A5" ? { ...x, title: `${x.title} · 2 per page`, path: x.a5Path, bytes: x.a5Bytes, pages: x.a5PageCount } : { ...x, pages: x.pageCount }));
     const mats = soundMats.map((x) => (m.mat === "A5" && x.a5Path ? { ...x, title: `${x.title} · 2 per page`, path: x.a5Path, bytes: x.a5Bytes, detail: x.a5Detail } : m.mat === "A5" ? { ...x, title: `${x.title} · A4 only` } : x));
     body.innerHTML = `
      <section class="printables-library" aria-labelledby="flashcards-title">
@@ -67,12 +65,6 @@ export class MediaView {
        ${packs.length ? `<label>Print layout <select data-media-layout>${LAYOUTS.map(([n, l]) => `<option value="${n}">${l}</option>`).join("")}</select></label>` : ""}</div>
       ${packs.length ? `<p class="printables-hint">Print on A4${m.cards === 8 ? " in landscape" : ""} at actual size (100%).${hint}</p>` : ""}
       ${packs.length ? `<div class="printables-grid">${packs.map((p) => `<article class="printable-card${p.scopeId === "all" ? " printable-card--complete" : ""}"><img src="${esc(art.get(p.scopeId))}" alt="" width="88" height="72" loading="lazy"><div class="printable-details"><h3>${esc(p.title)}</h3><p>${p.wordCount} words · ${p.pageCount} ${p.pageCount === 1 ? "page" : "pages"} · ${size(p.bytes)}</p></div>${links(p.title, p.path)}</article>`).join("")}</div>` : soon("Picture flashcards")}
-     </section>
-     <section class="printables-library" aria-labelledby="tracing-title">
-      <div class="printables-toolbar"><h2 id="tracing-title">Tracing sheets</h2>
-       ${traces.length ? `<label>Print layout <select data-media-trace><option value="A4">A4 · 1 picture</option><option value="A5">A4 landscape · 2 A5 pictures</option></select></label>` : ""}</div>
-      ${traces.length ? `<p class="printables-hint">Trace the dashes and the word, then colour it in. Print on A4${m.trace === "A5" ? " in landscape" : ""} at actual size (100%).${m.trace === "A5" ? " Cut the sheets in half along the centre line." : " Wide pictures print in landscape."}</p>` : ""}
-      ${traces.length ? `<div class="printables-grid">${traces.map((p) => `<article class="printable-card"><img src="${esc(p.cover)}" alt="" width="88" height="72" loading="lazy"><div class="printable-details"><h3>${esc(p.title)}</h3><p>${p.pageCount} pictures · ${p.pages} pages · ${size(p.bytes)}</p></div>${links(p.title, p.path)}</article>`).join("")}</div>` : soon("Tracing sheets")}
      </section>
      <section class="printables-library" aria-labelledby="mats-title">
       <div class="printables-toolbar"><h2 id="mats-title">Sound mats</h2>
@@ -92,7 +84,6 @@ export class MediaView {
       };
     };
     pick("[data-media-layout]", "cards", Number);
-    pick("[data-media-trace]", "trace", (v) => (v === "A5" ? "A5" : "A4"));
     pick("[data-media-mat]", "mat", (v) => (v === "A5" ? "A5" : "A4"));
   }
   empty(body, id) {

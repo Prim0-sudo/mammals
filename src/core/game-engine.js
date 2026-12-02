@@ -480,7 +480,7 @@ export class GameEngine {
     this.view = new View(this, this.app.querySelector(".ig-root"), g);
     this.focus();
   }
-  // Arts & Crafts: the folder of three sections (Arts & Sheets, Draw & Trace, Crafts), or one section.
+  // Arts & Crafts: the folder of three sections (Worksheets, Draw, Trace & Colour, Crafts), or one section.
   arts(section = null, focusId = null) {
     this.returnUnplayed();
     this.clean();

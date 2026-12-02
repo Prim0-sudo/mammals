@@ -64,6 +64,9 @@
 .trace-finish { flex:0 0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding-bottom:5px; }
 .trace-finish > .learn-action { min-height:56px; margin:0; font-size:clamp(.95rem,2vw,1.15rem); }
 .trace-finish > .learn-action:disabled { opacity:.5; cursor:default; }
+/* "Colour it in" (2 Dec 2026): the gold main button of the finish row. */
+.trace-finish > .primary-button { min-height:56px; margin:0; padding-inline:22px; font-size:clamp(.95rem,2vw,1.15rem); }
+.trace-finish > .primary-button:disabled { opacity:.5; cursor:default; }
 .trace-finish > [hidden] { display:none; }
 .trace-stars { display:inline-flex; gap:4px; }
 .trace-stars svg { width:clamp(30px,5vw,40px); height:clamp(30px,5vw,40px); }
@@ -76,7 +79,7 @@
   .trace-dock { gap:6px; }
   .trace-dock > button { min-height:56px; padding:6px; }
   .trace-finish { gap:8px; }
-  .trace-finish > .learn-action { flex:1 1 40%; min-height:50px; padding:8px 10px; }
+  .trace-finish > .learn-action, .trace-finish > .primary-button { flex:1 1 40%; min-height:50px; padding:8px 10px; }
 }
 
 /* Pen look (the child's choice on the picture list): pencil, crayon, marker, watercolour, chalk or rainbow. */
@@ -153,7 +156,7 @@
 .craft-dock > button:disabled { opacity:.5; cursor:default; }
 @media (max-aspect-ratio:1/1) { .craft-card { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; text-align:center; } .craft-need { display:inline-block; text-align:left; } }
 
-/* Arts: colouring. Tools row (Fill/Brush and the colours), the 4:3 board, then the dock. */
+/* Colour board (Draw, Trace & Colour > Colour). Tools row (Fill/Brush and the colours), the 4:3 board, then the dock. */
 #app .arts-root:has(> .colour-play) { display:flex; flex-direction:column; overflow:hidden; }
 .colour-play { flex:1 1 0; min-height:0; width:100%; display:flex; flex-direction:column; gap:8px; }
 .colour-tools { flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px; }
@@ -176,7 +179,7 @@
 .colour-board { position:relative; background:#fff; }
 .colour-board canvas { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
 .colour-board canvas[data-colour-lines] { cursor:pointer; }
-/* Arts & Sheets > Worksheets: text-only rows (no pictures). */
+/* Worksheets: text-only rows (no pictures). */
 #app .printable-card.arts-worksheet { grid-template-columns:minmax(0,1fr) auto; }
 @media (max-width:560px) { #app .printable-card.arts-worksheet { grid-template-columns:minmax(0,1fr); } #app .printable-card.arts-worksheet .printable-actions { grid-column:1; } }
 

@@ -1,18 +1,18 @@
 import { DrawTraceView } from "./draw-trace-view.js";
 import { CraftsView } from "./crafts-view.js";
-import { ColouringView } from "./colouring-view.js";
+import { WorksheetsView } from "./colouring-view.js";
 
 // Arts & Crafts (step 9, 16 November 2026): the three sections ported from Plants.
 // The engine draws the folder of three cards and the game shell; this view runs one section
-// (Arts & Sheets, Draw & Trace or Crafts) inside the shell. The Plants section views expect the
+// (Worksheets, Draw, Trace & Colour, or Crafts) inside the shell. The Plants section views expect the
 // Plants engine, so `host` gives them the same small surface: els, state, paused, audio, effects
 // and refreshBackButton. Back steps from a picture or craft to its list, then to the folder.
 export const ARTS_SECTIONS = [
-  { id: "arts", title: "Arts & Sheets", line: "Colouring pages and worksheets to print", image: "zebra", art: "assets/painted/arts/card-arts-sheets.webp" },
-  { id: "trace", title: "Draw & Trace", line: "Watch, trace, or draw your own", image: "elephant", art: "assets/painted/arts/card-draw-trace.webp" },
+  { id: "arts", title: "Worksheets", line: "Worksheets and tracing sheets to print", image: "zebra", art: "assets/painted/arts/card-arts-sheets.webp" },
+  { id: "trace", title: "Draw, Trace & Colour", line: "Watch, trace, draw your own, then colour", image: "elephant", art: "assets/painted/arts/card-draw-trace.webp" },
   { id: "crafts", title: "Crafts", line: "Make mammals at home or in class", image: "lion", art: "assets/painted/arts/card-crafts.webp" },
 ];
-const VIEWS = { arts: ColouringView, trace: DrawTraceView, crafts: CraftsView };
+const VIEWS = { arts: WorksheetsView, trace: DrawTraceView, crafts: CraftsView };
 
 export class ArtsSectionView {
   constructor(game, root, section) {
@@ -39,7 +39,7 @@ export class ArtsSectionView {
   }
   open() {
     const s = this.host.state;
-    return (this.section === "trace" && s.tracePicture) || (this.section === "arts" && s.colourPicture) || (this.section === "crafts" && s.craftItem) || null;
+    return (this.section === "trace" && (s.tracePicture || s.colourPicture)) || (this.section === "crafts" && s.craftItem) || null;
   }
   backLabel() {
     if (!this.open()) return "Arts & Crafts";

@@ -8,6 +8,14 @@
 4. **Record the sight words at home:** `node tools/voice/build.mjs --make` (needs Kokoro, E:/Projects/tools/kokoro-voice). It records the 189 new words (197 sight and family words; 8 already had clips, and I uses the alphabet letter name). Mr and Mrs are respelled Mister and Missus in tools/voice/pronunciation-fixes.json. Listen to a, the and to: if Kokoro reads them oddly alone, add a rule. Then the "still to record" todo in tests/narration.test.js clears by itself.
 5. **Paint the 91 word-family pictures, one Codex batch at a time:** briefs in docs/word-art-redo/2026-12-02-sight-families/BRIEF-batch-1..4.md (generator make-briefs.mjs; Mammals subjects where a word fits, else generic). Install each batch like the 28 Nov phonics pictures (into assets/topics/mammals/phonics-pictures/, WebP twins), then add them to src/topics/sight-word-pictures.js. Until then those cards show the word only, which the no-blanks rule does not allow for long.
 
+## Colouring moved into Draw, Trace & Colour; tracing sheets into Worksheets (2 Dec 2026, owner)
+- Arts & Crafts cards are now **Worksheets**, **Draw, Trace & Colour** and Crafts. The standalone Colouring page and its blank page are gone (owner: no redundant pages).
+- Draw, Trace & Colour has two tabs: **Draw & Trace** (as before) and **Colour** (levels plus My pictures). Ready-made line-art pictures get every tool including Fill. My pictures, and the "Colour it in" button on the finish row after a trace or Draw my own, give the brushes only, with no Fill, because hand-drawn lines have gaps.
+- Worksheets holds the worksheets and the **Tracing sheets**, which moved out of Media > Printables. A single A4/A5 switch covers both. Media keeps the flashcards and sound mats.
+- Code: src/core/colouring-view.js now exports ColourBoard and WorksheetsView; draw-trace-view.js holds the Colour tab, colourSource() and colourIn(). The card art (card-arts-sheets.webp) is unchanged; it may want a worksheets picture.
+- **Insects and Plants still use the old layout.** Port this change there if the owner wants them to match.
+- Checked: npm test, check and build passed; browser 29 pass lines, homeward 9; layout showed no overflow. Committed locally, not pushed.
+
 ## Flip the Tiles: pick to 10 words (2 Dec 2026, ported from Insects 66e955d)
 In the family picker a tap now toggles a family, and Play waits for 10 words; Top up fills a short pick from All Mammals. Tile pictures are bigger. On phones Top up and Play sit side by side. The browser test picks Sea cows (4), tops up, then plays the Cat family.
 
