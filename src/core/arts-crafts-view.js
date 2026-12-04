@@ -24,7 +24,7 @@ export class ArtsSectionView {
     const spare = () => Object.assign(document.createElement("span"), { hidden: true });
     // Arts prefs (level, colour, way to play) last for the visit to the app, like Plants.
     const state = (game.artsState ||= {});
-    Object.assign(state, { craft: section, tracePicture: null, colourPicture: null, craftItem: null, craftStep: 0 });
+    Object.assign(state, { craft: section, tracePicture: null, colourPicture: null, pixelPicture: null, craftItem: null, craftStep: 0 });
     this.host = {
       els: { content: root, title, round: card.parentElement.querySelector(".round-pill") || spare(), helper: spare(), listen: spare(), feedback: card.querySelector("#feedback") || spare() },
       state,
@@ -39,7 +39,7 @@ export class ArtsSectionView {
   }
   open() {
     const s = this.host.state;
-    return (this.section === "trace" && (s.tracePicture || s.colourPicture)) || (this.section === "crafts" && s.craftItem) || null;
+    return (this.section === "trace" && (s.tracePicture || s.colourPicture || s.pixelPicture)) || (this.section === "crafts" && s.craftItem) || null;
   }
   backLabel() {
     if (!this.open()) return "Arts & Crafts";
@@ -51,11 +51,11 @@ export class ArtsSectionView {
     if (!id) return false;
     const s = this.host.state;
     this.game.audio.stop();
-    s.tracePicture = null; s.colourPicture = null; s.craftItem = null; s.craftStep = 0;
+    s.tracePicture = null; s.colourPicture = null; s.pixelPicture = null; s.craftItem = null; s.craftStep = 0;
     this.child.render();
     this.game.refreshBack();
     const root = this.host.els.content;
-    (root.querySelector(`[data-trace-picture="${id}"],[data-colour-picture="${id}"],[data-craft-item="${id}"]`) || this.host.els.title).focus({ preventScroll: true });
+    (root.querySelector(`[data-trace-picture="${id}"],[data-colour-picture="${id}"],[data-pixel-picture="${id}"],[data-craft-item="${id}"]`) || this.host.els.title).focus({ preventScroll: true });
     return true;
   }
   setPaused(paused) { this.child?.setPaused(paused); }

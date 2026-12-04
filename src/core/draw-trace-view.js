@@ -1,6 +1,8 @@
 import { convertCached, loadSteps } from './line-art.js';
 import { colourPickerHtml, ColourPicker } from './colour-picker.js';
 import { ColourBoard } from './colouring-view.js';
+import { PixelBoard, pixelThumb } from './pixel-view.js';
+import { pixelPictures, pixelPicture } from '../topics/pixel-pictures.js';
 import { drawTraceLevels, drawTraceStyles, drawTraceFile, drawTraceSteps, drawTracePicture } from '../topics/draw-trace-pictures.js';
 import { drawTracePlans } from '../topics/draw-trace-plans.js';
 import { drawColours, drawOptions, getSettings, saveSettings, subscribe, myPictures, myPicture, addPicture, loadDraft, saveDraft, cleanDrawing, downloadBlob, fileSlug } from './draw-trace-store.js';
@@ -102,13 +104,14 @@ export class DrawTraceView {
     this.prefs = game.state.drawTrace = game.drawTracePrefs = {
       level: this.levels.some(level => level.id === saved.level) ? saved.level : this.levels[0].id,
       style: drawTraceStyles.some(style => style.id === saved.style) ? saved.style : drawTraceStyles[0].id,
-      tab: saved.tab === 'colour' ? 'colour' : 'trace'
+      tab: ['colour', 'pixel'].includes(saved.tab) ? saved.tab : 'trace'
     };
     this.onClick = event => {
       if (this.child || game.paused) return;
-      const button = event.target.closest('[data-trace-tab],[data-trace-level],[data-trace-style],[data-trace-pen],[data-trace-picture],[data-colour-picture]');
+      const button = event.target.closest('[data-trace-tab],[data-trace-level],[data-trace-style],[data-trace-pen],[data-trace-picture],[data-colour-picture],[data-pixel-picture]');
       if (!button) return;
       if (button.dataset.traceTab) { this.prefs.tab = button.dataset.traceTab; this.render(); this.root.querySelector(`[data-trace-tab="${this.prefs.tab}"]`)?.focus({ preventScroll: true }); return; }
+      if (button.dataset.pixelPicture) { if (pixelPicture(button.dataset.pixelPicture)) { game.state.pixelPicture = button.dataset.pixelPicture; this.render(); game.els.title.focus({ preventScroll: true }); } return; }
       if (button.dataset.colourPicture) { if (this.colourSource(button.dataset.colourPicture)) { game.state.colourPicture = button.dataset.colourPicture; this.render(); game.els.title.focus({ preventScroll: true }); } return; }
       if (button.dataset.traceLevel) { this.prefs.level = button.dataset.traceLevel; this.paintPicker(); return; }
       if (button.dataset.traceStyle) { this.prefs.style = button.dataset.traceStyle; this.paintPicker(); return; }
@@ -165,17 +168,21 @@ export class DrawTraceView {
     }
     if (picture) { this.child = new DrawTracePlay(game, picture, this.prefs.style, () => choose(picture.id), strokes => this.colourIn(strokes, picture.name)); return; }
     if (colour) { this.child = new ColourBoard(game, colour); return; }
+    const pixel = !picture && !colour && game.state.pixelPicture ? pixelPicture(game.state.pixelPicture) : null;
+    game.state.pixelPicture = pixel?.id || null;
+    if (pixel) { this.child = new PixelBoard(game, pixel, () => { game.state.pixelPicture = null; this.render(pixel.id); game.refreshBackButton(); }); return; }
     game.els.title.hidden = false; game.els.title.textContent = 'Draw, Trace & Colour'; game.els.round.textContent = '';
     const segment = (label, key, options, current) => `<div class="media-sections trace-segment" role="group" aria-label="${label}">${options.map(option => `<button type="button" class="learn-action" data-trace-${key}="${option.id}" aria-pressed="${option.id === current}">${escape(option.label)}</button>`).join('')}</div>`;
     const pens = drawOptions.pen.choices.map(([id, label]) => ({ id, label }));
     // Until outline pictures are ready, only My pictures exists: no level or way-to-play switches.
     const colouring = this.prefs.tab === 'colour';
-    const tabs = segment('Draw, Trace & Colour', 'tab', [{ id: 'trace', label: 'Draw & Trace' }, { id: 'colour', label: 'Colour' }], this.prefs.tab);
-    const levels = drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) : '';
-    const tracing = colouring ? '' : (drawTraceLevels.length ? segment('How to play', 'style', drawTraceStyles, this.prefs.style) : '') + segment('Pen look', 'pen', pens, getSettings().pen);
-    this.root.innerHTML = `<div class="trace-options">${tabs}${levels}${tracing}</div><div class="trace-picture-grid" data-trace-grid></div>${drawTraceLevels.length ? '' : '<p class="printables-hint media-soon">Mammal tracing pictures are coming soon. Until then, draw your own.</p>'}`;
+    const tabs = segment('Draw, Trace & Colour', 'tab', [{ id: 'trace', label: 'Draw & Trace' }, { id: 'colour', label: 'Colour' }, { id: 'pixel', label: 'Pixels' }], this.prefs.tab);
+    const pixels = this.prefs.tab === 'pixel';
+    const levels = !pixels && drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) : '';
+    const tracing = colouring || pixels ? '' : (drawTraceLevels.length ? segment('How to play', 'style', drawTraceStyles, this.prefs.style) : '') + segment('Pen look', 'pen', pens, getSettings().pen);
+    this.root.innerHTML = `<div class="trace-options">${tabs}${levels}${tracing}</div><div class="trace-picture-grid" data-trace-grid></div>${drawTraceLevels.length || pixels ? '' : '<p class="printables-hint media-soon">Mammal tracing pictures are coming soon. Until then, draw your own.</p>'}`;
     this.paintPicker();
-    if (focusId) (this.root.querySelector(`[data-trace-picture="${focusId}"],[data-colour-picture="${focusId}"]`) || game.els.title).focus({ preventScroll: true });
+    if (focusId) (this.root.querySelector(`[data-trace-picture="${focusId}"],[data-colour-picture="${focusId}"],[data-pixel-picture="${focusId}"]`) || game.els.title).focus({ preventScroll: true });
   }
   paintPicker(force) {
     const grid = this.root.querySelector('[data-trace-grid]'); if (!grid) return;
@@ -185,6 +192,10 @@ export class DrawTraceView {
     const key = `${this.prefs.tab}:${level.id}`;
     if (grid.dataset.level === key && !force) return;
     grid.dataset.level = key;
+    if (this.prefs.tab === 'pixel') {
+      grid.innerHTML = pixelPictures.map(p => `<button type="button" class="trace-picture pixel-picture" data-pixel-picture="${escape(p.id)}"><span class="trace-thumb">${pixelThumb(p)}</span><strong>${escape(p.name)}</strong></button>`).join('');
+      return;
+    }
     const attr = this.prefs.tab === 'colour' ? 'data-colour-picture' : 'data-trace-picture';
     const card = (id, thumb, name, extra = '') => `<button type="button" class="trace-picture${extra}" ${attr}="${escape(id)}"><span class="trace-thumb">${thumb}</span><strong>${escape(name)}</strong></button>`;
     if (this.prefs.tab === 'colour' && level.id === MINE) {
