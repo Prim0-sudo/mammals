@@ -46,4 +46,7 @@ export const wordsUpTo = (week) => {
 export const splitFamilyWord = (word, family) => ({ start: word.slice(0, word.length - family.length), end: word.slice(-family.length) });
 
 // Every word the section says aloud, once each (for the narration bank).
-export const sightWordLines = () => [...new Set(SIGHT_WEEKS.flatMap((w) => [...w.words, ...w.familyWords]))];
+// Kokoro says a lone word badly ("in") but a sentence well, so each word is spoken as "The word is in."
+// (owner, 5 Dec 2026).
+export const sightSentence = (word) => `The word is ${word}.`;
+export const sightWordLines = () => [...new Set(SIGHT_WEEKS.flatMap((w) => [...w.words, ...w.familyWords]))].map(sightSentence);

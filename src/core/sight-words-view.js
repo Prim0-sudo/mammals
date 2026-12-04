@@ -9,7 +9,7 @@
 import { el, button } from "./foundation-dom.js";
 import { playVoice } from "./shared-voice-player.js";
 import { phonicsLife } from "./phonics-life.js";
-import { SIGHT_WEEKS, wordsUpTo, splitFamilyWord } from "../topics/sight-words.js";
+import { SIGHT_WEEKS, wordsUpTo, splitFamilyWord, sightSentence } from "../topics/sight-words.js";
 import { familyPictures } from "../topics/sight-word-pictures.js";
 
 const shuffle = (list) => {
@@ -39,7 +39,7 @@ export class SightWordsView {
     this.voice?.cancel();
     if (this.game.audio.muted) { if (status) status.textContent = `Sound is off. Read "${word}" together.`; return; }
     if (status) status.textContent = "";
-    this.voice = playVoice(word, { onError: () => { if (status) status.textContent = `Read "${word}" together.`; } });
+    this.voice = playVoice(sightSentence(word), { onError: () => { if (status) status.textContent = `Read "${word}" together.`; } });
   }
   list() {
     this.game.state.sightWeek = null;

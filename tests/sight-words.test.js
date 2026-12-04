@@ -38,7 +38,7 @@ test("Sight words: a book's allowed words grow week by week", () => {
   assert.equal(wordsUpTo(1).sight.length, 4);
   assert.equal(wordsUpTo(25).sight.length, 100);
   assert.equal(wordsUpTo(25).families.length, 100);
-  assert.ok(sightWordLines().includes("the") && sightWordLines().includes("gull"));
+  assert.ok(sightWordLines().includes("The word is the.") && sightWordLines().includes("The word is gull."));
 });
 
 test("Sight words: family pictures point at real files, and the menu has the section", () => {

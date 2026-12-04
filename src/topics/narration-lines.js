@@ -48,8 +48,7 @@ export function narrationLines() {
   for (const text of checkupLines(gameName)) add(text, "game:checkup");
   for (const text of homesLines()) add(text, "game:homes");
   for (const text of nurseryLines()) add(text, "game:nursery");
-  // Weekly sight words: each sight word and family word is said when tapped. A single capital
-  // letter (I) plays the shared alphabet letter name instead.
-  for (const text of sightWordLines()) if (!/^[A-Z]$/.test(text)) add(text, "sight");
+  // Weekly sight words: each sight word and family word is said in a sentence when tapped ("The word is in.").
+  for (const text of sightWordLines()) add(text, "sight");
   return [...lines].map(([text, sources]) => ({ text, sources }));
 }
