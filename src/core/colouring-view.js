@@ -229,35 +229,37 @@ export class WorksheetsView {
     game.refreshBackButton();
     game.els.helper.hidden = true; game.els.listen.hidden = true; game.els.title.hidden = false;
     game.els.title.textContent = 'Worksheets'; game.els.round.textContent = '';
-    const card = (title, path, detail, { cover = '', complete = false } = {}) => `<article class="printable-card${cover ? '' : ' arts-worksheet'}${complete ? ' printable-card--complete' : ''}">
-        ${cover ? `<img src="${escape(cover)}" alt="" width="88" height="72" loading="lazy">` : ''}
-        <div class="printable-details"><h3>${escape(title)}</h3><p>${escape(detail)}</p></div>
-        <div class="printable-actions">
-          <a href="${escape(path)}" target="_blank" rel="noopener" aria-label="Open ${escape(title)} PDF (${paper}), new tab">Open</a>
-          <a href="${escape(path)}" download aria-label="Download ${escape(title)} PDF (${paper})">Download</a>
+    // Picture cards (owner list 4 Dec 2026, "worksheets packs layout"): each card shows page 1 of its
+    // PDF (assets/printables/previews, made by tools/art/worksheet-previews.py), a level badge, and
+    // Open / Download. The whole packs come first, then the single sheets.
+    const preview = path => `assets/printables/previews/${path.split('/').pop().replace(/-a[45]-v\d+\.pdf$/, '')}.webp`;
+    const card = (title, a4Path, path, detail, level, { pack = false } = {}) => `<article class="ws-card${pack ? ' ws-card--pack' : ''}">
+        <a class="ws-card__page" href="${escape(path)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${escape(preview(a4Path))}" alt="" width="254" height="360" loading="lazy" draggable="false"></a>
+        <div class="ws-card__text">
+          ${level ? `<span class="ws-level ws-level--${escape(level.toLowerCase())}">${escape(level)}</span>` : ''}
+          <h3>${escape(title)}</h3><p>${escape(detail)}</p>
+        </div>
+        <div class="ws-card__actions">
+          <a class="learn-action primary-button" href="${escape(path)}" target="_blank" rel="noopener" aria-label="Open ${escape(title)} PDF (${paper}), new tab">Open</a>
+          <a class="learn-action secondary-button" href="${escape(path)}" download aria-label="Download ${escape(title)} PDF (${paper})">Download</a>
         </div></article>`;
     const papers = `<div class="media-sections trace-segment" role="group" aria-label="Paper size">${[['a4', 'A4'], ['a5', 'A5']].map(([id, label]) => `<button type="button" class="learn-action" data-arts-paper="${id}" aria-pressed="${id === (a5 ? 'a5' : 'a4')}">${label}</button>`).join('')}</div>`;
-    const how = a5 ? 'Two on each A4 page. Print in landscape at actual size (100%), then cut in half.' : 'Print on A4 at actual size (100%).';
+    const how = a5 ? 'A5: two on each A4 page. Print in landscape at actual size (100%), then cut in half.' : 'A4: print at actual size (100%). Wide tracing pictures print in landscape.';
     const pack = worksheetsPack;
-    const sheets = pack
-      ? `<div class="printables-grid">
-          ${card(pack.title, a5 ? pack.a5Path : pack.path, `${pack.pageCount} worksheets · ${pack.pageCount} pages · ${size(a5 ? pack.a5Bytes : pack.bytes)}`, { complete: true })}
-          ${worksheets.map(sheet => card(sheet.title, a5 ? sheet.a5Path : sheet.path, `${sheet.level} · 1 page · ${size(a5 ? sheet.a5Bytes : sheet.bytes)}`)).join('')}
-        </div>`
-      : '<p class="printables-hint media-soon">Worksheets are coming soon.</p>';
-    const traces = tracingPrintables.length
-      ? `<p class="printables-hint">Trace the dashes and the word, then colour it in.${a5 ? '' : ' Wide pictures print in landscape.'}</p>
-        <div class="printables-grid">${tracingPrintables.map(p => card(p.title, a5 ? p.a5Path : p.path, `${p.pageCount} pictures · ${a5 ? p.a5PageCount : p.pageCount} pages · ${size(a5 ? p.a5Bytes : p.bytes)}`, { cover: p.cover })).join('')}</div>`
-      : '<p class="printables-hint media-soon">Tracing sheets are coming soon.</p>';
-    this.root.innerHTML = `<div class="trace-options">${papers}</div>
-      <section class="printables-library arts-worksheets" aria-labelledby="worksheets-title">
-        <div class="printables-toolbar"><h2 id="worksheets-title">Worksheets</h2></div>
-        <p class="printables-hint">${how}</p>
-        ${sheets}
+    const cap = s => s[0].toUpperCase() + s.slice(1);
+    const packs = [
+      pack && card(pack.title, pack.path, a5 ? pack.a5Path : pack.path, `${pack.pageCount} worksheets · ${size(a5 ? pack.a5Bytes : pack.bytes)}`, 'All levels', { pack: true }),
+      ...tracingPrintables.map(p => card(`Tracing: ${cap(p.level)}`, p.path, a5 ? p.a5Path : p.path, `${p.pageCount} pictures · ${a5 ? p.a5PageCount : p.pageCount} pages · ${size(a5 ? p.a5Bytes : p.bytes)}`, cap(p.level), { pack: true })),
+    ].filter(Boolean);
+    const singles = worksheets.map(sheet => card(sheet.title, sheet.path, a5 ? sheet.a5Path : sheet.path, `1 page · ${size(a5 ? sheet.a5Bytes : sheet.bytes)}`, sheet.level));
+    this.root.innerHTML = `<div class="trace-options ws-options">${papers}<p class="ws-how">${how}</p></div>
+      <section class="ws-section" aria-labelledby="ws-packs-title">
+        <h2 id="ws-packs-title" class="ws-heading">Whole packs</h2>
+        ${packs.length ? `<div class="ws-grid ws-grid--packs">${packs.join('')}</div>` : '<p class="printables-hint media-soon">Packs are coming soon.</p>'}
       </section>
-      <section class="printables-library arts-worksheets" aria-labelledby="tracing-title">
-        <div class="printables-toolbar"><h2 id="tracing-title">Tracing sheets</h2></div>
-        ${traces}
+      <section class="ws-section" aria-labelledby="ws-singles-title">
+        <h2 id="ws-singles-title" class="ws-heading">One sheet at a time</h2>
+        ${singles.length ? `<div class="ws-grid">${singles.join('')}</div>` : '<p class="printables-hint media-soon">Worksheets are coming soon.</p>'}
       </section>`;
   }
   setPaused() {}

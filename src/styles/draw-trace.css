@@ -215,3 +215,31 @@
 }
 /* Switch rows sit together in the middle (Insects' segment bar centres itself with auto margins). */
 #app .arts-root .trace-options > .media-sections, #app .arts-root .colour-tools > .media-sections { margin:0; }
+
+/* Worksheets as picture cards (owner list 4 Dec 2026): page preview, level badge, Open / Download. */
+#app .ws-options { align-items:center; margin:0 0 6px; }
+#app .ws-options > .media-sections { margin:0; }
+#app .ws-how { margin:0; font-size:.9rem; color:#52665a; }
+#app .ws-section { margin:8px 0 18px; }
+#app .ws-heading { margin:0 0 10px; font-size:1.2rem; color:#1f4f39; }
+#app .ws-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(176px, 1fr)); gap:14px; }
+#app .ws-card { display:flex; flex-direction:column; gap:8px; padding:10px; background:#fff; border:2px solid #b9cba5; border-radius:16px; box-shadow:0 4px 0 #b9cba5; min-width:0; }
+#app .ws-card--pack { background:#f4f8ee; }
+#app .ws-card__page { display:block; aspect-ratio:254 / 360; border-radius:8px; overflow:hidden; background:#fff; border:1px solid #dce3ce; box-shadow:0 2px 6px rgba(31,79,57,.12); transition:transform .15s ease; }
+#app .ws-card__page:hover { transform:translateY(-2px); }
+#app .ws-card__page img { display:block; width:100%; height:100%; object-fit:cover; }
+#app .ws-card__text { display:flex; flex-direction:column; gap:3px; flex:1 1 auto; }
+#app .ws-card h3 { margin:0; font-size:1rem; line-height:1.25; color:#1f4f39; }
+#app .ws-card p { margin:0; font-size:.8rem; color:#52665a; }
+#app .ws-level { align-self:flex-start; padding:2px 9px; border-radius:999px; font-size:.72rem; font-weight:800; letter-spacing:.02em; background:#e3eed4; color:#2f5d3a; }
+#app .ws-level--medium { background:#fdf0cf; color:#7a5310; }
+#app .ws-level--hard { background:#fbe0d8; color:#8a3420; }
+#app .ws-level--all-levels { background:#dbeaf3; color:#1f4a66; }
+#app .ws-card__actions { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+#app .ws-card__actions > a { min-width:0; width:auto; margin:0; min-height:40px; padding:6px 4px; font-size:.85rem; display:flex; align-items:center; justify-content:center; text-decoration:none; }
+@media (max-width:560px) {
+  #app .ws-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+  #app .ws-card { padding:8px; }
+  #app .ws-card__actions { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { #app .ws-card__page, #app .ws-card__page:hover { transition:none; transform:none; } }
