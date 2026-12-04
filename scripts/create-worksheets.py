@@ -183,6 +183,63 @@ def draw_label(c):
     c.setFont('Helvetica', 10); c.setFillColorRGB(*GREY); c.drawString(M + 24, 246, 'ground')
     word_bank(c, ['head', 'ears', 'eyes', 'nose', 'whiskers', 'fur', 'legs', 'paws', 'tail'], 170)
 
+def fox_mask(c):
+    """One mask per theme (owner list 4 Dec 2026): a fox face to colour, cut out and wear. Drawn as lines,
+    life size on A4 (about 17 cm across, ears included); the eye holes and string holes are dashed to cut."""
+    top = header(c, 'Make a fox mask', 'Colour the fox. Ask a grown-up to help you cut it out.')
+    cx, cy = W / 2, 432
+    P = lambda x, y: (cx + x, cy + y)
+    c.setStrokeColorRGB(*INK); c.setLineWidth(4); c.setLineJoin(1)
+    face = c.beginPath()
+    face.moveTo(*P(0, -190))
+    face.curveTo(*P(-80, -150), *P(-170, -90), *P(-215, -40))
+    face.curveTo(*P(-230, 0), *P(-200, 60), *P(-175, 90))
+    face.lineTo(*P(-160, 240)); face.lineTo(*P(-70, 125))
+    face.curveTo(*P(-30, 140), *P(30, 140), *P(70, 125))
+    face.lineTo(*P(160, 240)); face.lineTo(*P(175, 90))
+    face.curveTo(*P(200, 60), *P(230, 0), *P(215, -40))
+    face.curveTo(*P(170, -90), *P(80, -150), *P(0, -190))
+    face.close(); c.drawPath(face, stroke=1, fill=0)
+    c.setLineWidth(2)
+    for s in (-1, 1):   # inner ears
+        ear = c.beginPath(); ear.moveTo(*P(s * 152, 212)); ear.lineTo(*P(s * 92, 132)); ear.lineTo(*P(s * 160, 108)); ear.close()
+        c.drawPath(ear, stroke=1, fill=0)
+    # where the orange fur meets the white cheeks: a zigzag sloping from each cheek tip down to the nose
+    for s in (-1, 1):
+        fur = c.beginPath(); fur.moveTo(*P(s * 215, -40))
+        n = 7
+        for i in range(1, n + 1):
+            t = i / n; x = 215 + (30 - 215) * t; y = -40 + (-124 + 40) * t + (14 if i % 2 and i < n else 0)
+            fur.lineTo(*P(s * x, y))
+        c.drawPath(fur, stroke=1, fill=0)
+    nose = c.beginPath(); nose.moveTo(*P(-22, -138)); nose.curveTo(*P(-22, -120), *P(22, -120), *P(22, -138))
+    nose.curveTo(*P(18, -152), *P(6, -160), *P(0, -162)); nose.curveTo(*P(-6, -160), *P(-18, -152), *P(-22, -138)); nose.close()
+    c.drawPath(nose, stroke=1, fill=0)
+    for x, y in ((48, -150), (64, -138), (44, -132)):   # whisker dots
+        for s in (-1, 1): c.circle(*P(s * x, y), 3, stroke=1, fill=0)
+    # cut-out eyes and string holes
+    c.setDash(6, 4); c.setStrokeColorRGB(*GREY); c.setLineWidth(1.6)
+    for s in (-1, 1):
+        c.ellipse(cx + s * 75 - 36, cy + 10, cx + s * 75 + 36, cy + 50, stroke=1, fill=0)
+        c.circle(*P(s * 192, 14), 7, stroke=1, fill=0)
+    c.setDash()
+    c.setFont('Helvetica', 10); c.setFillColorRGB(*GREY)
+    c.drawCentredString(cx - 75, cy + 56, 'cut out'); c.drawCentredString(cx + 75, cy + 56, 'cut out')
+    c.drawCentredString(cx - 192, cy - 4, 'hole'); c.drawCentredString(cx + 192, cy - 4, 'hole')
+    # colour guide and steps
+    y = 200
+    c.setFillColorRGB(*INK); c.setFont('Helvetica-Bold', 13); c.drawString(M, y, 'Colour guide')
+    x = M
+    for fill, label in (((.98, .55, 0), 'fur: orange'), ((1, 1, 1), 'cheeks and chin: white'), ((.13, .13, .13), 'nose: black')):
+        c.setFillColorRGB(*fill); c.setStrokeColorRGB(*GREY); c.setLineWidth(1); c.circle(x + 9, y - 24, 8, stroke=1, fill=1)
+        c.setFillColorRGB(.25, .25, .23); c.setFont('Helvetica', 12); c.drawString(x + 24, y - 28, label)
+        x += 24 + c.stringWidth(label, 'Helvetica', 12) + 26
+    c.setFillColorRGB(*INK); c.setFont('Helvetica-Bold', 13); c.drawString(M, y - 62, 'Make it')
+    c.setFillColorRGB(.25, .25, .23); c.setFont('Helvetica', 12)
+    for i, step in enumerate(('1. Colour the fox.', '2. Cut round the thick line.', '3. A grown-up cuts out the eyes and the two holes.',
+                              '4. Tie string or elastic through the holes.')):
+        c.drawString(M, y - 84 - i * 18, step)
+
 SHEETS = [
     ('label-the-mammal', 'Label the mammal', 'Easy', 'fox', label_mammal),
     ('match-the-words', 'Match the words', 'Easy', 'otter', match_words),
@@ -190,6 +247,7 @@ SHEETS = [
     ('mothers-and-babies', 'Mothers and babies', 'Easy', 'lamb', mother_baby),
     ('animal-homes', 'Animal homes', 'Medium', 'badger', animal_homes),
     ('mammal-or-not', 'Mammal or not?', 'Medium', 'bat', mammal_or_not),
+    ('fox-mask', 'Make a fox mask', 'Medium', 'fox', fox_mask),
     ('draw-your-own-mammal', 'Draw your own mammal', 'Hard', 'hedgehog', draw_label),
 ]
 

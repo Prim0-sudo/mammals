@@ -61,6 +61,16 @@ export const worksheets = [
     "a5Bytes": 992136
   },
   {
+    "id": "fox-mask",
+    "title": "Make a fox mask",
+    "level": "Medium",
+    "cover": "assets/topics/mammals/vocabulary/fox.webp",
+    "path": "assets/printables/worksheets/fox-mask-a4-v1.pdf",
+    "bytes": 3466,
+    "a5Path": "assets/printables/worksheets/fox-mask-a5-v1.pdf",
+    "a5Bytes": 3772
+  },
+  {
     "id": "draw-your-own-mammal",
     "title": "Draw your own mammal",
     "level": "Hard",
@@ -74,8 +84,8 @@ export const worksheets = [
 export const worksheetsPack = {
   "title": "All worksheets",
   "path": "assets/printables/worksheets/mammals-worksheets-all-a4-v1.pdf",
-  "bytes": 4282539,
-  "pageCount": 7,
+  "bytes": 4284904,
+  "pageCount": 8,
   "a5Path": "assets/printables/worksheets/mammals-worksheets-all-a5-v1.pdf",
-  "a5Bytes": 4283901
+  "a5Bytes": 4286450
 };
