@@ -276,3 +276,7 @@
 @keyframes pixel-wobble { 25% { transform:translateX(-3px); } 75% { transform:translateX(3px); } }
 @media (prefers-reduced-motion:reduce) { #app .pixel-cell.is-wrong { animation:none; outline:2px solid #e58aa0; } }
 @media (max-width:560px) { #app .pixel-key__colour { min-height:46px; padding-right:10px; } #app .pixel-key__num { width:34px; height:34px; } #app .pixel-key__name { font-size:.85rem; } }
+
+/* Print them: the Colour by number PDF as the last card of the Pixels list (owner, 5 Dec 2026). */
+#app a.trace-picture.pixel-print { text-decoration:none; color:inherit; }
+#app .pixel-print .trace-thumb img { width:100%; height:100%; object-fit:contain; }

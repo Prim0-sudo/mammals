@@ -8,6 +8,17 @@
 4. **Sight words recorded: DONE 4 Dec 2026, on the work PC.** Kokoro is now installed outside the repo at C:/Users/User/Documents/Claude/tools/kokoro-voice (model in model-cache). Run with KOKORO_INSTALL, KOKORO_MODEL_CACHE and FFMPEG (C:/Users/User/AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe) set: 189 clips made, 3,350/3,350 lines recorded. Owner: listen to Mr, Mrs, a and the in Weekly sight words; add a pronunciation rule if one sounds wrong.
 5. **Paint the 91 word-family pictures, one Codex batch at a time:** briefs in docs/word-art-redo/2026-12-02-sight-families/BRIEF-batch-1..4.md (generator make-briefs.mjs; Mammals subjects where a word fits, else generic). Install each batch like the 28 Nov phonics pictures (into assets/topics/mammals/phonics-pictures/, WebP twins), then add them to src/topics/sight-word-pictures.js. Until then those cards show the word only, which the no-blanks rule does not allow for long. **DONE 5 Dec (home PC): all 4 batches installed (91 pictures); every one of the 100 family words now has a picture.** install each batch with `python -I tools/art/install-family-art.py <batch folder>` (fits, copies to phonics-pictures/ and adds the map entries), then `python -I tools/art/png-to-webp.py`.
 
+## Pixels: Save picture and printable sheets; port note sent (5 Dec 2026, owner)
+- Pixels has **Save picture**, like Colour. It downloads a PNG of the picture as it is: coloured squares in colour, the rest as numbers.
+- The six pixel pictures are a printable **Colour by number** pack, made by `python -I scripts/create-pixel-sheets.py`:
+  - A4: one picture per page with its colour key.
+  - A5: two to a sheet.
+  - It is in Worksheets > Whole packs and is the "Print them" card at the end of the Pixels list.
+  - Re-run the script, then `tools/art/worksheet-previews.py`, after changing a picture. A test catches a stale pack.
+- **Port note:** docs/PORT-NOTE-2026-12-05.md lists every 4–5 Dec change. It was sent to the Insects and Plants sessions to make in their own apps.
+- **Blueprint:** the same changes were added to docs/BLUEPRINT-DELTA.md ("Added 4–5 Dec").
+- **Not pushed yet.**
+
 ## Mammal or lookalike? lesson plan (5 Dec 2026, owner)
 - Owner asked for teaching material showing why a whale is a mammal and a shark is not, beyond "breathes air, feeds milk". Plan in docs/LOOKALIKES-PLAN.md: Dolphin or shark? pilot (tail, breathing, skin, flipper bones, babies, warm or cool), a narrated video plus a matching deck, then bat/bird, seal/penguin, pangolin/lizard, platypus. **Waiting on the owner's go-ahead** before any art or scripts.
 

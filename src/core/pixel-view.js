@@ -5,6 +5,7 @@
 // gives a little bounce and confetti, and the word is said if it has a recording.
 // Child-view contract: setPaused(paused) and destroy() with listener and tween cleanup.
 import { pixelKey } from '../topics/pixel-pictures.js';
+import { downloadBlob, fileSlug } from './draw-trace-store.js';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
@@ -29,7 +30,7 @@ export class PixelBoard {
       <div class="pixel-key" role="group" aria-label="Colours">${this.key.map(([letter, colour, name, n]) => `<button type="button" class="pixel-key__colour${colour === '#ffffff' ? ' is-white' : ''}" data-pixel-colour="${letter}" style="--swatch:${colour}" aria-pressed="false" aria-label="${n}: ${escape(name)}"><span class="pixel-key__num">${n}</span><span class="pixel-key__name">${escape(name)}</span></button>`).join('')}</div>
       <p class="pixel-status" data-pixel-status aria-live="polite"></p>
       <div class="pixel-stage"><div class="pixel-grid" data-pixel-grid style="--cols:${w};--rows:${picture.rows.length}" role="img" aria-label="${escape(picture.name)} to colour by number">${picture.rows.map((row, y) => [...row].map((ch, x) => ch === '.' ? '<span class="pixel-cell is-blank"></span>' : `<span class="pixel-cell" data-pixel-cell="${ch}" data-x="${x}" data-y="${y}" style="--swatch:${picture.key[ch][0]}">${this.number[ch]}</span>`).join('')).join('')}</div></div>
-      <div class="trace-dock pixel-dock"><button type="button" class="learn-action" data-pixel-act="again">Start again</button><button type="button" class="primary-button" data-pixel-act="next">More pictures</button></div>
+      <div class="trace-dock pixel-dock"><button type="button" class="learn-action" data-pixel-act="again">Start again</button><button type="button" class="learn-action" data-pixel-act="save" data-ui-icon="download">Save picture</button><button type="button" class="primary-button" data-pixel-act="next">More pictures</button></div>
     </div>`;
     this.grid = this.root.querySelector('[data-pixel-grid]'); this.status = this.root.querySelector('[data-pixel-status]');
     this.cells = [...this.grid.querySelectorAll('[data-pixel-cell]')];
@@ -39,6 +40,7 @@ export class PixelBoard {
       if (pick) { this.choose(pick.dataset.pixelColour); return; }
       const act = event.target.closest('[data-pixel-act]')?.dataset.pixelAct;
       if (act === 'again') this.reset();
+      else if (act === 'save') this.save();
       else if (act === 'next') this.onDone();
     };
     // Tap or drag: every square under the finger takes the chosen colour if it is that square's colour.
@@ -90,6 +92,21 @@ export class PixelBoard {
     if (gsap && !this.reduced.matches) this.tweens.push(gsap.fromTo(this.grid, { scale: .94 }, { scale: 1, duration: .6, ease: 'elastic.out(1, .45)', clearProps: 'scale' }));
     const say = this.picture.say;
     if (say) this.game.audio.hasRecording(say).then(ready => { if (ready && this.done && !this.gone && !this.game.paused) this.game.audio.speak(say); });
+  }
+  // Save picture, like Colour's: a PNG of the picture as it is now. Coloured squares in their colour,
+  // squares still to do as outlined numbers, on white.
+  save() {
+    const rows = this.picture.rows, cols = rows[0].length, size = 40, pad = size;
+    const out = document.createElement('canvas'); out.width = cols * size + pad * 2; out.height = rows.length * size + pad * 2;
+    const c = out.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, out.width, out.height);
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `${size * .45}px system-ui, sans-serif`;
+    for (const cell of this.cells) {
+      const x = pad + +cell.dataset.x * size, y = pad + +cell.dataset.y * size, letter = cell.dataset.pixelCell;
+      if (cell.classList.contains('is-done')) { c.fillStyle = this.picture.key[letter][0]; c.fillRect(x, y, size, size); }
+      else { c.fillStyle = '#6f6f69'; c.fillText(String(this.number[letter]), x + size / 2, y + size / 2 + 1); }
+      c.strokeStyle = '#00000024'; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, size - 1, size - 1);
+    }
+    out.toBlob(blob => { if (blob && !this.gone) { downloadBlob(blob, `${fileSlug(this.picture.name, 'pixels')}-pixels.png`); this.status.textContent = 'Picture saved.'; } }, 'image/png');
   }
   reset() {
     this.done = false; this.grid.classList.remove('is-finished');

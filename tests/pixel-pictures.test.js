@@ -14,3 +14,9 @@ test('every pixel picture is a clean grid with a key for each letter', () => {
   }
   assert.ok(pixelPictures.length >= 5);
 });
+
+test('the Colour by number printables match the pixel pictures (re-run scripts/create-pixel-sheets.py)', async () => {
+  const { pixelSheetsPack } = await import('../src/topics/pixel-sheets.js');
+  assert.deepEqual(pixelSheetsPack.pictures, pixelPictures.map(p => p.name));
+  assert.equal(pixelSheetsPack.pageCount, pixelPictures.length);
+});

@@ -32,3 +32,24 @@ This is a running list of changes made in Mammals. When the vocabulary update is
 - **No blank phonics cards, ever (owner, 2 Dec).** Every sound mat, sound card, letter card and phonics section shows a picture for every sound. Fill each one in this order: (1) a word already in the app's vocabulary; (2) an expanded search for a theme-related word that is not in the vocabulary yet, painted as a phonics-only picture; (3) if no theme word fits, a plain generic word (for example three, toy, twins). Never leave a card as text only. Mammals has met this since 28 Nov (16 phonics-only pictures in assets/topics/mammals/phonics-pictures/; brief docs/word-art-redo/phonics-gaps-brief.md). The word must really contain the sound where it is shown (s-r in Sri Lanka, sh-l in bushland). Every theme going forward.
 - **Weekly sight words in Phonics & Sight Words (owner, 2 Dec).** Every theme teaches the owner's class plan: 4 sight words a week from the First 100 high frequency words in order, 1 word family a week, and 1 reader book a week, for 25 weeks. The list is shared word for word across apps (src/topics/sight-words.js); only the family pictures are themed (sight-word-pictures.js, filled by the no-blanks order). The section has a week list with ticks kept on the device, a week page (sight words to hear, Find the word, the family with start and ending coloured, the week's book), and a seventh phonics tile. The books are our own series (not Peter and Jane characters or text), made with StoryLoom, and a book may use only words taught up to its week. Mammals first.
 - **Flip the Tiles needs at least 10 words (owner, 2 Dec; from Insects 66e955d).** In the family picker a tap toggles a family (honey ring and tick); a counter under the grid reads "N of 10 words, pick another family" and Play stays grey until 10, with no popup. "All …" plays straight away; a short pick can "Top up from All …" to 10 in a steady hashed order. Saved as `pick:a,b` or `pick:a,b+group`. Tile pictures fill 74% of the tile; the name is clamp(8px, tile × .085, 12px). On phones Top up and Play share one row.
+
+## Added 4–5 Dec 2026 (owner list of 4 Dec; sent to Insects and Plants in docs/PORT-NOTE-2026-12-05.md)
+
+- **One big media player.** Videos and Narrated lessons use one large player with the title list beside it, tap to play and Play all. The dev server answers byte ranges so seeking works.
+- **Stories and concepts are kept apart.** Videos holds one-animal stories. Concept videos are narrated lessons, which sit in Media > Videos under the storybooks, not in Presentation. A video that repeats a lesson is retired; its file is kept.
+- **The Start here deck follows the narrated lesson:** the same clues, in the same order, and each picture shows the clue it names.
+- **Phonics & Sight Words tiles sit four across, like the Games menu.** All seven fit one screen on tablet and PC.
+- **Sight words are spoken in a sentence** ("The word is in."), so short words are clear. Each app records its own clips.
+- **The reading highlight follows the recording.** Word timings are measured from each clip (silence detection plus syllables, snapped to real gaps), not shared out by letter count. Re-measure after recording new reading clips.
+- **Every word-family word has a picture.** These are realistic studio photos, filled in the no-blank order.
+- **The colour popout is a colour wheel.** Rainbow colours sit round a ring, with the chosen colour big in the middle. Browns, greys, black and the rubber sit in a row below. GSAP fans the swatches out; nothing moves with reduced motion.
+- **Pixels (colour by number) is the third Draw, Trace & Colour tab.**
+  - There are six theme pictures, each a letter grid with a numbered key.
+  - A square takes only its own colour.
+  - Finishing gives confetti, a bounce and the word.
+  - Save picture works as it does in Colour.
+  - The same pictures are a printable Colour by number pack, one per page with its key, in A4 and A5. It shows in Worksheets > Whole packs and as "Print them" at the end of the Pixels list.
+- **Worksheets are picture cards:** a page preview, a level badge, and Open and Download. Whole packs come first, then single sheets.
+- **Every theme has one life-size mask worksheet:** cut-out eyes, string holes, a colour guide and steps. Mammals has a fox; Insects and Plants each choose their own.
+- **Education games have painted back and front planes.** A stage is cropped around the spot where the character stands.
+- **Idea, waiting on the owner:** "Mammal or lookalike?" lessons (docs/LOOKALIKES-PLAN.md), a video and a deck per pair. Other themes would use their own lookalikes.

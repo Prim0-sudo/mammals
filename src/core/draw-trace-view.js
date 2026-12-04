@@ -3,6 +3,7 @@ import { colourPickerHtml, ColourPicker } from './colour-picker.js';
 import { ColourBoard } from './colouring-view.js';
 import { PixelBoard, pixelThumb } from './pixel-view.js';
 import { pixelPictures, pixelPicture } from '../topics/pixel-pictures.js';
+import { pixelSheetsPack } from '../topics/pixel-sheets.js';
 import { drawTraceLevels, drawTraceStyles, drawTraceFile, drawTraceSteps, drawTracePicture } from '../topics/draw-trace-pictures.js';
 import { drawTracePlans } from '../topics/draw-trace-plans.js';
 import { drawColours, drawOptions, getSettings, saveSettings, subscribe, myPictures, myPicture, addPicture, loadDraft, saveDraft, cleanDrawing, downloadBlob, fileSlug } from './draw-trace-store.js';
@@ -193,7 +194,9 @@ export class DrawTraceView {
     if (grid.dataset.level === key && !force) return;
     grid.dataset.level = key;
     if (this.prefs.tab === 'pixel') {
-      grid.innerHTML = pixelPictures.map(p => `<button type="button" class="trace-picture pixel-picture" data-pixel-picture="${escape(p.id)}"><span class="trace-thumb">${pixelThumb(p)}</span><strong>${escape(p.name)}</strong></button>`).join('');
+      grid.innerHTML = pixelPictures.map(p => `<button type="button" class="trace-picture pixel-picture" data-pixel-picture="${escape(p.id)}"><span class="trace-thumb">${pixelThumb(p)}</span><strong>${escape(p.name)}</strong></button>`).join('')
+        // The same pictures to print (owner, 5 Dec 2026); also in Worksheets as the Colour by number pack.
+        + (pixelSheetsPack ? `<a class="trace-picture pixel-print" href="${escape(pixelSheetsPack.path)}" target="_blank" rel="noopener" aria-label="Print all ${pixelSheetsPack.pageCount} pictures (PDF, new tab)"><span class="trace-thumb"><img src="assets/printables/previews/colour-by-number.webp" alt="" loading="lazy" draggable="false"></span><strong>Print them</strong></a>` : '');
       return;
     }
     const attr = this.prefs.tab === 'colour' ? 'data-colour-picture' : 'data-trace-picture';
