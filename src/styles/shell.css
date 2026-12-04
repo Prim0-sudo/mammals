@@ -200,7 +200,7 @@ a { text-decoration: none; color: inherit; }
 #app .picker-layout.is-sectioned { overflow-y: auto; overscroll-behavior: contain; padding: 0 4px; }
 #app .picker-layout.is-sectioned .category-grid { flex: none; }
 /* Each section is a column with its families listed under it as picture rows (owner, 4 December 2026). */
-#app .family-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); align-items: start; gap: 12px 14px; padding: 4px 0 10px; }
+#app .family-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: start; gap: 12px 14px; padding: 4px 0 10px; }
 #app .family-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 #app .family-section { flex: none; margin: 6px 0 2px; font-size: 19px; font-weight: 800; line-height: 1.2; color: var(--ink); text-align: left; }
 #app .family-row {
@@ -217,7 +217,8 @@ a { text-decoration: none; color: inherit; }
 #app .family-row .count-pill { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #1e5631; color: #fff; font-size: 14px; font-weight: 800; line-height: 1; }
 #app .family-row .count-unit { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* All Mammals spans the top as a wider green row. */
-#app .family-row--all { grid-column: 1 / -1; justify-self: center; width: min(100%, 420px); background: #1e5631; border-color: #1e5631; box-shadow: 0 4px 0 #0f3a1e; color: #fff; }
+#app .family-picker { display: flex; flex-direction: column; gap: 8px; }
+#app .family-row--all { align-self: center; width: min(100%, 420px); margin-top: 4px; background: #1e5631; border-color: #1e5631; box-shadow: 0 4px 0 #0f3a1e; color: #fff; }
 #app .family-row--all strong { font-size: 19px; }
 #app .family-row--all .count-pill { background: #fff; color: #1e5631; }
 #app .flip-pick .family-row[aria-pressed="true"] { border-color: #e0a800; box-shadow: 0 0 0 3px #f2c94c, 0 4px 0 #b88a00; background: #fff8d6; }
