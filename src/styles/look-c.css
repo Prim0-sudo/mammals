@@ -269,3 +269,13 @@
   background: linear-gradient(#fff, #fff) top / 100% calc(100% - 24px) no-repeat, #1e5631;
 }
 #app .home-tile--more { background: linear-gradient(160deg, #fbf3dc, #efe2bd) top / 100% calc(100% - 24px) no-repeat, #1e5631; }
+
+/* Phonics tile size (owner list 4 Dec 2026): the seven Phonics & Sight Words tiles were three across and
+   about 390 px tall, so half the menu sat below the fold. On tablet and PC they now match the Games menu
+   tiles: four across, the second row of three centred, and the picture box sized to the screen height. */
+@media (min-width: 641px) {
+  #app .phonics-card .phonics-menu { grid-template-columns: repeat(8, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px; }
+  #app .phonics-card .phonics-tile, #app .phonics-card .phonics-tile[data-phonics="sight"] { grid-column: span 2; }
+  #app .phonics-card .phonics-tile:nth-child(5) { grid-column: 2 / span 2; }
+  #app .phonics-card .phonics-tile__art { height: clamp(110px, 24vh, 190px); min-height: 0; }
+}

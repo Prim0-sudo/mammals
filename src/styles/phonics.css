@@ -157,3 +157,14 @@
   #app .sight-family-word { grid-template-rows:90px auto; }
   #app .sight-family-word img { height:90px; }
 }
+
+/* Sight words polish (owner list 4 Dec 2026): the week title in the app font, no greyed-out week
+   button at either end, Find the word centred, a glow on the card being spoken, a green flash on a
+   right answer in Find the word. */
+#app .sight-week-title { font-family: inherit; font-weight: 800; color: #1f4f39; }
+#app .sight-root .sight-nav.is-hidden { visibility: hidden; }
+#app .sight-panel--words { display: grid; }
+#app .sight-panel--words > .sight-action { justify-self: center; min-width: 220px; font-size: 1.15rem; }
+#app .sight-word.is-speaking, #app .sight-family-word.is-speaking { border-color: #e0a73a; box-shadow: 0 5px 0 #d99a1c, 0 0 0 6px rgba(242, 182, 50, .35); }
+#app .sight-word.is-right { border-color: #2f8a5a; background: #e3f5e8; box-shadow: 0 5px 0 #2f8a5a; opacity: 1; }
+#app .sight-find { justify-items: center; }

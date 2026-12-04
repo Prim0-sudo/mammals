@@ -34,12 +34,16 @@ export class SightWordsView {
   }
   fresh() { this.pageLife?.destroy(); this.pageLife = phonicsLife(this.game); this.box.replaceChildren(); }
   // Say one word. With sound off, or no recording yet, the class reads it together.
-  say(word, status) {
+  // The tapped card glows while its word is spoken (polish, owner list 4 Dec 2026).
+  say(word, status, card) {
     if (this.game.paused) return;
     this.voice?.cancel();
+    this.box.querySelectorAll(".is-speaking").forEach((c) => c.classList.remove("is-speaking"));
     if (this.game.audio.muted) { if (status) status.textContent = `Sound is off. Read "${word}" together.`; return; }
     if (status) status.textContent = "";
-    this.voice = playVoice(sightSentence(word), { onError: () => { if (status) status.textContent = `Read "${word}" together.`; } });
+    card?.classList.add("is-speaking");
+    const off = () => card?.classList.remove("is-speaking");
+    this.voice = playVoice(sightSentence(word), { onEnded: off, onCancelled: off, onError: () => { off(); if (status) status.textContent = `Read "${word}" together.`; } });
   }
   list() {
     this.game.state.sightWeek = null;
@@ -70,10 +74,11 @@ export class SightWordsView {
     const back = button("All weeks", () => { if (!this.game.paused) this.list(); }, "learn-action sight-nav secondary-button");
     back.dataset.sightBack = "";
     const title = el("h2", "sight-week-title", `Week ${n}`);
-    const prev = button(n > 1 ? `‹ Week ${n - 1}` : "‹ Week", () => { if (!this.game.paused) this.week(n - 1); }, "learn-action sight-nav secondary-button");
-    prev.disabled = n === 1;
-    const nextWeek = button(n < SIGHT_WEEKS.length ? `Week ${n + 1} ›` : "Week ›", () => { if (!this.game.paused) this.week(n + 1); }, "learn-action sight-nav secondary-button");
-    nextWeek.disabled = n === SIGHT_WEEKS.length;
+    // No greyed "‹ Week" on week 1 (or "Week ›" on the last): the button keeps its place but is hidden.
+    const prev = button(`‹ Week ${n - 1}`, () => { if (!this.game.paused) this.week(n - 1); }, "learn-action sight-nav secondary-button");
+    prev.disabled = n === 1; prev.classList.toggle("is-hidden", n === 1);
+    const nextWeek = button(`Week ${n + 1} ›`, () => { if (!this.game.paused) this.week(n + 1); }, "learn-action sight-nav secondary-button");
+    nextWeek.disabled = n === SIGHT_WEEKS.length; nextWeek.classList.toggle("is-hidden", n === SIGHT_WEEKS.length);
     top.append(back, title, prev, nextWeek);
     this.box.append(top);
 
@@ -83,7 +88,7 @@ export class SightWordsView {
     const status = el("p", "sight-status"); status.setAttribute("aria-live", "polite");
     const cards = el("div", "sight-words");
     for (const word of w.words) {
-      const c = button(word, () => this.say(word, status), "sight-word");
+      const c = button(word, () => this.say(word, status, c), "sight-word");
       c.dataset.sightWord = word;
       cards.append(c);
     }
@@ -104,7 +109,7 @@ export class SightWordsView {
       c.innerHTML = `${pic ? `<img src="${pic}" alt="" draggable="false">` : ""}<span class="sight-family-text"><b>${start}</b><span>${end}</span></span>`;
       if (!pic) c.classList.add("no-picture");
       c.setAttribute("aria-label", word);
-      c.onclick = () => this.say(word, famStatus);
+      c.onclick = () => this.say(word, famStatus, c);
       famGrid.append(c);
     }
     fam.append(famGrid, famStatus);
@@ -157,9 +162,13 @@ export class SightWordsView {
         const c = button(word, () => {
           if (this.game.paused) return;
           if (word === target) {
+            // A short green "yes" before the next word.
             if (!missed) score++;
             turn++;
-            show();
+            c.classList.add("is-right");
+            choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
+            const t = setTimeout(() => { if (box.isConnected) show(); }, 550);
+            this.pageLife.cleanups.push(() => clearTimeout(t));
           } else { missed = true; c.disabled = true; c.classList.add("is-wrong"); }
         }, "sight-word");
         choices.append(c);

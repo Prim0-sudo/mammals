@@ -9,6 +9,7 @@ import { playVoice } from "./shared-voice-player.js";
 import { phonicsLife } from "./phonics-life.js";
 import { mountWheelReading } from "../topics/word-reading.js";
 import { PRONUNCIATION_NOTES } from "../topics/word-sound-plans.js";
+import { readingTimings } from "../audio/reading-timings.js";
 
 // CVC here means consonant, short vowel, consonant sounds: sh, th, ck, ng, tch, ll and ss are one sound each.
 export const CVC_IDS = new Set(["cat", "dog", "rat", "pig", "bat", "cub", "kid", "den", "dig", "run", "hop"]);
@@ -116,8 +117,11 @@ export class WordPracticeView {
       const word = el("span", "reading-word", token);
       words.push(word); sentence.append(word);
     }
+    // Word ends come from the recording itself (src/audio/reading-timings.js, owner list 4 Dec 2026);
+    // a sentence with no timings yet falls back to sharing the clip out by letters.
     let total = 0, lit = -1, voice = null;
-    const ends = words.map((w) => (total += Math.max(2, w.textContent.replace(/[^a-z]/gi, "").length)));
+    const timed = readingTimings[item.sentence];
+    const ends = timed?.length === words.length ? (total = 1, timed) : words.map((w) => (total += Math.max(2, w.textContent.replace(/[^a-z]/gi, "").length)));
     const light = (i) => { if (i === lit) return; words[lit]?.classList.remove("is-reading"); words[i]?.classList.add("is-reading"); lit = i; };
     const status = el("p", "wheel-reading-status");
     status.setAttribute("aria-live", "polite");
