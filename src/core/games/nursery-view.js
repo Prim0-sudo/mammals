@@ -51,6 +51,8 @@ export class View extends TopicGameView {
     const mothers = this.round.mothers.map((id) => `<button class="nu-mother" type="button" data-mother="${id}" aria-label="Mother: ${esc(nameOf(id))}"><span class="nu-mother__art"><img src="${esc(this.art(id))}" alt="" draggable="false"></span><span class="nu-mother__name">${esc(nameOf(id))}</span><span class="nu-mother__kid" aria-hidden="true"></span><span class="nu-mother__say" aria-hidden="true"></span></button>`).join("");
     this.root.innerHTML = `<div class="ig-play nu-play"><div class="ig-dock nu-dock"><p class="nu-status" role="status" aria-live="polite"></p><span class="nu-count"></span></div><div class="ig-stage nu-stage nu-stage--${n}"><div class="nu-meadow" role="group" aria-label="Babies in the meadow">${babies}</div><div class="nu-mothers" role="group" aria-label="Mothers">${mothers}</div></div></div>`;
     this.statusEl = this.root.querySelector(".nu-status");
+    const stage = this.root.querySelector(".nu-stage");
+    if (this.layered(stage, "nursery")) stage.classList.add("is-layered");
     this.babyEls = [...this.root.querySelectorAll("[data-baby]")];
     this.motherEls = [...this.root.querySelectorAll("[data-mother]")];
     // Babies stand a little off the grid, as if they had wandered there.

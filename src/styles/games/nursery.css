@@ -11,6 +11,9 @@
   display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, auto); gap: 6px; padding: 10px 12px 12px;
   background: linear-gradient(180deg, #d9efb8 0%, #c6e49a 48%, #a9cf78 62%, #94c167 100%);
 }
+/* Painted meadow (once installed): the scene sits behind, the babies and mothers above it. */
+.ig-card--nursery .nu-stage.is-layered { background: none; }
+.ig-card--nursery .nu-stage.is-layered > :not(.layered-scene) { position: relative; z-index: 1; }
 .ig-card--nursery .nu-meadow {
   display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
   align-items: center; justify-items: center; min-height: 0; padding: 4px 4%;

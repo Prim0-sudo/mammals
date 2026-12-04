@@ -4,6 +4,7 @@
   background: linear-gradient(#e4f4f0 0 68%, #c6e2da 68% 100%);
 }
 .ig-card--checkup .cu-room.is-layered { background: none; }
+.ig-card--checkup .cu-room.is-layered > :not(.layered-scene) { position: relative; z-index: 1; }
 .ig-card--checkup .cu-visitor { position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0 3%; }
 .ig-card--checkup .cu-pic { position: relative; z-index: 1; flex: 0 1 400px; min-height: 0; width: 100%; max-width: 520px; }
 .ig-card--checkup .cu-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 10px 8px rgba(30, 60, 50, .22)); }

@@ -50,6 +50,7 @@ export class View extends TopicGameView {
     this.s = { slips: 0, homeCount: 0, missed: 0, finished: false, queue: [...this.round.walkers], walkers: [], gate: true, total: this.round.walkers.length };
     this.root.innerHTML = `<div class="ig-play hb-play"><div class="ig-dock hb-dock"><p class="hb-status" role="status" aria-live="polite"></p><div class="hb-hud"><span class="hb-count" aria-live="off"></span><span class="hb-dusk" role="img" aria-label="Time until dark"><span class="hb-dusk__icon" aria-hidden="true"></span><span class="hb-dusk__bar"><i></i></span></span></div></div><div class="ig-stage hb-stage"><div class="hb-night" aria-hidden="true"></div><svg class="hb-map" role="group" aria-label="Paths and homes"></svg></div></div>`;
     this.stageEl = this.root.querySelector(".hb-stage");
+    if (this.layered(this.stageEl, "homes")) this.stageEl.classList.add("is-layered");
     this.svg = this.root.querySelector(".hb-map");
     this.statusEl = this.root.querySelector(".hb-status");
     this.night = this.root.querySelector(".hb-night");

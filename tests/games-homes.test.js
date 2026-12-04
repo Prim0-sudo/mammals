@@ -84,7 +84,8 @@ test("Home Before Dark: the rules take their numbers from SETTINGS", () => {
     assert.match(levelsText[i], new RegExp(`after ${s.dusk} seconds`));
   });
   assert.match(levelsText[0], /one at a time/);
-  assert.match(levelsText[1], new RegExp(`${words[SETTINGS.medium.atOnce]} on the paths at once`));
+  assert.match(levelsText[1], /one at a time/);
+  assert.match(levelsText[2], new RegExp(`${words[SETTINGS.hard.atOnce]} on the paths at once`));
   // Change a number, and the rules change with it.
   const changed = structuredClone(SETTINGS);
   changed.medium.homes = 7;

@@ -117,29 +117,41 @@
   #app .chooser-card .choice-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
 }
 
-/* The Last Leaf, laid out like Plants (17 November 2026): the picture clue is as big as the column allows,
-   the scene sits under it, and the word, tries and a seven-across keyboard fill the right. */
-#app .spelling-layout { height: 100%; max-width: none; margin: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; gap: 24px; }
-#app .spelling-left { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-#app .spelling-clue-card { flex: 1 1 0; min-height: 0; width: 100%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+/* Spelling (owner, 4 Dec 2026): the keyboard is always at the bottom, full width, with the word and tries
+   above it. The picture clue and the trail scene share all the space that is left: side by side on wide
+   screens, one above the other on upright ones. The scene fits its box by container size, so it grows
+   to fill the space without losing its 1672 × 941 shape. */
+#app .spelling-layout { height: 100%; max-width: none; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 14px; }
+#app .spelling-left { min-width: 0; min-height: 0; display: flex; flex-direction: row; align-items: stretch; gap: 18px; }
+#app .spelling-clue-card { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
 #app .spelling-clue-card .spelling-clue {
   width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-sizing: border-box;
   background: #fff; border: 4px solid #fff; border-radius: 22px; box-shadow: 0 6px 0 #cbe6c9;
 }
-#app .spelling-left .spelling-play { flex: none; width: 100%; }
+#app .spelling-left .spelling-play { flex: 1.7 1 0; min-width: 0; min-height: 0; width: auto; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+#app .spelling-left .spelling-play .homeward-trail { width: min(100cqw, (100cqh - 44px) * 1672 / 941); max-width: none; flex: none; }
 #app .spelling-left .ll-scene, #app .spelling-left .l5-scene { max-width: min(100%, 520px); }
-#app .spelling-right { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#app .spelling-right { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 #app .spelling-right .spelling-word { margin: 0; }
 #app .spelling-right .spelling-attempts { justify-content: center; flex-wrap: wrap; gap: 4px 14px; padding: 0; font-size: 16px; text-align: center; }
-/* Flex, not grid, so an unfinished last row of letters sits centred under the others */
-#app .spelling-right .keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 360px; width: 100%; margin: 0 auto; }
-#app .spelling-right .letter-key { flex: 0 0 calc((100% - 36px) / 7); width: auto; height: 46px; }
-/* Upright tablets and phones: one column, clue on top, then the scene, then the letters */
+/* Flex, not grid, so an unfinished last row of letters sits centred under the others: 13 across in two rows */
+#app .spelling-right .keyboard { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 760px; width: 100%; margin: 0 auto; }
+#app .spelling-right .letter-key { flex: 0 0 calc((100% - 72px) / 13); width: auto; height: 50px; }
+/* No empty feedback strip under the keyboard; at the end of a word the message and Next take that place. */
+#app .game-panel[data-game="spelling"] .feedback:empty { display: none; }
+/* Wide screens: the scene keeps clear of the Listen button in the top right corner. */
+@media (min-aspect-ratio: 1/1) { #app .game-panel[data-game="spelling"] .has-listen ~ #content .spelling-left { padding-right: 78px; } }
+/* Upright tablets and phones: the picture above the scene, nine letters across in three rows */
 @media (max-aspect-ratio: 1/1) {
-  #app .spelling-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
+  #app .spelling-left { flex-direction: column; gap: 10px; }
+  #app .spelling-clue-card { flex: 1 1 0; }
+  #app .spelling-left .spelling-play { flex: 1.6 1 0; }
   #app .spelling-left .ll-scene, #app .spelling-left .l5-scene { max-width: 480px; }
-  #app .spelling-right .keyboard { max-width: 520px; }
-  #app .spelling-right .letter-key { flex-basis: calc((100% - 48px) / 9); }
+  #app .spelling-right .keyboard { max-width: 560px; }
+  #app .spelling-right .letter-key { flex-basis: calc((100% - 48px) / 9); height: 52px; }
+}
+@media (max-width: 500px) {
+  #app .spelling-right .letter-key { height: 44px; }
 }
 
 /* Home, Activities and Phonics tiles take Look C too (20 November): one menu card style everywhere. */

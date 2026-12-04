@@ -759,3 +759,42 @@ a { text-decoration: none; color: inherit; }
 #app .flip-board .tile-front { padding: 4px 3px 3px; gap: 1px; }
 #app .flip-board .tile-art { max-height: calc(var(--tile, 132px) * .74); }
 #app .flip-board .tile-front span { font-size: clamp(8px, calc(var(--tile, 132px) * .085), 12px); }
+/* Flip card backs (owner, 4 Dec 2026): a savanna card instead of a plain number. Faint paw prints on the
+   green, a cream inner frame, and the number set in a cream diamond with a gold edge. All CSS, no image file. */
+#app .flip-board .tile-back { isolation: isolate; overflow: hidden; color: #1f4f39; font-size: calc(var(--tile, 132px) * .2);
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Cg fill=%27%23fff8d6%27 fill-opacity=%27.13%27%3E%3Cellipse cx=%2710%27 cy=%2713%27 rx=%274%27 ry=%273.4%27/%3E%3Ccircle cx=%275.6%27 cy=%278.4%27 r=%271.6%27/%3E%3Ccircle cx=%278.6%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%2711.8%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%2714.6%27 cy=%278.4%27 r=%271.6%27/%3E%3Cellipse cx=%2730%27 cy=%2733%27 rx=%274%27 ry=%273.4%27/%3E%3Ccircle cx=%2725.6%27 cy=%2728.4%27 r=%271.6%27/%3E%3Ccircle cx=%2728.6%27 cy=%2726%27 r=%271.6%27/%3E%3Ccircle cx=%2731.8%27 cy=%2726%27 r=%271.6%27/%3E%3Ccircle cx=%2734.6%27 cy=%2728.4%27 r=%271.6%27/%3E%3C/g%3E%3C/svg%3E") center / calc(var(--tile, 132px) * .34) repeat, radial-gradient(circle at 50% 45%, #5aa96c, #2e6e4c 70%, #22573d); }
+#app .flip-board .tile-back::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--tile, 132px) * .38); height: calc(var(--tile, 132px) * .38);
+  transform: translate(-50%, -50%) rotate(45deg); background: linear-gradient(145deg, #fffbe8, #f3e3a8); border: max(2px, calc(var(--tile, 132px) * .022)) solid #d8a93a; border-radius: calc(var(--tile, 132px) * .05); box-shadow: 0 0 0 calc(var(--tile, 132px) * .025) #2e6e4c, 0 0 0 calc(var(--tile, 132px) * .04) #f3e3a866; }
+#app .flip-board .tile-back::after { content: ""; position: absolute; z-index: -1; inset: calc(var(--tile, 132px) * .055); border: max(1.5px, calc(var(--tile, 132px) * .014)) solid #fff8d68c; border-radius: calc(var(--tile, 132px) * .07); }
+/* Field Basket with punch (owner, 4 Dec 2026: "it doesn't punch"). The basket grows to fill the stage and stands
+   on a sunny patch of grass, the chips are bigger, the picked animal rises well above the basket, and the
+   reading card that follows shows the animal big (no small beige circle). Picture Reel shares the card. */
+#app .jar-stage:has(.bug-jar) { gap: 12px; container-type: size; width: 100%; overflow-x: clip; }
+#app .jar-scene:has(.bug-jar) { isolation: isolate; padding: 0 6vw; }
+#app .jar-scene:has(.bug-jar)::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 46%; width: 135%; aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(closest-side, #fff1b0, #fff1b000); pointer-events: none; }
+#app .jar-scene:has(.bug-jar)::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -3%; width: 92%; height: 24%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #a9c76c, #8fb35a 62%, #8fb35a00); pointer-events: none; }
+#app .jar-scene .bug-jar { width: max(200px, min(600px, 78cqw, (100cqh - 150px) * 1.376)); height: auto; aspect-ratio: 600 / 436; filter: drop-shadow(0 10px 8px #5a3d1a33); }
+#app .jar-scene:has(.bug-jar) .jar-prize { inset: -34% -20% 28%; z-index: 2; }
+#app .jar-scene:has(.bug-jar) .prize-art { width: clamp(160px, 52cqh, 330px); height: clamp(160px, 52cqh, 330px); }
+#app .jar-stage:has(.bug-jar) .jar-chip { width: 54px; height: 54px; }
+#app .jar-stage:has(.bug-jar) .jar-chip.is-hot, #app .jar-stage:has(.bug-jar) .jar-chip.is-picked { width: 64px; height: 64px; }
+#app .jar-stage:has(.bug-jar) .pick-label { font-size: 30px; }
+#app .pick-card { width: min(760px, 100%); }
+#app .pick-card__picture { width: min(460px, 100%); height: clamp(190px, 40vh, 360px); }
+#app .pick-card__picture .feature-art { background: none; padding: 0; border-radius: 0; }
+/* Wide screens: the animal on the left as tall as the card, its name, kind, meaning and Next on the right. */
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) {
+  #app .pick-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 28px; row-gap: 10px; width: min(1000px, 100%); height: min(100%, 470px); text-align: left; justify-items: start; }
+  #app .pick-card__picture { grid-column: 1; grid-row: 1 / -1; width: 100%; height: 100%; }
+  #app .pick-card > :not(.pick-card__picture) { grid-column: 2; }
+  #app .pick-card .pick-word { grid-row: 2; }
+  #app .pick-card .kind-of-tag { grid-row: 3; }
+  #app .pick-card .definition { grid-row: 4; }
+  #app .pick-card .pick-actions { grid-row: 5; align-self: start; margin-top: 6px; }
+}
+@media (max-width: 500px) {
+  #app .jar-stage:has(.bug-jar) .jar-chip { width: 40px; height: 40px; }
+  #app .jar-stage:has(.bug-jar) .jar-chip.is-hot, #app .jar-stage:has(.bug-jar) .jar-chip.is-picked { width: 46px; height: 46px; }
+  #app .jar-stage:has(.bug-jar) .pick-label { font-size: 22px; }
+  #app .pick-card__picture { height: clamp(170px, 30vh, 260px); }
+}

@@ -24,6 +24,12 @@ export const SCENES = {
     layers: [["landing/ground", 0.3]],
     clouds: [],
   },
+  // The three education games without scenery (owner, 4 Dec 2026). Brief: docs/game-art/codex-scenery-education.md.
+  // Each is a painted back plane and a front plane with a transparent top; until both are in READY the
+  // games keep their gradient.
+  checkup: { layers: [["games/scene-checkup-back", 0.1], ["games/scene-checkup-front", 0.25]], clouds: [], amount: 0.6 },
+  homes: { layers: [["games/scene-homes-back", 0.1], ["games/scene-homes-front", 0.25]], clouds: [], amount: 0.6 },
+  nursery: { layers: [["games/scene-nursery-back", 0.1], ["games/scene-nursery-front", 0.25]], clouds: [], amount: 0.6 },
 };
 
 // Safari animals and jeep, measured on the 3344 x 1882 ground layer (docs/landing-art/2026-11-29-safari/).

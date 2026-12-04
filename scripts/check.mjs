@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { topic } from "../src/topics/mammals.js";
 import { webpSize } from "../tools/art/webp-size.mjs";
 import { validateTopic, assetPaths } from "../src/core/topic-validator.js";
-import { storyVideos, lessonVideos } from "../src/topics/story-videos.js";
+import { storyVideos, lessonVideos, retiredVideos } from "../src/topics/story-videos.js";
 import { wordOrder } from "../src/topics/word-order.js";
 
 const json = async (path) => JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));
@@ -61,7 +61,7 @@ for (const path of new Set(assetPaths(topic))) {
 if (bytes > topic.performance.maxTotalAssetBytes) throw Error("Total asset budget exceeded");
 
 // Storybook and lesson videos (none yet): each video, poster and caption exists and stays under Cloudflare Pages' 25 MiB.
-for (const v of [...storyVideos, ...lessonVideos])
+for (const v of [...storyVideos, ...lessonVideos, ...retiredVideos])
   for (const path of [v.src, v.poster, v.captions]) {
     const info = await stat(new URL("../" + path, import.meta.url)).catch(() => null);
     if (!info?.size || info.size > 25 * 1024 * 1024) throw Error("Media video file missing or over 25 MiB: " + path);

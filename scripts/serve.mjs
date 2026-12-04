@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, dirname, extname, relative, isAbsolute } from "node:path";
@@ -43,14 +44,27 @@ createServer(async (req, res) => {
       res.writeHead(403).end();
       return;
     }
-    if (!(await stat(file)).isFile()) throw Error("Not a file");
-    res
-      .writeHead(200, {
-        "Content-Type": types[extname(file)] || "application/octet-stream",
-        "Cache-Control": "no-store",
-        "X-Content-Type-Options": "nosniff",
-      })
-      .end(await readFile(file));
+    const info = await stat(file);
+    if (!info.isFile()) throw Error("Not a file");
+    const headers = {
+      "Content-Type": types[extname(file)] || "application/octet-stream",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Accept-Ranges": "bytes",
+    };
+    // Byte ranges (4 Dec 2026): without them a browser cannot seek a video, so skipping back failed.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (range && (range[1] || range[2])) {
+      const size = info.size;
+      let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+      let end = range[1] && range[2] ? Number(range[2]) : size - 1;
+      start = Math.max(0, start); end = Math.min(end, size - 1);
+      if (start > end) { res.writeHead(416, { "Content-Range": `bytes */${size}` }).end(); return; }
+      res.writeHead(206, { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+      createReadStream(file, { start, end }).pipe(res);
+      return;
+    }
+    res.writeHead(200, { ...headers, "Content-Length": info.size }).end(await readFile(file));
   } catch {
     res.writeHead(404).end("Not found");
   }
