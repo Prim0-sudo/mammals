@@ -1,6 +1,6 @@
 // Media for Mammal Discovery Club (ported from Plants, the series reference): Flashcards (flashcards in
-// four A4 layouts and sound mats; tracing sheets moved to Arts & Crafts > Worksheets, 2 Dec 2026), the storybook Videos, and the whole-topic Presentation with the
-// narrated lessons below it. Books and Songs tabs show even while empty, with a "coming soon" note (owner, 19 November 2026).
+// four A4 layouts and sound mats; tracing sheets moved to Arts & Crafts > Worksheets, 2 Dec 2026), Videos (storybooks, then the
+// narrated lessons, owner 5 Dec 2026) and the whole-topic Presentation. Books and Songs tabs show even while empty, with a "coming soon" note (owner, 19 November 2026).
 import { topicFlashcards } from "../topics/flashcards.js";
 import { soundMats } from "../topics/sound-mats.js";
 import { topicPresentation, introPresentation } from "../topics/presentation.js";
@@ -45,11 +45,15 @@ export class MediaView {
     if (open) open.onclick = () => !game.paused && openStartHere(game);
     const body = root.querySelector(".media-body");
     this.players = [];
-    if (m.section === "presentation") {
-      this.presentation(body, m);
+    // Narrated lessons are videos, not presentations (owner, 5 Dec 2026): they sit in Videos under the
+    // storybooks, and Presentation keeps only the slide decks.
+    if (m.section === "presentation") this.presentation(body, m);
+    else if (m.section === "videos") {
+      body.insertAdjacentHTML("beforeend", '<h2 class="media-lessons-title">Storybook videos</h2>');
+      this.videos(body, storyVideos, "videos");
       body.insertAdjacentHTML("beforeend", '<h2 class="media-lessons-title">Narrated lessons</h2>');
       this.videos(body, lessonVideos, "lessons");
-    } else if (m.section === "videos") this.videos(body, storyVideos, "videos");
+    }
     else if (EMPTY[m.section]) this.empty(body, m.section);
     else this.printables(body, m);
   }

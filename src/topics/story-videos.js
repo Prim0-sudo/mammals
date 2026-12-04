@@ -17,7 +17,7 @@ export const storyVideos = [
   story("A Year with the Badgers", "badger-year", "One badger sett through the seasons: winter sleep, cubs born, summer play, autumn feasting and home again."),
 ];
 
-// One narrated lesson per group, shown under the Presentation like Insects' "Narrated lessons".
+// One narrated lesson per group, shown in Media > Videos under the storybooks (owner, 5 Dec 2026).
 export const lessonVideos = [
   lesson("What is a mammal?", "what-is-a-mammal", "Fur, a backbone, lungs and milk: the clues that make a mammal."),
   story("Mammal or Not?", "mammal-or-not", "Check the clues: the whale and the bat are mammals, the shark and the penguin are not, and so are you!"),
