@@ -759,16 +759,14 @@ export class GameEngine {
     // Meet the Mammals has 27 families, so they sit under section headings (vocabulary plan v2).
     const sectioned = list.some((f) => f.section !== undefined);
     const flip = s.mode === "flip", grid = `category-grid${flip ? " flip-pick" : ""}`;
-    // Sectioned (owner, 4 December 2026): each section is a column with its families listed under it as
-    // small picture rows, so the whole menu fits with little scrolling.
-    const row = (id, label, picture, count, extra = "") =>
-      `<button class="family-row${extra}" data-family="${id}"><span class="family-row__art">${picture ? this.img(picture, "category-art", "") : ""}</span><strong>${esc(label)}</strong><span class="count-pill">${count}<span class="count-unit"> ${count === 1 ? "word" : "words"}</span></span></button>`;
+    // Sectioned (owner, 4 December 2026): each section is a column with its family picture cards stacked
+    // under it, All Mammals above them.
     const body = sectioned
-      ? `<div class="family-picker${flip ? " flip-pick" : ""}">${row(groupId, `All ${group.label.replace(/^Meet the /, "")}`, group, total, " family-row--all")}<div class="family-columns">` +
+      ? `<div class="family-picker${flip ? " flip-pick" : ""}"><div class="family-all">${all}</div><div class="family-columns">` +
         familySections
           .map((title, i) => [title, list.filter((f) => f.section === i)])
           .filter(([, fs]) => fs.length)
-          .map(([title, fs]) => `<section class="family-col"><h3 class="family-section">${esc(title)}</h3>${fs.map((f) => row(f.id, f.label, this.lookup.get(f.imageId), f.count)).join("")}</section>`)
+          .map(([title, fs]) => `<section class="family-col"><h3 class="family-section">${esc(title)}</h3>${fs.map(familyCard).join("")}</section>`)
           .join("") +
         "</div></div>"
       : `<div class="${grid}">${[all, ...list.map(familyCard)].join("")}</div>`;
