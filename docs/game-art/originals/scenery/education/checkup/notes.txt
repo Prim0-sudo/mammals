@@ -1,0 +1,24 @@
+Mammal Check-up scenery
+
+checkup-back.png is an opaque RGB PNG at 2400 × 1600.
+checkup-front.png is an RGBA PNG at 2400 × 1600.
+contact-sheet.png shows the back, the front on a checkerboard, and the
+stacked planes from left to right. The outlined square marks the central
+1200 × 1200, from x = 600 to 1800 and y = 200 to 1400 in the originals.
+
+The selected room render was scaled from 1536 × 1024. The generated rug
+was fitted to the floor perspective in the left half of the frame.
+Near-zero alpha specks from the rug cutout were cleared during export.
+The front uses a softly faded strip of the back plane's own floor at the
+bottom, so the floor matches pixel for pixel when both planes are aligned.
+
+The wall meets the floor at about y = 1142 (71.4% of the canvas). The
+visitor has open space on the left with the mat centred near the 78%
+foot line. The shelf sits against the right wall and the middle is quiet.
+The window, shelf props and rug stay in view in centred 3:4 and 16:9 crops.
+
+I checked the scenery at full size for text, signs, labels, people and
+animals. The front has zero alpha across the top 1120 rows. I checked the
+rug over light and dark backgrounds and on the wood floor for visible
+fringing, halo, or a rectangular matte. The only visible elements in
+the front are the rug and near floor strip.

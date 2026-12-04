@@ -1,0 +1,23 @@
+Home Before Dark scenery
+
+homes-back.png is an opaque 2400 × 1600 RGB PNG. The 1536 × 1024
+source was cropped to 3:2 with the distant horizon in the top 12–15%
+and then resized to the delivery dimensions. The low sun is on the right.
+
+homes-front.png is a 2400 × 1600 RGBA PNG. The cutouts keep their
+generated alpha with near-zero specks cleared. Tufts were resized
+proportionally and placed along the lower edge, with taller clumps at
+the corners. The first pixel with nonzero alpha is at y = 1413, so
+every visible plant falls within the bottom 12% of the canvas.
+
+The contact sheet shows the back, front on a checkerboard, and both
+planes stacked, from left to right. The thin outline on the stacked
+view marks x = 600 to 1800 and y = 200 to 1400 in the originals.
+
+The full-size inspection found a quiet field with no paths and no
+text, signs, labels, people or animals. The foreground was checked
+on light and dark grounds and on the meadow for alignment and clean
+edges. The sky is warm golden hour, and the grass leaves the centre
+open for the game's map. The sun and field remain visible in both
+centred 3:4 and 16:9 cover crops. The 16:9 crop trims most of the
+bottom fringe, leaving the tips at the corners.

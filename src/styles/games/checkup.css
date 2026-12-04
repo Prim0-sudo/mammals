@@ -69,6 +69,10 @@
   .ig-card--checkup .cu-stamp-btn kbd { display: none; }
   .ig-card--checkup .cu-stamp { font-size: 24px; }
   .ig-card--checkup .cu-name { font-size: 20px; }
+  /* Upright: the visitor's feet sit near 56% of the room, so the painted room is drawn smaller and from the top,
+     putting its mat under the feet; below it the plain floor colour runs on behind the checks (4 Dec 2026). */
+  .ig-card--checkup .layered-scene--checkup .layered-scene__plane { background-size: auto 72%; background-position: 50% 0; }
+  .ig-card--checkup .layered-scene--checkup [data-layer="scene-checkup-back"] { background-color: #dcbb94; }
 }
 @media (max-width: 500px) {
   .ig-card--checkup .cu-status { font-size: 16px; }

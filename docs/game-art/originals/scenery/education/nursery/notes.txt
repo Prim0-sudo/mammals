@@ -1,0 +1,24 @@
+Nursery Round-up scenery
+
+nursery-back.png is an opaque 2400 × 1600 RGB PNG. The 1536 × 1024
+ImageGen source was reframed to put the meadow's far edge at about
+y = 400, then resized to delivery dimensions. The sky and distant
+farm features occupy the upper quarter. The grass stays flat and even
+through the centre and the bottom card area.
+
+nursery-front.png is a 2400 × 1600 RGBA PNG. The two generated post,
+grass and daisy cutouts were scaled proportionally and placed at the
+lower side edges. The generated alpha was kept, with near-zero specks
+cleared. Visible pixels start at y = 1280. The full central 1200-pixel
+width has zero foreground alpha.
+
+The contact sheet shows the back, the front on a checkerboard and the
+stacked planes, from left to right. The thin white box marks the
+central 1200 × 1200 area, from x = 600 to 1800 and y = 200 to 1400.
+
+At full size, both planes were checked for text, signs, labels, people
+and animals. The cutouts were checked over light and dark solids and
+over the grass for clean edges, matching light and perspective. In the
+centred 16:9 cover crop the posts appear at the lower edges. The 3:4
+cover crop retains the barn, fence and meadow and crops away the side
+cutouts. The files are ready for contact-sheet review.
