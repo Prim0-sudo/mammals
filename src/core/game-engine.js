@@ -759,13 +759,18 @@ export class GameEngine {
     // Meet the Mammals has 27 families, so they sit under section headings (vocabulary plan v2).
     const sectioned = list.some((f) => f.section !== undefined);
     const flip = s.mode === "flip", grid = `category-grid${flip ? " flip-pick" : ""}`;
+    // Sectioned (owner, 4 December 2026): each section is a column with its families listed under it as
+    // small picture rows, so the whole menu fits with little scrolling.
+    const row = (id, label, picture, count, extra = "") =>
+      `<button class="family-row${extra}" data-family="${id}"><span class="family-row__art">${picture ? this.img(picture, "category-art", "") : ""}</span><strong>${esc(label)}</strong><span class="count-pill">${count}<span class="count-unit"> ${count === 1 ? "word" : "words"}</span></span></button>`;
     const body = sectioned
-      ? `<div class="${grid}">${all}</div>` +
+      ? `<div class="family-columns${flip ? " flip-pick" : ""}">${row(groupId, `All ${group.label.replace(/^Meet the /, "")}`, group, total, " family-row--all")}` +
         familySections
           .map((title, i) => [title, list.filter((f) => f.section === i)])
           .filter(([, fs]) => fs.length)
-          .map(([title, fs]) => `<h3 class="family-section">${esc(title)}</h3><div class="${grid}">${fs.map(familyCard).join("")}</div>`)
-          .join("")
+          .map(([title, fs]) => `<section class="family-col"><h3 class="family-section">${esc(title)}</h3>${fs.map((f) => row(f.id, f.label, this.lookup.get(f.imageId), f.count)).join("")}</section>`)
+          .join("") +
+        "</div>"
       : `<div class="${grid}">${[all, ...list.map(familyCard)].join("")}</div>`;
     const allLabel = `All ${group.label.replace(/^Meet the /, "")}`;
     const bar = flip ? `<div class="flip-pick-bar"><p class="flip-pick-count" aria-live="polite"></p><button type="button" class="button button--secondary" data-flip-topup>Top up from ${esc(allLabel)}</button><button type="button" class="button" data-flip-play>Play</button></div>` : "";

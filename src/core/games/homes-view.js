@@ -1,7 +1,8 @@
 // Home Before Dark (education, DESIGN.md section 2): a path network at dusk. Walkers come in at the
 // start; switches where the path splits send them up or down; each must reach its own home before dark.
-// Landscape: the tree runs left to right with the homes down the right. Portrait (phones): top to bottom,
-// with five or seven homes in two staggered rows along the bottom.
+// The tree always runs top to bottom (owner, 4 December 2026: easier to follow than left to right), with the
+// homes along the bottom; five or seven homes on a narrow stage go in two staggered rows. A walker at the wrong
+// home walks back only as far as the first switch, then turns and follows the switches again.
 import { TopicGameView, esc } from "../topic-games-kit.js";
 import { HOMES, SETTINGS, buildRound, switchesOf, leavesOf, nameOf, rightLine, wrongLine, enterLine, waitLine, START_LINE, DARK_LINE } from "../../topics/games/homes.js";
 import { roundStars } from "../../topics/topic-games.js";
@@ -140,8 +141,8 @@ export class View extends TopicGameView {
     if (!W || !H) return;
     this.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const n = this.leaves.length;
-    const portrait = (this.portrait = W / H < 0.95);
-    const stagger = portrait && n >= 5;
+    const portrait = (this.portrait = true);
+    const stagger = n >= 5 && (W - 16) / n < 110;
     const phone = W < 520;
     this.font = phone ? 15 : 16;
     // P(a, c): a runs from the start to the homes, c across them.
@@ -430,10 +431,18 @@ export class View extends TopicGameView {
       // Back up the route the way it came; no switches needed.
       w.route.pop();
       const up = w.route.at(-1);
-      if (up) return this.move(w, up, 1, 0);
-      w.state = "waiting";
+      // Back at the first switch (owner, 4 December 2026): turn round here and follow the switches again,
+      // as they stand now; never all the way back to the start.
+      if (up && up !== this.rootNode) return this.move(w, up, 1, 0);
+      w.state = "turning";
       this.walkBob(w, false);
-      this.after(900, () => this.go(w));
+      this.after(this.reduced ? 500 : 350, () => {
+        if (!this.s || this.s.finished || w.state !== "turning") return;
+        w.state = "walking";
+        w.route = [this.rootNode];
+        this.walkBob(w, true);
+        this.reached(w, this.rootNode, 1);
+      });
       return;
     }
     if (node.leaf !== null) return this.arrive(w, node);
@@ -471,7 +480,7 @@ export class View extends TopicGameView {
       this.after(this.cfg.atOnce === 1 ? 500 : 200, () => this.pump());
       return;
     }
-    // Wrong home: a slip; the walker sniffs, says whose home this is, and walks back to try again.
+    // Wrong home: a slip; the walker sniffs, says whose home this is, and walks back to the first switch.
     s.slips++;
     w.state = "sniffing";
     this.say(wrongLine(w.id, leaf.home));
