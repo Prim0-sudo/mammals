@@ -1,0 +1,10 @@
+Batch 4 review
+
+All 22 pictures were generated individually in the Mammal Discovery Club studio-photo style. The red X follows the flat-symbol specification. All files are 1024 × 1024 RGBA PNGs. The longest visible side of each cutout is about 85% of the square. The contact sheet shows the pictures in brief order at 120 px.
+
+The troll was regenerated to give the whole hair tuft clear space. The second floss take uses a finer, flatter loose strand. During export, very faint stray alpha was cleared from the empty areas of the cutouts.
+
+The fruit stall has a single £2 price sign. The mother chimpanzee makes a gentle call with slightly parted lips, with no teeth visible. The sea lion’s ball is suspended just above its nose.
+
+No unresolved deviations identified in review.
+
