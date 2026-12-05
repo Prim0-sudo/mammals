@@ -17,13 +17,13 @@
   - Re-run the script, then `tools/art/worksheet-previews.py`, after changing a picture. A test catches a stale pack.
 - **Port note:** docs/PORT-NOTE-2026-12-05.md lists every 4–5 Dec change. It was sent to the Insects and Plants sessions to make in their own apps.
 - **Blueprint:** the same changes were added to docs/BLUEPRINT-DELTA.md ("Added 4–5 Dec").
-- **Not pushed yet.**
+- Pushed 5 Dec (6de1c53).
 
 ## Mammal or lookalike? lesson plan (5 Dec 2026, owner)
 - Owner asked for teaching material showing why a whale is a mammal and a shark is not, beyond "breathes air, feeds milk". Plan in docs/LOOKALIKES-PLAN.md: Dolphin or shark? pilot (tail, breathing, skin, flipper bones, babies, warm or cool), a narrated video plus a matching deck, then bat/bird, seal/penguin, pangolin/lizard, platypus. **Waiting on the owner's go-ahead** before any art or scripts.
 
 ## Narrated lessons moved into Media > Videos (5 Dec 2026, owner)
-- Owner: narrated videos are not narrated presentations. Videos now shows two playlists, Storybook videos (6) then Narrated lessons (12); Presentation keeps only the two slide decks. The 7 retired storybooks (story-videos.js `retiredVideos`) are still off the list; owner asked why Videos had only 6, the answer is the 4 Dec story-vs-concept split. Committed locally, not pushed.
+- Owner: narrated videos are not narrated presentations. Videos now shows two playlists, Storybook videos (6) then Narrated lessons (12); Presentation keeps only the two slide decks. The 7 retired storybooks (story-videos.js `retiredVideos`) are still off the list; owner asked why Videos had only 6, the answer is the 4 Dec story-vs-concept split. Pushed 5 Dec.
 
 ## Colouring moved into Draw, Trace & Colour; tracing sheets into Worksheets (2 Dec 2026, owner)
 - Arts & Crafts cards are now **Worksheets**, **Draw, Trace & Colour** and Crafts. The standalone Colouring page and its blank page are gone (owner: no redundant pages).
@@ -33,7 +33,7 @@
 - **Insects and Plants still use the old layout.** Port this change there if the owner wants them to match.
 - Checked: npm test, check and build passed; browser 29 pass lines, homeward 9; layout showed no overflow. Pushed (1616167).
 
-## Owner list of 4 Dec 2026 (in progress)
+## Owner list of 4 Dec 2026 (all done, pushed 5 Dec to 6de1c53)
 - **Homeward Trail:** the keyboard is always at the bottom, full width; the picture and the trail scene share the rest (side by side on wide screens, stacked on upright ones). No empty feedback strip under the keyboard.
 - **Flip card backs:** a savanna card in CSS (paw prints, cream frame, the number in a gold-edged diamond).
 - **Field Basket:** the basket fills the stage on a sunny grass patch, bigger chips, the animal rises higher; the reading card puts the animal big on the left on wide screens.
@@ -45,7 +45,7 @@
 - **Home Before Dark:** owner option 1. Easy and Medium send one animal at a time; Hard sends two at once (it was three). The rules text follows SETTINGS.
 - **Home Before Dark, later the same day:** the trail always runs top to bottom (it was left to right on wide screens), homes along the bottom. An animal at the wrong home walks back only as far as the first arrow, turns there and follows the arrows as they stand; it never goes back to the start.
 - **Family picker (Meet the Mammals):** each section is a column (Cats, dogs & cousins; Small mammals; ...) with its families listed under it as the usual picture cards stacked under it (the owner found the small rows too hard to see); All Mammals sits above. Two group columns on phones. Flip the Tiles picking still works. Other Animals keeps its cards (no sections).
-- **The last 7 items, done 5 Dec (home PC), committed locally, not pushed.** The owner's full wording is only on the work PC; these follow the short names above.
+- **The last 7 items, done 5 Dec (home PC), pushed 5 Dec.** The owner's full wording is only on the work PC; these follow the short names above.
   - **Phonics tile size:** the seven Phonics & Sight Words tiles sit four across then three centred, like the Games menu, all on one screen at PC size (look-c.css).
   - **Sight words polish:** each word is spoken in a sentence, "The word is in." (198 new Kokoro clips; Kokoro said single words badly); the tapped card glows while it speaks; the week arrows are hidden, not greyed, on weeks 1 and 25; Find the word flashes green before the next word.
   - **Reading highlight sync:** tools/voice/reading-timings.mjs finds the real gaps in each Listen & Read clip with ffmpeg and writes src/audio/reading-timings.js (386 sentences). Run it again after recording new reading clips.
