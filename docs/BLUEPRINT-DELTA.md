@@ -53,3 +53,10 @@ This is a running list of changes made in Mammals. When the vocabulary update is
 - **Every theme has one life-size mask worksheet:** cut-out eyes, string holes, a colour guide and steps. Mammals has a fox; Insects and Plants each choose their own.
 - **Education games have painted back and front planes.** A stage is cropped around the spot where the character stands.
 - **Idea, waiting on the owner:** "Mammal or lookalike?" lessons (docs/LOOKALIKES-PLAN.md), a video and a deck per pair. Other themes would use their own lookalikes.
+
+## Added 5 Dec 2026: "Mammal or lookalike?" lesson series (pilot: Dolphin or shark?)
+- A lookalike lesson compares the theme's animal with one that looks like it but is not in the group, clue by clue, with things a child can see (tail, breathing, skin, bones inside the limb, babies, warm or cool). Plan: docs/LOOKALIKES-PLAN.md.
+- Each lesson is a narrated video in Media > Videos > Narrated lessons **and** a matching deck in Media > Presentation (the same clues in the same order). Clue slides ask first and pop the answers on click.
+- The lesson renderer (ludimi-video-production/06-automation/mammals-lessons) has a `compare` scene (two or more cards side by side with name tags; `animate: "tails"` rocks the pictures) and `pictureDir` (transparent PNGs from the app repo).
+- Art: about 14 studio-photo pictures per lesson from one Codex brief (docs/lookalikes/lesson-1-dolphin-shark/BRIEF-art.md is the model), reusing the app's word pictures where they fit.
+- Other themes: Insects could do insect or lookalike (spider, woodlouse); Plants could do plant or lookalike (mushroom, coral).
