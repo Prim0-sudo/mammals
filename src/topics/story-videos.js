@@ -15,19 +15,20 @@ export const storyVideos = [
   story("The Whale and Her Calf", "whale", "A mother whale and her calf come up to breathe, the calf drinks milk and they dive."),
   story("The Badger Watcher", "watcher", "Sit still and quiet, use binoculars, and watch badger cubs play without touching or feeding."),
   story("A Year with the Badgers", "badger-year", "One badger sett through the seasons: winter sleep, cubs born, summer play, autumn feasting and home again."),
+  // The one storybook with three animals (owner, 5 Dec 2026): it is a story, not a lesson.
+  story("Who's Awake at Night?", "night", "A fox, a bat and a hedgehog come out in the garden after dark."),
 ];
 
-// One narrated lesson per group, shown in Media > Videos under the storybooks (owner, 5 Dec 2026).
+// One narrated lesson per group, plus Dolphin or shark?, shown in Media > Videos under the storybooks (owner, 5 Dec 2026).
+// Only lessons here; no storybook-style videos (owner, 5 Dec 2026).
 export const lessonVideos = [
   lesson("What is a mammal?", "what-is-a-mammal", "Fur, a backbone, lungs and milk: the clues that make a mammal."),
-  story("Mammal or Not?", "mammal-or-not", "Check the clues: the whale and the bat are mammals, the shark and the penguin are not, and so are you!"),
   lesson("Mammal bodies", "mammal-bodies", "Fur, whiskers, paws, hooves, trunks and pouches, and what each one is for."),
   lesson("Mammal babies", "mammal-babies", "Kittens, lambs, joeys and cubs: how mammal mums look after their young."),
   lesson("What mammals eat", "what-mammals-eat", "Plant-eaters, meat-eaters, and the water every mammal needs."),
   lesson("Mammal homes", "mammal-homes", "Warrens, setts, dens, dreys and holts: the homes mammals live in."),
   lesson("How mammals move", "how-mammals-move", "Run, hop, climb, swim, and the one mammal that can fly."),
   lesson("Staying safe", "staying-safe", "Sniffing, hiding, camouflage, lookouts and herds: how mammals stay safe."),
-  story("Who's Awake at Night?", "night", "A fox, a bat and a hedgehog come out in the garden after dark."),
   lesson("Where mammals live", "where-mammals-live", "Forests, deserts, sea ice and oceans: each mammal fits its habitat."),
   lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals."),
   lesson("Dolphin or shark?", "dolphin-or-shark", "They look alike, but only one is a mammal: tails, breathing, skin, bones, babies and a warm body."),
@@ -36,6 +37,8 @@ export const lessonVideos = [
 
 // Off the lists: each repeats a narrated lesson. Still checked by scripts/check.mjs so the files stay sound.
 export const retiredVideos = [
+  // Owner, 5 Dec 2026: What is a mammal? and Dolphin or shark? teach the same clues more clearly.
+  story("Mammal or Not?", "mammal-or-not", "Check the clues: the whale and the bat are mammals, the shark and the penguin are not, and so are you!"),
   story("What Is a Mammal?", "what-mammal", "A fox shows the clues: fur, breathing air, a backbone, staying warm and drinking milk."),
   story("Where Is My Mum?", "mum", "A lamb, a foal, a calf and a piglet each find their mother on the farm."),
   story("Who Eats What?", "who-eats", "The rabbit nibbles grass, the squirrel buries nuts and the otter catches a fish."),
