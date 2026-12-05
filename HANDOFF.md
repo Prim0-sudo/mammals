@@ -28,6 +28,7 @@
   - Scripts, art and renders are made at home.
 - **Owner to answer:** okay the 8 new titles, then the scripts.
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
+  - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants: waiting.
 
 ## Videos: only lessons in Narrated lessons (5 Dec 2026, owner)
 - Owner asked why storybook-style videos sat in Narrated lessons. **Mammal or Not?** is retired (What is a mammal? and Dolphin or shark? teach the same clues; file kept in retiredVideos). **Who's Awake at Night?** moved back to Storybook videos as the one three-animal story. Videos now shows 7 storybooks, then 11 lessons. Not pushed.
