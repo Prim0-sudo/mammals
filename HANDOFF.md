@@ -33,7 +33,12 @@
   - New storybooks, each about one animal: lamb, squirrel, otter, Arctic fox, polar bear cub and cheetah cubs.
   - New lessons: Bat or bird? and Mammals through the year.
   - Scripts, art and renders are made at home.
-- **Owner to answer:** okay the 8 new titles, then the scripts.
+- **Scripts drafted on 5 Dec in docs/NEW-VIDEO-SCRIPTS.md, waiting on the owner's okay.**
+  - The 6 storybooks have 12 lines each.
+  - Bat or bird? has 18 scenes. Its JSON is docs/lookalikes/lesson-2-bat-bird/script.json, and it needs 13 new Codex pictures.
+  - Mammals through the year has 16 scenes, all with existing pictures.
+  - The machine copies sit uncommitted in ludimi-video-production (narration-lines/m-{lamb,squirrel,otter,arctic-fox,polar-bear,cheetah}-A-storybook-lines.json and mammals-lessons/mammals-through-the-year.json).
+  - None of the scripts has been test-rendered yet.
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
   - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants done (6555574, not pushed): 9 storybooks, 11 lessons, 6 retired; its plan adds 4 storybooks plus "Fruit or vegetable?" and "Plants we use".
 

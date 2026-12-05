@@ -1,0 +1,229 @@
+{
+ "id": "bat-or-bird-lesson",
+ "title": "Bat or Bird?: a mini-lesson",
+ "kicker": "MAMMAL OR LOOKALIKE?",
+ "subtitle": "Find the clues that make a mammal.",
+ "summary": "A bat and a bird both fly, but only one is a mammal. Six clues and five think-and-answer moments.",
+ "asset": "bat-or-bird-lesson-v1",
+ "coverPicture": "bat",
+ "voice": "Kokoro af_heart (the Mammals storybook voice)",
+ "status": "DRAFT for the owner (5 Dec 2026). Art not made yet.",
+ "scenes": [
+  {
+   "show": "title",
+   "say": "Bat or bird?"
+  },
+  {
+   "show": "compare",
+   "left": {
+    "picture": "bat",
+    "label": "Bat"
+   },
+   "right": {
+    "picture": "robin",
+    "label": "Bird"
+   },
+   "say": "Here are two flying animals. Both have wings, and both can fly! But one is a mammal, and one is a bird. Let's be detectives and find the clues!"
+  },
+  {
+   "show": "question",
+   "picture": "bat",
+   "ask": "Which one is the mammal?",
+   "say": "What do you think? Which one is the mammal?",
+   "think": 4,
+   "answer": "Let's find out!",
+   "sayAnswer": "Let's look at the clues and find out!"
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 1: fur or feathers",
+   "left": {
+    "picture": "bat-fur",
+    "label": "Fur"
+   },
+   "right": {
+    "picture": "robin-feathers",
+    "label": "Feathers"
+   },
+   "say": "Clue one: the body. A bat has soft fur, like a mouse. A bird has feathers. No other animal has feathers."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 2: inside the wing",
+   "left": {
+    "picture": "bat-wing-xray",
+    "label": "Bat wing"
+   },
+   "right": {
+    "picture": "child-hand-xray",
+    "label": "Your hand",
+    "tag": "YOU"
+   },
+   "say": "Clue two: let's look inside the wing. A bat's wing is a hand! It has long finger bones, with thin skin stretched between them."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 2: inside the wing",
+   "left": {
+    "picture": "bat-wing-xray",
+    "label": "Long fingers"
+   },
+   "right": {
+    "picture": "bird-wing-xray",
+    "label": "Feathers on an arm"
+   },
+   "say": "A bird's wing is an arm covered in feathers. Its finger bones are tiny."
+  },
+  {
+   "show": "compare",
+   "clue": "Try it!",
+   "left": {
+    "picture": "bat-wing-xray",
+    "label": "Spread your fingers"
+   },
+   "right": {
+    "picture": "child-hand-xray",
+    "label": "Your hand",
+    "tag": "YOU"
+   },
+   "say": "Try it! Spread your fingers wide. Now imagine thin skin between them. That's a bat's wing!"
+  },
+  {
+   "show": "question",
+   "picture": "bat-wing-xray",
+   "ask": "Whose wing is a hand?",
+   "say": "Quick question! Whose wing is like a hand?",
+   "think": 4,
+   "answer": "The bat's",
+   "sayAnswer": "The bat's! A bird's wing is an arm with feathers."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 3: teeth or beak",
+   "left": {
+    "picture": "bat-teeth",
+    "label": "Teeth"
+   },
+   "right": {
+    "picture": "robin-beak",
+    "label": "Beak"
+   },
+   "say": "Clue three: the mouth. A bat has a mouth with tiny sharp teeth. A bird has a beak, and no teeth at all."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 4: babies",
+   "left": {
+    "picture": "bat-pup-mum",
+    "label": "Drinks milk"
+   },
+   "right": {
+    "picture": "robin-eggs-nest",
+    "label": "Hatches from an egg"
+   },
+   "say": "Clue four: babies. A bat mum has one baby, called a pup. The pup holds on to her and drinks her milk. A bird lays eggs in a nest, and the chicks hatch out."
+  },
+  {
+   "show": "question",
+   "picture": "bat-pup-mum",
+   "ask": "Which baby drinks milk?",
+   "say": "Your turn! Which baby drinks milk?",
+   "think": 4,
+   "answer": "The bat pup",
+   "sayAnswer": "The bat pup! Only mammal babies drink milk."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 5: ears",
+   "left": {
+    "picture": "bat-ears",
+    "label": "Big ears"
+   },
+   "right": {
+    "picture": "robin-ears-hidden",
+    "label": "Hidden ears"
+   },
+   "say": "Clue five: ears. Many bats have big ears. They make tiny squeaks, and listen for the echo to find their way in the dark. A bird's ears are hidden under its feathers."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 6: resting",
+   "left": {
+    "picture": "bat-hanging",
+    "label": "Upside down"
+   },
+   "right": {
+    "picture": "robin-perching",
+    "label": "On a branch"
+   },
+   "say": "Clue six: resting. A bat sleeps hanging upside down by its feet. A bird perches the right way up on a branch."
+  },
+  {
+   "show": "compare",
+   "clue": "The answer",
+   "left": {
+    "picture": "bat",
+    "label": "Mammal"
+   },
+   "right": {
+    "picture": "robin",
+    "label": "Bird"
+   },
+   "say": "So, which one is the mammal? The bat! It has fur, its wing is a hand, it has teeth, and its baby drinks milk. The robin is a bird."
+  },
+  {
+   "show": "question",
+   "picture": "owl",
+   "ask": "Owl: mammal or bird?",
+   "say": "Now you be the detective! This is an owl. It flies at night, like a bat. Mammal or bird?",
+   "think": 4,
+   "answer": "Bird!",
+   "sayAnswer": "A bird! It has feathers and a beak, and it lays eggs."
+  },
+  {
+   "show": "question",
+   "picture": "flying-squirrel",
+   "ask": "Flying squirrel: mammal or bird?",
+   "say": "This is a flying squirrel. It glides from tree to tree. Mammal or bird?",
+   "think": 4,
+   "answer": "Mammal!",
+   "sayAnswer": "A mammal! It has fur, and its babies drink milk."
+  },
+  {
+   "show": "recap",
+   "pictures": [
+    "bat-fur",
+    "bat-wing-xray",
+    "bat-teeth",
+    "bat-pup-mum",
+    "bat-ears",
+    "bat-hanging"
+   ],
+   "heading": "How to spot a bat",
+   "say": "Let's remember. A bat has fur. Its wing is a hand. It has teeth. Its baby drinks milk. It has big ears, and it sleeps upside down.",
+   "labels": [
+    "Fur",
+    "Wing is a hand",
+    "Teeth",
+    "Drinks milk",
+    "Big ears",
+    "Upside down"
+   ]
+  },
+  {
+   "show": "closing",
+   "onScreen": "Bat: mammal!\nRobin: bird!",
+   "say": "Great detective work! A bat is the only mammal that can really fly."
+  }
+ ],
+ "pictureDir": [
+  "docs/lookalikes/lesson-2-bat-bird/art",
+  "docs/lookalikes/lesson-1-dolphin-shark/art",
+  "assets/topics/mammals/vocabulary"
+ ],
+ "sides": [
+  "BAT",
+  "BIRD"
+ ],
+ "titleOnScreen": "Bat or\nbird?"
+}
