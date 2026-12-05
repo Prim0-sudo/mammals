@@ -61,7 +61,13 @@
   - **Still to do:**
     - the owner watches the videos;
     - committed 1c7e5fe here and 6a0fd74 in ludimi-video-production; nothing pushed;
-    - **Port note sent 6 Dec:** docs/PORT-NOTE-2026-12-06.md went to the Insects and Plants sessions. Waiting on their replies.
+    - **Port note sent 6 Dec:** docs/PORT-NOTE-2026-12-06.md went to the Insects and Plants sessions.
+      - **Insects replied (a071525, not pushed):** its scripts are ready in the Mammals format:
+        - 7 storybooks of 12 lines each: dung beetle, bee's first flight, pond skater, stag beetle grub, wasp at the picnic, stick insect and firefly;
+        - Ant or spider?, 17 scenes, with a Codex brief for 8 pictures;
+        - Insects through the year, 17 scenes.
+      - **Owner:** Insects is holding its art and renders until you okay the Insects wording.
+      - Plants: no reply yet.
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
   - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants done (6555574, not pushed): 9 storybooks, 11 lessons, 6 retired; its plan adds 4 storybooks plus "Fruit or vegetable?" and "Plants we use".
 
