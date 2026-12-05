@@ -176,6 +176,12 @@
   #app .home-tile, #app .phonics-tile, #app .phonics-tile:nth-child(n) { padding: 8px 8px 0; }
   #app .home-tile strong, #app .phonics-tile__label { margin: 0 -8px; padding: 6px; font-size: 16px; }
   #app .phonics-tile__art { min-height: 96px; }
+  /* Phones (5 Dec 2026, flagged by Plants): the home grid squeezed into the screen height, so each picture
+     was a thin strip under a band as tall as itself. The pictures now keep a real height and the menu scrolls. */
+  #app.home-screen { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #app .home-grid { flex: none; grid-auto-rows: auto; padding-bottom: 12px; }
+  #app .home-tile .tile-art { flex: none; height: 92px; }
+  #app .home-tile strong { min-height: 2.4em; padding: 4px 6px; font-size: 15px; }
 }
 
 /* Media, one shape for every control (checker flags, 21 Nov): video Download and captions buttons
