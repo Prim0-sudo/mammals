@@ -60,8 +60,8 @@
     - **New deck:** "Bat or bird?" in Media > Presentation, 12 slides (`batBirdPresentation` in scripts/create-presentation.mjs). `lookIsIt` now takes an `other` group ("fish" or "bird"). The 13 pictures were copied into assets/presentation/.
   - **Still to do:**
     - the owner watches the videos;
-    - run the browser suites, then commit (push nothing);
-    - send the deck builder and lesson pattern to Insects and Plants (Ant or spider? and Fruit or vegetable? are their lookalike lessons).
+    - committed 1c7e5fe here and 6a0fd74 in ludimi-video-production; nothing pushed;
+    - **Port note sent 6 Dec:** docs/PORT-NOTE-2026-12-06.md went to the Insects and Plants sessions. Waiting on their replies.
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
   - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants done (6555574, not pushed): 9 storybooks, 11 lessons, 6 retired; its plan adds 4 storybooks plus "Fruit or vegetable?" and "Plants we use".
 
