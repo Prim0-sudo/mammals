@@ -25,7 +25,7 @@
   - **Video in the app:** assets/media/dolphin-or-shark-lesson-v1.mp4 (+ poster, .vtt), last in Narrated lessons (src/topics/story-videos.js, 13 lessons now).
   - **Deck:** a third deck in Media > Presentation, "Dolphin or shark?" (12 slides, `lookalikePresentation` from scripts/create-presentation.mjs, after the Start here code). Same clues and order as the video. Each clue slide asks a question; the answers pop one card per click, so the class votes first. Then the answer, orca and tuna "mammal or fish?" checks, and a recap. The 14 new pictures were copied into assets/presentation/*.jpg (trimmed, on white, 640 px). Speaker notes on every slide.
   - Checks: npm test 83/83, check, build, browser 28 PASS, homeward 8/8, layout no overflow; the video loads in Videos (3:38, captions) and every slide was viewed at 1920 × 1080.
-  - **Not pushed.** Next, if the owner likes the pilot: Lessons 2–5 the same way (bat/bird, seal/penguin, pangolin/lizard, platypus).
+  - **Pushed 5 Dec (f3b5e59)**; live with the next 6-hourly auto-release. Next, if the owner likes the pilot: Lessons 2–5 the same way (bat/bird, seal/penguin, pangolin/lizard, platypus).
 
 ## Narrated lessons moved into Media > Videos (5 Dec 2026, owner)
 - Owner: narrated videos are not narrated presentations. Videos now shows two playlists, Storybook videos (6) then Narrated lessons (12); Presentation keeps only the two slide decks. The 7 retired storybooks (story-videos.js `retiredVideos`) are still off the list; owner asked why Videos had only 6, the answer is the 4 Dec story-vs-concept split. Pushed 5 Dec.
