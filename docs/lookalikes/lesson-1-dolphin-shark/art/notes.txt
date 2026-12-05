@@ -1,0 +1,8 @@
+Dolphin or shark? Art notes
+
+- The brief’s heading says 13 pictures. Its table names 14, including tuna for the sort game. All 14 are included.
+- The dolphin tail is seen slightly from above as it lifts. The shark tail shows a little of the flank during its sideways sweep. The flukes read horizontally and the shark’s fin reads vertically.
+- The great white views use the grey and cream palette of the existing shark picture and omit its strongly contrasting black fin tips.
+- The last gill slit is shorter than the other four in shark-gills.png. All five are individually visible at full size.
+- The two X-rays are simulated. The dolphin flipper shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments than the seven-phalange example reported in the published radiographic anatomy. The picture depicts the overall bone arrangement.
+  https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf
