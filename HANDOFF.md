@@ -1,8 +1,8 @@
 # Continue here — 24 November 2026
 
 ## To do at home (owner, 2 Dec 2026)
-1. **Commit the storybook and lesson working files in E:/Projects/ludimi-video-production:** the storybook scripts (06-automation/storybook/m-*-A.js), the lesson JSON (04-scripts/mammals-lessons/*.json) and the renderer (06-automation/mammals-lessons/render-mammals-lesson.mjs). Commit only those files, carefully, because another session runs Flow jobs in that repo.
-2. **Make the browser test runner work on any PC:** tools/test/run-browser.mjs imports its CDP helper from E:/Projects/Codex/hunt-club/docs/deck/tools/cdp.mjs, which only exists at home. Copy the helper into tools/test/ and import it from there. (On the work PC on 2 Dec the suites were run in the built-in browser instead: browser 27/27, homeward 8/8, layout clean.)
+1. **DONE 5 Dec (5948c2b in ludimi-video-production, not pushed; mammal-kit-briefs left untracked):** Commit the storybook and lesson working files in E:/Projects/ludimi-video-production:** the storybook scripts (06-automation/storybook/m-*-A.js), the lesson JSON (04-scripts/mammals-lessons/*.json) and the renderer (06-automation/mammals-lessons/render-mammals-lesson.mjs). Commit only those files, carefully, because another session runs Flow jobs in that repo.
+2. **DONE 5 Dec: the CDP helper is now tools/test/cdp.mjs, imported locally.** Was: **Make the browser test runner work on any PC:** tools/test/run-browser.mjs imports its CDP helper from E:/Projects/Codex/hunt-club/docs/deck/tools/cdp.mjs, which only exists at home. Copy the helper into tools/test/ and import it from there. (On the work PC on 2 Dec the suites were run in the built-in browser instead: browser 27/27, homeward 8/8, layout clean.)
 3. **Tonight, tell StoryLoom: redesign the theme books (owner, 2 Dec 2026).** Media > Books is "coming soon" in Mammals and Insects; Plants has 3 simple books (7, 3 and 5 pages, with a Hear page). Ask the StoryLoom session to redesign the books for all three themes, drawn and narrated in the style the Books repo (Prim0-sudo/storyloom-books, C:/Users/User/Documents/Claude/storyloom-books) made for StoryLoom. Settle with StoryLoom first: that repo's rule is hand-drawn art only, no AI images, and the owner writes the story text. Once the books exist, wire them into Media > Books here (Plants' book reader is the model: src/topics/books.js there). Comparison: docs/THREE-APP-COMPARISON.md.
    **Also tonight: the weekly reader series (owner, 2 Dec).** The new Weekly sight words section (below) has a slot for one book a week, 25 in all, our own series in the spirit of Peter and Jane but with our own characters and text. Ask StoryLoom to plan it with the same rules (hand-drawn, owner writes the text, Heart narration). Each book may use only words taught up to its week: `wordsUpTo(week)` in src/topics/sight-words.js, plus names and simple decodable words the owner agrees. Suggest a small checker script in the books repo that fails a book using a word not yet taught. Group the 25 in 5 levels of 5.
 4. **Sight words recorded: DONE 4 Dec 2026, on the work PC.** Kokoro is now installed outside the repo at C:/Users/User/Documents/Claude/tools/kokoro-voice (model in model-cache). Run with KOKORO_INSTALL, KOKORO_MODEL_CACHE and FFMPEG (C:/Users/User/AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe) set: 189 clips made, 3,350/3,350 lines recorded. Owner: listen to Mr, Mrs, a and the in Weekly sight words; add a pronunciation rule if one sounds wrong.
@@ -18,6 +18,13 @@
 - **Port note:** docs/PORT-NOTE-2026-12-05.md lists every 4–5 Dec change. It was sent to the Insects and Plants sessions to make in their own apps.
 - **Blueprint:** the same changes were added to docs/BLUEPRINT-DELTA.md ("Added 4–5 Dec").
 - Pushed 5 Dec (6de1c53).
+
+## Parity and cleanup (5 Dec 2026, owner)
+- **Owner:** Insects and Plants still lack the newer Mammals layout and features.
+  - The 4-5 Dec port note was too narrow.
+  - The animated landing scene, the education games with painted planes and other earlier Mammals work never went across.
+- **Insects and Plants:** both sessions were briefed on 5 Dec for a full screen-by-screen parity pass against the local Mammals repo, using BLUEPRINT-DELTA.md.
+- **Ludimi Web session:** asked to clean out the old pinned builds and pages.dev links and the stale cached app. game-releases.json pins old immutable builds.
 
 ## Video plan: 13 storybooks, 13 lessons (5 Dec 2026, owner)
 - **Owner's standing rule:** Mammals is the blueprint, and every Mammals fix goes to Insects and Plants too.

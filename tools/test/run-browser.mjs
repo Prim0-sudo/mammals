@@ -5,7 +5,7 @@
 // layout.html never sets PASS/FAIL: it waits the full 3 minutes, then prints "Layout — …" or "OVERFLOW — …".
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { launch, sleep } from "file:///E:/Projects/Codex/hunt-club/docs/deck/tools/cdp.mjs";
+import { launch, sleep } from "./cdp.mjs";
 const [path = "tests/browser.html", w = "1366", h = "900"] = process.argv.slice(2);
 // A fresh profile per run: a Chrome left over from an interrupted run can keep the old one locked.
 const b = await launch({ port: 9361, profile: join(tmpdir(), `mammals-test-chrome-${process.pid}`) });
