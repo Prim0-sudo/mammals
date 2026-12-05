@@ -5,10 +5,11 @@
 // Per level: homes on the board, walkers in the round, walkers on the paths at once, help, and dusk in seconds.
 // cross: seconds a walker takes to walk from the start to the homes in a straight line (constant speed).
 // stagger: least seconds between two walkers entering. two: most slips and misses that still give two stars.
+// Medium dusk 130 (5 Dec 2026): Insects measured about 108 s for perfect play, so 100 could not be won.
 // Owner, 4 Dec 2026: three animals at once was confusing. One at a time on Easy and Medium; two at once on Hard only.
 export const SETTINGS = {
   easy: { homes: 3, walkers: 5, atOnce: 1, bubble: true, farm: false, dusk: 90, cross: 8, stagger: 0, two: 2 },
-  medium: { homes: 5, walkers: 7, atOnce: 1, bubble: false, farm: false, dusk: 100, cross: 7.5, stagger: 0, two: 2 },
+  medium: { homes: 5, walkers: 7, atOnce: 1, bubble: false, farm: false, dusk: 130, cross: 7.5, stagger: 0, two: 2 },
   hard: { homes: 7, walkers: 9, atOnce: 2, bubble: false, farm: true, dusk: 110, cross: 7, stagger: 3.5, two: 2 },
 };
 

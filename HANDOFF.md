@@ -20,6 +20,7 @@
 - Pushed 5 Dec (6de1c53).
 
 ## Parity and cleanup (5 Dec 2026, owner)
+- **Insects parity done** (25e2829, 2cdfd75, not pushed). Insects added three games ported from Mammals (Home Before Dark, Who Will I Be?, Dragonfly Dash), with code-drawn art until its Codex art lands. Insects also found that Mammals Home Before Dark Medium could not be won (about 108 s needed, 100 s of light); Mammals Medium is now 130 s.
 - **Plants parity done** (5cf2b9d, 078589b, not pushed). Plants added the Look C bands, the back arrow and the Songs tab. Still different, waiting on the owner: Plants has 3 games without painted stages against Mammals' 6.
 - **Phone home menu fixed in Mammals** (ccaa8cc). Plants flagged it. Tile pictures keep a real height, and the menu scrolls at 640 px or less. Sent to Plants and Insects. Plants copied it in 34851d1 and also hid picker progress and score like Mammals. Insects copied it (25e2829). Insects also found the same squash in the phone Games and Arts & Crafts menus; Mammals fixed that in 779a74a and the fix was sent to Plants.
 - **Art:** Codex kit batch 6 (lamb, squirrel, otter: 15 pieces) was started on 5 Dec. Its brief is in ludimi-video-production/03-video-planning/mammal-kit-briefs/mammal-kit-batch-6-codex.md. Batch 7 (Arctic fox, polar bear, cheetah) and the Bat or bird? pictures come next.
