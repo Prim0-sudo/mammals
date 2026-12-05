@@ -19,6 +19,16 @@
 - **Blueprint:** the same changes were added to docs/BLUEPRINT-DELTA.md ("Added 4–5 Dec").
 - Pushed 5 Dec (6de1c53).
 
+## Video plan: 13 storybooks, 13 lessons (5 Dec 2026, owner)
+- **Owner's standing rule:** Mammals is the blueprint, and every Mammals fix goes to Insects and Plants too.
+- **The plan:** docs/VIDEO-PLAN.md.
+  - All 7 storybooks and all 11 lessons stay. The 8 retired concept videos stay retired.
+  - New storybooks, each about one animal: lamb, squirrel, otter, Arctic fox, polar bear cub and cheetah cubs.
+  - New lessons: Bat or bird? and Mammals through the year.
+  - Scripts, art and renders are made at home.
+- **Owner to answer:** okay the 8 new titles, then the scripts.
+- **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
+
 ## Videos: only lessons in Narrated lessons (5 Dec 2026, owner)
 - Owner asked why storybook-style videos sat in Narrated lessons. **Mammal or Not?** is retired (What is a mammal? and Dolphin or shark? teach the same clues; file kept in retiredVideos). **Who's Awake at Night?** moved back to Storybook videos as the one three-animal story. Videos now shows 7 storybooks, then 11 lessons. Not pushed.
 - Count: the 1 Dec plan made 15 storybooks; 8 are now retired (they repeated a lesson), so 7 show. Redoing the retired ones as one-animal stories (in ludimi-video-production) is still on the home list; waiting on the owner.
