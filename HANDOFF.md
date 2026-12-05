@@ -21,7 +21,7 @@
 
 ## Parity and cleanup (5 Dec 2026, owner)
 - **Plants parity done** (5cf2b9d, 078589b, not pushed). Plants added the Look C bands, the back arrow and the Songs tab. Still different, waiting on the owner: Plants has 3 games without painted stages against Mammals' 6.
-- **Phone home menu fixed in Mammals** (ccaa8cc). Plants flagged it. Tile pictures keep a real height, and the menu scrolls at 640 px or less. Sent to Plants and Insects.
+- **Phone home menu fixed in Mammals** (ccaa8cc). Plants flagged it. Tile pictures keep a real height, and the menu scrolls at 640 px or less. Sent to Plants and Insects. Plants copied it in 34851d1 and also hid picker progress and score like Mammals. Insects: pending.
 - **Art:** Codex kit batch 6 (lamb, squirrel, otter: 15 pieces) was started on 5 Dec. Its brief is in ludimi-video-production/03-video-planning/mammal-kit-briefs/mammal-kit-batch-6-codex.md. Batch 7 (Arctic fox, polar bear, cheetah) and the Bat or bird? pictures come next.
 - **Owner:** Insects and Plants still lack the newer Mammals layout and features.
   - The 4-5 Dec port note was too narrow.
