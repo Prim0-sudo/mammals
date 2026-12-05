@@ -98,8 +98,13 @@
   #app .category-card, #app .category-card:nth-child(n) { padding: 6px 6px 0; gap: 4px; border-radius: 14px; }
   #app .category-card strong { margin: 0 -6px; padding: 6px 4px; font-size: 16px; min-height: 2.4em; }
   #app .category-card .count-pill { min-width: 28px; height: 28px; font-size: 16px; top: 3px; right: 3px; }
-  #app .chooser-card .choice-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  #app .choice-card > strong { font-size: 20px; }
+  /* Phones (5 Dec 2026, found by Insects): six games in one column squeezed each picture to about 19 px.
+     Now two across with 92 px pictures, an odd last card centred, and the card scrolls if it must. */
+  #app .chooser-card { overflow-y: auto; }
+  #app .chooser-card .choice-cards { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 10px; padding-bottom: 8px; }
+  #app .chooser-card .choice-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px); }
+  #app .choice-card__art { flex: none; height: 92px; }
+  #app .choice-card > strong { font-size: 17px; min-height: 2.4em; padding: 4px 6px; }
   .count-art { width: 100px; height: 92px; }
 }
 
