@@ -6,3 +6,4 @@ Dolphin or shark? Art notes
 - The last gill slit is shorter than the other four in shark-gills.png. All five are individually visible at full size.
 - The two X-rays are simulated. The dolphin flipper shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments than the seven-phalange example reported in the published radiographic anatomy. The picture depicts the overall bone arrangement.
   https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf
+- Fix 1 (5 December 2026). The dolphin tail now has smooth, glossy grey skin, a slightly paler underside and a soft headward fade. Its horizontal flukes are seen slightly from above as they lift.

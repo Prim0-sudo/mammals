@@ -22,6 +22,38 @@ Edit input `dolphin-tail-back`, attempt 1.
 Edit the supplied bottlenose dolphin tail cutout. Keep the species, two balanced horizontal gray flukes at equal height with the small center notch, directly rear-facing tail view, photographic detail and soft studio lighting. Clean all red, yellow, pink and white fringe pixels along the cutout silhouette. Refine the far end of the tail stock and body so the receding last third continuously dissolves into genuine zero alpha before the head, with no opaque rounded end, no hard cut and no haze outside the body. Keep the flukes sharp. Center the result and leave a 7.5 percent transparent margin on each side of the fluke tips. Single square transparent PNG, no text or extra elements.
 ```
 
+### Fix 1 (5 December 2026)
+
+Both edits used the built-in image generator with transparent background enabled.
+
+#### First edit
+
+Image 1 was the original `dolphin-tail-back.png`. Image 2 was `assets/topics/mammals/vocabulary/dolphin.png`.
+
+```text
+Precise image edit for a science lesson for ages 4–7. Image 1 is the edit target. Image 2, the side-view common bottlenose dolphin, is a reference for species and slate-grey colouring only.
+
+Keep the edit target's studio-photograph composition and silhouette. Show one common bottlenose dolphin tail seen directly from behind as it lifts slightly mid-beat. Two broad natural flukes extend sideways, flat and level with each other like a wide letter T, with the same shallow central notch. The narrow tail stock joins the receding body, which fades softly all the way into transparency toward the head. Keep the subject centred, with fluke tips about 85% of the square apart and fully in frame.
+
+Replace the entire visible skin surface on the flukes, tail stock and receding body with naturally smooth, glossy, rubbery bottlenose dolphin skin. Make the surface continuous and clean, like wet dolphin skin under soft directional studio light. Use broad, soft specular highlights and gradual shading that describes the three-dimensional form. Keep a natural slate grey with a gently paler underside. Remove all scales, polygon patterns, cracks, scratches, speckling, pebbled grain and leather-like texture, including near the notch and along the fluke edges. Keep edges crisp where in focus and retain the soft headward fade. The horizontal flukes must still read clearly at 120 px.
+
+Return one 1024 × 1024 RGBA image with genuine background transparency and alpha zero outside the subject. No matte, halo, drop shadow, water, extra anatomy, text, labels, arrows or motion marks.
+```
+
+#### Second edit (selected)
+
+Image 1 was the original `dolphin-tail-back.png`. Image 2 was the first edit.
+
+```text
+Edit image 1, the original 1024-square common bottlenose dolphin tail cutout. Image 2 shows the desired smooth, rubbery skin finish. Use image 1 as the exact guide for the anatomy, pose, proportions, placement, colour and transparent edges. Apply only the smooth skin finish from image 2.
+
+At the same scale and position as image 1, keep the directly rear-facing, level, wide-T silhouette. Both fluke tips sit about 7.5% in from the left and right edges. The flukes occupy about the same lower sixth of the square as in image 1 and the lowest point of each is about three-quarters of the way down the canvas. Keep the body foreshortened. The headward end is a short and dark slate-grey fade, starting about 22% down the canvas in the centre. Make the body gently become less opaque towards that end until it fully disappears, with the underlying background visible through the fade. The fade is carried by transparency, with no white haze, cloudy bloom or edge fringe.
+
+Use naturally smooth, glossy, rubbery grey skin, slightly pale underneath, with soft and broad studio reflections. Carefully remove scales, cracks, speckling and grain from the entire animal. Keep the shape modelled with continuous soft grey tones. Clear photorealistic educational cutout at 120 px. One specimen only. No background colour, texture, shadow, water, text, extra body parts, markings or added items. Export as one square 1024 × 1024 RGBA PNG with fully clear space outside the subject.
+```
+
+The export was resized to 1024 × 1024 RGBA. Stray alpha values of 1 on the 0–255 scale were cleared during export.
+
 ## shark-tail-back
 
 ### Attempt 1

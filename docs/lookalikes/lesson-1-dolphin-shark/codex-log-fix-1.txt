@@ -1,0 +1,1733 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a245cf-ba94-74b3-a9f1-2327ed206e0e
+--------
+user
+Read docs/lookalikes/lesson-1-dolphin-shark/BRIEF-fix-1.md and do exactly what it says.
+2026-12-05T10:46:11.915435Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-12-05T10:46:12.832273Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-05T10:46:13.116283Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+warning: failed to parse plugin hooks config C:\Users\Administrator\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+codex
+I’ll read the brief, then make and verify the changes it specifies.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/BRIEF-fix-1.md'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 46ms:
+# Codex fix: dolphin-tail-back (5 December 2026)
+
+Redo one picture from `BRIEF-art.md` in this folder (read it, all its rules apply): `art/dolphin-tail-back.png`.
+
+The owner's change: the current tail's skin looks scaly, like a reptile. A dolphin's skin is **smooth, glossy and rubbery, with no scales, cracks or scale-like texture**, and the lesson teaches exactly that ("dolphin smooth, shark rough"). Keep everything else that worked: the tail seen from directly behind, the two flukes spread flat and level like a wide letter T, the body fading softly into transparency towards the head, bottlenose dolphin grey with a soft sheen, a little paler underneath.
+
+Overwrite `art/dolphin-tail-back.png` (1024 Ã— 1024 RGBA, transparent), add a line to `art/notes.txt` and your prompt to `art/prompts.md`, and rebuild `art/contact-sheet.png` with all 14 pictures as before. Write only inside `art/`. Do not commit.
+
+codex
+I’ll use the imagegen skill to redo the dolphin’s skin while preserving the pose and transparency from the art brief.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/BRIEF-art.md'" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short; rg --files --hidden -g 'AGENTS.md' -g '"'!node_modules'"' -g '"'!.git'"'; Get-ChildItem -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/art' -Force | Select-Object Name,Length" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 78ms:
+# Codex brief: "Dolphin or shark?" lesson pictures (5 December 2026)
+
+The owner approved the pilot lesson in `docs/LOOKALIKES-PLAN.md` (read it first). Children aged 4–7 compare a dolphin and a shark clue by clue. These pictures are used in a narrated lesson video and a matching slide deck, each clue shown with the dolphin on the left and the shark on the right.
+
+Style: **A, studio photo**, the same as every Mammals word picture. All the rules in `docs/word-art-redo/codex-redo-brief.md` ("The look" and "Rules for every picture") apply, except where a picture below says otherwise. In short: a real, lifelike photograph cut out cleanly on a transparent background; true anatomy; calm animals; no text, labels, arrows, faces or people beyond what is named; no drop shadow.
+
+Already made, so **do not** draw them: the dolphin and shark side views, the orca and the manatee (`assets/topics/mammals/vocabulary/dolphin.png`, `shark.png`, `orca.png`, `manatee.png`). Look at `dolphin.png` and `shark.png` and match their species and colouring: a common bottlenose dolphin and a great white shark.
+
+## Facts to keep correct
+- A dolphin's tail flukes lie flat (horizontal). A shark's tail fin stands upright (vertical), with the top lobe larger.
+- A dolphin breathes through one blowhole on top of its head. A great white has five gill slits on each side, just in front of its pectoral fin.
+- Dolphin skin is smooth and rubbery. Shark skin is covered in tiny tooth-like scales (dermal denticles).
+- A dolphin's flipper hides an arm bone, two forearm bones, wrist bones and long finger bones. A shark's fin has no bones at all: it is gristle (cartilage) with fine fin rays.
+- A dolphin calf swims tucked close beside its mother. A shark egg case is a "mermaid's purse", from a catshark, with curly tendrils at the corners.
+- Under a dolphin's skin is a thick creamy-white layer of blubber, then dark red muscle.
+
+## Delivery
+- PNG, 1024 × 1024, RGBA, named `<id>.png`, in `docs/lookalikes/lesson-1-dolphin-shark/art/`.
+- Also write `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png` (all pictures, labelled with their ids, on mid grey).
+- Work one picture at a time. Write only inside `docs/lookalikes/lesson-1-dolphin-shark/art/`. Do not change any other file, and do not commit.
+
+## Pictures (13)
+
+| id | clue | subject |
+|---|---|---|
+| dolphin-tail-back | 1 Tail | The tail of a bottlenose dolphin seen from directly behind, the two flukes spread flat and level, sideways like a wide letter T, slightly raised mid-beat. The body fades softly into transparency towards the head. |
+| shark-tail-back | 1 Tail | The tail of a great white shark seen from directly behind, the tail fin standing upright like a tall crescent, the top lobe a little longer, mid-sweep to one side. The body fades softly into transparency towards the head. |
+| dolphin-blowhole | 2 Breathing | Close-up of the top of a bottlenose dolphin's head breaking the water surface, its single open blowhole puffing a small misty spray upward. Only a thin rim of water around the head, with soft irregular edges like a diorama piece; no sky or horizon. |
+| shark-gills | 2 Breathing | Close-up side view of a great white shark's head and front body, the five gill slits sharp and clear behind the head and in front of the pectoral fin, mouth closed. The rest of the body fades softly into transparency. |
+| dolphin-skin | 3 Skin | A macro photograph of smooth, glossy grey bottlenose dolphin skin with a soft sheen and faint fine lines, shown as a rounded patch whose edges fade softly into transparency. |
+| shark-skin | 3 Skin | A macro photograph of shark skin, the tiny overlapping tooth-like scales (dermal denticles) clearly visible, grey, rough like sandpaper, shown as a rounded patch whose edges fade softly into transparency. |
+| dolphin-flipper-xray | 4 Inside the flipper | **Exception: a real medical X-ray look, white bones glowing on a dark blue-black film, cut out as a rounded-corner rectangle (the film itself is the subject; outside it is transparent).** An X-ray of a bottlenose dolphin's flipper, the soft outline of the flipper faint grey, and inside it white bones: one short upper arm bone, two forearm bones, small wrist bones and long finger bones. True dolphin anatomy. |
+| child-hand-xray | 4 Inside the flipper | **Same X-ray exception and same film look as dolphin-flipper-xray.** An X-ray of a young child's open hand, palm down, fingers slightly spread, showing the forearm bones, wrist bones and finger bones, so it can sit beside the dolphin flipper and the bones match up. No rings, no text, no markers. |
+| shark-fin-inside | 4 Inside the flipper | A museum anatomy specimen of a shark's pectoral fin, cut open along its length to show pale, slightly translucent bluish-white cartilage rods at the base and many fine, thin fin rays fanning out to the edge. No bones, no blood; clean and calm, like a teaching model. |
+| dolphin-calf-mum | 5 Babies | A bottlenose dolphin mother and her small calf swimming side by side, the calf tucked close against her side just behind her flipper, both in side view facing the same way. Calm, no water background. |
+| shark-egg-case | 5 Babies | A shark egg case (mermaid's purse) from a catshark: a golden-brown, slightly see-through rectangular pouch with long curly tendrils at each corner, a tiny shark embryo faintly visible inside. |
+| shark-pup | 5 Babies | A lone young lemon shark pup swimming in side view, small and slim, yellow-brown, with no other animal near it. |
+| dolphin-blubber | 6 Warm or cool | A museum teaching model: a neat rectangular block cut from a dolphin's side, showing the layers from the top down: smooth grey skin, a thick creamy-white blubber layer (the thickest part), then dark red muscle. Clean cut faces, no blood, calm and clinical, three-quarter view. |
+| tuna | Sort game | An Atlantic bluefin tuna in side view, metallic dark blue back, silver belly, the tall upright crescent tail fin clear. |
+
+ succeeded in 84ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+ succeeded in 235ms:
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+?? docs/lookalikes/lesson-1-dolphin-shark/BRIEF-fix-1.md
+?? docs/lookalikes/lesson-1-dolphin-shark/codex-log-fix-1.txt
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:21
++ git status --short; rg --files --hidden -g 'AGENTS.md' -g '!node_modu ...
++                     ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+Name                      Length
+----                      ------
+child-hand-xray.png       784191
+contact-sheet.png         529037
+dolphin-blowhole.png      604915
+dolphin-blubber.png      1085661
+dolphin-calf-mum.png      381653
+dolphin-flipper-xray.png  720325
+dolphin-skin.png         1061178
+dolphin-tail-back.png     375136
+notes.txt                    984
+prompts.md                 30036
+shark-egg-case.png        666602
+shark-fin-inside.png     1047476
+shark-gills.png           640188
+shark-pup.png             238404
+shark-skin.png           1251036
+shark-tail-back.png       328452
+tuna.png                  412354
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'docs/LOOKALIKES-PLAN.md'; Get-Content -Encoding utf8 -LiteralPath 'docs/word-art-redo/codex-redo-brief.md'" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt'; Get-Content -Encoding utf8 -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md' -Tail 45; git ls-files '*AGENTS.md'; Get-Command python,magick,py -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 56ms:
+# Plan: "Mammal or lookalike?" lessons (owner request, 5 Dec 2026)
+
+Goal: show children (4–7) *why* a whale is a mammal and a shark is not, with clues they can **see**, not only "breathes air, drinks milk". Each lesson is a side-by-side detective game: look at both animals, find the clue, decide.
+
+## Format: one video and one matching deck per pair
+- **Narrated lesson video** (about 2½ min). Made with the existing lesson renderer in ludimi-video-production (06-automation/mammals-lessons, Kokoro af_heart voice, English captions). It goes in Media > Videos > Narrated lessons.
+- **Slide deck** with the same clues in the same order, for the teacher to click through. It goes in Media > Presentation as a third deck, "Mammal or lookalike?", beside Start here and Whole topic. Speaker notes go on every slide, with a "vote first, then click to reveal" slide after each clue, as in the existing quick checks.
+- **Animations (video only):** short moving clips where movement *is* the clue, such as the tails beating.
+- The deck and the video share the same pictures, so the art is made once.
+
+## Lesson 1 (pilot): Dolphin or shark?
+Same shape, same sea, but very different animals. There are six clues, each shown with the dolphin on the left and the shark on the right.
+
+| # | Clue | Dolphin / whale (mammal) | Shark (fish) | What the child sees |
+|---|---|---|---|---|
+| 1 | **Tail** | Tail flukes lie flat (horizontal) and beat **up and down** | Tail fin stands up (vertical) and sweeps **side to side** | Tails seen from behind, then an animated loop of each swimming. Children copy it: hands flat, wave up and down; hands upright, wave side to side. |
+| 2 | **Breathing** | Blowhole on top; it must come up for air, and you see the blow | Gill slits on its side; it takes oxygen from the water and never comes up for air | A close-up of the blowhole with a spout, and a close-up of the gill slits |
+| 3 | **Skin** | Smooth, rubbery skin; a baby dolphin has a few whiskers on its snout | Rough skin made of tiny tooth-like scales; it feels like sandpaper | A magnified skin patch for each |
+| 4 | **Inside the flipper** | Its flipper has arm and finger bones, like your hand | Its fin has no finger bones; its skeleton is gristle (cartilage), like the tip of your nose | An "x-ray" flipper beside a child's hand x-ray; the shark fin's soft rays |
+| 5 | **Babies** | One calf is born tail-first; mum pushes it up to breathe and feeds it milk for many months | Pups hatch from an egg case or are born ready; there's no milk, and they swim off alone at once | Calf beside mum; a shark egg case ("mermaid's purse") and a pup swimming away |
+| 6 | **Warm or cool** | Warm body, kept warm by a thick blubber layer | Most sharks are as cool as the water around them | A blubber cut-away; a warm and cool colour glow |
+
+**Bonus fun fact:** a dolphin keeps one set of teeth for life, while a shark grows new teeth again and again.
+
+**Ending:** a quick sort game with four pictures: orca, great white shark, manatee and tuna. Look at the tail, then decide mammal or fish.
+
+Facts to keep careful, so nothing taught is wrong:
+- Not every shark lays eggs. Some lay egg cases and many give birth to pups. The point is that none of them feed milk.
+- "Most sharks are cool" stays "most", because a few, like the great white, keep parts of their body warm.
+- Whale hair: some whales are born with a few whiskers and keep only a few. Say "a few whiskers", never "fur".
+
+## Later lessons in the same series, one per pair
+2. **Bat or bird?** Wing with finger bones and skin vs wing of feathers; fur vs feathers; teeth vs beak; babies drink milk vs hatch from eggs.
+3. **Seal or penguin?** Fur and whiskers vs feathers; flippers with claws vs wings; pup feeds milk vs chick hatches.
+4. **Pangolin or lizard?** Scales on a mammal: its belly is hairy, it's warm, and the baby rides on mum and drinks milk.
+5. **Platypus: the surprise.** A mammal that lays eggs, but still has fur and feeds milk. Kept to the end, as the "clue that always works is milk and fur" lesson.
+
+## Art (Codex, one batch at a time, studio-photo style like the word pictures)
+Pilot needs about 16 pictures:
+- dolphin and shark side views;
+- both tails from behind;
+- the blowhole spouting;
+- the gill slits;
+- the two skin close-ups;
+- the x-ray flipper with a child's hand;
+- the shark fin skeleton;
+- the dolphin calf with mum;
+- a shark egg case;
+- a shark pup;
+- a blubber cut-away;
+- orca, manatee and tuna for the sort game (the great white is already in vocabulary as `shark`).
+
+The swimming loops are built in GSAP for the deck preview and rendered to the video. The existing `dolphin` and `shark` word pictures are reused where they fit.
+
+## Steps
+1. The owner approves the clue list and the format (this plan).
+2. Codex art brief for Lesson 1, then check sheet to the owner.
+3. Lesson JSON script (narration lines, the owner reads and okays the wording), and the deck built in presentation.js format.
+4. Render the video, add it to Narrated lessons and the deck to Presentation, and add narration clips.
+5. Owner review, then Lessons 2–5 the same way.
+
+What it replaces: the storybook "Mammal or Not?" stays. This series goes deeper and is the teaching version.
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+ exited 1 in 158ms:
+Dolphin or shark? Art notes
+
+- The brief’s heading says 13 pictures. Its table names 14, including tuna for the sort game. All 14 are included.
+- The dolphin tail is seen slightly from above as it lifts. The shark tail shows a little of the flank during its sideways sweep. The flukes read horizontally and the shark’s fin reads vertically.
+- The great white views use the grey and cream palette of the existing shark picture and omit its strongly contrasting black fin tips.
+- The last gill slit is shorter than the other four in shark-gills.png. All five are individually visible at full size.
+- The two X-rays are simulated. The dolphin flipper shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments than the seven-phalange example reported in the published radiographic anatomy. The picture depicts the overall bone arrangement.
+  https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf
+
+Lifelike side view of exactly two common bottlenose dolphins swimming to the left, a full-sized mother and her small calf. The calf is in clear profile and tucked snugly alongside its mother, a little lower and just behind her pectoral flipper, close to her side. The calf is much smaller and has juvenile proportions and a softly rounded head. Both have one dorsal fin, two normally placed pectoral flippers and one horizontal pair of tail flukes apiece. Show the two animals as one close, calm grouping and keep both heads and both tails inside the square, with the smaller animal recognizable at thumbnail size. Match the reference species and charcoal/slate-grey back, pale lower sides, and natural studio photography. Keep mouths closed and neutral. No water, props or other animals.
+```
+
+## shark-egg-case
+
+```text
+Scientific educational picture for ages 4–7. Generate a single square 1024 × 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.
+
+Photorealistic museum studio macro photograph of ONE small-spotted catshark egg case, a mermaid's purse. Make a smooth, golden tea-brown, slightly translucent oblong rectangular capsule with gently curved sides and a thickened seam. Exactly four slender unbroken golden-brown tendrils grow from the four corners, one per corner, trailing outward in graceful tight and loose curls. A single tiny curled shark embryo is only faintly visible through the translucent amber capsule. Show the capsule at a slight diagonal with every tendril tip well within the square. Keep the real leathery texture. No seaweed, sand, water, jar, supporting objects, decorative lines or extra capsules.
+```
+
+## shark-pup
+
+```text
+Scientific educational picture for ages 4–7. Generate a single square 1024 × 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.
+
+One lone young lemon shark pup, Negaprion brevirostris, in clean left-facing side profile. Show the entire slim, small juvenile with an even muted yellow-brown olive-tan back fading to a pale underside, a wide rounded short snout, tiny eye, closed neutral mouth, five subtle gills in front of the pectoral and an upright asymmetrical shark tail. The two characteristic dorsal fins are close in size and distinctly separated along the back. Delicate natural skin and authentic proportions. No adult shark, egg case, food, water or other object.
+```
+
+## dolphin-blubber
+
+```text
+Scientific educational picture for ages 4–7. Generate a single square 1024 × 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.
+
+A single photorealistic museum teaching model of a neat rectangular block cut from a bottlenose dolphin's side, seen in three-quarter view so the top and two clean cut faces are easy to read. Show exactly three layers, in this order: a thin, smooth, slightly glossy charcoal/slate-grey skin on top, a very thick creamy white layer of blubber through the middle, and a dark muted red muscle layer at the bottom with fine natural parallel fibre structure. The creamy-white layer must clearly be the thickest, roughly two-thirds of the block. Keep the transition between all three layers legible across both visible cut faces and at small size. Use real anatomical material textures and clean specimen edges. Clinical and calm. No blood, pooling liquid, gore, scraps, tools or mounting base.
+```
+
+## tuna
+
+### Attempt 1
+
+```text
+Scientific educational picture for ages 4–7. Generate a single square 1024 × 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.
+
+An Atlantic bluefin tuna (Thunnus thynnus) swimming in clean left-facing side profile. Show the full streamlined spindle-shaped fish, with a powerful broad front body narrowing toward the small caudal peduncle, metallic dark navy blue back, silvery flanks and pale silver belly, short pectoral fins, and genuine rows of small tuna finlets above and below toward the tail. The tall upright deeply forked crescent tail is sharply silhouetted with both tips in the frame. Use natural colour and fin placement, a calm eye and closed mouth. One fish. No water, fishing gear, labels or other objects.
+```
+
+### Attempt 2 (selected)
+
+Edit input `tuna`, attempt 1.
+
+```text
+In the supplied Atlantic bluefin tuna cutout, make one precise edit: close the lips naturally until the small dark gap disappears and the mouth reads as a calm line. Keep the whole fish, studio-photo finish, metallic blue back and silver belly, finlets, tall crescent tail with both tips visible, and genuine transparency all around and between fins. No matte, text, water, or other objects.
+```
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+py.exe     C:\Users\Administrator\AppData\Local\Programs\Python\Launcher\py.exe     
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+root=Path(\"docs/lookalikes/lesson-1-dolphin-shark/art\")
+generated=Path(\"C:/Users/Administrator/.codex/generated_images/01a245cf-ba94-74b3-a9f1-2327ed206e0e/exec-474923b0-1622-4549-b1fa-2bbe5f148818.png\")
+for path in (root/\"dolphin-tail-back.png\", generated, root/\"contact-sheet.png\"):
+    with Image.open(path) as im:
+        print(path.name, im.size, im.mode, \"top left\", im.getpixel((0, 0)))
+        if im.mode == \"RGBA\":
+            a=im.getchannel(\"A\")
+            print(\"alpha bounds\", a.getbbox(), \"opaque bounds\", a.point(lambda v: 255 if v == 255 else 0).getbbox())
+            for height in (.10,.14,.16,.18,.20,.22,.24,.26,.28,.30,.34,.38,.42):
+                print(height, im.getpixel((im.width//2,int(im.height*height))))
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 182ms:
+dolphin-tail-back.png (1024, 1024) RGBA top left (0, 0, 0, 0)
+alpha bounds (34, 43, 975, 944) opaque bounds (78, 423, 946, 776)
+0.1 (0, 0, 0, 0)
+0.14 (0, 0, 0, 0)
+0.16 (0, 0, 0, 0)
+0.18 (0, 0, 0, 0)
+0.2 (0, 0, 0, 0)
+0.22 (127, 127, 127, 6)
+0.24 (158, 151, 158, 37)
+0.26 (167, 164, 167, 79)
+0.28 (159, 156, 159, 117)
+0.3 (145, 143, 146, 158)
+0.34 (135, 133, 139, 251)
+0.38 (95, 92, 98, 253)
+0.42 (117, 113, 120, 253)
+exec-474923b0-1622-4549-b1fa-2bbe5f148818.png (1254, 1254) RGBA top left (0, 0, 0, 0)
+alpha bounds (0, 0, 1254, 1198) opaque bounds (96, 502, 1155, 947)
+0.1 (0, 0, 0, 0)
+0.14 (184, 184, 184, 18)
+0.16 (213, 213, 213, 37)
+0.18 (231, 231, 231, 55)
+0.2 (240, 240, 240, 69)
+0.22 (238, 235, 238, 90)
+0.24 (231, 228, 231, 117)
+0.26 (219, 216, 219, 160)
+0.28 (207, 206, 209, 200)
+0.3 (189, 188, 192, 227)
+0.34 (160, 159, 164, 249)
+0.38 (137, 135, 142, 253)
+0.42 (121, 119, 128, 253)
+contact-sheet.png (1088, 1120) RGB top left (128, 128, 128)
+
+codex
+The first edit removed the scale pattern, but it lengthened the body and made the fade brighter. I’ll refine it to match the original framing more closely.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+from collections import Counter
+root=Path(\"docs/lookalikes/lesson-1-dolphin-shark/art\")
+new=Path(\"C:/Users/Administrator/.codex/generated_images/01a245cf-ba94-74b3-a9f1-2327ed206e0e/exec-c7d698b1-31c5-45ea-ac64-1dbee9fa2cc5.png\")
+for path in (root/\"dolphin-tail-back.png\",new, *[root/(name+\".png\") for name in (\"shark-tail-back\",\"child-hand-xray\",\"shark-gills\",\"dolphin-skin\",\"tuna\")]):
+    im=Image.open(path)
+    a=im.getchannel(\"A\")
+    print(path.name, im.size, [(i,a.point(lambda v: 255 if v >= i else 0).getbbox()) for i in (1,2,4,8,16,32,64,128,245)])
+    if path==new:
+        print(\"alpha counts\",Counter(a.getdata()).most_common(18))
+        print(\"outside expected subject\", Counter(a.crop((0,0,im.width,200)).getdata()).most_common(12))
+        print(\"centre fade\", [im.getpixel((im.width//2,int(im.height*frac))) for frac in (.18,.20,.22,.24,.26,.28,.30,.32,.34,.36,.38,.40,.42)])
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 0ms:
+<stdin>:11: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+<stdin>:12: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+dolphin-tail-back.png (1024, 1024) [(1, (34, 43, 975, 944)), (2, (74, 215, 949, 780)), (4, (75, 221, 949, 779)), (8, (76, 226, 947, 778)), (16, (77, 232, 947, 778)), (32, (77, 242, 947, 778)), (64, (77, 258, 947, 777)), (128, (77, 285, 947, 777)), (245, (78, 337, 946, 776))]
+exec-c7d698b1-31c5-45ea-ac64-1dbee9fa2cc5.png (1254, 1254) [(1, (0, 19, 1240, 1254)), (2, (88, 256, 1164, 952)), (4, (89, 266, 1164, 951)), (8, (91, 274, 1162, 949)), (16, (91, 286, 1162, 949)), (32, (91, 303, 1162, 949)), (64, (91, 332, 1162, 949)), (128, (92, 379, 1161, 948)), (245, (93, 471, 1160, 948))]
+alpha counts [(0, 1316985), (253, 140870), (252, 27932), (1, 21959), (251, 5200), (2, 2243), (250, 1705), (3, 1636), (4, 1294), (5, 988), (249, 977), (255, 845), (248, 834), (247, 820), (246, 785), (245, 728), (6, 629), (244, 586)]
+outside expected subject [(0, 249021), (1, 1779)]
+centre fade [(0, 0, 0, 0), (0, 0, 0, 1), (145, 145, 145, 7), (175, 175, 175, 29), (181, 176, 181, 52), (170, 167, 172, 87), (155, 153, 159, 123), (143, 141, 148, 151), (133, 130, 137, 187), (123, 122, 129, 212), (114, 115, 121, 236), (112, 112, 120, 252), (111, 111, 117, 253)]
+shark-tail-back.png (1024, 1024) [(1, (44, 71, 935, 950)), (2, (281, 74, 724, 949)), (4, (285, 75, 724, 948)), (8, (289, 77, 722, 947)), (16, (294, 77, 722, 946)), (32, (300, 77, 722, 946)), (64, (306, 77, 722, 946)), (128, (317, 77, 721, 946)), (245, (333, 78, 721, 945))]
+child-hand-xray.png (1024, 1024) [(1, (69, 73, 955, 956)), (2, (69, 130, 955, 842)), (4, (75, 185, 952, 841)), (8, (77, 186, 948, 839)), (16, (77, 187, 948, 839)), (32, (77, 187, 948, 839)), (64, (78, 187, 948, 839)), (128, (78, 187, 947, 839)), (245, (79, 188, 947, 838))]
+shark-gills.png (1024, 1024) [(1, (58, 8, 1021, 1007)), (2, (74, 120, 963, 903)), (4, (75, 122, 952, 901)), (8, (76, 122, 947, 901)), (16, (76, 123, 947, 901)), (32, (76, 123, 947, 901)), (64, (77, 123, 947, 900)), (128, (77, 123, 946, 900)), (245, (78, 124, 945, 899))]
+dolphin-skin.png (1024, 1024) [(1, (38, 30, 977, 976)), (2, (55, 131, 965, 894)), (4, (60, 133, 961, 892)), (8, (63, 136, 957, 889)), (16, (69, 139, 953, 886)), (32, (75, 144, 949, 880)), (64, (81, 151, 943, 874)), (128, (91, 159, 936, 866)), (245, (119, 176, 909, 847))]
+tuna.png (1024, 1024) [(1, (74, 103, 954, 916)), (2, (75, 317, 948, 707)), (4, (76, 319, 946, 705)), (8, (76, 319, 946, 705)), (16, (76, 319, 946, 705)), (32, (77, 319, 946, 705)), (64, (77, 320, 946, 704)), (128, (77, 320, 945, 704)), (245, (78, 325, 944, 703))]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git ls-files | Select-String -Pattern 'contact|sheet|lookalike|AGENTS'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 233ms:
+
+assets/painted/arts/card-arts-sheets.webp
+assets/printables/previews/mammals-worksheets-all.webp
+assets/printables/worksheets/animal-homes-a4-v1.pdf
+assets/printables/worksheets/animal-homes-a5-v1.pdf
+assets/printables/worksheets/colour-by-number-a4-v1.pdf
+assets/printables/worksheets/colour-by-number-a5-v1.pdf
+assets/printables/worksheets/draw-your-own-mammal-a4-v1.pdf
+assets/printables/worksheets/draw-your-own-mammal-a5-v1.pdf
+assets/printables/worksheets/fox-mask-a4-v1.pdf
+assets/printables/worksheets/fox-mask-a5-v1.pdf
+assets/printables/worksheets/label-the-mammal-a4-v1.pdf
+assets/printables/worksheets/label-the-mammal-a5-v1.pdf
+assets/printables/worksheets/mammal-or-not-a4-v1.pdf
+assets/printables/worksheets/mammal-or-not-a5-v1.pdf
+assets/printables/worksheets/mammals-worksheets-all-a4-v1.pdf
+assets/printables/worksheets/mammals-worksheets-all-a5-v1.pdf
+assets/printables/worksheets/match-the-words-a4-v1.pdf
+assets/printables/worksheets/match-the-words-a5-v1.pdf
+assets/printables/worksheets/mothers-and-babies-a4-v1.pdf
+assets/printables/worksheets/mothers-and-babies-a5-v1.pdf
+assets/printables/worksheets/trace-the-words-a4-v1.pdf
+assets/printables/worksheets/trace-the-words-a5-v1.pdf
+docs/LOOKALIKES-PLAN.md
+docs/craft-art/2026-11-30-crafts/batch-1/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-2/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-3/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-4/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-5/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-5b/contact-sheet.png
+docs/craft-art/2026-11-30-crafts/batch-6/contact-sheet.png
+docs/game-art/babies/contact-sheet.png
+docs/game-art/originals/homes/contact-sheet.png
+docs/game-art/originals/scenery/bat/bat-extras-sheet.png
+docs/game-art/originals/scenery/bat/bat-scenery-sheet.png
+docs/game-art/originals/scenery/dash/dash-scenery-sheet.png
+docs/game-art/originals/scenery/education/checkup/contact-sheet.png
+docs/game-art/originals/scenery/education/homes/contact-sheet.png
+docs/game-art/originals/scenery/education/nursery/contact-sheet.png
+docs/game-art/originals/scenery/otter/otter-scenery-sheet.png
+docs/landing-art/2026-11-23-peeks/peeks/contact-sheet.png
+docs/landing-art/2026-11-23-peeks/peeks/hedgehog-sheet.png
+docs/landing-art/2026-11-29-safari/sprites/big-five-contact.png
+docs/landing-art/2026-11-29-safari/sprites/contact-sheet.png
+docs/landing-art/2026-11-29-safari/sprites/lions-giraffe-contact.png
+docs/landing-art/2026-11-29-savanna/sprites-2/contact-sheet.png
+docs/landing-art/2026-11-29-savanna/sprites/contact-sheet.png
+docs/landing-art/2026-11-29-scene-ideas/ideas-sheet.png
+docs/landing-concepts-2026-11-29/landing-concepts-sheet.jpg
+docs/landing-concepts-2026-11-29/landing-ideas-60deg-sheet.jpg
+docs/line-art/originals/contact.png
+docs/lookalikes/lesson-1-dolphin-shark/BRIEF-art.md
+docs/lookalikes/lesson-1-dolphin-shark/art/child-hand-xray.png
+docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-blowhole.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-blubber.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-calf-mum.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-flipper-xray.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-skin.png
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-tail-back.png
+docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt
+docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-egg-case.png
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-fin-inside.png
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-gills.png
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-pup.png
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-skin.png
+docs/lookalikes/lesson-1-dolphin-shark/art/shark-tail-back.png
+docs/lookalikes/lesson-1-dolphin-shark/art/tuna.png
+docs/lookalikes/lesson-1-dolphin-shark/codex-log.txt
+docs/menu-art/originals/card-arts-sheets.png
+docs/menu-art/originals/contact.png
+docs/sort-icons-2026-11-30/icons/contact-sheet.png
+docs/teaching-scenes/contact-sheet-v1.jpg
+docs/word-art-redo/2026-11-21-group-cards/contact-sheet.png
+docs/word-art-redo/2026-11-21-redo/batch-1/contact-sheet.png
+docs/word-art-redo/2026-11-21-redo/batch-2/contact-sheet.png
+docs/word-art-redo/2026-11-21-redo/batch-3/contact-sheet.png
+docs/word-art-redo/2026-11-21-redo/batch-4/contact-sheet.png
+docs/word-art-redo/2026-11-21-style-pilot/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/batch-5/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/batch-6/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/batch-7/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/batch-8/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/batch-9/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/fixes-1/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/fixes-2/contact-sheet.png
+docs/word-art-redo/2026-11-22-new/fixes-3/contact-sheet.png
+docs/word-art-redo/2026-11-28-phonics/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-1/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-10/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-2/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-3/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-4/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-5/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-6/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-7/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-8/contact-sheet.png
+docs/word-art-redo/2026-11-30-species/batch-9/contact-sheet.png
+docs/word-art-redo/2026-12-02-sight-families/batch-1/contact-sheet.png
+docs/word-art-redo/2026-12-02-sight-families/batch-2/contact-sheet.png
+docs/word-art-redo/2026-12-02-sight-families/batch-3/contact-sheet.png
+docs/word-art-redo/2026-12-02-sight-families/batch-4/contact-sheet.png
+docs/worksheets-check.jpg
+scripts/create-pixel-sheets.py
+scripts/create-worksheets.py
+src/topics/pixel-sheets.js
+src/topics/worksheets.js
+tools/art/worksheet-previews.py
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/codex-log.txt' -Pattern '1088|contact-sheet|def thumbnail' -Context 3,6 | Select-Object -Last 12" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 322ms:
+
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:182:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:183:- PNG, 1024 × 1024, RGBA, transparent background, named 
+`<id>.png` as in the list.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:184:- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to 
+`batch-4/`.
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:185:- With each batch, add three files: `notes.txt` (anything 
+you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:186:- Write only inside the batch folder. Do not change any 
+other file, and do not commit.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:187:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:188:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:189: exited 1 in 878ms:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:190:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:191:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:609:        tile_image = asset.resize((image_size, image_size), 
+Image.Resampling.LANCZOS)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:610:        sheet.alpha_composite(tile_image, (x + (tile - 
+image_size) // 2, y))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:611:    draw.text((x + tile // 2, y + image_size + 9), 
+asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:612:sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", 
+optimize=True)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:613:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:614:'@ | python -B -" in E:\Projects\Codex\mammals-weekly-game
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:615:web search: Tursiops truncatus phalangeal formula hands 
+dolphin flipper radiograph Cooper hyperphalangy phalanges
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:616: succeeded in 3494ms:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:617:dolphin-tail-back (1139, 695) (0, 255)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:618:shark-tail-back (797, 1116) (0, 255)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:686:        tile_image = asset.resize((image_size, image_size), 
+Image.Resampling.LANCZOS)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:687:        sheet.alpha_composite(tile_image, (x + (tile - 
+image_size) // 2, y))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:688:    draw.text((x + tile // 2, y + image_size + 9), 
+asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:689:sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", 
+optimize=True)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:690:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:691:content = json.loads(r'''{\"prompts\":\"# Dolphin or shark? 
+Art prompts\\n\\nEach attempt used the built-in image generator with transparent background enabled. The final attempt 
+listed for each picture is the one exported. The PNGs were centred and resized onto 1024 \\u00d7 1024 RGBA canvases at 
+export, retaining the generated alpha. The contact sheet uses the brief\\u2019s order.\\n\\n## 
+dolphin-tail-back\\n\\n### Attempt 1\\n\\nVisual reference 
+"'`assets/topics/mammals/vocabulary/dolphin.png`.'"\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nShow only the tail and tapering 
+rear body of a common bottlenose dolphin, seen directly from behind the animal, looking forward along its spine. The 
+animal swims away from the camera. The two broad, balanced dolphin flukes reach horizontally left and right at the 
+same height, like a wide letter T with a small central notch, both slightly lifted mid-beat so their upper surfaces 
+are visible. This is a horizontal fluke plane with level tips. The narrow central tail stock extends away from the 
+camera into a faint part of the body, which dissolves smoothly into real transparency toward the unseen head. Use the 
+reference image for species, soft charcoal/slate-grey back and paler grey underside, and photo realism. Use the new 
+rear composition in this prompt. Keep both fluke tips completely inside the frame.\\n"'```'"\\n\\n### Attempt 2 
+(selected)\\n\\nEdit input "'`dolphin-tail-back`, attempt 1.'"\\n\\n"'```text'"\\nEdit the supplied bottlenose dolphin 
+tail cutout. Keep the species, two balanced horizontal gray flukes at equal height with the small center notch, 
+directly rear-facing tail view, photographic detail and soft studio lighting. Clean all red, yellow, pink and white 
+fringe pixels along the cutout silhouette. Refine the far end of the tail stock and body so the receding last third 
+continuously dissolves into genuine zero alpha before the head, with no opaque rounded end, no hard cut and no haze 
+outside the body. Keep the flukes sharp. Center the result and leave a 7.5 percent transparent margin on each side of 
+the fluke tips. Single square transparent PNG, no text or extra elements.\\n"'```'"\\n\\n## shark-tail-back\\n\\n### 
+Attempt 1\\n\\nVisual reference "'`assets/topics/mammals/vocabulary/shark.png`.'"\\n\\n"'```text'"\\nScientific 
+educational picture for ages 4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine 
+transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's 
+studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle 
+depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail 
+clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated 
+objects.\\n\\nShow only the upright caudal fin and short receding rear body of a great white shark (Carcharodon 
+carcharias), swimming away, camera looking directly forward from behind at the height of the tail base. The shark's 
+tail is sweeping to one side and naturally twists just enough for the broad vertical crescent silhouette to read from 
+this rear viewpoint. One upper lobe, distinctly but only slightly longer, reaches straight up and one shorter lower 
+lobe reaches straight down. A narrow fork with a curved trailing edge between the tapered points points toward the 
+side of the image. The upright tail dominates, like the profile of a tall crescent. The small foreshortened rear body 
+behind it recedes and fades gently all the way to true transparency toward the unseen head. Use the reference only for 
+the warm neutral grey back and pale creamy underside, and reproduce great white caudal anatomy and natural colouring. 
+No black tip patches, no side view of the whole animal, no dolphin flukes. Keep both tips fully inside the 
+frame.\\n"'```'"\\n\\n### Attempt 2 (selected)\\n\\nEdit input "'`shark-tail-back`, attempt 
+1.'"\\n\\n"'```text'"\\nMake a fresh view of the great white shark tail seen in the attached studio cutout. Pull the 
+camera almost onto the direct rear axis of the shark, as seen by a diver directly behind the animal at the same depth. 
+The shark is swimming away. The receding short rear body is heavily foreshortened directly behind the vertical tail 
+and only peeks out a little to one side, softly fading to fully transparent toward the unseen head. The tail is in a 
+modest sweep toward the right, so the vertical crescent is visible even from directly behind the body. Keep the 
+crescent's longest dimension nearly parallel to the left and right sides of the square, with the tip of the longer 
+upper lobe at the top and the tip of the shorter lower lobe at the bottom. Keep both tips sharp and fully visible. Use 
+natural great white grey/cream tones, and soft studio photographic light. The entire background and area around the 
+tail and faded body are true alpha transparency. No floor, sea, shadow, backdrop, words, or marks.\\n"'```'"\\n\\n## 
+dolphin-blowhole\\n\\n### Attempt 1\\n\\nVisual reference 
+"'`assets/topics/mammals/vocabulary/dolphin.png`.'"\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nA realistic close-up from 
+slightly above of the rounded crown of one common bottlenose dolphin's head as it breaks the water surface. The single 
+open crescent-shaped blowhole on top of the head is clearly visible at this angle and is puffing a fine, small, airy 
+mist vertically upward at the instant of exhalation. Let the opening remain visible below the fine mist. Only the 
+crown of the head and a thin irregular skirt of water with a few small natural ripples around it are visible. The 
+small water area and mist dissipate into the transparent background with soft irregular edges, like a photographic 
+diorama piece. No sky, horizon, body, separate objects or giant water spout. Match the cool slate-grey colouring and 
+studio photograph finish of the bottlenose dolphin reference.\\n"'```'"\\n\\n### Attempt 2 (selected)\\n\\nEdit input 
+"'`dolphin-blowhole`, attempt 1.'"\\n\\n"'```text'"\\nEdit only the mist above the one open blowhole on the supplied 
+bottlenose dolphin photograph. Make the mist a much smaller, finer, lower, wispy puff, approximately half the current 
+height. Preserve the clearly visible single dark blowhole, the rounded grey crown, this point of view, and the thin 
+isolated rim of realistic water. Keep the irregular diorama edges genuinely transparent. No sky, white backdrop, 
+matte, words or extra objects.\\n"'```'"\\n\\n## shark-gills\\n\\n### Attempt 1\\n\\nVisual reference 
+"'`assets/topics/mammals/vocabulary/shark.png`.'"\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nA calm, true-anatomy great 
+white shark (Carcharodon carcharias) head and front body seen squarely from the left side, head facing left, mouth 
+fully closed. The sharply focused teaching detail is exactly FIVE separate gently curved dark gill slits in a single 
+row, behind the head, all in front of the base of the single near pectoral fin. Make the five slits individually 
+traceable, with five visible starts and five visible ends and no sixth crease. Show the pectoral fin clearly enough to 
+locate it behind the slits. Retain the stocky great white head, conical snout, tiny dark eye, neutral warm-grey upper 
+body and pale cream underside. Use the attached vocabulary reference for the studio-photograph finish and approximate 
+palette only. Use unmistakable great white species anatomy and avoid distinct black fin-tip patches. Make the front 
+body occupy the composition. Soften and fade the back of the body smoothly into genuine transparency on the right. No 
+hard crop, open jaws, teeth, sea, or horizon.\\n"'```'"\\n\\n### Attempt 2\\n\\nEdit input "'`shark-gills`, attempt 
+1.'"\\n\\n"'```text'"\\nEdit this transparent great white shark head cutout. The image currently has six dark gill 
+lines and needs exactly five for a counting activity. Remove only the shortest, rightmost slit, the one nearest the 
+pectoral fin, by replacing it with unbroken shark skin that matches the adjacent skin texture and colour. Keep the 
+other five slits exactly where they are, each intact and separate. The region between the fifth slit from the snout 
+and the pectoral fin is smooth uninterrupted skin. Retain the original photo-real great white head, closed mouth, soft 
+light, colour, fin, orientation and composition. Retain the soft fade to true alpha transparency at the right end of 
+the body. All exterior background pixels are transparent, with no shadow, matte or fringe. No marks or 
+captions.\\n"'```'"\\n\\n### Attempt 3\\n\\nEdit input "'`shark-gills`, attempt 2.'"\\n\\n"'```text'"\\nMake a precise 
+edit to this transparent shark cutout for a five-gill counting activity. The input shark has four gill slits. Preserve 
+those exact four dark curved lines. Add one new, slightly shorter, neatly separated dark gill slit just to the right 
+of the existing fourth slit, spaced like the existing row, before the pectoral fin. Give the new slit the same arc and 
+depth as the fourth. The finished shark has a row of five total gill slits, each separately countable. Keep the studio 
+photo of the shark's closed mouth, head and pectoral fin, natural skin, the genuine transparent background with no 
+matte, and the fade into true transparency behind the pectoral fin. Do not add labels or marks.\\n"'```'"\\n\\n### 
+Attempt 4\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. Generate a single square 1024 \\u00d7 
+1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. 
+Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\\n\\nProduce a fresh, lifelike studio photograph of the front half of a 
+great white shark, seen straight from the left side, facing left, mouth closed. Broad conical snout, tiny dark eye, 
+warm-grey back and cream-white underside. Place a prominent pectoral fin behind the gills. There are precisely five 
+evenly spaced dark gill slits, all easily countable: four long slightly curved slits grouped together, plus a fifth 
+shorter slit spaced behind the fourth. The five marks are each a single simple crease and separated by smooth skin. 
+Leave a substantial area of smooth skin between the fifth slit and the near pectoral fin. Retain real anatomical 
+proportions. Only the rear part of the picture fades softly to true transparency, while the eyes and five slits remain 
+crisp and all fins visible in frame. No white fog, lettering, text, marks, scenery, or other fish.\\n"'```'"\\n\\n### 
+Attempt 5\\n\\nEdit input "'`shark-gills`, attempt 4.'"\\n\\n"'```text'"\\nEdit the supplied shark photo only at its 
+mouth: close the narrow lip gap naturally and remove all glimpses of teeth, leaving a quiet closed-mouth seam. All 
+pixels around the gills should remain faithful to the input. Keep the very same gill arrangement with four full-length 
+gill slits and one slightly separated shorter fifth slit. Keep the same position and lighting of the head and pectoral 
+fin and the same naturally soft fade into transparency at the back. True RGBA cutout with no matte, drop shadow, or 
+labels.\\n"'```'"\\n\\n### Attempt 6 (selected)\\n\\nEdit input "'`shark-gills`, attempt 
+5.'"\\n\\n"'```text'"\\nPreserve the head, closed mouth, pectoral fin and all five individually traceable gill slits 
+in the supplied great white shark. Change only the rightmost body beyond the pectoral-fin root. Where the original 
+image has a squared-off edge, make the shark skin gradually disappear to actual zero opacity from left to right over 
+the back third of the visible body. Leave a generous, fully transparent margin to the right of the faded body inside 
+the square so the rear outline has no abrupt straight edge. The fin tip remains sharp and the whole image is centred 
+in its transparent square. Keep the same gill count and placement, colours, style and aspect ratio. No white fade or 
+solid backdrop.\\n"'```'"\\n\\n## dolphin-skin\\n\\nVisual reference 
+"'`assets/topics/mammals/vocabulary/dolphin.png`.'"\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nExtreme macro studio photograph 
+of a single close-up patch of smooth, rubbery common bottlenose dolphin skin. No recognizable animal silhouette. The 
+continuous surface is cool slate grey with a broad soft glossy sheen, minute faint fine lines and naturally subtle 
+mottling. No scales, bumps, grit, cracks, droplets, fur, or glitter. Use the reference for species and neutral grey 
+colour only. Show a flat irregular rounded area of macro photograph with the outer edges fading softly and 
+continuously to true alpha zero. It resembles a close-up of live skin, with no thickness, cut edge, shadow, or raised 
+rim. Keep the middle crisp enough to read as smooth at small size.\\n"'```'"\\n\\n## 
+shark-skin\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. Generate a single square 1024 \\u00d7 
+1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. 
+Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\\n\\nExtreme macro studio photograph of one patch of great white shark 
+skin at sufficient magnification to see many tiny overlapping dermal denticles. Each subdued grey denticle is a 
+streamlined tooth-like crown with shallow parallel ridges and points in the same direction as its neighbours. The 
+pattern has natural variation and the surface looks rough like grey sandpaper. Small, tightly packed denticles, with 
+no large fish scales, shark teeth, colours, or fish silhouette. Single flat irregular rounded area of macro photograph 
+with edges fading softly and continuously to true alpha zero. No specimen thickness, cut edge, shadow, or raised 
+rim.\\n"'```'"\\n\\n## dolphin-flipper-xray\\n\\n### Attempt 1\\n\\n"'```text'"\\nScientific educational picture for 
+ages 4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero 
+outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real 
+lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject 
+with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, 
+shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nException to the photo 
+and frame rules: render a realistic simulated medical radiograph of a single common bottlenose dolphin pectoral 
+flipper on an almost-black navy blue rectangular film with subtly rounded corners. The FILM is the only visible object 
+and the entire area outside it is genuinely transparent, including around the corners. One flipper with a ghosted grey 
+continuous tapered soft-tissue outline, seen flat in a radiograph, with its upper arm at the lower left and the tip 
+above and toward the right. The bones glow white with natural radiographic density and subtle bone texture. In order 
+moving outwards from the proximal end, clearly show exactly one short broad humerus, exactly two side-by-side short 
+forearm bones (radius and ulna), a tight cluster of wrist bones, then five distinct articulated digital rays with 
+small joints and the longest digits tracking along the tapered flipper. Use believable bottlenose dolphin 
+hyperphalangy, with distinctly elongated middle rays and offset shorter edge digits. All bones remain within the 
+flipper silhouette and are aligned and articulated naturally. Give the exposure the feel of a clean medical X-ray. No 
+shoulder or body, letters, numbers, marker, lead strip, border line or other objects.\\n"'```'"\\n\\n### Attempt 
+2\\n\\nEdit input "'`dolphin-flipper-xray`, attempt 1.'"\\n\\n"'```text'"\\nRefine this realistic dolphin flipper 
+radiograph using anatomical proportions of a common bottlenose dolphin. Preserve the transparent canvas, blue-black 
+rounded-corner radiograph film, diagonal orientation, and a clear view of one short humerus, two short forearm bones, 
+and small irregular carpals. Change the five digital rays to the following anatomical pattern, as seen from the 
+leading edge to the trailing edge. Ray one is a rudimentary short thumb-like digit confined to the area immediately 
+past the wrist, with a tiny metacarpal and one tiny phalange. Ray two is the longest and tapers to the flipper tip, 
+with a metacarpal followed by seven articulated phalanges. Ray three has a metacarpal and five phalanges. Ray four has 
+a metacarpal and two phalanges. Ray five is short, with a metacarpal and one phalange. The short fourth and fifth 
+digits sit far back from the tip. Keep real radiographic bone texture, a trace of soft-tissue outline around the 
+flipper, and the film framing and brightness suitable to pair with the child's hand film. No text, labels, props or 
+arrows.\\n"'```'"\\n\\n### Attempt 3 (selected)\\n\\nEdit input "'`dolphin-flipper-xray`, attempt 
+2.'"\\n\\n"'```text'"\\nMake one local anatomical refinement to this bottlenose dolphin flipper X-ray. The topmost 
+long finger running to the flipper tip currently has too many visible joints. Preserve its metacarpal and the distal 
+tip at the same locations, and redraw just the intervening phalanges of that finger as seven clearly separated single 
+bones along the same line. The next-longest finger just below it has a long metacarpal and should have five clearly 
+separated phalanges after it. Keep the three short digits, carpals, radius, ulna and humerus, whole flipper outline, 
+angle, tone and blue-black rounded film visually unchanged. Clean photoreal medical X-ray look, with genuine 
+transparency beyond the film and no labels or markers.\\n"'```'"\\n\\n## child-hand-xray\\n\\nVisual reference 
+"'`dolphin-flipper-xray`, attempt 1.'"\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. Generate 
+a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, 
+including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural 
+colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension 
+around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, 
+arrows, diagram marks, motion trails, or unrelated objects.\\n\\nException to the photo and frame rules: render a 
+realistic simulated medical radiograph of one young child's open hand, palm down, fingers gently spread, seen flat in 
+a dorsal view. Match the supplied dolphin-flipper radiograph's rounded-corner rectangular film size, aspect, centred 
+placement and blue-black exposure. The film is the only visible object and everything outside it is genuinely 
+transparent. Render white bones with natural radiographic texture and clearly distinct growth plates, amid a subtle 
+trace of grey soft tissue. Show two forearm bones entering from the lower left, a cluster of wrist bones, five 
+metacarpals, an anatomically correct thumb with two phalanges and four fingers with three phalanges each, oriented 
+upward and to the right so the bones can be compared to the flipper. Use one hand and make all five fingertips fit 
+within the film. No text, markers, rings, symbols, lead strip, border line or extra objects.\\n"'```'"\\n\\n## 
+shark-fin-inside\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. Generate a single square 1024 
+\\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative 
+spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\\n\\nOne lifelike museum anatomy specimen of a great white shark's 
+pectoral fin opened along its length. Display obliquely with the narrow attachment at lower left and the broad 
+tapering fin edge to the upper right. A thin natural grey fin skin margin establishes the recognizable pectoral-fin 
+silhouette. The exposed clean interior has pale bluish-white, slightly translucent gristle (cartilage): short smooth 
+cartilage rods radiate at the root, gradually giving way to many much finer, thin, closely spaced fin rays fanning 
+continuously toward the edge. Make the difference from articulated fingers obvious. No human-like bones, knuckles, 
+vertebrae, muscle gore, blood, mounting pins, tray or dissecting tools. A calm, clean and tactile teaching specimen, 
+with believable natural translucency and a visually clear fan of fibres.\\n"'```'"\\n\\n## 
+dolphin-calf-mum\\n\\nVisual reference 
+"'`assets/topics/mammals/vocabulary/dolphin.png`.'"\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nLifelike side view of exactly 
+two common bottlenose dolphins swimming to the left, a full-sized mother and her small calf. The calf is in clear 
+profile and tucked snugly alongside its mother, a little lower and just behind her pectoral flipper, close to her 
+side. The calf is much smaller and has juvenile proportions and a softly rounded head. Both have one dorsal fin, two 
+normally placed pectoral flippers and one horizontal pair of tail flukes apiece. Show the two animals as one close, 
+calm grouping and keep both heads and both tails inside the square, with the smaller animal recognizable at thumbnail 
+size. Match the reference species and charcoal/slate-grey back, pale lower sides, and natural studio photography. Keep 
+mouths closed and neutral. No water, props or other animals.\\n"'```'"\\n\\n## 
+shark-egg-case\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. Generate a single square 1024 
+\\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative 
+spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\\n\\nPhotorealistic museum studio macro photograph of ONE small-spotted 
+catshark egg case, a mermaid's purse. Make a smooth, golden tea-brown, slightly translucent oblong rectangular capsule 
+with gently curved sides and a thickened seam. Exactly four slender unbroken golden-brown tendrils grow from the four 
+corners, one per corner, trailing outward in graceful tight and loose curls. A single tiny curled shark embryo is only 
+faintly visible through the translucent amber capsule. Show the capsule at a slight diagonal with every tendril tip 
+well within the square. Keep the real leathery texture. No seaweed, sand, water, jar, supporting objects, decorative 
+lines or extra capsules.\\n"'```'"\\n\\n## shark-pup\\n\\n"'```text'"\\nScientific educational picture for ages 
+4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nOne lone young lemon shark pup, 
+Negaprion brevirostris, in clean left-facing side profile. Show the entire slim, small juvenile with an even muted 
+yellow-brown olive-tan back fading to a pale underside, a wide rounded short snout, tiny eye, closed neutral mouth, 
+five subtle gills in front of the pectoral and an upright asymmetrical shark tail. The two characteristic dorsal fins 
+are close in size and distinctly separated along the back. Delicate natural skin and authentic proportions. No adult 
+shark, egg case, food, water or other object.\\n"'```'"\\n\\n## dolphin-blubber\\n\\n"'```text'"\\nScientific 
+educational picture for ages 4\\u20137. Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine 
+transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's 
+studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle 
+depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail 
+clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated 
+objects.\\n\\nA single photorealistic museum teaching model of a neat rectangular block cut from a bottlenose 
+dolphin's side, seen in three-quarter view so the top and two clean cut faces are easy to read. Show exactly three 
+layers, in this order: a thin, smooth, slightly glossy charcoal/slate-grey skin on top, a very thick creamy white 
+layer of blubber through the middle, and a dark muted red muscle layer at the bottom with fine natural parallel fibre 
+structure. The creamy-white layer must clearly be the thickest, roughly two-thirds of the block. Keep the transition 
+between all three layers legible across both visible cut faces and at small size. Use real anatomical material 
+textures and clean specimen edges. Clinical and calm. No blood, pooling liquid, gore, scraps, tools or mounting 
+base.\\n"'```'"\\n\\n## tuna\\n\\n### Attempt 1\\n\\n"'```text'"\\nScientific educational picture for ages 4\\u20137. 
+Generate a single square 1024 \\u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured 
+subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, 
+natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest 
+dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, 
+labels, arrows, diagram marks, motion trails, or unrelated objects.\\n\\nAn Atlantic bluefin tuna (Thunnus thynnus) 
+swimming in clean left-facing side profile. Show the full streamlined spindle-shaped fish, with a powerful broad front 
+body narrowing toward the small caudal peduncle, metallic dark navy blue back, silvery flanks and pale silver belly, 
+short pectoral fins, and genuine rows of small tuna finlets above and below toward the tail. The tall upright deeply 
+forked crescent tail is sharply silhouetted with both tips in the frame. Use natural colour and fin placement, a calm 
+eye and closed mouth. One fish. No water, fishing gear, labels or other objects.\\n"'```'"\\n\\n### Attempt 2 
+(selected)\\n\\nEdit input "'`tuna`, attempt 1.'"\\n\\n"'```text'"\\nIn the supplied Atlantic bluefin tuna cutout, 
+make one precise edit: close the lips naturally until the small dark gap disappears and the mouth reads as a calm 
+line. Keep the whole fish, studio-photo finish, metallic blue back and silver belly, finlets, tall crescent tail with 
+both tips visible, and genuine transparency all around and between fins. No matte, text, water, or other 
+objects.\\n"'```'"\\n\",\"notes\":\"Dolphin or shark? Art notes\\n\\n- The brief\\u2019s heading says 13 pictures. Its 
+table names 14, including tuna for the sort game. All 14 are included.\\n- The dolphin tail is seen slightly from 
+above as it lifts. The shark tail shows a little of the flank during its sideways sweep. The flukes read horizontally 
+and the shark\\u2019s fin reads vertically.\\n- The great white views use the grey and cream palette of the existing 
+shark picture and omit its strongly contrasting black fin tips.\\n- The last gill slit is shorter than the other four 
+in shark-gills.png. All five are individually visible at full size.\\n- The two X-rays are simulated. The dolphin 
+flipper shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments 
+than the seven-phalange example reported for the species in the published radiographic anatomy. The picture depicts 
+the overall bone arrangement.\\n  
+https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf\\n\"}''')
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:692:(art / \"prompts.md\").write_text(content[\"prompts\"], 
+encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:693:(art / \"notes.txt\").write_text(content[\"notes\"], 
+encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:694:'@ | python -B -" in E:\Projects\Codex\mammals-weekly-game
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:695: exited -1 in 0ms:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:733:        tile_image = asset.resize((image_size, image_size), 
+Image.Resampling.LANCZOS)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:734:        sheet.alpha_composite(tile_image, (x + (tile - 
+image_size) // 2, y))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:735:    draw.text((x + tile // 2, y + image_size + 9), 
+asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:736:sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", 
+optimize=True)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:737:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:738:content = json.loads(r'''{\"prompts\":\"# Dolphin or shark? 
+Art prompts\n\nEach attempt used the built-in image generator with transparent background enabled. The final attempt 
+listed for each picture is the one exported. The PNGs were centred and resized onto 1024 \u00d7 1024 RGBA canvases at 
+export, retaining the generated alpha. The contact sheet uses the brief\u2019s order.\n\n## dolphin-tail-back\n\n### 
+Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational 
+picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha 
+zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: 
+real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the 
+subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, 
+halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nShow only the tail 
+and tapering rear body of a common bottlenose dolphin, seen directly from behind the animal, looking forward along its 
+spine. The animal swims away from the camera. The two broad, balanced dolphin flukes reach horizontally left and right 
+at the same height, like a wide letter T with a small central notch, both slightly lifted mid-beat so their upper 
+surfaces are visible. This is a horizontal fluke plane with level tips. The narrow central tail stock extends away 
+from the camera into a faint part of the body, which dissolves smoothly into real transparency toward the unseen head. 
+Use the reference image for species, soft charcoal/slate-grey back and paler grey underside, and photo realism. Use 
+the new rear composition in this prompt. Keep both fluke tips completely inside the frame.\n```\n\n### Attempt 2 
+(selected)\n\nEdit input `dolphin-tail-back`, attempt 1.\n\n```text\nEdit the supplied bottlenose dolphin tail cutout. 
+Keep the species, two balanced horizontal gray flukes at equal height with the small center notch, directly 
+rear-facing tail view, photographic detail and soft studio lighting. Clean all red, yellow, pink and white fringe 
+pixels along the cutout silhouette. Refine the far end of the tail stock and body so the receding last third 
+continuously dissolves into genuine zero alpha before the head, with no opaque rounded end, no hard cut and no haze 
+outside the body. Keep the flukes sharp. Center the result and leave a 7.5 percent transparent margin on each side of 
+the fluke tips. Single square transparent PNG, no text or extra elements.\n```\n\n## shark-tail-back\n\n### Attempt 
+1\n\nVisual reference `assets/topics/mammals/vocabulary/shark.png`.\n\n```text\nScientific educational picture for 
+ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nShow only the upright caudal fin 
+and short receding rear body of a great white shark (Carcharodon carcharias), swimming away, camera looking directly 
+forward from behind at the height of the tail base. The shark's tail is sweeping to one side and naturally twists just 
+enough for the broad vertical crescent silhouette to read from this rear viewpoint. One upper lobe, distinctly but 
+only slightly longer, reaches straight up and one shorter lower lobe reaches straight down. A narrow fork with a 
+curved trailing edge between the tapered points points toward the side of the image. The upright tail dominates, like 
+the profile of a tall crescent. The small foreshortened rear body behind it recedes and fades gently all the way to 
+true transparency toward the unseen head. Use the reference only for the warm neutral grey back and pale creamy 
+underside, and reproduce great white caudal anatomy and natural colouring. No black tip patches, no side view of the 
+whole animal, no dolphin flukes. Keep both tips fully inside the frame.\n```\n\n### Attempt 2 (selected)\n\nEdit input 
+`shark-tail-back`, attempt 1.\n\n```text\nMake a fresh view of the great white shark tail seen in the attached studio 
+cutout. Pull the camera almost onto the direct rear axis of the shark, as seen by a diver directly behind the animal 
+at the same depth. The shark is swimming away. The receding short rear body is heavily foreshortened directly behind 
+the vertical tail and only peeks out a little to one side, softly fading to fully transparent toward the unseen head. 
+The tail is in a modest sweep toward the right, so the vertical crescent is visible even from directly behind the 
+body. Keep the crescent's longest dimension nearly parallel to the left and right sides of the square, with the tip of 
+the longer upper lobe at the top and the tip of the shorter lower lobe at the bottom. Keep both tips sharp and fully 
+visible. Use natural great white grey/cream tones, and soft studio photographic light. The entire background and area 
+around the tail and faded body are true alpha transparency. No floor, sea, shadow, backdrop, words, or 
+marks.\n```\n\n## dolphin-blowhole\n\n### Attempt 1\n\nVisual reference 
+`assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate 
+a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, 
+including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural 
+colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension 
+around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, 
+arrows, diagram marks, motion trails, or unrelated objects.\n\nA realistic close-up from slightly above of the rounded 
+crown of one common bottlenose dolphin's head as it breaks the water surface. The single open crescent-shaped blowhole 
+on top of the head is clearly visible at this angle and is puffing a fine, small, airy mist vertically upward at the 
+instant of exhalation. Let the opening remain visible below the fine mist. Only the crown of the head and a thin 
+irregular skirt of water with a few small natural ripples around it are visible. The small water area and mist 
+dissipate into the transparent background with soft irregular edges, like a photographic diorama piece. No sky, 
+horizon, body, separate objects or giant water spout. Match the cool slate-grey colouring and studio photograph finish 
+of the bottlenose dolphin reference.\n```\n\n### Attempt 2 (selected)\n\nEdit input `dolphin-blowhole`, attempt 
+1.\n\n```text\nEdit only the mist above the one open blowhole on the supplied bottlenose dolphin photograph. Make the 
+mist a much smaller, finer, lower, wispy puff, approximately half the current height. Preserve the clearly visible 
+single dark blowhole, the rounded grey crown, this point of view, and the thin isolated rim of realistic water. Keep 
+the irregular diorama edges genuinely transparent. No sky, white backdrop, matte, words or extra objects.\n```\n\n## 
+shark-gills\n\n### Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/shark.png`.\n\n```text\nScientific 
+educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine 
+transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's 
+studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle 
+depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail 
+clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated 
+objects.\n\nA calm, true-anatomy great white shark (Carcharodon carcharias) head and front body seen squarely from the 
+left side, head facing left, mouth fully closed. The sharply focused teaching detail is exactly FIVE separate gently 
+curved dark gill slits in a single row, behind the head, all in front of the base of the single near pectoral fin. 
+Make the five slits individually traceable, with five visible starts and five visible ends and no sixth crease. Show 
+the pectoral fin clearly enough to locate it behind the slits. Retain the stocky great white head, conical snout, tiny 
+dark eye, neutral warm-grey upper body and pale cream underside. Use the attached vocabulary reference for the 
+studio-photograph finish and approximate palette only. Use unmistakable great white species anatomy and avoid distinct 
+black fin-tip patches. Make the front body occupy the composition. Soften and fade the back of the body smoothly into 
+genuine transparency on the right. No hard crop, open jaws, teeth, sea, or horizon.\n```\n\n### Attempt 2\n\nEdit 
+input `shark-gills`, attempt 1.\n\n```text\nEdit this transparent great white shark head cutout. The image currently 
+has six dark gill lines and needs exactly five for a counting activity. Remove only the shortest, rightmost slit, the 
+one nearest the pectoral fin, by replacing it with unbroken shark skin that matches the adjacent skin texture and 
+colour. Keep the other five slits exactly where they are, each intact and separate. The region between the fifth slit 
+from the snout and the pectoral fin is smooth uninterrupted skin. Retain the original photo-real great white head, 
+closed mouth, soft light, colour, fin, orientation and composition. Retain the soft fade to true alpha transparency at 
+the right end of the body. All exterior background pixels are transparent, with no shadow, matte or fringe. No marks 
+or captions.\n```\n\n### Attempt 3\n\nEdit input `shark-gills`, attempt 2.\n\n```text\nMake a precise edit to this 
+transparent shark cutout for a five-gill counting activity. The input shark has four gill slits. Preserve those exact 
+four dark curved lines. Add one new, slightly shorter, neatly separated dark gill slit just to the right of the 
+existing fourth slit, spaced like the existing row, before the pectoral fin. Give the new slit the same arc and depth 
+as the fourth. The finished shark has a row of five total gill slits, each separately countable. Keep the studio photo 
+of the shark's closed mouth, head and pectoral fin, natural skin, the genuine transparent background with no matte, 
+and the fade into true transparency behind the pectoral fin. Do not add labels or marks.\n```\n\n### Attempt 
+4\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, 
+with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals 
+lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, 
+gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching 
+detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or 
+unrelated objects.\n\nProduce a fresh, lifelike studio photograph of the front half of a great white shark, seen 
+straight from the left side, facing left, mouth closed. Broad conical snout, tiny dark eye, warm-grey back and 
+cream-white underside. Place a prominent pectoral fin behind the gills. There are precisely five evenly spaced dark 
+gill slits, all easily countable: four long slightly curved slits grouped together, plus a fifth shorter slit spaced 
+behind the fourth. The five marks are each a single simple crease and separated by smooth skin. Leave a substantial 
+area of smooth skin between the fifth slit and the near pectoral fin. Retain real anatomical proportions. Only the 
+rear part of the picture fades softly to true transparency, while the eyes and five slits remain crisp and all fins 
+visible in frame. No white fog, lettering, text, marks, scenery, or other fish.\n```\n\n### Attempt 5\n\nEdit input 
+`shark-gills`, attempt 4.\n\n```text\nEdit the supplied shark photo only at its mouth: close the narrow lip gap 
+naturally and remove all glimpses of teeth, leaving a quiet closed-mouth seam. All pixels around the gills should 
+remain faithful to the input. Keep the very same gill arrangement with four full-length gill slits and one slightly 
+separated shorter fifth slit. Keep the same position and lighting of the head and pectoral fin and the same naturally 
+soft fade into transparency at the back. True RGBA cutout with no matte, drop shadow, or labels.\n```\n\n### Attempt 6 
+(selected)\n\nEdit input `shark-gills`, attempt 5.\n\n```text\nPreserve the head, closed mouth, pectoral fin and all 
+five individually traceable gill slits in the supplied great white shark. Change only the rightmost body beyond the 
+pectoral-fin root. Where the original image has a squared-off edge, make the shark skin gradually disappear to actual 
+zero opacity from left to right over the back third of the visible body. Leave a generous, fully transparent margin to 
+the right of the faded body inside the square so the rear outline has no abrupt straight edge. The fin tip remains 
+sharp and the whole image is centred in its transparent square. Keep the same gill count and placement, colours, style 
+and aspect ratio. No white fade or solid backdrop.\n```\n\n## dolphin-skin\n\nVisual reference 
+`assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate 
+a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, 
+including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural 
+colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension 
+around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, 
+arrows, diagram marks, motion trails, or unrelated objects.\n\nExtreme macro studio photograph of a single close-up 
+patch of smooth, rubbery common bottlenose dolphin skin. No recognizable animal silhouette. The continuous surface is 
+cool slate grey with a broad soft glossy sheen, minute faint fine lines and naturally subtle mottling. No scales, 
+bumps, grit, cracks, droplets, fur, or glitter. Use the reference for species and neutral grey colour only. Show a 
+flat irregular rounded area of macro photograph with the outer edges fading softly and continuously to true alpha 
+zero. It resembles a close-up of live skin, with no thickness, cut edge, shadow, or raised rim. Keep the middle crisp 
+enough to read as smooth at small size.\n```\n\n## shark-skin\n\n```text\nScientific educational picture for ages 
+4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the 
+pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nExtreme macro studio photograph 
+of one patch of great white shark skin at sufficient magnification to see many tiny overlapping dermal denticles. Each 
+subdued grey denticle is a streamlined tooth-like crown with shallow parallel ridges and points in the same direction 
+as its neighbours. The pattern has natural variation and the surface looks rough like grey sandpaper. Small, tightly 
+packed denticles, with no large fish scales, shark teeth, colours, or fish silhouette. Single flat irregular rounded 
+area of macro photograph with edges fading softly and continuously to true alpha zero. No specimen thickness, cut 
+edge, shadow, or raised rim.\n```\n\n## dolphin-flipper-xray\n\n### Attempt 1\n\n```text\nScientific educational 
+picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha 
+zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: 
+real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the 
+subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, 
+halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nException to the 
+photo and frame rules: render a realistic simulated medical radiograph of a single common bottlenose dolphin pectoral 
+flipper on an almost-black navy blue rectangular film with subtly rounded corners. The FILM is the only visible object 
+and the entire area outside it is genuinely transparent, including around the corners. One flipper with a ghosted grey 
+continuous tapered soft-tissue outline, seen flat in a radiograph, with its upper arm at the lower left and the tip 
+above and toward the right. The bones glow white with natural radiographic density and subtle bone texture. In order 
+moving outwards from the proximal end, clearly show exactly one short broad humerus, exactly two side-by-side short 
+forearm bones (radius and ulna), a tight cluster of wrist bones, then five distinct articulated digital rays with 
+small joints and the longest digits tracking along the tapered flipper. Use believable bottlenose dolphin 
+hyperphalangy, with distinctly elongated middle rays and offset shorter edge digits. All bones remain within the 
+flipper silhouette and are aligned and articulated naturally. Give the exposure the feel of a clean medical X-ray. No 
+shoulder or body, letters, numbers, marker, lead strip, border line or other objects.\n```\n\n### Attempt 2\n\nEdit 
+input `dolphin-flipper-xray`, attempt 1.\n\n```text\nRefine this realistic dolphin flipper radiograph using anatomical 
+proportions of a common bottlenose dolphin. Preserve the transparent canvas, blue-black rounded-corner radiograph 
+film, diagonal orientation, and a clear view of one short humerus, two short forearm bones, and small irregular 
+carpals. Change the five digital rays to the following anatomical pattern, as seen from the leading edge to the 
+trailing edge. Ray one is a rudimentary short thumb-like digit confined to the area immediately past the wrist, with a 
+tiny metacarpal and one tiny phalange. Ray two is the longest and tapers to the flipper tip, with a metacarpal 
+followed by seven articulated phalanges. Ray three has a metacarpal and five phalanges. Ray four has a metacarpal and 
+two phalanges. Ray five is short, with a metacarpal and one phalange. The short fourth and fifth digits sit far back 
+from the tip. Keep real radiographic bone texture, a trace of soft-tissue outline around the flipper, and the film 
+framing and brightness suitable to pair with the child's hand film. No text, labels, props or arrows.\n```\n\n### 
+Attempt 3 (selected)\n\nEdit input `dolphin-flipper-xray`, attempt 2.\n\n```text\nMake one local anatomical refinement 
+to this bottlenose dolphin flipper X-ray. The topmost long finger running to the flipper tip currently has too many 
+visible joints. Preserve its metacarpal and the distal tip at the same locations, and redraw just the intervening 
+phalanges of that finger as seven clearly separated single bones along the same line. The next-longest finger just 
+below it has a long metacarpal and should have five clearly separated phalanges after it. Keep the three short digits, 
+carpals, radius, ulna and humerus, whole flipper outline, angle, tone and blue-black rounded film visually unchanged. 
+Clean photoreal medical X-ray look, with genuine transparency beyond the film and no labels or markers.\n```\n\n## 
+child-hand-xray\n\nVisual reference `dolphin-flipper-xray`, attempt 1.\n\n```text\nScientific educational picture for 
+ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nException to the photo and frame 
+rules: render a realistic simulated medical radiograph of one young child's open hand, palm down, fingers gently 
+spread, seen flat in a dorsal view. Match the supplied dolphin-flipper radiograph's rounded-corner rectangular film 
+size, aspect, centred placement and blue-black exposure. The film is the only visible object and everything outside it 
+is genuinely transparent. Render white bones with natural radiographic texture and clearly distinct growth plates, 
+amid a subtle trace of grey soft tissue. Show two forearm bones entering from the lower left, a cluster of wrist 
+bones, five metacarpals, an anatomically correct thumb with two phalanges and four fingers with three phalanges each, 
+oriented upward and to the right so the bones can be compared to the flipper. Use one hand and make all five 
+fingertips fit within the film. No text, markers, rings, symbols, lead strip, border line or extra objects.\n```\n\n## 
+shark-fin-inside\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 
+1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. 
+Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\n\nOne lifelike museum anatomy specimen of a great white shark's pectoral 
+fin opened along its length. Display obliquely with the narrow attachment at lower left and the broad tapering fin 
+edge to the upper right. A thin natural grey fin skin margin establishes the recognizable pectoral-fin silhouette. The 
+exposed clean interior has pale bluish-white, slightly translucent gristle (cartilage): short smooth cartilage rods 
+radiate at the root, gradually giving way to many much finer, thin, closely spaced fin rays fanning continuously 
+toward the edge. Make the difference from articulated fingers obvious. No human-like bones, knuckles, vertebrae, 
+muscle gore, blood, mounting pins, tray or dissecting tools. A calm, clean and tactile teaching specimen, with 
+believable natural translucency and a visually clear fan of fibres.\n```\n\n## dolphin-calf-mum\n\nVisual reference 
+`assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate 
+a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, 
+including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural 
+colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension 
+around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, 
+arrows, diagram marks, motion trails, or unrelated objects.\n\nLifelike side view of exactly two common bottlenose 
+dolphins swimming to the left, a full-sized mother and her small calf. The calf is in clear profile and tucked snugly 
+alongside its mother, a little lower and just behind her pectoral flipper, close to her side. The calf is much smaller 
+and has juvenile proportions and a softly rounded head. Both have one dorsal fin, two normally placed pectoral 
+flippers and one horizontal pair of tail flukes apiece. Show the two animals as one close, calm grouping and keep both 
+heads and both tails inside the square, with the smaller animal recognizable at thumbnail size. Match the reference 
+species and charcoal/slate-grey back, pale lower sides, and natural studio photography. Keep mouths closed and 
+neutral. No water, props or other animals.\n```\n\n## shark-egg-case\n\n```text\nScientific educational picture for 
+ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside 
+the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike 
+detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its 
+longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, 
+frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nPhotorealistic museum studio 
+macro photograph of ONE small-spotted catshark egg case, a mermaid's purse. Make a smooth, golden tea-brown, slightly 
+translucent oblong rectangular capsule with gently curved sides and a thickened seam. Exactly four slender unbroken 
+golden-brown tendrils grow from the four corners, one per corner, trailing outward in graceful tight and loose curls. 
+A single tiny curled shark embryo is only faintly visible through the translucent amber capsule. Show the capsule at a 
+slight diagonal with every tendril tip well within the square. Keep the real leathery texture. No seaweed, sand, 
+water, jar, supporting objects, decorative lines or extra capsules.\n```\n\n## shark-pup\n\n```text\nScientific 
+educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine 
+transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's 
+studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle 
+depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail 
+clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated 
+objects.\n\nOne lone young lemon shark pup, Negaprion brevirostris, in clean left-facing side profile. Show the entire 
+slim, small juvenile with an even muted yellow-brown olive-tan back fading to a pale underside, a wide rounded short 
+snout, tiny eye, closed neutral mouth, five subtle gills in front of the pectoral and an upright asymmetrical shark 
+tail. The two characteristic dorsal fins are close in size and distinctly separated along the back. Delicate natural 
+skin and authentic proportions. No adult shark, egg case, food, water or other object.\n```\n\n## 
+dolphin-blubber\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 
+1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. 
+Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft 
+directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the 
+square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram 
+marks, motion trails, or unrelated objects.\n\nA single photorealistic museum teaching model of a neat rectangular 
+block cut from a bottlenose dolphin's side, seen in three-quarter view so the top and two clean cut faces are easy to 
+read. Show exactly three layers, in this order: a thin, smooth, slightly glossy charcoal/slate-grey skin on top, a 
+very thick creamy white layer of blubber through the middle, and a dark muted red muscle layer at the bottom with fine 
+natural parallel fibre structure. The creamy-white layer must clearly be the thickest, roughly two-thirds of the 
+block. Keep the transition between all three layers legible across both visible cut faces and at small size. Use real 
+anatomical material textures and clean specimen edges. Clinical and calm. No blood, pooling liquid, gore, scraps, 
+tools or mounting base.\n```\n\n## tuna\n\n### Attempt 1\n\n```text\nScientific educational picture for ages 4\u20137. 
+Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured 
+subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, 
+natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest 
+dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, 
+labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nAn Atlantic bluefin tuna (Thunnus thynnus) 
+swimming in clean left-facing side profile. Show the full streamlined spindle-shaped fish, with a powerful broad front 
+body narrowing toward the small caudal peduncle, metallic dark navy blue back, silvery flanks and pale silver belly, 
+short pectoral fins, and genuine rows of small tuna finlets above and below toward the tail. The tall upright deeply 
+forked crescent tail is sharply silhouetted with both tips in the frame. Use natural colour and fin placement, a calm 
+eye and closed mouth. One fish. No water, fishing gear, labels or other objects.\n```\n\n### Attempt 2 
+(selected)\n\nEdit input `tuna`, attempt 1.\n\n```text\nIn the supplied Atlantic bluefin tuna cutout, make one precise 
+edit: close the lips naturally until the small dark gap disappears and the mouth reads as a calm line. Keep the whole 
+fish, studio-photo finish, metallic blue back and silver belly, finlets, tall crescent tail with both tips visible, 
+and genuine transparency all around and between fins. No matte, text, water, or other 
+objects.\n```\n\",\"notes\":\"Dolphin or shark? Art notes\n\n- The brief\u2019s heading says 13 pictures. Its table 
+names 14, including tuna for the sort game. All 14 are included.\n- The dolphin tail is seen slightly from above as it 
+lifts. The shark tail shows a little of the flank during its sideways sweep. The flukes read horizontally and the 
+shark\u2019s fin reads vertically.\n- The great white views use the grey and cream palette of the existing shark 
+picture and omit its strongly contrasting black fin tips.\n- The last gill slit is shorter than the other four in 
+shark-gills.png. All five are individually visible at full size.\n- The two X-rays are simulated. The dolphin flipper 
+shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments than the 
+seven-phalange example reported for the species in the published radiographic anatomy. The picture depicts the overall 
+bone arrangement.\n  https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf\n\"}''')
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:739:(art / \"prompts.md\").write_text(content[\"prompts\"], 
+encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:740:(art / \"notes.txt\").write_text(content[\"notes\"], 
+encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:741:'@ | python -B -" | env_u16_len=5482 | si_flags=256 | 
+creation_flags=134743040 (Windows error 206)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:742:2026-12-05T10:23:30.644454Z ERROR 
+codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified 
+exec process: runner failed during SpawnChild: CreateProcessAsUserW failed: 206 (The filename or extension is too 
+long.) | cwd=E:\\\\Projects\\\\Codex\\\\mammals-weekly-game | 
+cmd=C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe -NoProfile -Command \\\"try { 
+[Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\\n@'\\nfrom pathli…37452 chars 
+truncated…ngement.\\\\n  
+https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf\\\\n\\\\\\\"}''')\\n(art / 
+\\\\\\\"prompts.md\\\\\\\").write_text(content[\\\\\\\"prompts\\\\\\\"], encoding=\\\\\\\"utf-8\\\\\\\")\\n(art / 
+\\\\\\\"notes.txt\\\\\\\").write_text(content[\\\\\\\"notes\\\\\\\"], encoding=\\\\\\\"utf-8\\\\\\\")\\n'@ | python -B 
+-\\\" | env_u16_len=5482 | si_flags=256 | creation_flags=134743040 (Windows error 206)\")" }
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:780:        tile_image = asset.resize((image_size, image_size), 
+Image.Resampling.LANCZOS)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:781:        sheet.alpha_composite(tile_image, (x + (tile - 
+image_size) // 2, y))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:782:    draw.text((x + tile // 2, y + image_size + 9), 
+asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:783:sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", 
+optimize=True)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:784:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:785:'@ | python -B -" in E:\Projects\Codex\mammals-weekly-game
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:786: succeeded in 3410ms:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:787:dolphin-tail-back (1139, 695) (0, 255)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:788:shark-tail-back (582, 1205) (0, 255)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:789:dolphin-blowhole (1121, 701) (0, 255)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:853:art = root / \"art\"
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:854:ids = re.findall(r\""'^'"\\| ([a-z-]+) \\| ["'^'"\\n]+\", 
+(root / \"BRIEF-art.md\").read_text(encoding=\"utf-8\"), re.M)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:855:assert len(ids) == 14
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:856:assert set(p.name for p in art.iterdir()) == 
+{f\"{name}.png\" for name in ids} | {\"notes.txt\", \"prompts.md\", \"contact-sheet.png\"}
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:857:small_sheet = Image.new(\"RGBA\", (480,480), 
+(128,128,128,255))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:858:for index, name in enumerate(ids):
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:859:    with Image.open(art / f\"{name}.png\") as asset:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:860:        assert (asset.format, asset.size, asset.mode) == 
+(\"PNG\", (1024,1024), \"RGBA\"), name
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:861:        alpha = asset.getchannel(\"A\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:862:        assert alpha.getextrema()[0] == 0 and 
+alpha.getextrema()[1] >= 250, name
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:869:        if row == 3:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:870:            col += 1
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:871:        small_sheet.alpha_composite(asset.resize((120,120), 
+Image.Resampling.LANCZOS), (120*col,120*row))
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:872:with Image.open(art / \"contact-sheet.png\") as sheet:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:873:    assert sheet.getpixel((0,0)) == (128,128,128)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:874:prompts = (art / 
+\"prompts.md\").read_text(encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:875:assert re.findall(r\""'^## ([a-z-]+)$", prompts, re.M) == 
+ids
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:876:assert prompts.count("```text") == 25
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:877:assert len((art / "notes.txt").read_text(encoding="utf-8")) 
+> 100
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:878:buffer = BytesIO()
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:886: M HANDOFF.md
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:887:?? docs/lookalikes/lesson-1-dolphin-shark/BRIEF-art.md
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:888:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/child-hand-xray.png
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:889:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:890:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-blowhole.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:891:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-blubber.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:892:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-calf-mum.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:893:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-flipper-xray.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:894:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-skin.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:895:?? 
+docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-tail-back.png
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:920:art = root / \"art\"
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:921:ids = re.findall(r\""'^'"\\| ([a-z-]+) \\| (?:[1-6] |Sort 
+game )\", (root / \"BRIEF-art.md\").read_text(encoding=\"utf-8\"), re.M)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:922:assert len(ids) == 14, ids
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:923:assert set(p.name for p in art.iterdir()) == 
+{f\"{name}.png\" for name in ids} | {\"notes.txt\", \"prompts.md\", \"contact-sheet.png\"}
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:924:small_sheet = Image.new(\"RGBA\", (480,480), 
+(128,128,128,255))
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:925:for index, name in enumerate(ids):
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:926:    with Image.open(art / f\"{name}.png\") as asset:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:927:        assert (asset.format, asset.size, asset.mode) == 
+(\"PNG\", (1024,1024), \"RGBA\"), name
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:928:        alpha = asset.getchannel(\"A\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:929:        assert alpha.getextrema()[0] == 0 and 
+alpha.getextrema()[1] >= 250, name
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:935:        if row == 3:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:936:            col += 1
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:937:        small_sheet.alpha_composite(asset.resize((120,120), 
+Image.Resampling.LANCZOS), (120*col,120*row))
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:938:with Image.open(art / \"contact-sheet.png\") as sheet:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:939:    assert sheet.getpixel((0,0)) == (128,128,128)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:940:prompts = (art / 
+\"prompts.md\").read_text(encoding=\"utf-8\")
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:941:assert re.findall(r\""'^## ([a-z-]+)$", prompts, re.M) == 
+ids
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:942:assert prompts.count("```text") == 25
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:943:assert len((art / "notes.txt").read_text(encoding="utf-8")) 
+> 100
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:944:buffer = BytesIO()
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:952:codex
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:953:Created and verified all 14 pictures listed in the brief, 
+including the tuna. Each is a 1024 × 1024 transparent RGBA PNG.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:954:
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:955:[Labelled contact 
+sheet](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png) · [Exact 
+prompts and edits](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md) · [Art 
+notes](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:956:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:957:The tail views are slightly off-axis so both shapes read 
+clearly. The simulated dolphin flipper X-ray shows the intended bone arrangement, with approximate finger-bone 
+segmentation.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:958:tokens used
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:959:111,706
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:960:Created and verified all 14 pictures listed in the brief, 
+including the tuna. Each is a 1024 × 1024 transparent RGBA PNG.
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:961:
+> docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:962:[Labelled contact 
+sheet](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png) · [Exact 
+prompts and edits](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md) · [Art 
+notes](E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt)
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:963:
+  docs\lookalikes\lesson-1-dolphin-shark\codex-log.txt:964:The tail views are slightly off-axis so both shapes read 
+clearly. The simulated dolphin flipper X-ray shows the intended bone arrangement, with approximate finger-bone 
+segmentation.
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -Encoding utf8 -LiteralPath 'docs/lookalikes/lesson-1-dolphin-shark/codex-log.txt' | Select-Object -Skip 713 -First 72" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 101ms:
+        canvas.paste(resized, location)
+        canvas.save(art / f\"{asset_id}.png\", optimize=True)
+        print(asset_id, (right-left, bottom-top), canvas.getchannel(\"A\").getextrema())
+
+columns = 4
+tile = 264
+image_size = 244
+row_height = 272
+margin = 16
+rows = (len(sources) + columns - 1) // columns
+sheet = Image.new(\"RGBA\", (2 * margin + columns * tile, 2 * margin + rows * row_height), (128, 128, 128, 255))
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype(\"C:/Windows/Fonts/consola.ttf\", 19)
+for index, asset_id in enumerate(sources):
+    row, col = divmod(index, columns)
+    row_count = min(columns, len(sources) - row * columns)
+    x = margin + (columns - row_count) * tile // 2 + col * tile
+    y = margin + row * row_height
+    with Image.open(art / f\"{asset_id}.png\") as asset:
+        tile_image = asset.resize((image_size, image_size), Image.Resampling.LANCZOS)
+        sheet.alpha_composite(tile_image, (x + (tile - image_size) // 2, y))
+    draw.text((x + tile // 2, y + image_size + 9), asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", optimize=True)
+
+content = json.loads(r'''{\"prompts\":\"# Dolphin or shark? Art prompts\n\nEach attempt used the built-in image generator with transparent background enabled. The final attempt listed for each picture is the one exported. The PNGs were centred and resized onto 1024 \u00d7 1024 RGBA canvases at export, retaining the generated alpha. The contact sheet uses the brief\u2019s order.\n\n## dolphin-tail-back\n\n### Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nShow only the tail and tapering rear body of a common bottlenose dolphin, seen directly from behind the animal, looking forward along its spine. The animal swims away from the camera. The two broad, balanced dolphin flukes reach horizontally left and right at the same height, like a wide letter T with a small central notch, both slightly lifted mid-beat so their upper surfaces are visible. This is a horizontal fluke plane with level tips. The narrow central tail stock extends away from the camera into a faint part of the body, which dissolves smoothly into real transparency toward the unseen head. Use the reference image for species, soft charcoal/slate-grey back and paler grey underside, and photo realism. Use the new rear composition in this prompt. Keep both fluke tips completely inside the frame.\n```\n\n### Attempt 2 (selected)\n\nEdit input `dolphin-tail-back`, attempt 1.\n\n```text\nEdit the supplied bottlenose dolphin tail cutout. Keep the species, two balanced horizontal gray flukes at equal height with the small center notch, directly rear-facing tail view, photographic detail and soft studio lighting. Clean all red, yellow, pink and white fringe pixels along the cutout silhouette. Refine the far end of the tail stock and body so the receding last third continuously dissolves into genuine zero alpha before the head, with no opaque rounded end, no hard cut and no haze outside the body. Keep the flukes sharp. Center the result and leave a 7.5 percent transparent margin on each side of the fluke tips. Single square transparent PNG, no text or extra elements.\n```\n\n## shark-tail-back\n\n### Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/shark.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nShow only the upright caudal fin and short receding rear body of a great white shark (Carcharodon carcharias), swimming away, camera looking directly forward from behind at the height of the tail base. The shark's tail is sweeping to one side and naturally twists just enough for the broad vertical crescent silhouette to read from this rear viewpoint. One upper lobe, distinctly but only slightly longer, reaches straight up and one shorter lower lobe reaches straight down. A narrow fork with a curved trailing edge between the tapered points points toward the side of the image. The upright tail dominates, like the profile of a tall crescent. The small foreshortened rear body behind it recedes and fades gently all the way to true transparency toward the unseen head. Use the reference only for the warm neutral grey back and pale creamy underside, and reproduce great white caudal anatomy and natural colouring. No black tip patches, no side view of the whole animal, no dolphin flukes. Keep both tips fully inside the frame.\n```\n\n### Attempt 2 (selected)\n\nEdit input `shark-tail-back`, attempt 1.\n\n```text\nMake a fresh view of the great white shark tail seen in the attached studio cutout. Pull the camera almost onto the direct rear axis of the shark, as seen by a diver directly behind the animal at the same depth. The shark is swimming away. The receding short rear body is heavily foreshortened directly behind the vertical tail and only peeks out a little to one side, softly fading to fully transparent toward the unseen head. The tail is in a modest sweep toward the right, so the vertical crescent is visible even from directly behind the body. Keep the crescent's longest dimension nearly parallel to the left and right sides of the square, with the tip of the longer upper lobe at the top and the tip of the shorter lower lobe at the bottom. Keep both tips sharp and fully visible. Use natural great white grey/cream tones, and soft studio photographic light. The entire background and area around the tail and faded body are true alpha transparency. No floor, sea, shadow, backdrop, words, or marks.\n```\n\n## dolphin-blowhole\n\n### Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nA realistic close-up from slightly above of the rounded crown of one common bottlenose dolphin's head as it breaks the water surface. The single open crescent-shaped blowhole on top of the head is clearly visible at this angle and is puffing a fine, small, airy mist vertically upward at the instant of exhalation. Let the opening remain visible below the fine mist. Only the crown of the head and a thin irregular skirt of water with a few small natural ripples around it are visible. The small water area and mist dissipate into the transparent background with soft irregular edges, like a photographic diorama piece. No sky, horizon, body, separate objects or giant water spout. Match the cool slate-grey colouring and studio photograph finish of the bottlenose dolphin reference.\n```\n\n### Attempt 2 (selected)\n\nEdit input `dolphin-blowhole`, attempt 1.\n\n```text\nEdit only the mist above the one open blowhole on the supplied bottlenose dolphin photograph. Make the mist a much smaller, finer, lower, wispy puff, approximately half the current height. Preserve the clearly visible single dark blowhole, the rounded grey crown, this point of view, and the thin isolated rim of realistic water. Keep the irregular diorama edges genuinely transparent. No sky, white backdrop, matte, words or extra objects.\n```\n\n## shark-gills\n\n### Attempt 1\n\nVisual reference `assets/topics/mammals/vocabulary/shark.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nA calm, true-anatomy great white shark (Carcharodon carcharias) head and front body seen squarely from the left side, head facing left, mouth fully closed. The sharply focused teaching detail is exactly FIVE separate gently curved dark gill slits in a single row, behind the head, all in front of the base of the single near pectoral fin. Make the five slits individually traceable, with five visible starts and five visible ends and no sixth crease. Show the pectoral fin clearly enough to locate it behind the slits. Retain the stocky great white head, conical snout, tiny dark eye, neutral warm-grey upper body and pale cream underside. Use the attached vocabulary reference for the studio-photograph finish and approximate palette only. Use unmistakable great white species anatomy and avoid distinct black fin-tip patches. Make the front body occupy the composition. Soften and fade the back of the body smoothly into genuine transparency on the right. No hard crop, open jaws, teeth, sea, or horizon.\n```\n\n### Attempt 2\n\nEdit input `shark-gills`, attempt 1.\n\n```text\nEdit this transparent great white shark head cutout. The image currently has six dark gill lines and needs exactly five for a counting activity. Remove only the shortest, rightmost slit, the one nearest the pectoral fin, by replacing it with unbroken shark skin that matches the adjacent skin texture and colour. Keep the other five slits exactly where they are, each intact and separate. The region between the fifth slit from the snout and the pectoral fin is smooth uninterrupted skin. Retain the original photo-real great white head, closed mouth, soft light, colour, fin, orientation and composition. Retain the soft fade to true alpha transparency at the right end of the body. All exterior background pixels are transparent, with no shadow, matte or fringe. No marks or captions.\n```\n\n### Attempt 3\n\nEdit input `shark-gills`, attempt 2.\n\n```text\nMake a precise edit to this transparent shark cutout for a five-gill counting activity. The input shark has four gill slits. Preserve those exact four dark curved lines. Add one new, slightly shorter, neatly separated dark gill slit just to the right of the existing fourth slit, spaced like the existing row, before the pectoral fin. Give the new slit the same arc and depth as the fourth. The finished shark has a row of five total gill slits, each separately countable. Keep the studio photo of the shark's closed mouth, head and pectoral fin, natural skin, the genuine transparent background with no matte, and the fade into true transparency behind the pectoral fin. Do not add labels or marks.\n```\n\n### Attempt 4\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nProduce a fresh, lifelike studio photograph of the front half of a great white shark, seen straight from the left side, facing left, mouth closed. Broad conical snout, tiny dark eye, warm-grey back and cream-white underside. Place a prominent pectoral fin behind the gills. There are precisely five evenly spaced dark gill slits, all easily countable: four long slightly curved slits grouped together, plus a fifth shorter slit spaced behind the fourth. The five marks are each a single simple crease and separated by smooth skin. Leave a substantial area of smooth skin between the fifth slit and the near pectoral fin. Retain real anatomical proportions. Only the rear part of the picture fades softly to true transparency, while the eyes and five slits remain crisp and all fins visible in frame. No white fog, lettering, text, marks, scenery, or other fish.\n```\n\n### Attempt 5\n\nEdit input `shark-gills`, attempt 4.\n\n```text\nEdit the supplied shark photo only at its mouth: close the narrow lip gap naturally and remove all glimpses of teeth, leaving a quiet closed-mouth seam. All pixels around the gills should remain faithful to the input. Keep the very same gill arrangement with four full-length gill slits and one slightly separated shorter fifth slit. Keep the same position and lighting of the head and pectoral fin and the same naturally soft fade into transparency at the back. True RGBA cutout with no matte, drop shadow, or labels.\n```\n\n### Attempt 6 (selected)\n\nEdit input `shark-gills`, attempt 5.\n\n```text\nPreserve the head, closed mouth, pectoral fin and all five individually traceable gill slits in the supplied great white shark. Change only the rightmost body beyond the pectoral-fin root. Where the original image has a squared-off edge, make the shark skin gradually disappear to actual zero opacity from left to right over the back third of the visible body. Leave a generous, fully transparent margin to the right of the faded body inside the square so the rear outline has no abrupt straight edge. The fin tip remains sharp and the whole image is centred in its transparent square. Keep the same gill count and placement, colours, style and aspect ratio. No white fade or solid backdrop.\n```\n\n## dolphin-skin\n\nVisual reference `assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nExtreme macro studio photograph of a single close-up patch of smooth, rubbery common bottlenose dolphin skin. No recognizable animal silhouette. The continuous surface is cool slate grey with a broad soft glossy sheen, minute faint fine lines and naturally subtle mottling. No scales, bumps, grit, cracks, droplets, fur, or glitter. Use the reference for species and neutral grey colour only. Show a flat irregular rounded area of macro photograph with the outer edges fading softly and continuously to true alpha zero. It resembles a close-up of live skin, with no thickness, cut edge, shadow, or raised rim. Keep the middle crisp enough to read as smooth at small size.\n```\n\n## shark-skin\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nExtreme macro studio photograph of one patch of great white shark skin at sufficient magnification to see many tiny overlapping dermal denticles. Each subdued grey denticle is a streamlined tooth-like crown with shallow parallel ridges and points in the same direction as its neighbours. The pattern has natural variation and the surface looks rough like grey sandpaper. Small, tightly packed denticles, with no large fish scales, shark teeth, colours, or fish silhouette. Single flat irregular rounded area of macro photograph with edges fading softly and continuously to true alpha zero. No specimen thickness, cut edge, shadow, or raised rim.\n```\n\n## dolphin-flipper-xray\n\n### Attempt 1\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nException to the photo and frame rules: render a realistic simulated medical radiograph of a single common bottlenose dolphin pectoral flipper on an almost-black navy blue rectangular film with subtly rounded corners. The FILM is the only visible object and the entire area outside it is genuinely transparent, including around the corners. One flipper with a ghosted grey continuous tapered soft-tissue outline, seen flat in a radiograph, with its upper arm at the lower left and the tip above and toward the right. The bones glow white with natural radiographic density and subtle bone texture. In order moving outwards from the proximal end, clearly show exactly one short broad humerus, exactly two side-by-side short forearm bones (radius and ulna), a tight cluster of wrist bones, then five distinct articulated digital rays with small joints and the longest digits tracking along the tapered flipper. Use believable bottlenose dolphin hyperphalangy, with distinctly elongated middle rays and offset shorter edge digits. All bones remain within the flipper silhouette and are aligned and articulated naturally. Give the exposure the feel of a clean medical X-ray. No shoulder or body, letters, numbers, marker, lead strip, border line or other objects.\n```\n\n### Attempt 2\n\nEdit input `dolphin-flipper-xray`, attempt 1.\n\n```text\nRefine this realistic dolphin flipper radiograph using anatomical proportions of a common bottlenose dolphin. Preserve the transparent canvas, blue-black rounded-corner radiograph film, diagonal orientation, and a clear view of one short humerus, two short forearm bones, and small irregular carpals. Change the five digital rays to the following anatomical pattern, as seen from the leading edge to the trailing edge. Ray one is a rudimentary short thumb-like digit confined to the area immediately past the wrist, with a tiny metacarpal and one tiny phalange. Ray two is the longest and tapers to the flipper tip, with a metacarpal followed by seven articulated phalanges. Ray three has a metacarpal and five phalanges. Ray four has a metacarpal and two phalanges. Ray five is short, with a metacarpal and one phalange. The short fourth and fifth digits sit far back from the tip. Keep real radiographic bone texture, a trace of soft-tissue outline around the flipper, and the film framing and brightness suitable to pair with the child's hand film. No text, labels, props or arrows.\n```\n\n### Attempt 3 (selected)\n\nEdit input `dolphin-flipper-xray`, attempt 2.\n\n```text\nMake one local anatomical refinement to this bottlenose dolphin flipper X-ray. The topmost long finger running to the flipper tip currently has too many visible joints. Preserve its metacarpal and the distal tip at the same locations, and redraw just the intervening phalanges of that finger as seven clearly separated single bones along the same line. The next-longest finger just below it has a long metacarpal and should have five clearly separated phalanges after it. Keep the three short digits, carpals, radius, ulna and humerus, whole flipper outline, angle, tone and blue-black rounded film visually unchanged. Clean photoreal medical X-ray look, with genuine transparency beyond the film and no labels or markers.\n```\n\n## child-hand-xray\n\nVisual reference `dolphin-flipper-xray`, attempt 1.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nException to the photo and frame rules: render a realistic simulated medical radiograph of one young child's open hand, palm down, fingers gently spread, seen flat in a dorsal view. Match the supplied dolphin-flipper radiograph's rounded-corner rectangular film size, aspect, centred placement and blue-black exposure. The film is the only visible object and everything outside it is genuinely transparent. Render white bones with natural radiographic texture and clearly distinct growth plates, amid a subtle trace of grey soft tissue. Show two forearm bones entering from the lower left, a cluster of wrist bones, five metacarpals, an anatomically correct thumb with two phalanges and four fingers with three phalanges each, oriented upward and to the right so the bones can be compared to the flipper. Use one hand and make all five fingertips fit within the film. No text, markers, rings, symbols, lead strip, border line or extra objects.\n```\n\n## shark-fin-inside\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nOne lifelike museum anatomy specimen of a great white shark's pectoral fin opened along its length. Display obliquely with the narrow attachment at lower left and the broad tapering fin edge to the upper right. A thin natural grey fin skin margin establishes the recognizable pectoral-fin silhouette. The exposed clean interior has pale bluish-white, slightly translucent gristle (cartilage): short smooth cartilage rods radiate at the root, gradually giving way to many much finer, thin, closely spaced fin rays fanning continuously toward the edge. Make the difference from articulated fingers obvious. No human-like bones, knuckles, vertebrae, muscle gore, blood, mounting pins, tray or dissecting tools. A calm, clean and tactile teaching specimen, with believable natural translucency and a visually clear fan of fibres.\n```\n\n## dolphin-calf-mum\n\nVisual reference `assets/topics/mammals/vocabulary/dolphin.png`.\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nLifelike side view of exactly two common bottlenose dolphins swimming to the left, a full-sized mother and her small calf. The calf is in clear profile and tucked snugly alongside its mother, a little lower and just behind her pectoral flipper, close to her side. The calf is much smaller and has juvenile proportions and a softly rounded head. Both have one dorsal fin, two normally placed pectoral flippers and one horizontal pair of tail flukes apiece. Show the two animals as one close, calm grouping and keep both heads and both tails inside the square, with the smaller animal recognizable at thumbnail size. Match the reference species and charcoal/slate-grey back, pale lower sides, and natural studio photography. Keep mouths closed and neutral. No water, props or other animals.\n```\n\n## shark-egg-case\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nPhotorealistic museum studio macro photograph of ONE small-spotted catshark egg case, a mermaid's purse. Make a smooth, golden tea-brown, slightly translucent oblong rectangular capsule with gently curved sides and a thickened seam. Exactly four slender unbroken golden-brown tendrils grow from the four corners, one per corner, trailing outward in graceful tight and loose curls. A single tiny curled shark embryo is only faintly visible through the translucent amber capsule. Show the capsule at a slight diagonal with every tendril tip well within the square. Keep the real leathery texture. No seaweed, sand, water, jar, supporting objects, decorative lines or extra capsules.\n```\n\n## shark-pup\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nOne lone young lemon shark pup, Negaprion brevirostris, in clean left-facing side profile. Show the entire slim, small juvenile with an even muted yellow-brown olive-tan back fading to a pale underside, a wide rounded short snout, tiny eye, closed neutral mouth, five subtle gills in front of the pectoral and an upright asymmetrical shark tail. The two characteristic dorsal fins are close in size and distinctly separated along the back. Delicate natural skin and authentic proportions. No adult shark, egg case, food, water or other object.\n```\n\n## dolphin-blubber\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nA single photorealistic museum teaching model of a neat rectangular block cut from a bottlenose dolphin's side, seen in three-quarter view so the top and two clean cut faces are easy to read. Show exactly three layers, in this order: a thin, smooth, slightly glossy charcoal/slate-grey skin on top, a very thick creamy white layer of blubber through the middle, and a dark muted red muscle layer at the bottom with fine natural parallel fibre structure. The creamy-white layer must clearly be the thickest, roughly two-thirds of the block. Keep the transition between all three layers legible across both visible cut faces and at small size. Use real anatomical material textures and clean specimen edges. Clinical and calm. No blood, pooling liquid, gore, scraps, tools or mounting base.\n```\n\n## tuna\n\n### Attempt 1\n\n```text\nScientific educational picture for ages 4\u20137. Generate a single square 1024 \u00d7 1024 RGBA cutout, with genuine transparency and alpha zero outside the pictured subject, including negative spaces. Match the Mammals lesson's studio-photograph aesthetic: real lifelike detail, natural colour and sheen, soft directional studio light, gentle depth of field. Centre the subject with its longest dimension around 85% of the square and keep the teaching detail clear at 120 px. No matte, halo, shadow, frame, words, labels, arrows, diagram marks, motion trails, or unrelated objects.\n\nAn Atlantic bluefin tuna (Thunnus thynnus) swimming in clean left-facing side profile. Show the full streamlined spindle-shaped fish, with a powerful broad front body narrowing toward the small caudal peduncle, metallic dark navy blue back, silvery flanks and pale silver belly, short pectoral fins, and genuine rows of small tuna finlets above and below toward the tail. The tall upright deeply forked crescent tail is sharply silhouetted with both tips in the frame. Use natural colour and fin placement, a calm eye and closed mouth. One fish. No water, fishing gear, labels or other objects.\n```\n\n### Attempt 2 (selected)\n\nEdit input `tuna`, attempt 1.\n\n```text\nIn the supplied Atlantic bluefin tuna cutout, make one precise edit: close the lips naturally until the small dark gap disappears and the mouth reads as a calm line. Keep the whole fish, studio-photo finish, metallic blue back and silver belly, finlets, tall crescent tail with both tips visible, and genuine transparency all around and between fins. No matte, text, water, or other objects.\n```\n\",\"notes\":\"Dolphin or shark? Art notes\n\n- The brief\u2019s heading says 13 pictures. Its table names 14, including tuna for the sort game. All 14 are included.\n- The dolphin tail is seen slightly from above as it lifts. The shark tail shows a little of the flank during its sideways sweep. The flukes read horizontally and the shark\u2019s fin reads vertically.\n- The great white views use the grey and cream palette of the existing shark picture and omit its strongly contrasting black fin tips.\n- The last gill slit is shorter than the other four in shark-gills.png. All five are individually visible at full size.\n- The two X-rays are simulated. The dolphin flipper shows a humerus, two forearm bones, a wrist and five digit rows. Its longest digit has more visible segments than the seven-phalange example reported for the species in the published radiographic anatomy. The picture depicts the overall bone arrangement.\n  https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf\n\"}''')
+(art / \"prompts.md\").write_text(content[\"prompts\"], encoding=\"utf-8\")
+(art / \"notes.txt\").write_text(content[\"notes\"], encoding=\"utf-8\")
+'@ | python -B -" | env_u16_len=5482 | si_flags=256 | creation_flags=134743040 (Windows error 206)
+2026-12-05T10:23:30.644454Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: runner failed during SpawnChild: CreateProcessAsUserW failed: 206 (The filename or extension is too long.) | cwd=E:\\\\Projects\\\\Codex\\\\mammals-weekly-game | cmd=C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe -NoProfile -Command \\\"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\\n@'\\nfrom pathli…37452 chars truncated…ngement.\\\\n  https://file.iflora.cn/fastdfs/group3/M00/00/F9/wKhnrV3GuPyACBhbAKSbrCh8dpc171.pdf\\\\n\\\\\\\"}''')\\n(art / \\\\\\\"prompts.md\\\\\\\").write_text(content[\\\\\\\"prompts\\\\\\\"], encoding=\\\\\\\"utf-8\\\\\\\")\\n(art / \\\\\\\"notes.txt\\\\\\\").write_text(content[\\\\\\\"notes\\\\\\\"], encoding=\\\\\\\"utf-8\\\\\\\")\\n'@ | python -B -\\\" | env_u16_len=5482 | si_flags=256 | creation_flags=134743040 (Windows error 206)\")" }
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+import json
+
+art = Path(\"docs/lookalikes/lesson-1-dolphin-shark/art\")
+sources = json.loads(r'''{\"dolphin-tail-back\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-2e3c2867-42a4-4f0f-bfa0-7b6bcda02f78.png\",\"shark-tail-back\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-af52deb7-d635-45dc-a4c5-2ac0f2069e80.png\",\"dolphin-blowhole\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-744f5356-b8e6-4b0e-a47e-232241fa9a2f.png\",\"shark-gills\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-5b6bd07f-92af-4395-96eb-ddf7f5a144bd.png\",\"dolphin-skin\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-31b2e1eb-ccb3-4103-a58f-e44d5bfb0e0a.png\",\"shark-skin\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-dea4705b-79f4-400c-9479-215ddd32647b.png\",\"dolphin-flipper-xray\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-640ddfb0-dc2a-4ef8-b02e-dee97805aea3.png\",\"child-hand-xray\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-55e7d4bd-1304-4c5d-91a3-aba85bb72b57.png\",\"shark-fin-inside\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-cdd6829e-331b-4534-8757-097ef543c385.png\",\"dolphin-calf-mum\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-24dfb40c-5f87-4517-9dc9-e1cfa27413a9.png\",\"shark-egg-case\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-6c016f4e-217d-4ac1-9166-07f3646af3cc.png\",\"shark-pup\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-d36cd484-ffdf-4de8-9712-c28a9b1bd87b.png\",\"dolphin-blubber\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-88fff549-65eb-43fe-ae25-69d5622dd9ea.png\",\"tuna\":\"C:\\\\Users\\\\Administrator\\\\.codex\\\\generated_images\\\\01a245ab-7bbc-76a3-8185-3498fcc010ac\\\\exec-8e76c392-089d-4601-b2f1-38d06bfe1589.png\"}''')
+for asset_id, source in sources.items():
+    with Image.open(source) as generated:
+        assert generated.mode == \"RGBA\", (asset_id, generated.mode)
+        alpha = generated.getchannel(\"A\")
+        bounds = alpha.point(lambda value: 255 if value >= 40 else 0).getbbox()
+        left, top, right, bottom = bounds
+        scale = 870 / max(right - left, bottom - top)
+        resized = generated.resize(tuple(round(side * scale) for side in generated.size), Image.Resampling.LANCZOS)
+        location = tuple(round(512 - (start + end) * scale / 2) for start, end in ((left, right), (top, bottom)))
+        canvas = Image.new(\"RGBA\", (1024, 1024))
+        canvas.paste(resized, location)
+        canvas.save(art / f\"{asset_id}.png\", optimize=True)
+        print(asset_id, (right-left, bottom-top), canvas.getchannel(\"A\").getextrema())
+
+columns = 4
+tile = 264
+image_size = 244
+row_height = 272
+margin = 16
+rows = (len(sources) + columns - 1) // columns
+sheet = Image.new(\"RGBA\", (2 * margin + columns * tile, 2 * margin + rows * row_height), (128, 128, 128, 255))
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype(\"C:/Windows/Fonts/consola.ttf\", 19)
+for index, asset_id in enumerate(sources):
+    row, col = divmod(index, columns)
+    row_count = min(columns, len(sources) - row * columns)
+    x = margin + (columns - row_count) * tile // 2 + col * tile
+    y = margin + row * row_height
+    with Image.open(art / f\"{asset_id}.png\") as asset:
+        tile_image = asset.resize((image_size, image_size), Image.Resampling.LANCZOS)
+        sheet.alpha_composite(tile_image, (x + (tile - image_size) // 2, y))
+    draw.text((x + tile // 2, y + image_size + 9), asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+sheet.convert(\"RGB\").save(art / \"contact-sheet.png\", optimize=True)
+
+'@ | python -B -" in E:\Projects\Codex\mammals-weekly-game
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageChops
+import re
+
+lesson = Path(\"docs/lookalikes/lesson-1-dolphin-shark\")
+art = lesson / \"art\"
+generated = Path(\"C:/Users/Administrator/.codex/generated_images/01a245cf-ba94-74b3-a9f1-2327ed206e0e/exec-c7d698b1-31c5-45ea-ac64-1dbee9fa2cc5.png\")
+tail_path = art / \"dolphin-tail-back.png\"
+sheet_path = art / \"contact-sheet.png\"
+prompts_path = art / \"prompts.md\"
+notes_path = art / \"notes.txt\"
+
+with Image.open(generated) as source:
+    assert source.mode == \"RGBA\"
+    tail = source.resize((1024, 1024), Image.Resampling.LANCZOS)
+alpha = tail.getchannel(\"A\").point([0, 0, *range(2, 256)])
+tail.putalpha(alpha)
+left, top, right, bottom = alpha.getbbox()
+assert 850 <= right - left <= 900
+assert 195 <= top <= 225 and 765 <= bottom <= 795
+assert not alpha.crop((0, 0, 1024, 192)).getbbox()
+assert all(alpha.getpixel((512, y)) < alpha.getpixel((512, y + 20)) for y in range(225, 361, 20))
+assert alpha.getextrema() == (0, 255)
+
+ids = re.findall(r\""'^'"\\| ([a-z-]+) \\| (?:[1-6] |Sort game )\", (lesson / \"BRIEF-art.md\").read_text(encoding=\"utf-8\"), re.M)
+assert len(ids) == len(set(ids)) == 14 and ids[0] == \"dolphin-tail-back\"
+assert {path.stem for path in art.glob(\"*.png\")} == set(ids) | {\"contact-sheet\"}
+columns, tile, image_size, row_height, margin = 4, 264, 244, 272, 16
+rows = (len(ids) + columns - 1) // columns
+sheet = Image.new(\"RGBA\", (2 * margin + columns * tile, 2 * margin + rows * row_height), (128, 128, 128, 255))
+draw = ImageDraw.Draw(sheet)
+font = ImageFont.truetype(\"C:/Windows/Fonts/consola.ttf\", 19)
+for index, asset_id in enumerate(ids):
+    row, column = divmod(index, columns)
+    row_count = min(columns, len(ids) - row * columns)
+    x = margin + (columns - row_count) * tile // 2 + column * tile
+    y = margin + row * row_height
+    with Image.open(art / f\"{asset_id}.png\") as existing:
+        assert (existing.format, existing.size, existing.mode) == (\"PNG\", (1024, 1024), \"RGBA\")
+        asset = tail if index == 0 else existing
+        thumbnail = asset.resize((image_size, image_size), Image.Resampling.LANCZOS)
+        sheet.alpha_composite(thumbnail, (x + (tile - image_size) // 2, y))
+    draw.text((x + tile // 2, y + image_size + 9), asset_id, fill=\"#151515\", font=font, anchor=\"mt\")
+sheet = sheet.convert(\"RGB\")
+with Image.open(sheet_path) as previous:
+    assert previous.size == sheet.size
+    difference = ImageChops.difference(previous, sheet).getbbox()
+assert difference is not None
+assert difference[0] >= 26 and difference[1] >= 16 and difference[2] <= 270 and difference[3] <= 260, difference
+
+fix_record = \"### Fix 1 (5 December 2026)\\n\\nBoth edits used the built-in image generator with transparent background enabled.\\n\\n#### First edit\\n\\nImage 1 was the original "'`dolphin-tail-back.png`. Image 2 was `assets/topics/mammals/vocabulary/dolphin.png`.'"\\n\\n"'```text'"\\nPrecise image edit for a science lesson for ages 4\\u20137. Image 1 is the edit target. Image 2, the side-view common bottlenose dolphin, is a reference for species and slate-grey colouring only.\\n\\nKeep the edit target's studio-photograph composition and silhouette. Show one common bottlenose dolphin tail seen directly from behind as it lifts slightly mid-beat. Two broad natural flukes extend sideways, flat and level with each other like a wide letter T, with the same shallow central notch. The narrow tail stock joins the receding body, which fades softly all the way into transparency toward the head. Keep the subject centred, with fluke tips about 85% of the square apart and fully in frame.\\n\\nReplace the entire visible skin surface on the flukes, tail stock and receding body with naturally smooth, glossy, rubbery bottlenose dolphin skin. Make the surface continuous and clean, like wet dolphin skin under soft directional studio light. Use broad, soft specular highlights and gradual shading that describes the three-dimensional form. Keep a natural slate grey with a gently paler underside. Remove all scales, polygon patterns, cracks, scratches, speckling, pebbled grain and leather-like texture, including near the notch and along the fluke edges. Keep edges crisp where in focus and retain the soft headward fade. The horizontal flukes must still read clearly at 120 px.\\n\\nReturn one 1024 \\u00d7 1024 RGBA image with genuine background transparency and alpha zero outside the subject. No matte, halo, drop shadow, water, extra anatomy, text, labels, arrows or motion marks.\\n"'```'"\\n\\n#### Second edit (selected)\\n\\nImage 1 was the original "'`dolphin-tail-back.png`. Image 2 was the first edit.'"\\n\\n"'```text'"\\nEdit image 1, the original 1024-square common bottlenose dolphin tail cutout. Image 2 shows the desired smooth, rubbery skin finish. Use image 1 as the exact guide for the anatomy, pose, proportions, placement, colour and transparent edges. Apply only the smooth skin finish from image 2.\\n\\nAt the same scale and position as image 1, keep the directly rear-facing, level, wide-T silhouette. Both fluke tips sit about 7.5% in from the left and right edges. The flukes occupy about the same lower sixth of the square as in image 1 and the lowest point of each is about three-quarters of the way down the canvas. Keep the body foreshortened. The headward end is a short and dark slate-grey fade, starting about 22% down the canvas in the centre. Make the body gently become less opaque towards that end until it fully disappears, with the underlying background visible through the fade. The fade is carried by transparency, with no white haze, cloudy bloom or edge fringe.\\n\\nUse naturally smooth, glossy, rubbery grey skin, slightly pale underneath, with soft and broad studio reflections. Carefully remove scales, cracks, speckling and grain from the entire animal. Keep the shape modelled with continuous soft grey tones. Clear photorealistic educational cutout at 120 px. One specimen only. No background colour, texture, shadow, water, text, extra body parts, markings or added items. Export as one square 1024 \\u00d7 1024 RGBA PNG with fully clear space outside the subject.\\n"'```'"\\n\\nThe export was resized to 1024 \\u00d7 1024 RGBA. Stray alpha values of 1 on the 0\\u2013255 scale were cleared during export.\\n\\n\"
+prompts = prompts_path.read_bytes()
+prompts_newline = b\"\\r\\n\" if b\"\\r\\n\" in prompts else b\"\\n\"
+anchor = b\"## shark-tail-back\" + prompts_newline
+assert prompts.count(anchor) == 1 and b\"### Fix 1\" not in prompts
+prompts = prompts.replace(anchor, fix_record.encode(\"utf-8\").replace(b\"\\n\", prompts_newline) + anchor)
+notes = notes_path.read_bytes()
+notes_newline = b\"\\r\\n\" if b\"\\r\\n\" in notes else b\"\\n\"
+note = b\"- Fix 1 (5 December 2026). The dolphin tail now has smooth, glossy grey skin, a slightly paler underside and a soft headward fade. Its horizontal flukes are seen slightly from above as they lift.\"
+assert notes.endswith(notes_newline) and note not in notes
+
+tail.save(tail_path, optimize=True)
+sheet.save(sheet_path, optimize=True)
+prompts_path.write_bytes(prompts)
+with notes_path.open(\"ab\") as notes_file:
+    notes_file.write(note + notes_newline)
+
+with Image.open(tail_path) as saved:
+    assert (saved.format, saved.size, saved.mode) == (\"PNG\", (1024, 1024), \"RGBA\")
+    assert saved.getchannel(\"A\").tobytes() == alpha.tobytes()
+with Image.open(sheet_path) as saved:
+    assert saved.size == (1088, 1120) and saved.getpixel((0, 0)) == (128, 128, 128)
+    assert ImageChops.difference(saved, sheet).getbbox() is None
+print(f\"Verified transparent 1024x1024 RGBA tail, {right-left} px span, and {len(ids)} labelled pictures in the original layout.\")
+print(f\"Contact sheet pixel differences confined to the dolphin tail image: {difference}.\")
+'@ | python -B -" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 685ms:
+Verified transparent 1024x1024 RGBA tail, 879 px span, and 14 labelled pictures in the original layout.
+Contact sheet pixel differences confined to the dolphin tail image: (41, 66, 255, 204).
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git -c core.excludesfile=NUL status --short; git diff --check; git diff --stat' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 119ms:
+fatal: cannot use NUL as an exclude file
+warning: in the working copy of 'docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md', LF will be replaced by CRLF the next time Git touches it
+ .../lesson-1-dolphin-shark/art/contact-sheet.png   | Bin 529037 -> 523927 bytes
+ .../art/dolphin-tail-back.png                      | Bin 375136 -> 251033 bytes
+ .../lesson-1-dolphin-shark/art/notes.txt           |   1 +
+ .../lesson-1-dolphin-shark/art/prompts.md          |  32 +++++++++++++++++++++
+ 4 files changed, 33 insertions(+)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 39ms:
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+warning: unable to access 'C:\Users\Administrator/.config/git/ignore': Permission denied
+ M docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png
+ M docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-tail-back.png
+ M docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt
+ M docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md
+?? docs/lookalikes/lesson-1-dolphin-shark/BRIEF-fix-1.md
+?? docs/lookalikes/lesson-1-dolphin-shark/codex-log-fix-1.txt
+?? docs/lookalikes/lesson-1-dolphin-shark/script.json
+?? docs/lookalikes/lesson-1-dolphin-shark/script.md
+
+codex
+Replaced [dolphin-tail-back.png](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-tail-back.png) using ImageGen. The dolphin now has smooth, glossy grey skin, level flukes, and a soft fade toward the head. The PNG is 1024 × 1024 RGBA with a transparent background.
+
+Rebuilt the [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png) and verified all 14 labelled pictures. Updated the [art notes](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt) and recorded both [exact prompts](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md). All four changes are uncommitted.
+tokens used
+66,034
+Replaced [dolphin-tail-back.png](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/dolphin-tail-back.png) using ImageGen. The dolphin now has smooth, glossy grey skin, level flukes, and a soft fade toward the head. The PNG is 1024 × 1024 RGBA with a transparent background.
+
+Rebuilt the [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/contact-sheet.png) and verified all 14 labelled pictures. Updated the [art notes](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/notes.txt) and recorded both [exact prompts](/E:/Projects/Codex/mammals-weekly-game/docs/lookalikes/lesson-1-dolphin-shark/art/prompts.md). All four changes are uncommitted.
