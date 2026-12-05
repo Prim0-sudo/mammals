@@ -3,61 +3,239 @@
  "title": "Dolphin or Shark?: a mini-lesson",
  "kicker": "MAMMAL OR LOOKALIKE?",
  "subtitle": "Find the clues that make a mammal.",
- "summary": "A dolphin and a shark look alike, but only one is a mammal. Six clues and four think-and-answer moments.",
+ "summary": "A dolphin and a shark look alike, but only one is a mammal. Six clues and five think-and-answer moments.",
  "asset": "dolphin-or-shark-lesson-v1",
  "coverPicture": "dolphin",
  "voice": "Kokoro af_heart (the Mammals storybook voice)",
- "status": "DRAFT for the owner to okay (5 Dec 2026). The compare scene type is new: the renderer needs it before this can be rendered.",
+ "status": "Wording okayed by the owner, trimmed (5 Dec 2026): no teeth fun fact, no manatee question.",
  "scenes": [
-  {"show": "title", "say": "Dolphin or shark?"},
-  {"show": "compare", "left": {"picture": "dolphin", "label": "Dolphin"}, "right": {"picture": "shark", "label": "Shark"},
-   "say": "Here are two sea animals. They look a lot alike! Both are grey, with fins and a pointed nose. But one is a mammal, and one is a fish. Let's be detectives and find the clues!"},
-  {"show": "question", "picture": "dolphin", "ask": "Which one is the mammal?", "say": "What do you think? Which one is the mammal?", "think": 4,
-   "answer": "Let's find out!", "sayAnswer": "Let's look at the clues and find out!"},
-
-  {"show": "compare", "clue": "Clue 1: the tail", "left": {"picture": "dolphin-tail-back", "label": "Flat"}, "right": {"picture": "shark-tail-back", "label": "Standing up"},
-   "say": "Clue one: the tail. A dolphin's tail lies flat, and beats up and down. A shark's tail stands up tall, and sweeps from side to side."},
-  {"show": "compare", "clue": "Try it!", "left": {"picture": "dolphin-tail-back", "label": "Up and down"}, "right": {"picture": "shark-tail-back", "label": "Side to side"}, "animate": "tails",
-   "say": "Try it with your hands! Hands flat, wave them up and down, like a dolphin. Now stand your hands up, and wave them side to side, like a shark."},
-
-  {"show": "compare", "clue": "Clue 2: breathing", "left": {"picture": "dolphin-blowhole", "label": "Blowhole"}, "right": {"picture": "shark-gills", "label": "Gills"},
-   "say": "Clue two: breathing. A dolphin has a blowhole on top of its head. It must swim up to breathe air, just like you. A shark has gill slits. It breathes under the water, and never comes up for air."},
-
-  {"show": "compare", "clue": "Clue 3: skin", "left": {"picture": "dolphin-skin", "label": "Smooth"}, "right": {"picture": "shark-skin", "label": "Rough"},
-   "say": "Clue three: skin. A dolphin's skin is smooth and rubbery. A shark's skin is covered in tiny scales, like little teeth. It feels rough, like sandpaper."},
-  {"show": "question", "picture": "dolphin-skin", "ask": "Whose skin is smooth?", "say": "Quick question! Whose skin is smooth?", "think": 4,
-   "answer": "The dolphin's", "sayAnswer": "The dolphin's! A shark feels rough."},
-
-  {"show": "compare", "clue": "Clue 4: inside the flipper", "left": {"picture": "dolphin-flipper-xray", "label": "Dolphin flipper"}, "right": {"picture": "child-hand-xray", "label": "Your hand"},
-   "say": "Clue four: let's look inside the flipper. A dolphin's flipper has bones, just like your arm and your fingers!"},
-  {"show": "compare", "clue": "Clue 4: inside the fin", "left": {"picture": "dolphin-flipper-xray", "label": "Bones"}, "right": {"picture": "shark-fin-inside", "label": "No bones"},
-   "say": "A shark's fin has no bones at all. It is made of gristle, like the soft tip of your nose. Wiggle your nose and feel it!"},
-
-  {"show": "compare", "clue": "Clue 5: babies", "left": {"picture": "dolphin-calf-mum", "label": "Calf and mum"}, "right": {"picture": "shark-egg-case", "label": "Egg case"},
-   "say": "Clue five: babies. A dolphin mum has one baby, called a calf. The calf swims close beside her, and drinks her milk. Some baby sharks hatch from an egg case like this one."},
-  {"show": "compare", "clue": "Clue 5: babies", "left": {"picture": "dolphin-calf-mum", "label": "Drinks milk"}, "right": {"picture": "shark-pup", "label": "Swims off alone"},
-   "say": "Other baby sharks are born. But a shark mum never gives milk. The baby shark, called a pup, swims off on its own."},
-  {"show": "question", "picture": "dolphin-calf-mum", "ask": "Which baby drinks milk?", "say": "Your turn! Which baby drinks milk?", "think": 4,
-   "answer": "The dolphin calf", "sayAnswer": "The dolphin calf! Only mammal babies drink milk."},
-
-  {"show": "compare", "clue": "Clue 6: warm or cool", "left": {"picture": "dolphin-blubber", "label": "Warm"}, "right": {"picture": "shark", "label": "Cool"},
-   "say": "Clue six: warm or cool. A dolphin is warm inside. A thick layer of fat, called blubber, keeps it warm, like a cosy coat. Most sharks are as cool as the water around them."},
-
-  {"show": "compare", "clue": "Fun fact!", "left": {"picture": "dolphin", "label": "Same teeth"}, "right": {"picture": "shark", "label": "New teeth"},
-   "say": "Fun fact! A dolphin keeps the same teeth all its life. A shark grows new teeth, again and again!"},
-
-  {"show": "compare", "clue": "The answer", "left": {"picture": "dolphin", "label": "Mammal"}, "right": {"picture": "shark", "label": "Fish"},
-   "say": "So, which one is the mammal? The dolphin! It breathes air, it's warm, it has finger bones, and its baby drinks milk. The shark is a fish."},
-
-  {"show": "question", "picture": "orca", "ask": "Orca: mammal or fish?", "say": "Now you be the detective! This is an orca. Is it a mammal or a fish?", "think": 4,
-   "answer": "Mammal!", "sayAnswer": "A mammal! An orca is a very big dolphin. It breathes air through a blowhole."},
-  {"show": "question", "picture": "tuna", "ask": "Tuna: mammal or fish?", "say": "This is a tuna. Mammal or fish?", "think": 4,
-   "answer": "Fish!", "sayAnswer": "A fish! It has gills, and its tail stands up tall."},
-  {"show": "question", "picture": "manatee", "ask": "Manatee: mammal or fish?", "say": "This is a manatee. Mammal or fish?", "think": 4,
-   "answer": "Mammal!", "sayAnswer": "A mammal! It swims up to breathe air, and its baby drinks milk."},
-
-  {"show": "recap", "pictures": ["dolphin-tail-back", "dolphin-blowhole", "dolphin-skin", "dolphin-flipper-xray", "dolphin-calf-mum", "dolphin-blubber"], "heading": "How to spot a dolphin",
-   "say": "Let's remember. A dolphin's tail goes up and down. It breathes air through a blowhole. Its skin is smooth. It has finger bones. Its baby drinks milk. And it's warm."},
-  {"show": "closing", "onScreen": "Dolphin: mammal!\nShark: fish!", "say": "Great detective work! A dolphin is a mammal, and a shark is a fish."}
- ]
+  {
+   "show": "title",
+   "say": "Dolphin or shark?"
+  },
+  {
+   "show": "compare",
+   "left": {
+    "picture": "dolphin",
+    "label": "Dolphin"
+   },
+   "right": {
+    "picture": "shark",
+    "label": "Shark"
+   },
+   "say": "Here are two sea animals. They look a lot alike! Both are grey, with fins and a pointed nose. But one is a mammal, and one is a fish. Let's be detectives and find the clues!"
+  },
+  {
+   "show": "question",
+   "picture": "dolphin",
+   "ask": "Which one is the mammal?",
+   "say": "What do you think? Which one is the mammal?",
+   "think": 4,
+   "answer": "Let's find out!",
+   "sayAnswer": "Let's look at the clues and find out!"
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 1: the tail",
+   "left": {
+    "picture": "dolphin-tail-back",
+    "label": "Flat"
+   },
+   "right": {
+    "picture": "shark-tail-back",
+    "label": "Standing up"
+   },
+   "say": "Clue one: the tail. A dolphin's tail lies flat, and beats up and down. A shark's tail stands up tall, and sweeps from side to side."
+  },
+  {
+   "show": "compare",
+   "clue": "Try it!",
+   "left": {
+    "picture": "dolphin-tail-back",
+    "label": "Up and down"
+   },
+   "right": {
+    "picture": "shark-tail-back",
+    "label": "Side to side"
+   },
+   "animate": "tails",
+   "say": "Try it with your hands! Hands flat, wave them up and down, like a dolphin. Now stand your hands up, and wave them side to side, like a shark."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 2: breathing",
+   "left": {
+    "picture": "dolphin-blowhole",
+    "label": "Blowhole"
+   },
+   "right": {
+    "picture": "shark-gills",
+    "label": "Gills"
+   },
+   "say": "Clue two: breathing. A dolphin has a blowhole on top of its head. It must swim up to breathe air, just like you. A shark has gill slits. It breathes under the water, and never comes up for air."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 3: skin",
+   "left": {
+    "picture": "dolphin-skin",
+    "label": "Smooth"
+   },
+   "right": {
+    "picture": "shark-skin",
+    "label": "Rough"
+   },
+   "say": "Clue three: skin. A dolphin's skin is smooth and rubbery. A shark's skin is covered in tiny scales, like little teeth. It feels rough, like sandpaper."
+  },
+  {
+   "show": "question",
+   "picture": "dolphin-skin",
+   "ask": "Whose skin is smooth?",
+   "say": "Quick question! Whose skin is smooth?",
+   "think": 4,
+   "answer": "The dolphin's",
+   "sayAnswer": "The dolphin's! A shark feels rough."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 4: inside the flipper",
+   "left": {
+    "picture": "dolphin-flipper-xray",
+    "label": "Dolphin flipper"
+   },
+   "right": {
+    "picture": "child-hand-xray",
+    "label": "Your hand",
+    "tag": "YOU"
+   },
+   "say": "Clue four: let's look inside the flipper. A dolphin's flipper has bones, just like your arm and your fingers!"
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 4: inside the fin",
+   "left": {
+    "picture": "dolphin-flipper-xray",
+    "label": "Bones"
+   },
+   "right": {
+    "picture": "shark-fin-inside",
+    "label": "No bones"
+   },
+   "say": "A shark's fin has no bones at all. It is made of gristle, like the soft tip of your nose. Wiggle your nose and feel it!"
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 5: babies",
+   "left": {
+    "picture": "dolphin-calf-mum",
+    "label": "Calf and mum"
+   },
+   "right": {
+    "picture": "shark-egg-case",
+    "label": "Egg case"
+   },
+   "say": "Clue five: babies. A dolphin mum has one baby, called a calf. The calf swims close beside her, and drinks her milk. Some baby sharks hatch from an egg case like this one."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 5: babies",
+   "left": {
+    "picture": "dolphin-calf-mum",
+    "label": "Drinks milk"
+   },
+   "right": {
+    "picture": "shark-pup",
+    "label": "Swims off alone"
+   },
+   "say": "Other baby sharks are born. But a shark mum never gives milk. The baby shark, called a pup, swims off on its own."
+  },
+  {
+   "show": "question",
+   "picture": "dolphin-calf-mum",
+   "ask": "Which baby drinks milk?",
+   "say": "Your turn! Which baby drinks milk?",
+   "think": 4,
+   "answer": "The dolphin calf",
+   "sayAnswer": "The dolphin calf! Only mammal babies drink milk."
+  },
+  {
+   "show": "compare",
+   "clue": "Clue 6: warm or cool",
+   "left": {
+    "picture": "dolphin-blubber",
+    "label": "Warm"
+   },
+   "right": {
+    "picture": "shark",
+    "label": "Cool"
+   },
+   "say": "Clue six: warm or cool. A dolphin is warm inside. A thick layer of fat, called blubber, keeps it warm, like a cosy coat. Most sharks are as cool as the water around them."
+  },
+  {
+   "show": "compare",
+   "clue": "The answer",
+   "left": {
+    "picture": "dolphin",
+    "label": "Mammal"
+   },
+   "right": {
+    "picture": "shark",
+    "label": "Fish"
+   },
+   "say": "So, which one is the mammal? The dolphin! It breathes air, it's warm, it has finger bones, and its baby drinks milk. The shark is a fish."
+  },
+  {
+   "show": "question",
+   "picture": "orca",
+   "ask": "Orca: mammal or fish?",
+   "say": "Now you be the detective! This is an orca. Is it a mammal or a fish?",
+   "think": 4,
+   "answer": "Mammal!",
+   "sayAnswer": "A mammal! An orca is a very big dolphin. It breathes air through a blowhole."
+  },
+  {
+   "show": "question",
+   "picture": "tuna",
+   "ask": "Tuna: mammal or fish?",
+   "say": "This is a tuna. Mammal or fish?",
+   "think": 4,
+   "answer": "Fish!",
+   "sayAnswer": "A fish! It has gills, and its tail stands up tall."
+  },
+  {
+   "show": "recap",
+   "pictures": [
+    "dolphin-tail-back",
+    "dolphin-blowhole",
+    "dolphin-skin",
+    "dolphin-flipper-xray",
+    "dolphin-calf-mum",
+    "dolphin-blubber"
+   ],
+   "heading": "How to spot a dolphin",
+   "say": "Let's remember. A dolphin's tail goes up and down. It breathes air through a blowhole. Its skin is smooth. It has finger bones. Its baby drinks milk. And it's warm.",
+   "labels": [
+    "Tail up and down",
+    "Blowhole",
+    "Smooth skin",
+    "Finger bones",
+    "Drinks milk",
+    "Warm"
+   ]
+  },
+  {
+   "show": "closing",
+   "onScreen": "Dolphin: mammal!\nShark: fish!",
+   "say": "Great detective work! A dolphin is a mammal, and a shark is a fish."
+  }
+ ],
+ "pictureDir": [
+  "docs/lookalikes/lesson-1-dolphin-shark/art",
+  "assets/topics/mammals/vocabulary"
+ ],
+ "sides": [
+  "DOLPHIN",
+  "SHARK"
+ ],
+ "titleOnScreen": "Dolphin or\nshark?"
 }

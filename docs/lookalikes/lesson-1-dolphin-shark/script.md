@@ -1,4 +1,4 @@
-# Dolphin or shark? Narration script (draft for the owner, 5 Dec 2026)
+# Dolphin or shark? Narration script (owner okayed, trimmed, 5 Dec 2026)
 
 Read by the Heart voice. Left picture is the dolphin, right is the shark. Pictures named in brackets. Questions pause 4 seconds before the answer.
 
@@ -58,32 +58,24 @@ Read by the Heart voice. Left picture is the dolphin, right is the shark. Pictur
 
 > Clue six: warm or cool. A dolphin is warm inside. A thick layer of fat, called blubber, keeps it warm, like a cosy coat. Most sharks are as cool as the water around them.
 
-**15. Fun fact!** [dolphin | shark]
-
-> Fun fact! A dolphin keeps the same teeth all its life. A shark grows new teeth, again and again!
-
-**16. The answer** [dolphin | shark]
+**15. The answer** [dolphin | shark]
 
 > So, which one is the mammal? The dolphin! It breathes air, it's warm, it has finger bones, and its baby drinks milk. The shark is a fish.
 
-**17. question** [orca]
+**16. question** [orca]
 
 > Now you be the detective! This is an orca. Is it a mammal or a fish? *(pause)* A mammal! An orca is a very big dolphin. It breathes air through a blowhole.
 
-**18. question** [tuna]
+**17. question** [tuna]
 
 > This is a tuna. Mammal or fish? *(pause)* A fish! It has gills, and its tail stands up tall.
 
-**19. question** [manatee]
-
-> This is a manatee. Mammal or fish? *(pause)* A mammal! It swims up to breathe air, and its baby drinks milk.
-
-**20. recap** [dolphin-tail-back, dolphin-blowhole, dolphin-skin, dolphin-flipper-xray, dolphin-calf-mum, dolphin-blubber]
+**18. recap** [dolphin-tail-back, dolphin-blowhole, dolphin-skin, dolphin-flipper-xray, dolphin-calf-mum, dolphin-blubber]
 
 > Let's remember. A dolphin's tail goes up and down. It breathes air through a blowhole. Its skin is smooth. It has finger bones. Its baby drinks milk. And it's warm.
 
-**21. closing** 
+**19. closing** 
 
 > Great detective work! A dolphin is a mammal, and a shark is a fish.
 
-About 511 words, roughly 4.5 minutes.
+About 471 words, roughly 4.1 minutes.
