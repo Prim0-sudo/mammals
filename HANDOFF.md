@@ -43,6 +43,25 @@
   - Mammals through the year has 16 scenes, all with existing pictures.
   - The machine copies sit uncommitted in ludimi-video-production (narration-lines/m-{lamb,squirrel,otter,arctic-fox,polar-bear,cheetah}-A-storybook-lines.json and mammals-lessons/mammals-through-the-year.json).
   - None of the scripts has been test-rendered yet.
+- **Owner okayed the 8 scripts and said "start art" (5 Dec, evening).**
+  - Kit batches 6 and 7 are done and approved.
+  - The 6 storybook scenes are written: ludimi-video-production/06-automation/storybook/m-{lamb,squirrel,otter,arctic-fox,polar-bear,cheetah}-A.js plus .html, each checked on a contact sheet. They were rendering with mk.sh at 22:22.
+  - **Mammals through the year is rendered:** exports/mammals-lessons/mammals-through-the-year-lesson-v1.mp4, 98 s.
+  - **Bat or bird?:** Codex art is in docs/lookalikes/lesson-2-bat-bird/art/ (brief: BRIEF-art.md here). 12 of 13 pictures were done at 22:25; flying-squirrel was last.
+    - The render config is 04-scripts/mammals-lessons/bat-or-bird.json. Its pictureDir includes lesson-1's art for child-hand-xray.
+  - **Done on 6 Dec, early hours:**
+    - All 8 videos are rendered, checked on contact sheets, copied into assets/media and listed in src/topics/story-videos.js. Videos now has 13 storybooks and 13 lessons.
+    - Bat or bird? runs 3 min 9 s.
+    - Storybooks were re-encoded with crf 23 and a 4 Mb/s cap, about 15–16 MB each.
+    - Two fixes before the final render:
+      - Squirrel: the winter beat now shows the squirrel searching, and the snowflakes are visible.
+      - Polar bear: the dig beat is a wider shot, so the cub is no longer cut off and the light rays show.
+    - Lesson: the Arctic fox render hung when a contact-sheet check ran at the same time. **Run only one headless Chrome job at a time.**
+    - **New deck:** "Bat or bird?" in Media > Presentation, 12 slides (`batBirdPresentation` in scripts/create-presentation.mjs). `lookIsIt` now takes an `other` group ("fish" or "bird"). The 13 pictures were copied into assets/presentation/.
+  - **Still to do:**
+    - the owner watches the videos;
+    - run the browser suites, then commit (push nothing);
+    - send the deck builder and lesson pattern to Insects and Plants (Ant or spider? and Fruit or vegetable? are their lookalike lessons).
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
   - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants done (6555574, not pushed): 9 storybooks, 11 lessons, 6 retired; its plan adds 4 storybooks plus "Fruit or vegetable?" and "Plants we use".
 

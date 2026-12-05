@@ -17,9 +17,16 @@ export const storyVideos = [
   story("A Year with the Badgers", "badger-year", "One badger sett through the seasons: winter sleep, cubs born, summer play, autumn feasting and home again."),
   // The one storybook with three animals (owner, 5 Dec 2026): it is a story, not a lesson.
   story("Who's Awake at Night?", "night", "A fox, a bat and a hedgehog come out in the garden after dark."),
+  // One-animal storybooks added 5 Dec 2026 (owner okayed the scripts in docs/NEW-VIDEO-SCRIPTS.md).
+  story("The Lamb Who Lost Her Mum", "lamb", "A lamb skips too far, calls \"Baa!\" and knows her own mum's voice in the flock."),
+  story("The Squirrel's Secret Nuts", "squirrel", "A red squirrel hides acorns in autumn, finds some in winter, and a forgotten one grows into an oak."),
+  story("The Otter's River Day", "otter", "An otter dives, steers with its tail, catches a fish, grooms its thick fur and swims home to its holt."),
+  story("The Fox Who Changed Her Coat", "arctic-fox", "An Arctic fox is brown in summer, grows a thick white coat for winter, hides in the snow and turns brown again."),
+  story("The Polar Bear Cub's First Spring", "polar-bear", "A cub is born in a snow den, drinks rich milk, peeks out at the bright spring and follows Mum onto the ice."),
+  story("The Cheetah Cubs Learn to Run", "cheetah", "Cheetah cubs hide in the grass, play-chase, watch their fast mum and practise running again and again."),
 ];
 
-// One narrated lesson per group, plus Dolphin or shark?, shown in Media > Videos under the storybooks (owner, 5 Dec 2026).
+// One narrated lesson per group, plus Dolphin or shark?, Bat or bird? and Mammals through the year, shown in Media > Videos under the storybooks (owner, 5 Dec 2026).
 // Only lessons here; no storybook-style videos (owner, 5 Dec 2026).
 export const lessonVideos = [
   lesson("What is a mammal?", "what-is-a-mammal", "Fur, a backbone, lungs and milk: the clues that make a mammal."),
@@ -32,6 +39,8 @@ export const lessonVideos = [
   lesson("Where mammals live", "where-mammals-live", "Forests, deserts, sea ice and oceans: each mammal fits its habitat."),
   lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals."),
   lesson("Dolphin or shark?", "dolphin-or-shark", "They look alike, but only one is a mammal: tails, breathing, skin, bones, babies and a warm body."),
+  lesson("Bat or bird?", "bat-or-bird", "Both can fly, but only one is a mammal: fur, a hand for a wing, teeth, milk, big ears and sleeping upside down."),
+  lesson("Mammals through the year", "mammals-through-the-year", "Spring babies, summer play, autumn food and winter sleep: how mammals live through the seasons."),
   lesson("Be a mammal watcher", "be-a-mammal-watcher", "How to watch wild mammals quietly and kindly, with a grown-up."),
 ];
 
