@@ -12,7 +12,7 @@
 - **Tile picture is a placeholder** (two word cards, Pillow). Codex now forces a read-only sandbox whatever flags are given, so it could not paint; brief is in docs/menu-art/2026-12-06-word-play/. **Owner:** allow Codex to write again (I did not change its sandbox), then we paint the tile.
 - **Take-home Word Play sheets:** `python -I scripts/create-word-play-sheets.py` makes 25 weekly A4 sheets plus all-weeks A4/A5 packs; print link on each week page, card in Worksheets > Whole packs.
 - **Tracing letters: done (owner picked dots, 6 Dec).** scripts/school_print.py is the one shared set (all 52 letters, small even dots, sitting on the lines). The owner said the red start dots and arrows spoil the tracing, so they are off (`guides=False`). Now used by the Word Play sheets, the take-home sight word sheets and Trace the words (`word_image` for its Pillow pages); all PDFs and previews remade.
-- **Port to Insects and Plants:** docs/PORT-NOTE-2026-12-06.md section 6 (not sent yet).
+- **Port to Insects and Plants:** docs/PORT-NOTE-2026-12-06.md sections 6 and 7, sent to both sessions 6 Dec.
 - Insects and Plants have the Take-home button fix (committed, not pushed).
 
 ## Remaining Mammals items (6 Dec 2026, owner: "lets start with our remaining")
