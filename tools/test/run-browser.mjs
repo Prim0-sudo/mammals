@@ -4,11 +4,15 @@
 // "Chrome did not start" straight after another run means the last Chrome still holds port 9361: run it again.
 // layout.html never sets PASS/FAIL: it waits the full 3 minutes, then prints "Layout — …" or "OVERFLOW — …".
 import { tmpdir } from "node:os";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { launch, sleep } from "./cdp.mjs";
 const [path = "tests/browser.html", w = "1366", h = "900"] = process.argv.slice(2);
 // A fresh profile per run: a Chrome left over from an interrupted run can keep the old one locked.
-const b = await launch({ port: 9361, profile: join(tmpdir(), `mammals-test-chrome-${process.pid}`) });
+const profile = join(tmpdir(), `mammals-test-chrome-${process.pid}`);
+const b = await launch({ port: 9361, profile });
+// Remove the temp profile when the run ends, or they pile up in TEMP (about 40 MB each).
+process.on("exit", () => { try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch {} });
 const p = await b.page("suite", { width: +w, height: +h, scale: 1 });
 await p.send("Emulation.setDeviceMetricsOverride", { width: +w, height: +h, deviceScaleFactor: 1, mobile: false });
 await p.send("Emulation.setTouchEmulationEnabled", { enabled: false });
