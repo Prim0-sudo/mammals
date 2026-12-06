@@ -1,0 +1,712 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0-alpha.17
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: none
+reasoning summaries: none
+session id: 01a24b84-d78d-74c3-8a94-cf1e3bdb92a4
+--------
+user
+Redo one picture from docs/word-art-redo/2026-12-06-sight-families/BRIEF-batch-1.md: tip.png. Use the same style prompt from the brief, but this subject instead: 'A red fox lying down, side view, its long bushy tail curled forward so the bright white tip of the tail is large and clear.' The old trunk version was rejected (it read as a snout). Save as docs/word-art-redo/2026-12-06-sight-families/batch-1/tip.png, 1024 x 1024 RGBA, fitted like the others. Remake docs/word-art-redo/2026-12-06-sight-families/batch-1/contact-sheet.png and add a line to notes.txt. Write only inside docs/word-art-redo/2026-12-06-sight-families/batch-1/.
+codex
+I’ll use the imagegen skill and check the brief and batch layout before replacing `tip.png` and rebuilding the contact sheet.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-Content C:/Users/Administrator/.codex/skills/.system/imagegen/SKILL.md; Get-Content docs/word-art-redo/2026-12-06-sight-families/BRIEF-batch-1.md; Get-ChildItem docs/word-art-redo/2026-12-06-sight-families/batch-1; Get-Content docs/word-art-redo/2026-12-06-sight-families/batch-1/notes.txt' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 93ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+# Codex brief: new word-family pictures (6 December 2026)
+
+The weekly word families changed (sight words now follow Peter and Jane; src/topics/sight-words.js). Seven new family words need a picture. These are phonics pictures only. Style: **A, studio photo**, the same as every Mammals word picture and the same as `../2026-12-02-sight-families/batch-1/*.png` (look at a few first). Read `../codex-redo-brief.md` and `../codex-new-words-brief.md` first; all their rules apply.
+
+Delivery: PNG 1024 Ã— 1024 RGBA, named `<id>.png`, in `docs/word-art-redo/2026-12-06-sight-families/batch-1/`, with `notes.txt` and `contact-sheet.png`. Work one picture at a time. Write only inside that folder; do not change any other file and do not commit.
+
+| id | subject |
+|---|---|
+| mat | A round woven grass mat lying flat, a small tabby kitten curled up asleep on it. |
+| tip | Close-up of the tip of an African elephant's trunk, its two finger-like tips clear. |
+| pet | A pet guinea pig sitting beside its small food bowl. |
+| net | A butterfly net with a long wooden handle and a white mesh net. |
+| wet | A wet Labrador dog shaking water off its coat, droplets flying (wet). |
+| fan | An open folding paper hand fan. |
+| well | A round stone wishing well with a small wooden roof, a rope and a bucket. |
+
+## `mat.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A round woven grass mat lying flat, a small tabby kitten curled up asleep on it.
+```
+
+## `tip.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+Close-up of the tip of an African elephant's trunk, its two finger-like tips clear.
+```
+
+## `pet.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A pet guinea pig sitting beside its small food bowl.
+```
+
+## `net.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A butterfly net with a long wooden handle and a white mesh net.
+```
+
+## `wet.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A wet Labrador dog shaking water off its coat, droplets flying (wet).
+```
+
+## `fan.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+An open folding paper hand fan.
+```
+
+## `well.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A round stone wishing well with a small wooden roof, a rope and a bucket.
+```
+
+
+    Directory: E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-12-06-sight-families\batch-1
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        06/12/2026     20:22                rejected                                                             
+-a----        06/12/2026     20:22              0 codex-log-tip.txt                                                    
+-a----        06/12/2026     20:21          67323 codex-log.txt                                                        
+-a----        06/12/2026     20:21         105489 contact-sheet.png                                                    
+-a----        06/12/2026     20:18         752226 fan.png                                                              
+-a----        06/12/2026     20:14        1049996 mat.png                                                              
+-a----        06/12/2026     20:17         488315 net.png                                                              
+-a----        06/12/2026     20:21            639 notes.txt                                                            
+-a----        06/12/2026     20:16        1089099 pet.png                                                              
+-a----        06/12/2026     20:21           8346 prompts.md                                                           
+-a----        06/12/2026     20:19         967455 well.png                                                             
+-a----        06/12/2026     20:21         987922 wet.png                                                              
+Batch 1 review
+
+All seven pictures were generated individually with the built-in image generation tool and checked as 1024 Ã— 1024 RGBA PNGs. Each cutout was fitted to 870 px along its longest side and centered. Stray pixels at alpha 1 were cleared before sizing. The contact sheet shows 120 px previews.
+
+The selected tip close-up shows both finger-like projections and both nostrils. The faded end of the trunk remains lighter than the rest of the shaft. A follow-up to refine that fade was rejected by the image generation tool.
+
+The selected wet revision emphasizes the Labrador's short coat and the water thrown off during the shake.
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'Get-ChildItem -Force -Name AGENTS.md
+Get-Content docs/word-art-redo/codex-redo-brief.md -TotalCount 100
+Get-Content docs/word-art-redo/codex-new-words-brief.md -TotalCount 100
+rg -n "ImageDraw|truetype|contact-sheet|870" docs/word-art-redo/2026-12-06-sight-families/batch-1/codex-log.txt | Select-Object -Last 25
+Get-ChildItem docs/word-art-redo/2026-12-02-sight-families/batch-1 -Name' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 132ms:
+Get-ChildItem : Cannot find path 'E:\Projects\Codex\mammals-weekly-game\AGENTS.md' because it does not exist.
+At line:2 char:1
++ Get-ChildItem -Force -Name AGENTS.md
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (E:\Projects\Cod...-game\AGENTS.md:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 Ã— 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+# Codex brief: Mammals new word pictures, studio photo (22 November 2026)
+
+The owner approved the vocabulary plan (`docs/VOCABULARY-PLAN.md`) on 22 November 2026: **145 new words**, 268 in all. Every new word needs one picture in the same style as the 123 already redone: **A, studio photo** (`2026-11-21-style-pilot/*-studio.png` and the installed pictures from `2026-11-21-redo/`).
+
+All the rules in `codex-redo-brief.md` still apply: true anatomy, nothing extra, calm animals, no drawn marks, focus words, close-ups, scene words, transparent background, about 85% fill, readable at 120 px. The pictures are in 5 batches, listed in `new-words-list.csv`. The exact prompt for every picture is in `new-batch-5.md` to `new-batch-9.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 5 | 32 | Other Animals: birds, reptiles, amphibians, fish, minibeasts, sea animals |
+| 6 | 34 | Animal Watching, Homes & Shelters, Senses & Survival |
+| 7 | 32 | Meet the Mammals (new) |
+| 8 | 28 | Bodies Up Close, Mothers & Young, Food & Feeding (new) |
+| 9 | 19 | On the Move, Habitats & Seasons (new) |
+
+## What is new in these batches
+
+- **Not only mammals.** Batch 5 has birds, reptiles, amphibians, fish, insects and other animals without backbones. Use the same studio photo look for feathers, scales, damp skin and shells.
+- **Objects.** Some words are things (binoculars, hay, nest, barn, egg). Their style line says "the real object". Show just the object, cut out cleanly.
+- **People.** A few words show children and grown-ups (grown-up, quiet, stay back, gentle, wash hands, human). Show real-looking, ordinary people in plain everyday clothes, calm and friendly, with no logos or text. They should not look like any real, famous person.
+- **Look-alikes that must be easy to tell apart:** frog and toad, tortoise and turtle, owl and eagle, newt, lizard and salamander, snake and worm, rabbit and hare, mouse, vole and shrew, stoat and ferret, otter and beaver, leopard, jaguar and snow leopard, reindeer and moose, donkey and pony, camel and llama, wolf and dingo, monkey, baboon and gibbon, kangaroo and wallaby, dolphin and shark, stable and barn, roost and hang.
+- **Roar** is the one open-mouthed animal. Keep it powerful, not frightening.
+- **Meat-eater** shows a seal holding a whole fish. Not gory, and no blood.
+
+## Delivery
+
+- PNG, 1024 Ã— 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-22-new/batch-5/` to `batch-9/`.
+- With each batch, add `notes.txt`, `prompts.md` and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:5 char:1
++ rg -n "ImageDraw|truetype|contact-sheet|870" docs/word-art-redo/2026- ...
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+bed.png
+codex-log.txt
+contact-sheet.png
+cot.png
+cut.png
+dip.png
+dot.png
+fed.png
+ham.png
+hat.png
+hip.png
+hot.png
+hut.png
+jam.png
+lip.png
+notes.txt
+nut.png
+pot.png
+prompts.md
+ram.png
+red.png
+rut.png
+sat.png
+set.png
+sip.png
+ted.png
+yam.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path docs/word-art-redo/2026-12-06-sight-families/batch-1/codex-log.txt -Pattern 'ImageDraw|truetype|870' | Select-Object -Last 12 | ForEach-Object {"'$_.Line.Substring(0,[Math]::Min(2200,$_.Line.Length))}
+python -c "from PIL import Image; im=Image.open(r'"'C:\\Users\\Administrator\\.codex\\generated_images\\01a24b84-d78d-74c3-8a94-cf1e3bdb92a4\\exec-bb57916c-9f3b-45b0-abd5-7257d3f55793.png'); print(im.size, im.mode,im.getchannel('A').getbbox())\"" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 215ms:
+subject.thumbnail((870, 870), Image.Resampling.LANCZOS)
+subject.thumbnail((870, 870), Image.Resampling.LANCZOS)
+subject.thumbnail((870, 870), Image.Resampling.LANCZOS)
+subject.thumbnail((870, 870), Image.Resampling.LANCZOS)
+subject.thumbnail((870, 870), Image.Resampling.LANCZOS)
+from PIL import Image, ImageDraw, ImageFont
+draw = ImageDraw.Draw(sheet)
+heading = ImageFont.truetype(\"C:/Windows/Fonts/segoeuib.ttf\", 27)
+label = ImageFont.truetype(\"C:/Windows/Fonts/segoeui.ttf\", 17)
+grid = ImageDraw.Draw(checker)
+        assert max(right-left, bottom-top) == 870 and min(left, top, 1024-right, 1024-bottom) >= 77, word
+All seven pictures were generated individually with the built-in image generation tool and checked as 1024 × 1024 RGBA PNGs. Each cutout was fitted to 870 px along its longest side and centered. Stray pixels at alpha 1 were cleared before sizing. The contact sheet shows 120 px previews.
+(1254, 1254) RGBA (0, 21, 1254, 1254)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Select-String -Path docs/word-art-redo/2026-12-06-sight-families/batch-1/codex-log.txt -Pattern 'draw = ImageDraw.Draw\\(sheet\\)' -Context 10,36 | ForEach-Object {"'$_.Context.PreContext; $_.Line; $_.Context.PostContext}
+python -c "from PIL import Image; a=Image.open(r'"'C:\\Users\\Administrator\\.codex\\generated_images\\01a24b84-d78d-74c3-8a94-cf1e3bdb92a4\\exec-bb57916c-9f3b-45b0-abd5-7257d3f55793.png').getchannel('A'); print([(t,a.point(lambda x:255 if x>t else 0).getbbox()) for t in [1,8,16,32,64,128,200]])\"" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 241ms:
+wet.png RGBA (1024, 1024) (111, 77, 912, 947)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path(\"docs/word-art-redo/2026-12-06-sight-families/batch-1\")
+ids = \"mat tip pet net wet fan well\".split()
+sheet = Image.new(\"RGB\", (720, 394), \"#f5f3ee\")
+draw = ImageDraw.Draw(sheet)
+heading = ImageFont.truetype(\"C:/Windows/Fonts/segoeuib.ttf\", 27)
+label = ImageFont.truetype(\"C:/Windows/Fonts/segoeui.ttf\", 17)
+draw.text((40, 24), \"Weekly word families, batch 1\", fill=\"#242b2e\", font=heading)
+checker = Image.new(\"RGB\", (120, 120), \"white\")
+grid = ImageDraw.Draw(checker)
+for y in range(0, 120, 12):
+    for x in range(0, 120, 12):
+        if (x//12 + y//12) % 2 == 0:
+            grid.rectangle((x, y, x+11, y+11), fill=\"#e9edef\")
+for index, word in enumerate(ids):
+    with Image.open(folder / f\"{word}.png\") as picture:
+        assert picture.format == \"PNG\" and picture.size == (1024, 1024) and picture.mode == \"RGBA\", word
+        alpha = picture.getchannel(\"A\")
+        left, top, right, bottom = alpha.getbbox()
+        assert max(right-left, bottom-top) == 870 and min(left, top, 1024-right, 1024-bottom) >= 77, word
+        assert all(alpha.getpixel(point) == 0 for point in [(0,0), (0,1023), (1023,0), (1023,1023)]), word
+        preview = picture.resize((120, 120), Image.Resampling.LANCZOS)
+    x, y = 40 + 164*(index%4), 58 + 163*(index//4)
+    draw.rounded_rectangle((x, y, x+148, y+153), radius=10, fill=\"white\", outline=\"#dbd9d4\")
+    sheet.paste(checker, (x+14, y+6))
+    sheet.paste(preview, (x+14, y+6), preview)
+    draw.text((x+74, y+138), word, anchor=\"mm\", fill=\"#242b2e\", font=label)
+sheet.save(folder / \"contact-sheet.png\")
+'@ | python -" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 302ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$batchDir = (Resolve-Path '"'docs/word-art-redo/2026-12-06-sight-families/batch-1').Path
+"'$promptText = @'"'
+# Batch 1 image generation prompts
+
+Each picture was generated individually with the built-in image generation tool and "'`transparent_background: true`.
+
+## mat.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+[(1, (0, 38, 1254, 1198)), (8, (8, 39, 1246, 1195)), (16, (9, 40, 1245, 1193)), (32, (11, 41, 1245, 1192)), (64, (13, 42, 1244, 1190)), (128, (16, 43, 1244, 1188)), (200, (18, 44, 1243, 1184))]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path(\"docs/word-art-redo/2026-12-06-sight-families/batch-1\")
+source = Path(r\"C:\\Users\\Administrator\\.codex\\generated_images\\01a24b84-d78d-74c3-8a94-cf1e3bdb92a4\\exec-bb57916c-9f3b-45b0-abd5-7257d3f55793.png\")
+with Image.open(source) as image:
+    fox = image.convert(\"RGBA\")
+    alpha = fox.getchannel(\"A\").point(lambda value: value if value > 8 else 0)
+    fox.putalpha(alpha)
+    fox = fox.crop(alpha.getbbox())
+    fox.thumbnail((870, 870), Image.Resampling.LANCZOS)
+tip = Image.new(\"RGBA\", (1024, 1024))
+tip.paste(fox, ((1024-fox.width)//2, (1024-fox.height)//2))
+
+sheet = Image.new(\"RGB\", (720, 394), \"#f5f3ee\")
+draw = ImageDraw.Draw(sheet)
+heading = ImageFont.truetype(\"C:/Windows/Fonts/segoeuib.ttf\", 27)
+label = ImageFont.truetype(\"C:/Windows/Fonts/segoeui.ttf\", 17)
+draw.text((40, 24), \"Weekly word families, batch 1\", fill=\"#242b2e\", font=heading)
+checker = Image.new(\"RGB\", (120, 120), \"white\")
+grid = ImageDraw.Draw(checker)
+for y in range(0, 120, 12):
+    for x in range(0, 120, 12):
+        if (x//12 + y//12) % 2 == 0:
+            grid.rectangle((x, y, x+11, y+11), fill=\"#e9edef\")
+for index, word in enumerate(\"mat tip pet net wet fan well\".split()):
+    with (tip.copy() if word == \"tip\" else Image.open(folder / f\"{word}.png\")) as picture:
+        assert picture.size == (1024, 1024) and picture.mode == \"RGBA\", word
+        left, top, right, bottom = picture.getchannel(\"A\").getbbox()
+        assert max(right-left, bottom-top) == 870 and min(left, top, 1024-right, 1024-bottom) >= 77, word
+        preview = picture.resize((120, 120), Image.Resampling.LANCZOS)
+    x, y = 40 + 164*(index%4), 58 + 163*(index//4)
+    draw.rounded_rectangle((x, y, x+148, y+153), radius=10, fill=\"white\", outline=\"#dbd9d4\")
+    sheet.paste(checker, (x+14, y+6))
+    sheet.paste(preview, (x+14, y+6), preview)
+    draw.text((x+74, y+138), word, anchor=\"mm\", fill=\"#242b2e\", font=label)
+tip.save(folder / \"tip.png\")
+sheet.save(folder / \"contact-sheet.png\")
+'@ | python -
+if ("'$LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 382ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "@'
+from pathlib import Path
+from PIL import Image
+folder = Path(\"docs/word-art-redo/2026-12-06-sight-families/batch-1\")
+notes = folder / \"notes.txt\"
+ending = b\"\" if notes.read_bytes().endswith(b\"\\n\") else b\"\\r\\n\"
+with notes.open(\"ab\") as stream:
+    stream.write(ending + b\"The rejected trunk image for tip was replaced with a reclining red fox whose curled tail shows a large white tip, clear at 120 px.\\r\\n\")
+with Image.open(folder / \"tip.png\") as picture:
+    print(picture.format, picture.size, picture.mode, picture.getchannel(\"A\").getbbox())
+with Image.open(folder / \"contact-sheet.png\") as sheet:
+    print(sheet.format, sheet.size)
+print(notes.read_text(encoding=\"utf-8-sig\").splitlines()[-1])
+'@ | python -
+" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 171ms:
+PNG (1024, 1024) RGBA (77, 106, 947, 918)
+PNG (720, 394)
+The rejected trunk image for tip was replaced with a reclining red fox whose curled tail shows a large white tip, clear at 120 px.
+
+codex
+Replaced [tip.png](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/tip.png) with a reclining red fox whose bright white tail tip is clear at 120 px. I used the built-in image generator with the brief’s studio-photo prompt and your fox description, adding a cue to keep the tail tip visually separate from the muzzle and chest.
+
+Verified the PNG is 1024 × 1024 RGBA with a centered 870 px cutout. Rebuilt the [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/contact-sheet.png) and added one line to [notes.txt](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/notes.txt).
+tokens used
+27,565
+Replaced [tip.png](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/tip.png) with a reclining red fox whose bright white tail tip is clear at 120 px. I used the built-in image generator with the brief’s studio-photo prompt and your fox description, adding a cue to keep the tail tip visually separate from the muzzle and chest.
+
+Verified the PNG is 1024 × 1024 RGBA with a centered 870 px cutout. Rebuilt the [contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/contact-sheet.png) and added one line to [notes.txt](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-06-sight-families/batch-1/notes.txt).

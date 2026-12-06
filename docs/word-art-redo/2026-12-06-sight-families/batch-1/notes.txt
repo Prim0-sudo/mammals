@@ -1,0 +1,8 @@
+Batch 1 review
+
+All seven pictures were generated individually with the built-in image generation tool and checked as 1024 × 1024 RGBA PNGs. Each cutout was fitted to 870 px along its longest side and centered. Stray pixels at alpha 1 were cleared before sizing. The contact sheet shows 120 px previews.
+
+The selected tip close-up shows both finger-like projections and both nostrils. The faded end of the trunk remains lighter than the rest of the shaft. A follow-up to refine that fade was rejected by the image generation tool.
+
+The selected wet revision emphasizes the Labrador's short coat and the water thrown off during the shake.
+The rejected trunk image for tip was replaced with a reclining red fox whose curled tail shows a large white tip, clear at 120 px.

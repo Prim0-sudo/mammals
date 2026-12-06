@@ -3,7 +3,7 @@
 ## Sight words now follow Peter and Jane (6 Dec 2026; asked by the Weekly readers session for the owner) — committed, not pushed
 - SIGHT_WEEKS in src/topics/sight-words.js now matches storyloom-books readers/sight-words.json (dd5a930): four words a week in the order Peter and Jane first uses them. Week 1 is now and, here, is, the.
 - Family words changed: week 1 mat (was sat), week 3 tip (was hip), week 7 set, pet, net, wet; week 11 van, man, pan, fan; week 22 bell, sell, tell, well. The dropped words are gone from sight-word-pictures.js.
-- **No pictures yet** for mat, tip, pet, net, wet, fan, well, so they show as word cards. Codex can paint them now (phonics-pictures).
+- Pictures painted by Codex (studio photo style) for mat, tip (fox's white tail tip; the trunk version was rejected), pet, net, wet, fan and well; sight sheets rebuilt with them. Brief: docs/word-art-redo/2026-12-06-sight-families/.
 - Sight sheets rebuilt; 28 new "The word is ..." clips recorded. Port note section 8 sent to Insects and Plants.
 - Tests 88 (87 pass, 1 todo), check, build, browser, homeward 8/8, layout all pass.
 
@@ -16,7 +16,7 @@
 ## Word Play, Word Play sheets and tracing letters (6 Dec 2026, owner via Main) — committed, not pushed
 - **Word Play** is a new Home tile (Home now 9 tiles: PC 5 + 4 centred, phone 2 columns with More Topics centred). 25 weeks (2 opposites, 1 similar pair, 1 two-meaning word, 1 verb + past; Find the word; "The class knows week N" tick) and the four full lists with search and tap-to-hear popouts. No pictures. Data in src/topics/word-play.js, shared by all 20 apps.
 - **Voice:** ~1,910 af_heart clips recorded for it.
-- **Tile picture is a placeholder** (two word cards, Pillow). Codex can write again (fixed 6 Dec): run `codex.exe exec -s workspace-write -c 'windows.sandbox="unelevated"'`; without that flag its Windows sandbox is off and it falls back to read-only. Brief is in docs/menu-art/2026-12-06-word-play/. Next: paint the tile.
+- **Tile picture painted** (6 Dec): elephant calf and mouse on a seesaw (big/small, up/down). Codex can write again (fixed 6 Dec): run `codex.exe exec -s workspace-write -c 'windows.sandbox="unelevated"'`; without that flag its Windows sandbox is off and it falls back to read-only. Brief and output are in docs/menu-art/2026-12-06-word-play/.
 - **Take-home Word Play sheets:** `python -I scripts/create-word-play-sheets.py` makes 25 weekly A4 sheets plus all-weeks A4/A5 packs; print link on each week page, card in Worksheets > Whole packs.
 - **Tracing letters: done (owner picked dots, 6 Dec).** scripts/school_print.py is the one shared set (all 52 letters, small even dots, sitting on the lines). The owner said the red start dots and arrows spoil the tracing, so they are off (`guides=False`). Now used by the Word Play sheets, the take-home sight word sheets and Trace the words (`word_image` for its Pillow pages); all PDFs and previews remade.
 - **Port to Insects and Plants:** docs/PORT-NOTE-2026-12-06.md sections 6 and 7, sent to both sessions 6 Dec.

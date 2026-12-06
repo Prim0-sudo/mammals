@@ -99,4 +99,11 @@ export const familyPictures = {
   toss: phonics("toss"),
   troll: phonics("troll"),
   tuck: phonics("tuck"),
+  mat: phonics("mat"),
+  pet: phonics("pet"),
+  net: phonics("net"),
+  wet: phonics("wet"),
+  fan: phonics("fan"),
+  well: phonics("well"),
+  tip: phonics("tip"),
 };
