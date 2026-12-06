@@ -1,7 +1,7 @@
 # Continue here — 24 November 2026
 
 ## Remaining Mammals items (6 Dec 2026, owner: "lets start with our remaining")
-- **Mammal neighbours shark swap: done.** The lesson's shark scene is now a salmon ("A salmon is a fish too. It swims up rivers to lay its eggs."), so the shark is no longer in three lessons. Re-rendered (86.8 s, 15 captions) and shipped as mammal-neighbours-lesson-v2.* so no browser keeps the old copy; the v1 files are gone. Script: ludimi-video-production 04-scripts/mammals-lessons/mammal-neighbours.json.
+- **Mammal neighbours shark swap: done.** The lesson's shark scene is now a salmon ("A salmon is a fish too. It swims up rivers to lay its eggs."), so the shark is no longer in three lessons. Re-rendered (86.8 s, 15 captions) and shipped as mammal-neighbours-lesson-v2.* so no browser keeps the old copy; the v1 files are gone. Script: ludimi-video-production 04-scripts/mammals-lessons/mammal-neighbours.json (the change went in with another session's commit there, 97b3d0b "Intro plan"; not pushed).
 - **Take-home sight word sheets: done.** `python -I scripts/create-sight-sheets.py` makes one A4 sheet a week in assets/printables/sight-words/:
   - read, trace (dotted letters, red start dot) and write the 4 sight words;
   - the word family with its 4 pictures and dotted words;
