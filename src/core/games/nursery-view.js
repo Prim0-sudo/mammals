@@ -271,7 +271,7 @@ export class View extends TopicGameView {
       this.fromTo(slot, { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" });
       this.to(mother.querySelector(".nu-mother__art img"), { rotation: -7, x: 6, transformOrigin: "50% 90%", duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" });
     }
-    const line = rightLine(baby);
+    const line = rightLine(baby, Math.random);
     this.say(line);
     this.speakLine(line);
     this.game.audio.tone(880, 0.14);

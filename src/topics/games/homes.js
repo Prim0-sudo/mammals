@@ -23,11 +23,12 @@ export const HOMES = {
   drey: { walkers: ["squirrel", "red-squirrel"], farm: false },
   holt: { walkers: ["otter"], farm: false },
   lodge: { walkers: ["beaver"], farm: false },
-  den: { walkers: ["fox"], farm: false },
-  roost: { walkers: ["bat"], farm: false },
+  // More walkers (owner, 6 Dec 2026: "if a kid plays it 5 times he knows everything"), all with pictures already in the app.
+  den: { walkers: ["fox", "arctic-fox", "fennec-fox", "wolf", "coyote", "african-wild-dog", "spotted-hyena", "bear", "polar-bear"], farm: false },
+  roost: { walkers: ["bat", "common-pipistrelle", "brown-long-eared-bat", "greater-horseshoe-bat"], farm: false },
   nest: { walkers: ["harvest-mouse"], farm: false },
-  "tree-hollow": { walkers: ["pine-marten"], farm: false },
-  stable: { walkers: ["horse"], farm: true },
+  "tree-hollow": { walkers: ["pine-marten", "sugar-glider", "kinkajou"], farm: false },
+  stable: { walkers: ["horse", "pony", "donkey"], farm: true },
   kennel: { walkers: ["dog"], farm: true },
   hutch: { walkers: ["guinea-pig"], farm: true },
 };
@@ -35,7 +36,11 @@ export const ALSO = {
   squirrel: ["nest", "tree-hollow"],
   "red-squirrel": ["nest", "tree-hollow"],
   bat: ["tree-hollow"],
+  "common-pipistrelle": ["tree-hollow"],
+  "brown-long-eared-bat": ["tree-hollow"],
+  "greater-horseshoe-bat": ["tree-hollow"],
   "pine-marten": ["den"],
+  "sugar-glider": ["nest"],
   fox: ["sett"],
   rabbit: ["hutch"],
 };
