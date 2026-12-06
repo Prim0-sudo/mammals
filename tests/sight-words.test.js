@@ -15,11 +15,11 @@ test("Sight words: 25 weeks of 4 sight words and 1 word family of 4 words", () =
   });
 });
 
-test("Sight words: the First 100 high frequency words, each taught once, in order", () => {
+test("Sight words: 100 words in Peter and Jane order, each taught once", () => {
   assert.equal(FIRST_100.length, 100);
   assert.equal(new Set(FIRST_100.map((w) => w.toLowerCase())).size, 100, "a sight word is taught twice");
-  assert.deepEqual(FIRST_100.slice(0, 8), ["the", "and", "to", "a", "said", "in", "he", "I"]);
-  assert.deepEqual(FIRST_100.slice(-4), ["asked", "saw", "make", "an"]);
+  assert.deepEqual(FIRST_100.slice(0, 8), ["and", "here", "is", "the", "like", "I", "a", "in"]);
+  assert.deepEqual(FIRST_100.slice(-4), ["so", "run", "after", "pull"]);
 });
 
 test("Sight words: every family word ends with its family and splits into start and ending", () => {

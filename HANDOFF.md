@@ -1,5 +1,12 @@
 # Continue here — 24 November 2026
 
+## Sight words now follow Peter and Jane (6 Dec 2026; asked by the Weekly readers session for the owner) — committed, not pushed
+- SIGHT_WEEKS in src/topics/sight-words.js now matches storyloom-books readers/sight-words.json (dd5a930): four words a week in the order Peter and Jane first uses them. Week 1 is now and, here, is, the.
+- Family words changed: week 1 mat (was sat), week 3 tip (was hip), week 7 set, pet, net, wet; week 11 van, man, pan, fan; week 22 bell, sell, tell, well. The dropped words are gone from sight-word-pictures.js.
+- **No pictures yet** for mat, tip, pet, net, wet, fan, well, so they show as word cards. Codex can paint them now (phonics-pictures).
+- Sight sheets rebuilt; 28 new "The word is ..." clips recorded. Port note section 8 sent to Insects and Plants.
+- Tests 88 (87 pass, 1 todo), check, build, browser, homeward 8/8, layout all pass.
+
 ## More game content (6 Dec 2026, owner via Insects: "if a kid plays it 5 times he knows everything")
 - **Home Before Dark:** 13 → 28 walkers, all with existing pictures. Den now has fox, arctic fox, fennec fox, wolf, coyote, African wild dog, spotted hyena, bear and polar bear; roost has four bats; tree hollow adds sugar glider and kinkajou; stable adds pony and donkey. ALSO entries keep every round fair (bats also tree hollow; sugar glider also nest).
 - **Nursery Round-up:** each pair now has 3 facts (the milk line plus `more`); `rightLine(baby, rand)` picks one, and with no rand it gives the milk line, so tests stay steady. New baby pairs need new young-stage art (Codex).
