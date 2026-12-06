@@ -1,6 +1,6 @@
 # Continue here — 24 November 2026
 
-## Sight words now follow Peter and Jane (6 Dec 2026; asked by the Weekly readers session for the owner) — committed, not pushed
+## Sight words now follow Peter and Jane (6 Dec 2026; asked by the Weekly readers session for the owner) — pushed 6 Dec (086aa8e)
 - SIGHT_WEEKS in src/topics/sight-words.js now matches storyloom-books readers/sight-words.json (dd5a930): four words a week in the order Peter and Jane first uses them. Week 1 is now and, here, is, the.
 - Family words changed: week 1 mat (was sat), week 3 tip (was hip), week 7 set, pet, net, wet; week 11 van, man, pan, fan; week 22 bell, sell, tell, well. The dropped words are gone from sight-word-pictures.js.
 - Pictures painted by Codex (studio photo style) for mat, tip (fox's white tail tip; the trunk version was rejected), pet, net, wet, fan and well; sight sheets rebuilt with them. Brief: docs/word-art-redo/2026-12-06-sight-families/.
@@ -13,7 +13,7 @@
 - **Mammal Check-up:** 27 → 48 visitors (cat, pig, sheep, goat, lion, giraffe, zebra, mouse, gorilla, camel, walrus, sea lion, manatee, porcupine, sugar glider; robin, eagle, toad, octopus, crab, seahorse).
 - 301 new af_heart lines recorded. Checks: npm test 88/88, check, build, browser 27/27, homeward 8/8, layout no overflow. Not pushed.
 
-## Word Play, Word Play sheets and tracing letters (6 Dec 2026, owner via Main) — committed, not pushed
+## Word Play, Word Play sheets and tracing letters (6 Dec 2026, owner via Main) — pushed 6 Dec (086aa8e)
 - **Word Play** is a new Home tile (Home now 9 tiles: PC 5 + 4 centred, phone 2 columns with More Topics centred). 25 weeks (2 opposites, 1 similar pair, 1 two-meaning word, 1 verb + past; Find the word; "The class knows week N" tick) and the four full lists with search and tap-to-hear popouts. No pictures. Data in src/topics/word-play.js, shared by all 20 apps.
 - **Voice:** ~1,910 af_heart clips recorded for it.
 - **Tile picture painted** (6 Dec): elephant calf and mouse on a seesaw (big/small, up/down). Codex can write again (fixed 6 Dec): run `codex.exe exec -s workspace-write -c 'windows.sandbox="unelevated"'`; without that flag its Windows sandbox is off and it falls back to read-only. Brief and output are in docs/menu-art/2026-12-06-word-play/.
