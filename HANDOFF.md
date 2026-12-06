@@ -60,7 +60,7 @@
     - **New deck:** "Bat or bird?" in Media > Presentation, 12 slides (`batBirdPresentation` in scripts/create-presentation.mjs). `lookIsIt` now takes an `other` group ("fish" or "bird"). The 13 pictures were copied into assets/presentation/.
   - **Still to do:**
     - the owner watches the videos;
-    - committed 1c7e5fe here and 6a0fd74 in ludimi-video-production; nothing pushed;
+    - committed 1c7e5fe here and 6a0fd74 in ludimi-video-production. **Mammals pushed 6 Dec (owner said push)** after npm test 83/83, check, build, browser 28 PASS, homeward 8/8, layout no overflow. ludimi-video-production is not pushed (house rule);
     - **Port note sent 6 Dec:** docs/PORT-NOTE-2026-12-06.md went to the Insects and Plants sessions.
       - **Insects replied (a071525, not pushed):** its scripts are ready in the Mammals format:
         - 7 storybooks of 12 lines each: dung beetle, bee's first flight, pond skater, stag beetle grub, wasp at the picnic, stick insect and firefly;
