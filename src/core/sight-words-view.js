@@ -132,7 +132,7 @@ export class SightWordsView {
     const sheet = sightSheetsPack?.weeks.find((x) => x.week === n);
     const take = sheet ? el("section", "sight-panel sight-panel--sheet") : null;
     if (take) {
-      const link = el("a", "learn-action primary-button", "Print this week's sheet");
+      const link = el("a", "learn-action sight-action primary-button", "Print this week's sheet");
       link.href = sheet.path; link.target = "_blank"; link.rel = "noopener"; link.dataset.sightSheet = "";
       link.setAttribute("aria-label", `Print the week ${n} take-home sheet (PDF, A4, new tab)`);
       take.append(el("h3", "", "Take-home sheet"), el("p", "sight-hint", "Read, trace and write this week's words, with a box to tick each day."), link);

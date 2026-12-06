@@ -165,6 +165,8 @@
 #app .sight-root .sight-nav.is-hidden { visibility: hidden; }
 #app .sight-panel--words { display: grid; }
 #app .sight-panel--words > .sight-action { justify-self: center; min-width: 220px; font-size: 1.15rem; }
+#app .sight-panel--sheet { display: grid; padding-bottom: 22px; }
+#app .sight-panel--sheet > .sight-action { justify-self: center; min-width: 220px; font-size: 1.15rem; text-decoration: none; text-align: center; }
 #app .sight-word.is-speaking, #app .sight-family-word.is-speaking { border-color: #e0a73a; box-shadow: 0 5px 0 #d99a1c, 0 0 0 6px rgba(242, 182, 50, .35); }
 #app .sight-word.is-right { border-color: #2f8a5a; background: #e3f5e8; box-shadow: 0 5px 0 #2f8a5a; opacity: 1; }
 #app .sight-find { justify-items: center; }
