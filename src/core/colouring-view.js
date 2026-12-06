@@ -3,6 +3,7 @@ import { colourPickerHtml, ColourPicker } from './colour-picker.js';
 import { worksheets, worksheetsPack } from '../topics/worksheets.js';
 import { tracingPrintables } from '../topics/tracing-printables.js';
 import { pixelSheetsPack } from '../topics/pixel-sheets.js';
+import { sightSheetsPack } from '../topics/sight-sheets.js';
 
 // Colouring moved into Draw & Trace (owner, 2 December 2026): its Colour tab colours the ready-made pictures
 // with every tool, and a child's own traced or drawn picture can be coloured with the brushes but not Fill
@@ -253,6 +254,8 @@ export class WorksheetsView {
       ...tracingPrintables.map(p => card(`Tracing: ${cap(p.level)}`, p.path, a5 ? p.a5Path : p.path, `${p.pageCount} pictures · ${a5 ? p.a5PageCount : p.pageCount} pages · ${size(a5 ? p.a5Bytes : p.bytes)}`, cap(p.level), { pack: true })),
       // Colour by number (owner, 5 Dec 2026): the Pixels pictures from Draw, Trace & Colour, one per page.
       pixelSheetsPack && card(pixelSheetsPack.title, pixelSheetsPack.path, a5 ? pixelSheetsPack.a5Path : pixelSheetsPack.path, `${pixelSheetsPack.pageCount} pictures · ${size(a5 ? pixelSheetsPack.a5Bytes : pixelSheetsPack.bytes)}`, 'Easy', { pack: true }),
+      // Take-home sight words (6 Dec 2026): one sheet a week for Weekly sight words; each week page prints its own.
+      sightSheetsPack && card(sightSheetsPack.title, sightSheetsPack.path, a5 ? sightSheetsPack.a5Path : sightSheetsPack.path, `${sightSheetsPack.pageCount} weeks · ${size(a5 ? sightSheetsPack.a5Bytes : sightSheetsPack.bytes)}`, 'Easy', { pack: true }),
     ].filter(Boolean);
     const singles = worksheets.map(sheet => card(sheet.title, sheet.path, a5 ? sheet.a5Path : sheet.path, `1 page · ${size(a5 ? sheet.a5Bytes : sheet.bytes)}`, sheet.level));
     this.root.innerHTML = `<div class="trace-options ws-options">${papers}<p class="ws-how">${how}</p></div>

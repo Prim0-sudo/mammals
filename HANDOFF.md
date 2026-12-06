@@ -1,5 +1,17 @@
 # Continue here — 24 November 2026
 
+## Remaining Mammals items (6 Dec 2026, owner: "lets start with our remaining")
+- **Mammal neighbours shark swap: done.** The lesson's shark scene is now a salmon ("A salmon is a fish too. It swims up rivers to lay its eggs."), so the shark is no longer in three lessons. Re-rendered (86.8 s, 15 captions) and shipped as mammal-neighbours-lesson-v2.* so no browser keeps the old copy; the v1 files are gone. Script: ludimi-video-production 04-scripts/mammals-lessons/mammal-neighbours.json.
+- **Take-home sight word sheets: done.** `python -I scripts/create-sight-sheets.py` makes one A4 sheet a week in assets/printables/sight-words/:
+  - read, trace (dotted letters, red start dot) and write the 4 sight words;
+  - the word family with its 4 pictures and dotted words;
+  - "I read my words to a grown-up": Mon to Fri boxes and a grown-up line.
+  - Each week page has a "Take-home sheet" panel with "Print this week's sheet"; Worksheets > Whole packs has "Take-home sight words" (25 weeks, A4 and A5). src/topics/sight-sheets.js is generated. Re-run the script, then tools/art/worksheet-previews.py, when sight-words.js or a family picture changes.
+  - **Port to Insects and Plants:** sight-words.js is shared, so copy the script, change APP and the pictures come from their own sight-word-pictures.js.
+- **Books brief sent to StoryLoom** (its Main session, 6 Dec): theme books for all three apps and the 25-book weekly reader series, hand-drawn, the owner writes the text, a checker for words not yet taught. Waiting on its plan.
+- **Still the owner's:** listen to Mr, Mrs, a and the in Weekly sight words.
+- Checks: npm test 83/83, check, build, browser 27/27, homeward 8/8, layout no overflow. Not pushed.
+
 ## To do at home (owner, 2 Dec 2026)
 1. **DONE 5 Dec (5948c2b in ludimi-video-production, not pushed; mammal-kit-briefs left untracked):** Commit the storybook and lesson working files in E:/Projects/ludimi-video-production:** the storybook scripts (06-automation/storybook/m-*-A.js), the lesson JSON (04-scripts/mammals-lessons/*.json) and the renderer (06-automation/mammals-lessons/render-mammals-lesson.mjs). Commit only those files, carefully, because another session runs Flow jobs in that repo.
 2. **DONE 5 Dec: the CDP helper is now tools/test/cdp.mjs, imported locally.** Was: **Make the browser test runner work on any PC:** tools/test/run-browser.mjs imports its CDP helper from E:/Projects/Codex/hunt-club/docs/deck/tools/cdp.mjs, which only exists at home. Copy the helper into tools/test/ and import it from there. (On the work PC on 2 Dec the suites were run in the built-in browser instead: browser 27/27, homeward 8/8, layout clean.)

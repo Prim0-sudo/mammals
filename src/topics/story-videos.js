@@ -37,7 +37,7 @@ export const lessonVideos = [
   lesson("How mammals move", "how-mammals-move", "Run, hop, climb, swim, and the one mammal that can fly."),
   lesson("Staying safe", "staying-safe", "Sniffing, hiding, camouflage, lookouts and herds: how mammals stay safe."),
   lesson("Where mammals live", "where-mammals-live", "Forests, deserts, sea ice and oceans: each mammal fits its habitat."),
-  lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals."),
+  lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals.", 2),
   lesson("Dolphin or shark?", "dolphin-or-shark", "They look alike, but only one is a mammal: tails, breathing, skin, bones, babies and a warm body."),
   lesson("Bat or bird?", "bat-or-bird", "Both can fly, but only one is a mammal: fur, a hand for a wing, teeth, milk, big ears and sleeping upside down."),
   lesson("Mammals through the year", "mammals-through-the-year", "Spring babies, summer play, autumn food and winter sleep: how mammals live through the seasons."),

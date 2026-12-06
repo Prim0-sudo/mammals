@@ -11,6 +11,7 @@ import { playVoice } from "./shared-voice-player.js";
 import { phonicsLife } from "./phonics-life.js";
 import { SIGHT_WEEKS, wordsUpTo, splitFamilyWord, sightSentence } from "../topics/sight-words.js";
 import { familyPictures } from "../topics/sight-word-pictures.js";
+import { sightSheetsPack } from "../topics/sight-sheets.js";
 
 const shuffle = (list) => {
   const a = [...list];
@@ -127,7 +128,17 @@ export class SightWordsView {
     tick.onchange = () => { if (tick.checked) this.done.add(n); else this.done.delete(n); this.save(); };
     doneBox.append(tick, document.createTextNode(` The class knows week ${n}`));
 
-    this.box.append(words, fam, book, doneBox);
+    // Take-home sheet (6 Dec 2026): this week's words to read, trace and write, made by scripts/create-sight-sheets.py.
+    const sheet = sightSheetsPack?.weeks.find((x) => x.week === n);
+    const take = sheet ? el("section", "sight-panel sight-panel--sheet") : null;
+    if (take) {
+      const link = el("a", "learn-action primary-button", "Print this week's sheet");
+      link.href = sheet.path; link.target = "_blank"; link.rel = "noopener"; link.dataset.sightSheet = "";
+      link.setAttribute("aria-label", `Print the week ${n} take-home sheet (PDF, A4, new tab)`);
+      take.append(el("h3", "", "Take-home sheet"), el("p", "sight-hint", "Read, trace and write this week's words, with a box to tick each day."), link);
+    }
+
+    this.box.append(words, fam, ...(take ? [take] : []), book, doneBox);
     this.pageLife.cleanups.push(() => this.voice?.cancel());
   }
   // Find the word: 8 turns. Hear a word (or read it, with sound off) and tap it among this week's
