@@ -10,7 +10,8 @@
   - **Port to Insects and Plants:** sight-words.js is shared, so copy the script, change APP and the pictures come from their own sight-word-pictures.js.
 - **Books brief sent to StoryLoom** (its Main session, 6 Dec): theme books for all three apps and the 25-book weekly reader series, hand-drawn, the owner writes the text, a checker for words not yet taught. Waiting on its plan.
 - **Sight words listen check (phonemes checked, 6 Dec):** the → "thuh", Mr → "Mister", Mrs → "Missus" (fix rules already in tools/voice/pronunciation-fixes.json). **a → "ay"** (the letter name); classrooms usually say "uh". Owner to choose; a rule `{"text": "a", "spokenText": "uh"}` style fix plus a re-record of that one clip changes it.
-- **Port note sections 4 and 5** (dadf034) sent to Insects and Plants: take-home sheets and the repeated-subject swap. Waiting on their replies.
+- **Port note sections 4 and 5** (dadf034) sent to Insects and Plants: take-home sheets and the repeated-subject swap. Plants: waiting.
+  - **Insects done (fa32563, not pushed):** sheets, print panel and Worksheets card; 71/71 tests. Only 4 family pictures are on its main, so other cards print the word alone until its family art branch merges. Repeats: woodlouse in 4 lessons; ant, ladybug and butterfly in 3. Swaps change narration, so they wait for the owner's okay on new lines (candidates in Insects HANDOFF).
 - **Books:** can't be finished before a push: StoryLoom plans with the owner first, art is hand-drawn and the owner writes the text.
 - Checks: npm test 83/83, check, build, browser 27/27, homeward 8/8, layout no overflow. Not pushed.
 
