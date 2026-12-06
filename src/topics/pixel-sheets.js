@@ -2,9 +2,9 @@
 export const pixelSheetsPack = {
   "title": "Colour by number",
   "path": "assets/printables/worksheets/colour-by-number-a4-v1.pdf",
-  "bytes": 16821,
+  "bytes": 24573,
   "a5Path": "assets/printables/worksheets/colour-by-number-a5-v1.pdf",
-  "a5Bytes": 20108,
+  "a5Bytes": 45284,
   "pageCount": 6,
   "pictures": [
     "Pig",

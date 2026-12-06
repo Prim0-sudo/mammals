@@ -1,5 +1,10 @@
 # Continue here — 24 November 2026
 
+## Pixel pictures fill the whole square (6 Dec 2026, owner) — committed, not pushed
+- Owner: pixel art "should be a full cube, not just the animal". Their example is the KS1 pixel art colour-by-number sheets: every square has a number, the background too.
+- All six pictures are now 16 x 16 with no blank squares: light blue sky above, green grass below (the whale has sea green water, and its belly and spout are now white). Sky and ground are the last two colours in each key.
+- Colour by number sheets rebuilt, with a bigger gap above the key. All checks pass. Insects and Plants were told to do the same.
+
 ## Sight words now follow Peter and Jane (6 Dec 2026; asked by the Weekly readers session for the owner) — pushed 6 Dec (086aa8e)
 - SIGHT_WEEKS in src/topics/sight-words.js now matches storyloom-books readers/sight-words.json (dd5a930): four words a week in the order Peter and Jane first uses them. Week 1 is now and, here, is, the.
 - Family words changed: week 1 mat (was sat), week 3 tip (was hip), week 7 set, pet, net, wet; week 11 van, man, pan, fan; week 22 bell, sell, tell, well. The dropped words are gone from sight-word-pictures.js.

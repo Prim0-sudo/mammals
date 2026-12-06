@@ -40,7 +40,7 @@ def sheet(p):
         c.drawString(M, H - M - 82, 'Colour each square with the colour of its number.')
         key = list(p['key'].items())
         key_rows = (len(key) + 1) // 2
-        top, bottom = H - M - 100, M + 30 + key_rows * 34 + 16
+        top, bottom = H - M - 100, M + 30 + key_rows * 34 + 36
         rows, cols = p['rows'], len(p['rows'][0])
         cell = min((W - 2 * M) / cols, (top - bottom) / len(rows), 34)
         x0 = (W - cell * cols) / 2
