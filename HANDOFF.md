@@ -67,7 +67,11 @@
         - Ant or spider?, 17 scenes, with a Codex brief for 8 pictures;
         - Insects through the year, 17 scenes.
       - **Owner:** Insects is holding its art and renders until you okay the Insects wording.
-      - Plants: no reply yet.
+      - **Plants replied, port done.** Commits: Plants bb7456d and ludimi-video-production 3177eaf (Plants files only). Nothing pushed.
+        - Added the Fruit or vegetable? lesson and deck (10 Codex pictures).
+        - Added 4 storybooks: Dandelion, Carrot, Cactus and Pumpkin. Plants now has 13 storybooks and 12 lessons.
+        - Its checks pass, npm test 56/56.
+        - Still open: Plants We Use, which needs Codex art batch 2.
 - **Insects and Plants:** both sessions were briefed on 5 Dec. Each will do the same split, write its own VIDEO-PLAN.md, plan a lookalike lesson and check the 4–5 Dec port note. Status: waiting on their replies.
   - Insects done (ae40c09, not pushed): 6 storybooks, 11 lessons, 9 retired; its plan adds 7 storybooks and 2 lessons, including Ant or spider?. Plants done (6555574, not pushed): 9 storybooks, 11 lessons, 6 retired; its plan adds 4 storybooks plus "Fruit or vegetable?" and "Plants we use".
 
