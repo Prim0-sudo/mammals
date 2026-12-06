@@ -24,7 +24,7 @@ for i, (key, style, name) in enumerate(cols):
         lines(c, x0 + 4, x0 + cw - 14, base, size)
         draw_word(c, word, x0 + 26, base, size, style)
 c.setFont('Helvetica', 11); c.setFillColorRGB(.3, .3, .3)
-c.drawString(40, 40, 'Red dot = start here (numbered when a letter has more than one stroke). The small arrow shows which way to go.')
+c.drawString(40, 40, 'No red start marks (owner, 6 Dec 2026). Pick a, b or c.')
 c.showPage()
 # Every letter, dots style, for checking shapes.
 for row, text in enumerate(['abcdefghijklm', 'nopqrstuvwxyz', 'ABCDEFGHIJKLM', 'NOPQRSTUVWXYZ']):

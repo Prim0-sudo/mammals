@@ -2,135 +2,135 @@
 export const wordPlaySheetsPack = {
   "title": "Take-home Word Play",
   "path": "assets/printables/word-play/word-play-all-a4-v1.pdf",
-  "bytes": 977628,
+  "bytes": 884283,
   "a5Path": "assets/printables/word-play/word-play-all-a5-v1.pdf",
-  "a5Bytes": 1843107,
+  "a5Bytes": 1658444,
   "pageCount": 25,
   "weeks": [
     {
       "week": 1,
       "path": "assets/printables/word-play/word-play-week-01-a4-v1.pdf",
-      "bytes": 130984
+      "bytes": 127433
     },
     {
       "week": 2,
       "path": "assets/printables/word-play/word-play-week-02-a4-v1.pdf",
-      "bytes": 126353
+      "bytes": 122750
     },
     {
       "week": 3,
       "path": "assets/printables/word-play/word-play-week-03-a4-v1.pdf",
-      "bytes": 136283
+      "bytes": 132424
     },
     {
       "week": 4,
       "path": "assets/printables/word-play/word-play-week-04-a4-v1.pdf",
-      "bytes": 124815
+      "bytes": 121923
     },
     {
       "week": 5,
       "path": "assets/printables/word-play/word-play-week-05-a4-v1.pdf",
-      "bytes": 124868
+      "bytes": 121599
     },
     {
       "week": 6,
       "path": "assets/printables/word-play/word-play-week-06-a4-v1.pdf",
-      "bytes": 135047
+      "bytes": 130495
     },
     {
       "week": 7,
       "path": "assets/printables/word-play/word-play-week-07-a4-v1.pdf",
-      "bytes": 135737
+      "bytes": 131664
     },
     {
       "week": 8,
       "path": "assets/printables/word-play/word-play-week-08-a4-v1.pdf",
-      "bytes": 127299
+      "bytes": 123360
     },
     {
       "week": 9,
       "path": "assets/printables/word-play/word-play-week-09-a4-v1.pdf",
-      "bytes": 135917
+      "bytes": 130788
     },
     {
       "week": 10,
       "path": "assets/printables/word-play/word-play-week-10-a4-v1.pdf",
-      "bytes": 131448
+      "bytes": 127684
     },
     {
       "week": 11,
       "path": "assets/printables/word-play/word-play-week-11-a4-v1.pdf",
-      "bytes": 132794
+      "bytes": 129155
     },
     {
       "week": 12,
       "path": "assets/printables/word-play/word-play-week-12-a4-v1.pdf",
-      "bytes": 130656
+      "bytes": 127191
     },
     {
       "week": 13,
       "path": "assets/printables/word-play/word-play-week-13-a4-v1.pdf",
-      "bytes": 128940
+      "bytes": 125395
     },
     {
       "week": 14,
       "path": "assets/printables/word-play/word-play-week-14-a4-v1.pdf",
-      "bytes": 133829
+      "bytes": 129947
     },
     {
       "week": 15,
       "path": "assets/printables/word-play/word-play-week-15-a4-v1.pdf",
-      "bytes": 134145
+      "bytes": 130304
     },
     {
       "week": 16,
       "path": "assets/printables/word-play/word-play-week-16-a4-v1.pdf",
-      "bytes": 132390
+      "bytes": 128785
     },
     {
       "week": 17,
       "path": "assets/printables/word-play/word-play-week-17-a4-v1.pdf",
-      "bytes": 135815
+      "bytes": 131250
     },
     {
       "week": 18,
       "path": "assets/printables/word-play/word-play-week-18-a4-v1.pdf",
-      "bytes": 133316
+      "bytes": 129052
     },
     {
       "week": 19,
       "path": "assets/printables/word-play/word-play-week-19-a4-v1.pdf",
-      "bytes": 125129
+      "bytes": 121567
     },
     {
       "week": 20,
       "path": "assets/printables/word-play/word-play-week-20-a4-v1.pdf",
-      "bytes": 126606
+      "bytes": 123145
     },
     {
       "week": 21,
       "path": "assets/printables/word-play/word-play-week-21-a4-v1.pdf",
-      "bytes": 132889
+      "bytes": 129635
     },
     {
       "week": 22,
       "path": "assets/printables/word-play/word-play-week-22-a4-v1.pdf",
-      "bytes": 130481
+      "bytes": 126612
     },
     {
       "week": 23,
       "path": "assets/printables/word-play/word-play-week-23-a4-v1.pdf",
-      "bytes": 135458
+      "bytes": 131342
     },
     {
       "week": 24,
       "path": "assets/printables/word-play/word-play-week-24-a4-v1.pdf",
-      "bytes": 138429
+      "bytes": 133550
     },
     {
       "week": 25,
       "path": "assets/printables/word-play/word-play-week-25-a4-v1.pdf",
-      "bytes": 134639
+      "bytes": 130416
     }
   ]
 };

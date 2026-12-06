@@ -128,10 +128,11 @@ def word_width(word):
         if i < len(word) - 1: w += GAP
     return w
 
-def draw_word(c, word, x, base, size, style='dots', ink=(.45, .45, .42), start=(.78, .2, .24), numbers=True):
+def draw_word(c, word, x, base, size, style='dots', ink=(.45, .45, .42), start=(.78, .2, .24), numbers=True, guides=False):
     """Draw `word` for tracing with its baseline at `base` and capitals `size` pt tall (x-height size/2).
     style: 'dots' (small even dots), 'dashes' (grey dashes) or 'solid' (pale grey letter).
-    Each stroke starts at a red dot with its number, and a small arrow shows which way to go.
+    guides=True adds a red numbered start dot and a small arrow per stroke. Off by default: the owner said the
+    red marks spoil the tracing (6 Dec 2026).
     Returns the width drawn, in points."""
     u = size / 2
     P = lambda p: (x + p[0] * u, base + p[1] * u)
@@ -161,7 +162,7 @@ def draw_word(c, word, x, base, size, style='dots', ink=(.45, .45, .42), start=(
                     c.setStrokeColorRGB(.8, .8, .78); c.setLineWidth(lw * 2.4); c.setDash()
                 c.drawPath(path, stroke=1, fill=0); c.setDash()
         # Start dots and arrows on top, so the trace never hides them.
-        for k, s in enumerate(strokes, 1):
+        for k, s in enumerate(strokes if guides else [], 1):
             poly = stroke_polyline(s)
             if len(poly) == 1: continue
             sx, sy = P(poly[0]); r = max(2.2, u * .15)
