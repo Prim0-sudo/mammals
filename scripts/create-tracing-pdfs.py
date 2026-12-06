@@ -3,7 +3,7 @@
 Trace-and-colour sheet (owner pick S3, 24 November 2026, to match good printed trace-and-colour sheets):
 a "Trace and colour" badge with the picture's name, a name line, a colour guide box (the full model and each
 colour named), the picture as big as the page allows (trimmed to its lines) in bold black dashes along the centre
-of every line, and the word in dotted lowercase letters on handwriting lines with a red start dot.
+of every line, and the word in school-print dotted letters (scripts/school_print.py) on handwriting lines.
 Tall and square pictures get an A4 portrait page; wide ones (twice as wide as tall or more) an A4 landscape page.
 Same script as Insects (24 November 2026): thinning without numpy, pages drawn with Pillow and saved as PDF.
 Levels with no ready pictures are skipped; with none at all the printables list is written empty.
@@ -15,6 +15,8 @@ import io, json, os, re, sys, zlib
 from collections import deque
 from PIL import Image, ImageDraw
 from PIL import ImageFont
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from school_print import word_image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIST = os.path.join(ROOT, 'src', 'topics', 'draw-trace-pictures.js')
@@ -129,14 +131,9 @@ packs = []
 
 
 def dotted_word(word, size):
-    """The word in dotted letters at font size `size` (points): an RGBA image and its baseline (px)."""
-    f = kid(size); w = round(f.getlength(word)) + 30; h = round(size * 1.4 * K)
-    im = Image.new('L', (w, h), 255); ImageDraw.Draw(im).text((15, h * .8), word, font=f, fill=0, anchor='ls')
-    px = im.load(); dist = centre_line((y, x) for y in range(h) for x in range(w) if px[x, y] < 140)
-    out = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
-    for (y, x), k in dist.items():
-        if k % 15 == 0: d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=INK + (255,))
-    return out, h * .8
+    """The word in the shared school-print dots (scripts/school_print.py; owner's pick, 6 Dec 2026).
+    size: baseline to top line, in points. Returns an RGBA image and its baseline (px)."""
+    return word_image(word, size * K, INK)
 
 
 def fit(im, w, h):
@@ -178,20 +175,18 @@ def sheet(pid, name, label):
         x, yy = xs[i // rows], y + (i % rows) * gap
         d.ellipse(pt(x, yy, x + dot, yy + dot), fill=dict(PAL)[n])
         d.text(pt(x + dot + 4, yy + dot - 1), n.capitalize(), font=font(fs, True), fill=INK, anchor='ls')
-    # The word on handwriting lines (top, dashed middle, baseline), with a red dot where to start.
+    # The word on handwriting lines (top, dashed middle, baseline).
     word_h, base_y = 54, H - M - 40
-    x0, x1, xh = M + 20, W - M - 20, word_h * .52
+    x0, x1, xh = M + 20, W - M - 20, word_h / 2
     d.line(pt(x0, base_y - word_h, x1, base_y - word_h), fill=(170, 190, 175), width=round(.8 * K))
     for xx in range(round(x0), round(x1), 8):
         d.line(pt(xx, base_y - xh, xx + 4, base_y - xh), fill=(150, 170, 155), width=round(.8 * K))
     d.line(pt(x0, base_y, x1, base_y), fill=GREEN, width=round(1.4 * K))
-    word, base = dotted_word(words[pid], word_h * .98)
+    word, base = dotted_word(words[pid], word_h)
     room = (x1 - x0 - 30) * K
     if word.width > room:
         s_ = room / word.width; word = word.resize((round(word.width * s_), round(word.height * s_))); base *= s_
     page.paste(word, (round(W * K / 2 - word.width / 2), round(base_y * K - base)), word)
-    sx = W / 2 - word.width / K / 2 + 4
-    d.ellipse(pt(sx, base_y - 22, sx + 8, base_y - 14), fill=(200, 50, 60))
     # The picture as big as the space between the header and the word allows.
     top, bottom = M + 152, base_y - word_h - 22
     art = fit(dashed(im), *pt(W - 2 * M - 20, bottom - top))

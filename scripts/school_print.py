@@ -124,7 +124,7 @@ def even(poly, spacing, ends=True):
 def word_width(word):
     w = 0
     for i, ch in enumerate(word):
-        w += APOSTROPHE if ch == "'" else WIDTH[ch]
+        w += APOSTROPHE if ch == "'" else .8 if ch == ' ' else WIDTH[ch]
         if i < len(word) - 1: w += GAP
     return w
 
@@ -191,3 +191,27 @@ def draw_word(c, word, x, base, size, style='dots', ink=(.45, .45, .42), start=(
                 c.drawCentredString(sx, sy - r * .52, str(k))
         x += (WIDTH[ch] + GAP) * u
     return word_width(word) * u
+
+
+def word_image(word, size, ink=(43, 43, 40)):
+    """The same dotted word drawn with Pillow, for pages made as images (Trace the words).
+    size: baseline to top line, in pixels. Returns (RGBA image, baseline y in px from the top)."""
+    from PIL import Image, ImageDraw
+    u = size / 2; lw = max(.8, u * .07); pad = round(lw * 3)
+    w = round(word_width(word) * u) + 2 * pad; h = round(3 * u) + 2 * pad   # top line (2u) to descender (-1u)
+    base = pad + 2 * u
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    dot = lambda x, y, r: d.ellipse([x - r, y - r, x + r, y + r], fill=ink + (255,))
+    x = pad
+    for ch in word:
+        if ch == "'":
+            dot(x + .1 * u, base - 1.8 * u, lw * .9); x += (APOSTROPHE + GAP) * u; continue
+        if ch == ' ':
+            x += .8 * u; continue
+        for s_ in LETTERS[ch]:
+            poly = stroke_polyline(s_)
+            if len(poly) == 1:
+                dot(x + poly[0][0] * u, base - poly[0][1] * u, lw * 1.1); continue
+            for px, py in even(poly, .17): dot(x + px * u, base - py * u, lw * .72)
+        x += (WIDTH[ch] + GAP) * u
+    return im, base

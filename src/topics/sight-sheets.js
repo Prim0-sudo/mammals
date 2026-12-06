@@ -2,135 +2,135 @@
 export const sightSheetsPack = {
   "title": "Take-home sight words",
   "path": "assets/printables/sight-words/sight-words-all-a4-v1.pdf",
-  "bytes": 3254581,
+  "bytes": 3473939,
   "a5Path": "assets/printables/sight-words/sight-words-all-a5-v1.pdf",
-  "a5Bytes": 3260787,
+  "a5Bytes": 4561887,
   "pageCount": 25,
   "weeks": [
     {
       "week": 1,
       "path": "assets/printables/sight-words/sight-words-week-01-a4-v1.pdf",
-      "bytes": 207801
+      "bytes": 215094
     },
     {
       "week": 2,
       "path": "assets/printables/sight-words/sight-words-week-02-a4-v1.pdf",
-      "bytes": 225611
+      "bytes": 232266
     },
     {
       "week": 3,
       "path": "assets/printables/sight-words/sight-words-week-03-a4-v1.pdf",
-      "bytes": 224555
+      "bytes": 229143
     },
     {
       "week": 4,
       "path": "assets/printables/sight-words/sight-words-week-04-a4-v1.pdf",
-      "bytes": 213857
+      "bytes": 218306
     },
     {
       "week": 5,
       "path": "assets/printables/sight-words/sight-words-week-05-a4-v1.pdf",
-      "bytes": 222160
+      "bytes": 226737
     },
     {
       "week": 6,
       "path": "assets/printables/sight-words/sight-words-week-06-a4-v1.pdf",
-      "bytes": 223078
+      "bytes": 233215
     },
     {
       "week": 7,
       "path": "assets/printables/sight-words/sight-words-week-07-a4-v1.pdf",
-      "bytes": 221240
+      "bytes": 230276
     },
     {
       "week": 8,
       "path": "assets/printables/sight-words/sight-words-week-08-a4-v1.pdf",
-      "bytes": 208036
+      "bytes": 214959
     },
     {
       "week": 9,
       "path": "assets/printables/sight-words/sight-words-week-09-a4-v1.pdf",
-      "bytes": 221408
+      "bytes": 229010
     },
     {
       "week": 10,
       "path": "assets/printables/sight-words/sight-words-week-10-a4-v1.pdf",
-      "bytes": 240438
+      "bytes": 246740
     },
     {
       "week": 11,
       "path": "assets/printables/sight-words/sight-words-week-11-a4-v1.pdf",
-      "bytes": 194994
+      "bytes": 205874
     },
     {
       "week": 12,
       "path": "assets/printables/sight-words/sight-words-week-12-a4-v1.pdf",
-      "bytes": 212739
+      "bytes": 223668
     },
     {
       "week": 13,
       "path": "assets/printables/sight-words/sight-words-week-13-a4-v1.pdf",
-      "bytes": 243172
+      "bytes": 251601
     },
     {
       "week": 14,
       "path": "assets/printables/sight-words/sight-words-week-14-a4-v1.pdf",
-      "bytes": 245302
+      "bytes": 254925
     },
     {
       "week": 15,
       "path": "assets/printables/sight-words/sight-words-week-15-a4-v1.pdf",
-      "bytes": 222583
+      "bytes": 234849
     },
     {
       "week": 16,
       "path": "assets/printables/sight-words/sight-words-week-16-a4-v1.pdf",
-      "bytes": 227376
+      "bytes": 235655
     },
     {
       "week": 17,
       "path": "assets/printables/sight-words/sight-words-week-17-a4-v1.pdf",
-      "bytes": 234807
+      "bytes": 245060
     },
     {
       "week": 18,
       "path": "assets/printables/sight-words/sight-words-week-18-a4-v1.pdf",
-      "bytes": 215480
+      "bytes": 223214
     },
     {
       "week": 19,
       "path": "assets/printables/sight-words/sight-words-week-19-a4-v1.pdf",
-      "bytes": 233856
+      "bytes": 240212
     },
     {
       "week": 20,
       "path": "assets/printables/sight-words/sight-words-week-20-a4-v1.pdf",
-      "bytes": 248263
+      "bytes": 258993
     },
     {
       "week": 21,
       "path": "assets/printables/sight-words/sight-words-week-21-a4-v1.pdf",
-      "bytes": 237860
+      "bytes": 248410
     },
     {
       "week": 22,
       "path": "assets/printables/sight-words/sight-words-week-22-a4-v1.pdf",
-      "bytes": 226526
+      "bytes": 234950
     },
     {
       "week": 23,
       "path": "assets/printables/sight-words/sight-words-week-23-a4-v1.pdf",
-      "bytes": 213766
+      "bytes": 216371
     },
     {
       "week": 24,
       "path": "assets/printables/sight-words/sight-words-week-24-a4-v1.pdf",
-      "bytes": 203058
+      "bytes": 215910
     },
     {
       "week": 25,
       "path": "assets/printables/sight-words/sight-words-week-25-a4-v1.pdf",
-      "bytes": 207944
+      "bytes": 221568
     }
   ]
 };

@@ -1,11 +1,17 @@
 # Continue here — 24 November 2026
 
+## More game content (6 Dec 2026, owner via Insects: "if a kid plays it 5 times he knows everything")
+- **Home Before Dark:** 13 → 28 walkers, all with existing pictures. Den now has fox, arctic fox, fennec fox, wolf, coyote, African wild dog, spotted hyena, bear and polar bear; roost has four bats; tree hollow adds sugar glider and kinkajou; stable adds pony and donkey. ALSO entries keep every round fair (bats also tree hollow; sugar glider also nest).
+- **Nursery Round-up:** each pair now has 3 facts (the milk line plus `more`); `rightLine(baby, rand)` picks one, and with no rand it gives the milk line, so tests stay steady. New baby pairs need new young-stage art (Codex).
+- **Mammal Check-up:** 27 → 48 visitors (cat, pig, sheep, goat, lion, giraffe, zebra, mouse, gorilla, camel, walrus, sea lion, manatee, porcupine, sugar glider; robin, eagle, toad, octopus, crab, seahorse).
+- About 300 new af_heart lines, recorded after the Word Play batch.
+
 ## Word Play, Word Play sheets and tracing letters (6 Dec 2026, owner via Main) — committed, not pushed
 - **Word Play** is a new Home tile (Home now 9 tiles: PC 5 + 4 centred, phone 2 columns with More Topics centred). 25 weeks (2 opposites, 1 similar pair, 1 two-meaning word, 1 verb + past; Find the word; "The class knows week N" tick) and the four full lists with search and tap-to-hear popouts. No pictures. Data in src/topics/word-play.js, shared by all 20 apps.
 - **Voice:** ~1,910 af_heart clips recorded for it.
 - **Tile picture is a placeholder** (two word cards, Pillow). Codex now forces a read-only sandbox whatever flags are given, so it could not paint; brief is in docs/menu-art/2026-12-06-word-play/. **Owner:** allow Codex to write again (I did not change its sandbox), then we paint the tile.
 - **Take-home Word Play sheets:** `python -I scripts/create-word-play-sheets.py` makes 25 weekly A4 sheets plus all-weeks A4/A5 packs; print link on each week page, card in Worksheets > Whole packs.
-- **Tracing letters:** new shared set scripts/school_print.py (all 52 letters, even dots, numbered start dot on the stroke, small arrow). **Owner to pick a style** from docs/tracing-letters/samples-1.png: (a) dots, (b) dashes, (c) pale grey solid. Then it replaces the old tracing in the sight-word sheets and Trace the words, and all PDFs are remade. Word Play sheets use dots until then.
+- **Tracing letters: done (owner picked dots, 6 Dec).** scripts/school_print.py is the one shared set (all 52 letters, small even dots, sitting on the lines). The owner said the red start dots and arrows spoil the tracing, so they are off (`guides=False`). Now used by the Word Play sheets, the take-home sight word sheets and Trace the words (`word_image` for its Pillow pages); all PDFs and previews remade.
 - **Port to Insects and Plants:** docs/PORT-NOTE-2026-12-06.md section 6 (not sent yet).
 - Insects and Plants have the Take-home button fix (committed, not pushed).
 

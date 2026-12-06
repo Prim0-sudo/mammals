@@ -5,10 +5,10 @@ export const tracingPrintables = [
     "title": "Tracing sheets: Easy",
     "paper": "A4",
     "pageCount": 10,
-    "bytes": 2321333,
+    "bytes": 2327325,
     "path": "assets/printables/tracing/mammals-tracing-easy-a4-v2.pdf",
     "a5PageCount": 5,
-    "a5Bytes": 1905325,
+    "a5Bytes": 1946172,
     "a5Path": "assets/printables/tracing/mammals-tracing-easy-a5-v2.pdf",
     "cover": "assets/line-art/easy-01-mouse-v1.webp"
   },
@@ -17,10 +17,10 @@ export const tracingPrintables = [
     "title": "Tracing sheets: Medium",
     "paper": "A4",
     "pageCount": 10,
-    "bytes": 2758740,
+    "bytes": 2764877,
     "path": "assets/printables/tracing/mammals-tracing-medium-a4-v2.pdf",
     "a5PageCount": 5,
-    "a5Bytes": 2292200,
+    "a5Bytes": 2343149,
     "a5Path": "assets/printables/tracing/mammals-tracing-medium-a5-v2.pdf",
     "cover": "assets/line-art/medium-01-squirrel-with-a-nut-v1.webp"
   },
@@ -29,10 +29,10 @@ export const tracingPrintables = [
     "title": "Tracing sheets: Hard",
     "paper": "A4",
     "pageCount": 10,
-    "bytes": 3311974,
+    "bytes": 3319223,
     "path": "assets/printables/tracing/mammals-tracing-hard-a4-v2.pdf",
     "a5PageCount": 5,
-    "a5Bytes": 2703367,
+    "a5Bytes": 2755806,
     "a5Path": "assets/printables/tracing/mammals-tracing-hard-a5-v2.pdf",
     "cover": "assets/line-art/hard-01-rabbit-warren-v1.webp"
   }

@@ -1,6 +1,6 @@
 """Take-home sight word sheets (Weekly sight words, 6 Dec 2026): one A4 page for each of the 25 weeks.
 
-Each sheet has the week's 4 sight words to read, trace (dotted letters on handwriting lines, red start dot)
+Each sheet has the week's 4 sight words to read, trace (school-print dotted letters, scripts/school_print.py)
 and write; the week's word family with its 4 pictures and dotted words; and a "Read to a grown-up" row with
 a box for each school day and a signature line. Words and families come from src/topics/sight-words.js,
 pictures from src/topics/sight-word-pictures.js (this app's pictures).
@@ -12,13 +12,14 @@ and src/topics/sight-sheets.js for the app.
 Run from the repository root:  python -I scripts/create-sight-sheets.py
 """
 import io, json, os, subprocess
-from collections import deque
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+import sys as _sys; _sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+from school_print import draw_word, word_width
 
 ROOT = os.getcwd()
 OUTDIR = os.path.join(ROOT, 'assets', 'printables', 'sight-words')
@@ -31,7 +32,6 @@ GREEN = (.12, .34, .19)
 LEAF = (.85, .93, .9)
 GREY = (.6, .6, .55)
 RULE = (.67, .75, .69)
-RED = (.78, .2, .24)
 KID = 'C:/Windows/Fonts/comicbd.ttf'   # single-storey a and g, as on the tracing sheets
 pdfmetrics.registerFont(TTFont('Kid', KID))
 pdfmetrics.registerFont(TTFont('Sans', 'C:/Windows/Fonts/arial.ttf'))
@@ -42,54 +42,6 @@ dump = ("Promise.all([import('./src/topics/sight-words.js'), import('./src/topic
         ".then(([a, b]) => console.log(JSON.stringify({weeks: a.SIGHT_WEEKS, pics: b.familyPictures})))")
 data = json.loads(subprocess.run(['node', '--input-type=module', '-e', dump], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 weeks, pics = data['weeks'], data['pics']
-
-# ---- dotted letters: the centre line of each letter, a dot every 15 px (as create-tracing-pdfs.py) ----
-NB = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
-
-def thin(fg):
-    fg = set(fg); changed = True
-    while changed:
-        changed = False
-        for step in (0, 1):
-            gone = []
-            for y, x in fg:
-                n = [(y + dy, x + dx) in fg for dy, dx in NB]
-                b = sum(n)
-                if b < 2 or b > 6: continue
-                if sum((not n[i]) and n[(i + 1) % 8] for i in range(8)) != 1: continue
-                P2, P4, P6, P8 = n[0], n[2], n[4], n[6]
-                if step == 0 and (P2 and P4 and P6 or P4 and P6 and P8): continue
-                if step == 1 and (P2 and P4 and P8 or P2 and P6 and P8): continue
-                gone.append((y, x))
-            if gone: fg.difference_update(gone); changed = True
-    return fg
-
-def centre_line(fg):
-    sk = thin(fg); dist = {}
-    for s_ in sorted(sk):
-        if s_ in dist: continue
-        dist[s_] = 0; q = deque([s_])
-        while q:
-            y, x = q.popleft()
-            for dy, dx in NB:
-                t = (y + dy, x + dx)
-                if t in sk and t not in dist:
-                    dist[t] = dist[(y, x)] + 1; q.append(t)
-    return dist
-
-_dotted = {}
-def dotted(word):
-    """The word in dotted letters: (PNG reader, width px, height px, baseline px from top). Letters 150 px tall."""
-    if word in _dotted: return _dotted[word]
-    f = ImageFont.truetype(KID, 200); w = round(f.getlength(word)) + 30; h = 280
-    im = Image.new('L', (w, h), 255); ImageDraw.Draw(im).text((15, 210), word, font=f, fill=0, anchor='ls')
-    px = im.load(); dist = centre_line((y, x) for y in range(h) for x in range(w) if px[x, y] < 140)
-    out = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
-    for (y, x), k in dist.items():
-        if k % 15 == 0: d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=(60, 60, 56, 255))
-    buf = io.BytesIO(); out.save(buf, 'PNG', optimize=True); buf.seek(0)
-    _dotted[word] = (ImageReader(buf), w, h, 210, 15)
-    return _dotted[word]
 
 _pic = {}
 def picture(word):
@@ -106,16 +58,12 @@ def lines(c, x0, x1, base, size):
     """Handwriting lines for letters `size` pt from the baseline to the top line."""
     c.setStrokeColorRGB(*RULE); c.setLineWidth(.8); c.setDash()
     c.line(x0, base + size, x1, base + size)
-    c.setDash(3, 3); c.line(x0, base + size * .52, x1, base + size * .52); c.setDash()
+    c.setDash(3, 3); c.line(x0, base + size / 2, x1, base + size / 2); c.setDash()
     c.setStrokeColorRGB(*GREEN); c.setLineWidth(1.2); c.line(x0, base, x1, base)
 
 def trace(c, word, x, base, size):
-    """Dotted word with its baseline at `base`, letters `size` pt tall (cap height), red start dot."""
-    img, w, h, bl, pad = dotted(word)
-    s = size / 150 * .98
-    c.drawImage(img, x - pad * s, base - (h - bl) * s, w * s, h * s, mask='auto')
-    c.setFillColorRGB(*RED); c.circle(x + 3, base + size * .72, 3, stroke=0, fill=1)
-    return (w - 2 * pad) * s
+    """The word in shared school-print dots (owner's pick, 6 Dec 2026): baseline `base`, top line `size` pt up."""
+    return draw_word(c, word, x, base, size, 'dots')
 
 def sheet(c, wk):
     n = wk['week']
@@ -130,7 +78,7 @@ def sheet(c, wk):
     # 1. Sight words: read, trace, write
     y = H - M - 128
     c.setFillColorRGB(*GREEN); c.setFont('SansB', 15); c.drawString(M + 4, y, 'Read it, trace it, write it')
-    c.setFillColorRGB(.35, .35, .32); c.setFont('Sans', 10); c.drawRightString(W - M - 4, y, 'Start each word at the red dot.')
+    c.setFillColorRGB(.35, .35, .32); c.setFont('Sans', 10); c.drawRightString(W - M - 4, y, 'Read the word, trace it, then write it.')
     size, row = 32, 76
     for i, word in enumerate(wk['words']):
         base = y - 52 - i * row
@@ -163,7 +111,7 @@ def sheet(c, wk):
         c.setFillColorRGB(.12, .12, .11); c.drawString(tx, ty, start)
         c.setFillColorRGB(.13, .5, .3); c.drawString(tx + sw, ty, end)
         lines(c, x + 10, x + cw - 10, top - ch + 16, 22)
-        img, dw, dh, bl, pad = dotted(word); dws = (dw - 2 * pad) * 22 / 150 * .98
+        dws = word_width(word) * 22 / 2
         trace(c, word, x + cw / 2 - dws / 2, top - ch + 16, 22)
 
     # 3. Read to a grown-up
