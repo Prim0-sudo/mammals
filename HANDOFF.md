@@ -9,7 +9,9 @@
   - Each week page has a "Take-home sheet" panel with "Print this week's sheet"; Worksheets > Whole packs has "Take-home sight words" (25 weeks, A4 and A5). src/topics/sight-sheets.js is generated. Re-run the script, then tools/art/worksheet-previews.py, when sight-words.js or a family picture changes.
   - **Port to Insects and Plants:** sight-words.js is shared, so copy the script, change APP and the pictures come from their own sight-word-pictures.js.
 - **Books brief sent to StoryLoom** (its Main session, 6 Dec): theme books for all three apps and the 25-book weekly reader series, hand-drawn, the owner writes the text, a checker for words not yet taught. Waiting on its plan.
-- **Still the owner's:** listen to Mr, Mrs, a and the in Weekly sight words.
+- **Sight words listen check (phonemes checked, 6 Dec):** the → "thuh", Mr → "Mister", Mrs → "Missus" (fix rules already in tools/voice/pronunciation-fixes.json). **a → "ay"** (the letter name); classrooms usually say "uh". Owner to choose; a rule `{"text": "a", "spokenText": "uh"}` style fix plus a re-record of that one clip changes it.
+- **Port note sections 4 and 5** (dadf034) sent to Insects and Plants: take-home sheets and the repeated-subject swap. Waiting on their replies.
+- **Books:** can't be finished before a push: StoryLoom plans with the owner first, art is hand-drawn and the owner writes the text.
 - Checks: npm test 83/83, check, build, browser 27/27, homeward 8/8, layout no overflow. Not pushed.
 
 ## To do at home (owner, 2 Dec 2026)
