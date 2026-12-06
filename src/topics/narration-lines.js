@@ -9,6 +9,7 @@ import { voiceLines as checkupLines } from "./games/checkup.js";
 import { voiceLines as homesLines } from "./games/homes.js";
 import { voiceLines as nurseryLines } from "./games/nursery.js";
 import { sightWordLines } from "./sight-words.js";
+import { wordPlayLines } from "./word-play.js";
 
 // Screen titles the Listen button reads (static ones; per-word titles are built below).
 export const SCREEN_LINES = [
@@ -50,5 +51,7 @@ export function narrationLines() {
   for (const text of nurseryLines()) add(text, "game:nursery");
   // Weekly sight words: each sight word and family word is said in a sentence when tapped ("The word is in.").
   for (const text of sightWordLines()) add(text, "sight");
+  // Word Play: every opposite, similar pair, two-meaning word and verb, and the Find the word lines.
+  for (const text of wordPlayLines()) add(text, "wordplay");
   return [...lines].map(([text, sources]) => ({ text, sources }));
 }

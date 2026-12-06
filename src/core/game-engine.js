@@ -25,6 +25,7 @@ import { familyById, familiesOf, familySections, inPick } from "../topics/famili
 import { DetectiveView, REVEAL_KINDS, REVEAL_TIMES, canSilhouette, createReveal, detectiveChoices } from "./detective.js";
 import { drawIcons, setIcon, installHolds, installSettings, installTeacher } from "./shell-controls.js";
 import { PhonicsView, PHONICS_SECTIONS } from "./phonics-view.js";
+import { WordPlayView } from "./word-play-view.js";
 import { MediaView, openStartHere } from "./media-view.js";
 import { introPresentation } from "../topics/presentation.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
@@ -355,7 +356,7 @@ export class GameEngine {
     if (this.backdrop) this.peeks = mountLandingSavanna(this.backdrop, { reduced: this.reduced() });
     this.focus('[data-action="launch"]');
   }
-  // Home: featured game banner, then the eight tiles (blueprint v6.1).
+  // Home: featured game banner, then the nine tiles (blueprint v6.1).
   menu(focusId) {
     this.returnUnplayed();
     this.clean();
@@ -388,6 +389,7 @@ export class GameEngine {
   openTile(id) {
     if (id === "activities") this.activities();
     else if (id === "phonics") this.phonics();
+    else if (id === "wordplay") this.wordPlay();
     else if (id === "media") this.media();
     else if (id === "games") this.games();
     else if (id === "arts") this.arts();
@@ -437,6 +439,18 @@ export class GameEngine {
     this.shell(title, "", '<div class="phonics-root"></div>', 0, 0, { setup: true, label: section ? "Phonics" : "Reading practice", listen: false });
     this.app.querySelector(".game-card").classList.add("phonics-card");
     this.view = new PhonicsView(this, this.app.querySelector(".phonics-root"), section);
+    this.focus();
+  }
+  // Word Play (6 Dec 2026): opposites, similar words, two meanings and verbs; weekly plan and full lists.
+  wordPlay() {
+    this.returnUnplayed();
+    this.clean();
+    this.state = { screen: "game", mode: "wordplay", stage: "setup", score: 0 };
+    document.getElementById("home").hidden = false;
+    this.shell("Word Play", "", '<div class="wordplay-root"></div>', 0, 0, { setup: true, label: "Word Play", listen: false });
+    this.app.querySelector(".game-card").classList.add("phonics-card", "wordplay-card");
+    this.view = new WordPlayView(this, this.app.querySelector(".wordplay-root"));
+    this.refreshBack();
     this.focus();
   }
   // Media: Printables and the whole-topic Presentation (its tabs re-render this screen).
@@ -600,6 +614,7 @@ export class GameEngine {
   backLabel() {
     const s = this.state;
     if (s.mode === "phonics") return s.section ? "Phonics" : "Games";
+    if (s.mode === "wordplay") return this.view?.backLabel?.() || "Games";
     if (s.mode === "media") return "Games";
     if (s.mode === "games") return this.view?.backLabel?.() || "Mammal Games";
     if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Crafts";
@@ -626,6 +641,7 @@ export class GameEngine {
       this.arts(null, s.section);
       return;
     }
+    if (s.mode === "wordplay" && this.view?.back?.()) return;
     if (s.mode === "phonics" && s.section) {
       const id = s.section;
       this.phonics();

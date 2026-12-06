@@ -1,5 +1,14 @@
 # Continue here — 24 November 2026
 
+## Word Play, Word Play sheets and tracing letters (6 Dec 2026, owner via Main) — committed, not pushed
+- **Word Play** is a new Home tile (Home now 9 tiles: PC 5 + 4 centred, phone 2 columns with More Topics centred). 25 weeks (2 opposites, 1 similar pair, 1 two-meaning word, 1 verb + past; Find the word; "The class knows week N" tick) and the four full lists with search and tap-to-hear popouts. No pictures. Data in src/topics/word-play.js, shared by all 20 apps.
+- **Voice:** ~1,910 af_heart clips recorded for it.
+- **Tile picture is a placeholder** (two word cards, Pillow). Codex now forces a read-only sandbox whatever flags are given, so it could not paint; brief is in docs/menu-art/2026-12-06-word-play/. **Owner:** allow Codex to write again (I did not change its sandbox), then we paint the tile.
+- **Take-home Word Play sheets:** `python -I scripts/create-word-play-sheets.py` makes 25 weekly A4 sheets plus all-weeks A4/A5 packs; print link on each week page, card in Worksheets > Whole packs.
+- **Tracing letters:** new shared set scripts/school_print.py (all 52 letters, even dots, numbered start dot on the stroke, small arrow). **Owner to pick a style** from docs/tracing-letters/samples-1.png: (a) dots, (b) dashes, (c) pale grey solid. Then it replaces the old tracing in the sight-word sheets and Trace the words, and all PDFs are remade. Word Play sheets use dots until then.
+- **Port to Insects and Plants:** docs/PORT-NOTE-2026-12-06.md section 6 (not sent yet).
+- Insects and Plants have the Take-home button fix (committed, not pushed).
+
 ## Remaining Mammals items (6 Dec 2026, owner: "lets start with our remaining")
 - **Mammal neighbours shark swap: done.** The lesson's shark scene is now a salmon ("A salmon is a fish too. It swims up rivers to lay its eggs."), so the shark is no longer in three lessons. Re-rendered (86.8 s, 15 captions) and shipped as mammal-neighbours-lesson-v2.* so no browser keeps the old copy; the v1 files are gone. Script: ludimi-video-production 04-scripts/mammals-lessons/mammal-neighbours.json (the change went in with another session's commit there, 97b3d0b "Intro plan"; not pushed).
 - **Take-home sight word sheets: done.** `python -I scripts/create-sight-sheets.py` makes one A4 sheet a week in assets/printables/sight-words/:

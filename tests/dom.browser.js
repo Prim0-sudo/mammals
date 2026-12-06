@@ -60,7 +60,7 @@ await test("Launch, v6.1 Home, Activities folder and Home button", () => {
   assert(q(".launch-tagline")?.textContent === topic.subject, "Tagline pill missing");
   assert(!q(".launch-badge") && !q(".field-note"), "Old launch card still shown");
   click('[data-action="launch"]');
-  assert(qa(".home-grid .home-tile").length === 8, "Home needs eight tiles");
+  assert(qa(".home-grid .home-tile").length === 9, "Home needs nine tiles");
   assert(q(".featured-game"), "Featured banner missing");
   click('.home-grid [data-tile="activities"]');
   assert(qa(".folder-tile").map((x) => x.dataset.mode).join() === "sort,detective,identify,spelling,flip,wheel", "Activities folder order");
@@ -365,7 +365,7 @@ await test("Leaving a Flip comparison cancels its pending callback", async () =>
   game.menu();
   await wait(550);
   assert(
-    game.state.screen === "menu" && qa(".home-grid .home-tile").length === 8,
+    game.state.screen === "menu" && qa(".home-grid .home-tile").length === 9,
     "Stale callback changed menu",
   );
 });

@@ -169,7 +169,7 @@ export const topic = {
   })),
   knowledgeSafetyImage: scene("staying-safe"),
   pickAllImage: menuArt("wheel"),
-  // Home menu (blueprint v6.1): featured game banner, then eight tiles; Activities is a folder.
+  // Home menu (blueprint v6.1): featured game banner, then nine tiles (Word Play added 6 Dec 2026); Activities is a folder.
   menu: {
     title: "Choose a game",
     // The arcade game is the Home banner (blueprint v7.0): Otter Dive, chosen 23 November 2026.
@@ -181,6 +181,7 @@ export const topic = {
       { id: "media", label: "Media", image: menuArt("video") },
       { id: "games", label: "Mammal Games", image: menuArt("home-games") },
       { id: "phonics", label: "Phonics & Sight Words", image: menuArt("phonics") },
+      { id: "wordplay", label: "Word Play", image: menuArt("home-word-play") },
       { id: "arts", label: "Arts & Crafts", image: menuArt("create") },
       { id: "more", label: "More Topics", image: menuArt("home-more-topics") },
     ],

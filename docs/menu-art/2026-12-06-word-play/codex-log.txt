@@ -1,0 +1,27 @@
+Reading additional input from stdin...
+OpenAI Codex v0.173.0-alpha.4.1
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game\docs\menu-art\2026-12-06-word-play
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: xhigh
+reasoning summaries: none
+session id: 01a24a16-e0cd-7ed1-8389-a42f4aae18a5
+--------
+user
+Read BRIEF.md in this folder and do exactly what it says.
+codex
+I’ll read `BRIEF.md` and check the files it references.
+2026-12-06T06:42:28.923089Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -Command \\\"Get-Content -Raw -LiteralPath .\\\\\\\\BRIEF.md\\\"` rejected: blocked by policy\")" }
+2026-12-06T06:42:28.923102Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -Command \\\"rg --files --hidden -g AGENTS.md -g BRIEF.md -g '\\\"'!'\\\"\\\\\\\\.git'\\\"` rejected: blocked by policy\")" }
+2026-12-06T06:42:35.038305Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -NoProfile -Command 'Get-Content BRIEF.md'` rejected: blocked by policy\")" }
+2026-12-06T06:42:35.040412Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\Windows\\\\\\\\system32\\\\\\\\cmd.exe\\\" /c 'type BRIEF.md'` rejected: blocked by policy\")" }
+mcp: codex_apps/github.search_installed_repositories_v2 started
+mcp: codex_apps/github.search_installed_repositories_v2 (completed)
+codex
+This session blocked the local file read, so I haven’t been able to follow `BRIEF.md`. Please attach the file or paste its contents here so I can continue.
+tokens used
+13,688
+This session blocked the local file read, so I haven’t been able to follow `BRIEF.md`. Please attach the file or paste its contents here so I can continue.

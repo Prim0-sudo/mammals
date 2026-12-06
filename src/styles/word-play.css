@@ -1,0 +1,75 @@
+/* Word Play (6 Dec 2026): no pictures, only big word cards in the theme's colours.
+   Opposites sit side by side in two colours; the rest reuse the sight-words page parts. */
+#app .wp-week-pair b { color:#1f5fa8; }
+#app .wp-week-pair span { color:#c0510f; }
+#app .wp-week-more { background:#e6f0fb; color:#1f4f7a; }
+
+#app .wp-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+#app .wp-card { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 16px; min-height:110px; padding:12px 16px; font:inherit; color:#173b2a; text-align:center; background:#fff; border:4px solid #8fb26f; border-radius:18px; box-shadow:0 5px 0 #c9dcb2; cursor:pointer; }
+#app .wp-card:hover, #app .wp-card:focus-visible { transform:translateY(-2px); }
+#app .wp-card.is-speaking { border-color:#e0a73a; box-shadow:0 5px 0 #d99a1c, 0 0 0 6px rgba(242,182,50,.35); }
+#app .wp-word { font-size:clamp(2rem,5vw,3rem); font-weight:800; line-height:1.1; overflow-wrap:anywhere; }
+#app .wp-a { color:#1f5fa8; }
+#app .wp-b { color:#c0510f; }
+#app .wp-join { font-family:Arial, sans-serif; font-size:2.2rem; font-weight:700; line-height:1; color:#5f7a4e; }
+#app .wp-panel .sight-status:empty { min-height:0; margin:0; }
+/* Opposites: a blue word and an orange word facing each other. */
+#app .wp-card.wp-kind--opposites { border-color:#e2b77a; box-shadow:0 5px 0 #f0d6ae; }
+#app .wp-card.wp-kind--opposites .wp-a { padding:4px 14px; background:#e6f0fb; border-radius:14px; }
+#app .wp-card.wp-kind--opposites .wp-b { padding:4px 14px; background:#fff0e0; border-radius:14px; }
+/* Similar words: two greens, close together. */
+#app .wp-card.wp-kind--similar .wp-a { color:#247b41; }
+#app .wp-card.wp-kind--similar .wp-b { color:#5a8a1f; }
+/* Two meanings: the word, then its two meanings as numbered lines. */
+#app .wp-card.wp-kind--meanings { flex-direction:column; align-items:stretch; border-color:#a9c3e6; box-shadow:0 5px 0 #d3e1f3; }
+#app .wp-card.wp-kind--meanings .wp-word { color:#1f4f7a; }
+#app .wp-meanings { margin:0; padding:0 0 0 1.6em; display:grid; gap:4px; text-align:left; font-size:1.15rem; font-weight:700; line-height:1.3; color:#2d4a3a; }
+#app .wp-meanings li::marker { font-weight:900; color:#c0510f; }
+/* Verbs: today → yesterday. */
+#app .wp-card.wp-kind--verbs { border-color:#c8b2de; box-shadow:0 5px 0 #e2d6ee; }
+#app .wp-card.wp-kind--verbs .wp-a { color:#5b3a8a; }
+#app .wp-card.wp-kind--verbs .wp-b { color:#a2378a; }
+#app .wp-panel--find { justify-items:center; text-align:center; }
+
+/* The four full lists. */
+#app .wp-list-tiles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+#app .wp-list-tile { display:grid; gap:6px; justify-items:center; padding:14px 8px; font:inherit; color:#173b2a; background:#fff; border:3px solid #b9cf9f; border-radius:16px; box-shadow:0 4px 0 #d6e4c4; cursor:pointer; }
+#app .wp-list-tile:hover, #app .wp-list-tile:focus-visible { transform:translateY(-2px); }
+#app .wp-list-tile strong { font-size:1.15rem; }
+#app .wp-list-sample { font-size:1.3rem; font-weight:800; color:#1f5fa8; }
+#app .wp-search-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+#app .wp-search { flex:1 1 220px; min-height:48px; padding:8px 14px; font:inherit; font-size:1.15rem; border:3px solid #9fb88a; border-radius:14px; background:#fff; }
+#app .wp-search:focus-visible { outline:3px solid #e0a73a; outline-offset:2px; }
+#app .wp-count { margin:0; font-weight:700; color:#55704a; }
+#app .wp-rows { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:8px; }
+#app .wp-rows li[hidden] { display:none; }
+#app .wp-row { width:100%; min-height:52px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:2px 10px; padding:8px 12px; font:inherit; font-size:1.15rem; color:#173b2a; background:#fffdf4; border:2px solid #c9dcb2; border-radius:14px; cursor:pointer; }
+#app .wp-row:hover, #app .wp-row:focus-visible { border-color:#8fb26f; background:#fff; }
+#app .wp-row b { color:#1f5fa8; }
+#app .wp-row > span:last-child:not(.wp-row-note) { font-weight:800; color:#c0510f; }
+#app .wp-row .wp-join { font-size:1rem; }
+#app .wp-row-note { flex-basis:100%; font-size:.9rem; font-weight:600; color:#55704a; }
+#app .wp-rows.wp-kind--similar .wp-row b { color:#247b41; }
+#app .wp-rows.wp-kind--similar .wp-row > span:last-child { color:#5a8a1f; }
+#app .wp-rows.wp-kind--verbs .wp-row b { color:#5b3a8a; }
+#app .wp-rows.wp-kind--verbs .wp-row > span:last-child { color:#a2378a; }
+
+/* The centred popout: one big card. */
+.wp-pop { width:min(560px,calc(100vw - 32px)); }
+.wp-pop .wp-card { width:100%; min-height:160px; }
+.wp-pop .wp-word { font-size:clamp(2.4rem,8vw,3.6rem); }
+.wp-pop .sight-status { text-align:center; }
+.wp-pop-actions { display:flex; justify-content:center; gap:12px; margin-top:12px; }
+.wp-pop-actions .secondary-button { min-height:44px; padding:8px 18px; font:inherit; font-weight:800; color:var(--ink); background:#fff; border:2px solid #9fb88a; border-radius:14px; box-shadow:0 3px 0 #b9cba5; }
+
+@media (max-width: 900px) {
+  #app .wp-list-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  #app .wp-cards { grid-template-columns:1fr; }
+  #app .wp-card { min-height:92px; }
+  #app .wp-rows { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app .wp-card:hover, #app .wp-card:focus-visible, #app .wp-list-tile:hover, #app .wp-list-tile:focus-visible { transform:none; }
+}

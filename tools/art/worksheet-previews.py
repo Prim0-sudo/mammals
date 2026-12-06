@@ -10,7 +10,8 @@ OUT = os.path.join(ROOT, 'assets', 'printables', 'previews')
 PDFTOPPM = shutil.which('pdftoppm') or sys.exit('pdftoppm (Poppler) is needed')
 pdfs = sorted(glob.glob(os.path.join(ROOT, 'assets/printables/worksheets/*-a4-v*.pdf')) +
               glob.glob(os.path.join(ROOT, 'assets/printables/tracing/*-a4-v*.pdf')) +
-              glob.glob(os.path.join(ROOT, 'assets/printables/sight-words/sight-words-all-a4-v*.pdf')))
+              glob.glob(os.path.join(ROOT, 'assets/printables/sight-words/sight-words-all-a4-v*.pdf')) +
+              glob.glob(os.path.join(ROOT, 'assets/printables/word-play/word-play-all-a4-v*.pdf')))
 os.makedirs(OUT, exist_ok=True)
 with tempfile.TemporaryDirectory() as tmp:
     for pdf in pdfs:

@@ -101,6 +101,10 @@ a { text-decoration: none; color: inherit; }
 .featured-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 30.7px; font-weight: 700; }
 .featured-copy span { font-size: 16px; }
 .home-grid, .folder-grid { flex: 1; min-height: 0; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+/* Nine Home tiles since Word Play (6 Dec 2026): five, then four centred below, on PC. */
+.home-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.home-grid .home-tile { grid-column: span 2; }
+.home-grid .home-tile:nth-child(6) { grid-column: 2 / span 2; }
 .home-tile {
   position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 16px 10px;
   background: #fffbed; border: 1px solid #c5d0ae; border-radius: 18px; box-shadow: 0 3px 8px rgba(58, 87, 51, .08);
@@ -523,8 +527,7 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 900px) {
   .home-title, .folder-heading h1 { font-size: 33.7px; }
   .home-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-  .home-grid .home-tile { grid-column: span 2; }
-  .home-grid .home-tile:nth-child(7) { grid-column: 2 / span 2; }
+  .home-grid .home-tile, .home-grid .home-tile:nth-child(6) { grid-column: span 2; }
   /* "Phonics & Sight Words" wraps here, so every label keeps two lines and the pictures match (content check, 19 November) */
   .home-tile strong { min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
   .folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -600,7 +603,8 @@ a { text-decoration: none; color: inherit; }
   .featured-copy strong { font-size: 22px; }
   .featured-copy span { font-size: 16px; line-height: 1.25; }
   .home-grid, .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .home-grid .home-tile, .home-grid .home-tile:nth-child(7) { grid-column: auto; }
+  .home-grid .home-tile, .home-grid .home-tile:nth-child(6) { grid-column: auto; }
+  .home-grid .home-tile:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
   .home-tile { padding: 6px; border-radius: 16px; }
   .home-tile strong { font-size: 16px; }
   .tile-note { display: none; }
