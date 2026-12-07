@@ -39,7 +39,7 @@ export const lessonVideos = [
   lesson("Where mammals live", "where-mammals-live", "Forests, deserts, sea ice and oceans: each mammal fits its habitat."),
   lesson("Mammal neighbours", "mammal-neighbours", "Birds, fish, frogs, snakes and bees: animals that are not mammals.", 2),
   lesson("Dolphin or shark?", "dolphin-or-shark", "They look alike, but only one is a mammal: tails, breathing, skin, bones, babies and a warm body."),
-  lesson("Bat or bird?", "bat-or-bird", "Both can fly, but only one is a mammal: fur, a hand for a wing, teeth, milk, big ears and sleeping upside down."),
+  lesson("Bat or bird?", "bat-or-bird", "Both can fly, but only one is a mammal: fur, a hand for a wing, teeth, milk, big ears and sleeping upside down.", 2),
   lesson("Mammals through the year", "mammals-through-the-year", "Spring babies, summer play, autumn food and winter sleep: how mammals live through the seasons."),
   lesson("Be a mammal watcher", "be-a-mammal-watcher", "How to watch wild mammals quietly and kindly, with a grown-up."),
 ];

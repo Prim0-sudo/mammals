@@ -3,7 +3,7 @@
 ## Owner answers and new tasks (7 Dec 2026)
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.
 - The new video scripts (docs/NEW-VIDEO-SCRIPTS.md) are approved.
-- Redo the 7 retired concept videos as one-animal stories in ludimi-video-production, if it benefits the app.
+- Retired videos: the video session (7 Dec) found 6 of the 7 already replaced by the new one-animal storybooks; What Is a Mammal? is skipped (it would repeat the lesson). All 8 approved videos were already wired in. Bat or bird? is now v2 (ludimi-video-production 3ef4330), dropping a line that wasn't in the approved script.
 - **New task:** redo the look of the Word Play and Weekly sight words week lists and week pages. The owner says they look "really bad compared to the rest of the app" (plain cream cards with dot-separated word strings). Match the rest of the app's Look C style.
 
 ## Sight words: 36 weeks, 330 words, new sheets (7 Dec 2026, owner) — committed, not pushed
