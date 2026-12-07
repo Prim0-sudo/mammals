@@ -17,3 +17,12 @@ The owner changed the plan: there are now 36 weekly readers covering all of Pete
 - Phonics games that draw on the sight words (`src/core/phonics-view.js`) and the narration lines: about 200 new "The word is ..." clips.
 - Family pictures: 11 new families, about 44 pictures (Codex, studio photo style), if families carry on to week 36.
 - Week pages' Book panel and Media > Books: 36 books once StoryLoom has made them.
+
+## StoryLoom's reply (7 Dec)
+- StoryLoom has OCR text of all 36 Key Words books. New words come almost only in the "a" books (1a 16, 2a 27 ... 11a 129, 12a 126; about 856 including names and nouns). The ~300 key words are the common words among them.
+- So **not** one book per week. Instead, about three of our weeks per Peter and Jane level, with that level's key words spread over its weeks. The weekly count climbs from about 3 to about 20 or more.
+- Our current 100 words are exactly 1a to 5a with names and nouns taken out, so the order already matches.
+- **Owner to choose:** keep our finished Books 1 to 12 (which cover 1a to 3a) and fit levels 4 to 12 into weeks 13 to 36 (StoryLoom recommends this), or redo Books 1 to 12 for a strict three-weeks-per-level split.
+- Families: one a week for all 36 (StoryLoom agrees), so 11 more families.
+- StoryLoom builds the list (its draft is pj-new-words-by-level.md in its notes). It wants 7a and 12a (lost in the OCR) checked against the archive.org scans. The owner approves the sort of key words versus names and nouns.
+- StoryLoom is holding Book 13 until the list is agreed.
