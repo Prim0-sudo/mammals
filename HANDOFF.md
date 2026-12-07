@@ -1,5 +1,11 @@
 # Continue here — 24 November 2026
 
+## Owner answers and new tasks (7 Dec 2026)
+- Readers switch to the past tense from level 7 (week 19); StoryLoom told.
+- The new video scripts (docs/NEW-VIDEO-SCRIPTS.md) are approved.
+- Redo the 7 retired concept videos as one-animal stories in ludimi-video-production, if it benefits the app.
+- **New task:** redo the look of the Word Play and Weekly sight words week lists and week pages. The owner says they look "really bad compared to the rest of the app" (plain cream cards with dot-separated word strings). Match the rest of the app's Look C style.
+
 ## Sight words: 36 weeks, 330 words, new sheets (7 Dec 2026, owner) — committed, not pushed
 - SIGHT_WEEKS copies storyloom-books 840fc78: 36 weeks, 4 to 15 words a week (300 high-frequency words at the per-level counts plus 30 Year 1/2 exception words, marked extra), a pj field and one family a week (no family word repeats a sight word).
 - Sheets v2 (scripts/create-sight-sheets.py): full sheets of 2 or 3 pages a week (up to 8 words a page, then a family page with every word and a sentence to write) and a one-page version. The week page has two print buttons; Media has both packs (A5 is the one-page version). The v1 PDFs are removed.
