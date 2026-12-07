@@ -110,6 +110,9 @@ The shared screens are the only place that knows the clip map. `shared-voice-pla
 
 ### Standalone (local dev, any pages.dev copy, a native wrapper)
 
+**Owner answer 2 (7 Dec): nothing runs standalone today**, so only the dev and check part below is needed. The `dist/vendor/literacy/` build copy should be added only if a native app or offline install ever appears.
+
+
 - **Dev:** `scripts/serve.mjs` serves `/vendor/literacy/` from the sibling checkout `../ludimi-literacy` (at any commit, so pack work shows up live). With no sibling checkout, it falls back to the copy `npm run build` last put there.
 - **Build:** `scripts/build.mjs` copies the release named in the lock, read with `git archive` at the locked commit from `../ludimi-literacy`, into `dist/vendor/literacy/`. It checks `manifestSha256`. So `dist/` still runs on its own exactly as today. Only ludimi.org drops the copy.
 - App repos **don't commit** a copy of the pack. Today's clips stay in git history, but the working tree loses them. Git stores files by content, so moving them to the new repo costs nothing extra there.
@@ -204,7 +207,7 @@ Steps 0 and 1 can run while other themes are still being built. Step 3 waits for
 | Mammals ships today | ≈ 8,250 | — |
 | **Mammals after** | **≈ 5,320 (−36%)** | **−104 MB** (−113 MB with the Word Play sheets) |
 
-The app repos and their standalone `dist/` don't get smaller: the build still puts a copy in `dist/vendor/literacy/`. What gets smaller is everything ludimi.org builds, uploads and counts, and the work of keeping 20 copies the same.
+The app repos get smaller too: they no longer hold the shared files, and with no standalone copy (owner answer 2) `dist/` doesn't need its own copy. Local `npm start` reads the sibling `../ludimi-literacy` checkout. What gets smaller is everything ludimi.org builds, uploads and counts, and the work of keeping 20 copies the same.
 
 ### Whole site (ludimi.org, 100,000-file limit on Workers Paid)
 
@@ -224,7 +227,7 @@ The 26 Mammals/Insects clips and 172 Plants clips that were re-rendered with the
 
 **Owner answers, 7 Dec 2026:**
 1. **Yes:** the Word Play sheets get a neutral "Ludimi" footer and are shared (38 PDFs, 8.4 MB per app). The sight word sheets keep the theme pictures and stay per app.
-2. **Not known yet:** asked the Mammals session whether any copy outside ludimi.org still has to run on its own.
+2. **No standalone copy** (Mammals session, 7 Dec): mammals-weekly-game.pages.dev returns a 301 to ludimi.org/mammals/. There's no native app, no school install and no service worker. The planned Amazon/TPT/Etsy sales are books and printables, not the app. So the pack is needed locally only for `npm start` and the checks, and `dist/` doesn't need its own copy (section 3).
 3. **Yes:** a shared fix goes live in every theme in one auto-release. The site pins the pack and each app names a major.
 4. **Offline:** the owner didn't know games aren't cached offline and wants it fixed. Passed to the Mammals session to fix. Section 4 says how the pack fits in once offline caching exists.
 
