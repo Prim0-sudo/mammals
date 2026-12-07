@@ -290,3 +290,37 @@
   #app .phonics-card .phonics-tile:nth-child(5) { grid-column: 2 / span 2; }
   #app .phonics-card .phonics-tile__art { height: clamp(110px, 24vh, 190px); min-height: 0; }
 }
+
+/* Weekly sight words and Word Play week lists in Look C (owner, 7 Dec 2026: "really bad compared to the rest
+   of the app"). White card, framed art, green "Week n" band, press-down shadow; done weeks get a pale frame
+   and a tick, the next week an amber edge. Six to a row on PC, four on tablet, two on phone. */
+#app .sight-weeks { grid-template-columns:repeat(6,minmax(0,1fr)); gap:18px 12px; padding:10px 2px 8px; }
+#app .sight-week-tile { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:10px 10px 0; overflow:visible;
+  background:#fff; border:2px solid #b9cba5; border-radius:18px; box-shadow:0 5px 0 #b9cba5; color:#1e3a24; text-align:center;
+  transition:transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease; }
+#app .sight-week-tile:hover, #app .sight-week-tile:focus-visible { transform:none; border-color:#1e5631; box-shadow:0 5px 0 #1e5631; }
+#app .sight-week-tile:active { transform:translateY(3px); box-shadow:0 2px 0 #1e5631; }
+#app .sight-week-tile.is-done { background:#fff; border-color:#7fae5b; box-shadow:0 5px 0 #7fae5b; }
+#app .sight-week-tile.is-next { border-color:#e0a73a; box-shadow:0 5px 0 #e0a73a; }
+#app .wk-art { position:relative; display:grid; place-items:center; aspect-ratio:4 / 3; border:3px solid #e6efd8; border-radius:10px; background:#f4f8ee; overflow:hidden; }
+#app .sight-week-tile.is-done .wk-art { background:#e7f3dc; }
+#app .wk-art img { position:absolute; inset:6px 6px 26px; width:calc(100% - 12px); height:calc(100% - 32px); object-fit:contain; }
+#app .wk-fam { position:absolute; left:6px; bottom:5px; padding:1px 10px; font-size:1rem; font-weight:900; color:#7a3d00; background:#ffe7c2; border:2px solid #fff; border-radius:999px; }
+#app .wk-count { position:absolute; top:5px; right:5px; display:grid; place-items:center; min-width:28px; height:28px; padding:0 5px; box-sizing:border-box; font-size:.8rem; font-weight:900; color:#fff; background:#1e5631; border:2px solid #fff; border-radius:999px; }
+#app .wk-art--pair { gap:0; align-content:center; font-weight:900; line-height:1.05; }
+#app .wk-art--pair b { font-size:clamp(1.05rem,2vw,1.45rem); color:#1f5fa8; }
+#app .wk-art--pair i { font-style:normal; font-size:.9rem; color:#7d9a6c; }
+#app .wk-art--pair span { font-size:clamp(1.05rem,2vw,1.45rem); color:#c0510f; }
+#app .wk-words { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; min-height:2.5em; font-size:.88rem; font-weight:700; line-height:1.25; color:#3f5a35; }
+#app .wk-band { display:block; margin:0 -10px; padding:7px 6px; font-size:1rem; font-weight:800; color:#fff; background:#1e5631; border-radius:0 0 16px 16px; }
+#app .sight-week-tile.is-done .wk-band { background:#4f8a3a; }
+#app .sight-week-tick { top:auto; bottom:6px; right:10px; z-index:1; color:#fff; font-size:1.05rem; }
+#app .sight-week-next { z-index:2; }
+@media (max-width:1000px) { #app .sight-weeks { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:560px) { #app .sight-weeks { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 10px; } #app .wk-words { font-size:.78rem; } #app .wk-fam { font-size:.85rem; } }
+@media (prefers-reduced-motion: reduce) { #app .sight-week-tile { transition:none; } }
+/* Week pages (7 Dec 2026): Look C panels, and word buttons that fit up to 15 words without filling the screen. */
+#app .sight-panel { background:#fff; border:2px solid #b9cba5; border-radius:18px; box-shadow:0 5px 0 #b9cba5; }
+#app .sight-words { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+#app .sight-word { min-height:66px; padding:6px 4px; overflow-wrap:anywhere; font-size:clamp(1.3rem,2.5vw,1.9rem); border:3px solid #b9cba5; border-radius:16px; box-shadow:0 4px 0 #b9cba5; }
+#app .sight-word:hover:not(:disabled) { border-color:#1e5631; box-shadow:0 4px 0 #1e5631; }

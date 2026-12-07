@@ -59,7 +59,11 @@ export class SightWordsView {
       if (this.done.has(w.week)) b.classList.add("is-done");
       if (w.week === next) b.classList.add("is-next");
       b.setAttribute("aria-label", `Week ${w.week}: ${w.words.join(", ")}; word family ${w.family}${this.done.has(w.week) ? "; done" : ""}`);
-      b.innerHTML = `<span class="sight-week-num">Week ${w.week}</span><span class="sight-week-words">${w.words.join(" · ")}</span><span class="sight-week-family">-${w.family}</span>${this.done.has(w.week) ? '<span class="sight-week-tick" aria-hidden="true">✓</span>' : w.week === next ? '<span class="sight-week-next">Up next</span>' : ""}`;
+      // Look C tile (owner, 7 Dec 2026): the family's first picture framed, the family and word count on it,
+      // the week's words under it and a green "Week n" band, like every other card in the app.
+      const pic = familyPictures[w.familyWords[0].toLowerCase()];
+      const badge = this.done.has(w.week) ? '<span class="sight-week-tick" aria-hidden="true">✓</span>' : w.week === next ? '<span class="sight-week-next">Up next</span>' : "";
+      b.innerHTML = `<span class="wk-art">${pic ? `<img src="${pic}" alt="" loading="lazy">` : ""}<span class="wk-fam">-${w.family}</span><span class="wk-count" title="new words">${w.words.length}</span></span><span class="wk-words">${w.words.join(" · ")}</span><strong class="wk-band">Week ${w.week}</strong>${badge}`;
       b.onclick = () => { if (!this.game.paused) this.week(w.week); };
       grid.append(b);
     }

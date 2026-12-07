@@ -4,7 +4,7 @@
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.
 - The new video scripts (docs/NEW-VIDEO-SCRIPTS.md) are approved.
 - Retired videos: the video session (7 Dec) found 6 of the 7 already replaced by the new one-animal storybooks; What Is a Mammal? is skipped (it would repeat the lesson). All 8 approved videos were already wired in. Bat or bird? is now v2 (ludimi-video-production 3ef4330), dropping a line that wasn't in the approved script.
-- **New task:** redo the look of the Word Play and Weekly sight words week lists and week pages. The owner says they look "really bad compared to the rest of the app" (plain cream cards with dot-separated word strings). Match the rest of the app's Look C style.
+- **Done:** the Word Play and Weekly sight words week lists are now Look C cards (src/styles/look-c.css, end): white card, framed art (the family's first picture, or the opposite pair), the family and word count on it, a green "Week n" band. Six to a row on PC, four on tablet, two on phone. Week pages have Look C panels and smaller word buttons that fit 15 words. Owner said the old look was "really bad compared to the rest of the app".
 
 ## Sight words: 36 weeks, 330 words, new sheets (7 Dec 2026, owner) — committed, not pushed
 - SIGHT_WEEKS copies storyloom-books 840fc78: 36 weeks, 4 to 15 words a week (300 high-frequency words at the per-level counts plus 30 Year 1/2 exception words, marked extra), a pj field and one family a week (no family word repeats a sight word).

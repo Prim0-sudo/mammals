@@ -66,7 +66,10 @@ export class WordPlayView {
       if (w.week === next) b.classList.add("is-next");
       const [a, z] = w.opposites[0];
       b.setAttribute("aria-label", `Week ${w.week}: ${weekWords(w).join(", ")}${this.done.has(w.week) ? "; done" : ""}`);
-      b.innerHTML = `<span class="sight-week-num">Week ${w.week}</span><span class="sight-week-words wp-week-pair"><b>${a}</b> <span>${z}</span></span><span class="sight-week-family wp-week-more">${w.twoMeaning.word} · ${w.verb[0]}</span>${this.done.has(w.week) ? '<span class="sight-week-tick" aria-hidden="true">✓</span>' : w.week === next ? '<span class="sight-week-next">Up next</span>' : ""}`;
+      // Look C tile (owner, 7 Dec 2026): the week's first opposite pair big in the frame, the rest under it,
+      // and a green "Week n" band, like every other card in the app.
+      const badge = this.done.has(w.week) ? '<span class="sight-week-tick" aria-hidden="true">✓</span>' : w.week === next ? '<span class="sight-week-next">Up next</span>' : "";
+      b.innerHTML = `<span class="wk-art wk-art--pair"><b>${a}</b><i aria-hidden="true">↔</i><span>${z}</span></span><span class="wk-words">${w.opposites[1].join(" ↔ ")} · ${w.twoMeaning.word} · ${w.verb[0]}</span><strong class="wk-band">Week ${w.week}</strong>${badge}`;
       b.onclick = () => { if (!this.game.paused) this.week(w.week); };
       grid.append(b);
     }
