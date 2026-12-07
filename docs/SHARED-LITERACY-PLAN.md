@@ -222,6 +222,15 @@ The 26 Mammals/Insects clips and 172 Plants clips that were re-rendered with the
 
 ## 9. Owner questions
 
+**Owner answers, 7 Dec 2026:**
+1. **Yes:** the Word Play sheets get a neutral "Ludimi" footer and are shared (38 PDFs, 8.4 MB per app). The sight word sheets keep the theme pictures and stay per app.
+2. **Not known yet:** asked the Mammals session whether any copy outside ludimi.org still has to run on its own.
+3. **Yes:** a shared fix goes live in every theme in one auto-release. The site pins the pack and each app names a major.
+4. **Offline:** the owner didn't know games aren't cached offline and wants it fixed. Passed to the Mammals session to fix. Section 4 says how the pack fits in once offline caching exists.
+
+The original questions:
+
+
 1. **Sheet footers.** Can the Word Play sheets say "Ludimi · Word Play" instead of the app name? Then the 38 PDFs are shared too. **1b:** the sight word sheets also print the theme's family pictures, so they stay per app unless the take-home family page uses the neutral pictures. Recommendation: keep theme pictures on the sight sheets, and share Word Play.
 2. **Standalone copies.** Does any copy outside ludimi.org still need to run on its own, such as a native app or a pages.dev copy? If not, `dist/vendor/literacy/` is only needed for local checks. The pages.dev addresses are already redirects.
 3. **How updates go live.** Should a shared fix go live in all 20 themes in one auto-release (recommended: the site pins the pack and apps name a major)? Or should each app opt in with its own lock bump?
