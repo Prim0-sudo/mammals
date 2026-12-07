@@ -3,7 +3,7 @@
 // The 300 high-frequency words come at the published per-level counts, three weeks per level, in the
 // order the classic reading scheme first uses them; "extra" marks the Year 1 and 2 common exception
 // words added on top (330 words in all). pj names the scheme book a week follows. The master list is
-// storyloom-books readers/sight-words.json (commit 840fc78). Each week gets its own short reader book
+// storyloom-books readers/sight-words.json (commit 5918391). Each week gets its own short reader book
 // (our own series, made with StoryLoom). A book only uses words taught up to its week.
 // Keep this file the same in every app. Theme pictures for the family words live in each app's
 // sight-word-pictures.js.
@@ -14,7 +14,7 @@ export const SIGHT_WEEKS = [
   { week: 4, pj: "2a", words: ["some", "they", "are", "for", "this", "can"], family: "ot", familyWords: ["cot", "dot", "pot", "hot"] },
   { week: 5, pj: "2b", words: ["come", "it", "into", "we", "have"], family: "ut", familyWords: ["cut", "hut", "rut", "nut"] },
   { week: 6, pj: "2c", words: ["he", "go", "look", "want", "you"], family: "am", familyWords: ["ham", "ram", "jam", "yam"] },
-  { week: 7, pj: "3a", words: ["up", "at", "down", "on", "see", "get", "me"], family: "et", familyWords: ["jet", "pet", "net", "wet"] },
+  { week: 7, pj: "3a", words: ["up", "at", "down", "on", "see", "get", "me"], family: "et", familyWords: ["pet", "net", "wet", "let"] },
   { week: 8, pj: "3b", words: ["please", "with", "one", "that", "help", "good", "an"], family: "it", familyWords: ["sit", "bit", "hit", "pit"] },
   { week: 9, pj: "3c", words: ["give", "was", "school", "man", "water", "says", "full"], extra: ["full"], family: "op", familyWords: ["cop", "pop", "hop", "top"] },
   { week: 10, pj: "4a", words: ["make", "she", "will", "us", "house", "children", "be", "off"], family: "ub", familyWords: ["cub", "rub", "hub", "tub"] },

@@ -22,6 +22,7 @@ export const familyPictures = {
   pack: vocab("pack"),
   bill: vocab("bill"),
   bed: phonics("bed"),
+  let: phonics("let"),
   cot: phonics("cot"),
   cut: phonics("cut"),
   dip: phonics("dip"),
