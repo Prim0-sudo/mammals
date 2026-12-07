@@ -2,13 +2,13 @@
 export const sightSheetsPack = {
   "title": "Take-home sight words",
   "path": "assets/printables/sight-words/sight-words-all-a4-v2.pdf",
-  "bytes": 5665971,
+  "bytes": 6063606,
   "pageCount": 36,
   "pages": 91,
   "compactPath": "assets/printables/sight-words/sight-words-all-compact-a4-v2.pdf",
-  "compactBytes": 5546778,
+  "compactBytes": 5944550,
   "a5Path": "assets/printables/sight-words/sight-words-all-compact-a5-v2.pdf",
-  "a5Bytes": 8615216,
+  "a5Bytes": 9014138,
   "weeks": [
     {
       "week": 1,
@@ -93,10 +93,10 @@ export const sightSheetsPack = {
     {
       "week": 11,
       "path": "assets/printables/sight-words/sight-words-week-11-a4-v2.pdf",
-      "bytes": 217145,
+      "bytes": 235673,
       "pages": 2,
       "compactPath": "assets/printables/sight-words/sight-words-week-11-compact-a4-v2.pdf",
-      "compactBytes": 213854
+      "compactBytes": 232384
     },
     {
       "week": 12,
@@ -173,10 +173,10 @@ export const sightSheetsPack = {
     {
       "week": 21,
       "path": "assets/printables/sight-words/sight-words-week-21-a4-v2.pdf",
-      "bytes": 288455,
+      "bytes": 305420,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-21-compact-a4-v2.pdf",
-      "compactBytes": 283691
+      "compactBytes": 300671
     },
     {
       "week": 22,
@@ -213,50 +213,50 @@ export const sightSheetsPack = {
     {
       "week": 26,
       "path": "assets/printables/sight-words/sight-words-week-26-a4-v2.pdf",
-      "bytes": 219888,
+      "bytes": 296461,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-26-compact-a4-v2.pdf",
-      "compactBytes": 216374
+      "compactBytes": 292974
     },
     {
       "week": 27,
       "path": "assets/printables/sight-words/sight-words-week-27-a4-v2.pdf",
-      "bytes": 220854,
+      "bytes": 270954,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-27-compact-a4-v2.pdf",
-      "compactBytes": 216775
+      "compactBytes": 266897
     },
     {
       "week": 28,
       "path": "assets/printables/sight-words/sight-words-week-28-a4-v2.pdf",
-      "bytes": 267548,
+      "bytes": 305680,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-28-compact-a4-v2.pdf",
-      "compactBytes": 262945
+      "compactBytes": 301092
     },
     {
       "week": 29,
       "path": "assets/printables/sight-words/sight-words-week-29-a4-v2.pdf",
-      "bytes": 261641,
+      "bytes": 337828,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-29-compact-a4-v2.pdf",
-      "compactBytes": 257684
+      "compactBytes": 333890
     },
     {
       "week": 30,
       "path": "assets/printables/sight-words/sight-words-week-30-a4-v2.pdf",
-      "bytes": 217810,
+      "bytes": 311970,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-30-compact-a4-v2.pdf",
-      "compactBytes": 213647
+      "compactBytes": 307845
     },
     {
       "week": 31,
       "path": "assets/printables/sight-words/sight-words-week-31-a4-v2.pdf",
-      "bytes": 246772,
+      "bytes": 273722,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-31-compact-a4-v2.pdf",
-      "compactBytes": 241977
+      "compactBytes": 268926
     },
     {
       "week": 32,
