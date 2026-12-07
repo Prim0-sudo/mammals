@@ -6,8 +6,9 @@ const story = (title, id, summary, v = 1) => ({ title, summary, credit, src: `as
 const lesson = (title, id, summary, v = 1) => ({ title, summary, credit: "Original Ludimi narrated lesson.", src: `assets/media/${id}-lesson-v${v}.mp4`, poster: `assets/media/${id}-lesson-poster-v${v}.jpg`, captions: `assets/media/${id}-lesson-v${v}.vtt` });
 
 // Story vs concept (owner, 4 Dec 2026): a storybook video is one animal's story; a narrated lesson is one
-// idea across many animals. Concept videos with no lesson twin moved to the lessons list; the ones that
-// repeat a lesson are in retiredVideos (files kept) until they are redone as one-animal stories at home.
+// idea across many animals. Concept videos with no lesson twin moved to the lessons list. The 8 that
+// repeated a lesson were removed on 7 Dec 2026: six are replaced by one-animal storybooks (docs/VIDEO-PLAN.md),
+// and What is a mammal? and Mammal or not? are taught by the lessons. Their masters stay in ludimi-video-production.
 export const storyVideos = [
   story("Whiskers, Paws and Tails", "whiskers", "A cat explores at dusk with feeling whiskers, quiet paws and a balancing tail."),
   story("A Joey Grows Up", "joey", "A tiny joey grows in its mother's pouch, peeks out and hops off to explore."),
@@ -42,17 +43,4 @@ export const lessonVideos = [
   lesson("Bat or bird?", "bat-or-bird", "Both can fly, but only one is a mammal: fur, a hand for a wing, teeth, milk, big ears and sleeping upside down.", 2),
   lesson("Mammals through the year", "mammals-through-the-year", "Spring babies, summer play, autumn food and winter sleep: how mammals live through the seasons."),
   lesson("Be a mammal watcher", "be-a-mammal-watcher", "How to watch wild mammals quietly and kindly, with a grown-up."),
-];
-
-// Off the lists: each repeats a narrated lesson. Still checked by scripts/check.mjs so the files stay sound.
-export const retiredVideos = [
-  // Owner, 5 Dec 2026: What is a mammal? and Dolphin or shark? teach the same clues more clearly.
-  story("Mammal or Not?", "mammal-or-not", "Check the clues: the whale and the bat are mammals, the shark and the penguin are not, and so are you!"),
-  story("What Is a Mammal?", "what-mammal", "A fox shows the clues: fur, breathing air, a backbone, staying warm and drinking milk."),
-  story("Where Is My Mum?", "mum", "A lamb, a foal, a calf and a piglet each find their mother on the farm."),
-  story("Who Eats What?", "who-eats", "The rabbit nibbles grass, the squirrel buries nuts and the otter catches a fish."),
-  story("Home Before Dark", "home-dark", "At sunset the rabbit goes to its burrow, the badger to its sett and the squirrel to its drey."),
-  story("Run, Swim, Climb, Fly", "moving", "The cheetah runs, the dolphin swims, the gibbon swings and the kangaroo hops."),
-  story("Hide and Stay Safe", "hide", "The hare keeps still, the Arctic fox turns white in winter and the hedgehog rolls into a ball."),
-  story("Hot Places, Cold Places", "hot-cold", "The camel, the polar bear, the orangutan and the whale each fit their home."),
 ];
