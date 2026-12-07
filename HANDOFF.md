@@ -1,6 +1,6 @@
 # Continue here — 7 December 2026
 
-## Offline play and "Save for offline" button (7 Dec 2026, owner) — handed to the Web session
+## Offline play and "Save for offline" button (7 Dec 2026, owner) — pushed by Web (197023b)
 - Done in ludimi-field-guide, not this repo: worktree E:/Projects/Codex/ludimi-offline-wt, branch offline-games (35baffd, a2ccc5e). Not pushed, not deployed.
 - Each topic page (/games/<topic>/) gets a Save for offline button. It saves the game minus videos and PDFs (Mammals is 250 MB) and has a Remove button. Games already played also open offline.
 - Tested locally: saved, server off, Mammals menus and games never seen online all opened with pictures.
