@@ -1,5 +1,11 @@
 # Continue here — 7 December 2026
 
+## Owner answers, 7 Dec 2026 (later)
+- **New rule:** every theme gets a debloat and efficiency run just before its final blueprint is written and work moves to the next app (also in E:/Projects/AGENTS.md). **Task for Mammals:** do this run before its final blueprint.
+- Books: wait for StoryLoom. The owner is watching the new videos. Insects video scripts approved (sent to Insects).
+- Nursery Round-up young-animal art: later, when there's a chance. Owner's own art: drop it from the list; the owner will raise it.
+- Shared literacy packs: discussed in their own session from now on (the plan session needs the repository trusted first).
+
 ## Owner answers and new tasks (7 Dec 2026)
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.
 - The new video scripts (docs/NEW-VIDEO-SCRIPTS.md) are approved.
