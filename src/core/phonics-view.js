@@ -3,13 +3,10 @@
 // Short vowels and Sound & Blend read one Mammals word at a time from the hand-written sound plans
 // (word-practice-view.js). Listen & Read reads the Mammals sentences on the narration
 // (same view, one sentence at a time).
-import { mountFoundations } from "../topics/shared-foundations.js";
+import { mountFoundations, foundationsData, cancelVoice, phonicsLife, SightWordsView } from "./literacy.js";
 import { letterPictures } from "../topics/letter-pictures.js";
 import { blendPictures, familyPictures } from "../topics/sound-pictures.js";
-import { cancelVoice } from "./shared-voice-player.js";
-import { phonicsLife } from "./phonics-life.js";
 import { WordPracticeView } from "./word-practice-view.js";
-import { SightWordsView } from "./sight-words-view.js";
 
 const art = (id) => `assets/topics/mammals/vocabulary/${id}.webp`;
 // Menu order runs simple to hard (blueprint GAME-CONTENTS).
@@ -20,14 +17,9 @@ export const PHONICS_SECTIONS = [
   { id: "families", label: "Sound families", image: art("sheep"), sound: "ee" },
   { id: "words", label: "Sound & Blend", image: art("rabbit"), sound: "rabbit" },
   { id: "reading", label: "Listen & Read", image: art("lion"), sound: "read" },
-  // The weekly class plan: 4 to 15 sight words and 1 word family a week, 36 weeks (sight-words.js).
+  // The weekly class plan: 4 to 15 sight words and 1 word family a week, 36 weeks (the shared literacy pack).
   { id: "sight", label: "Weekly sight words", image: art("meerkat"), sound: "the" },
 ];
-let dataPromise;
-const loadFoundations = () =>
-  (dataPromise ??= fetch(new URL("../topics/shared-foundations.json", import.meta.url))
-    .then((r) => { if (!r.ok) throw Error("Foundations unavailable"); return r.json(); })
-    .catch((e) => { dataPromise = null; throw e; }));
 
 export class PhonicsView {
   constructor(game, root, section) {
@@ -64,7 +56,7 @@ export class PhonicsView {
     mount.className = "foundation-mount";
     mount.textContent = "Loading recordings and letter cards…";
     root.append(mount);
-    loadFoundations()
+    foundationsData()
       .then((data) => {
         if (this.life.ended) return;
         mount.replaceChildren();

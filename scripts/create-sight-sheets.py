@@ -4,7 +4,8 @@ Full: 2 or 3 A4 pages. Practice pages hold up to 8 of the week's words to read, 
 letters, scripts/school_print.py) and write; the last page has the word family with its 4 pictures and
 dotted words, every word of the week to read, and a "Read to a grown-up" row.
 Compact: the whole week on one A4 page, in smaller print, for older or quicker children.
-The teacher picks one. Words come from src/topics/sight-words.js, pictures from sight-word-pictures.js.
+The teacher picks one. Words come from the shared literacy pack (vendor/literacy, run npm start or npm test
+once to link it), pictures from sight-word-pictures.js and then the pack's plain pictures.
 Writes assets/printables/sight-words/:
   sight-words-week-NN-a4-v2.pdf           one week, full (2 or 3 pages)
   sight-words-week-NN-compact-a4-v2.pdf   one week, one page
@@ -41,8 +42,10 @@ pdfmetrics.registerFont(TTFont('Sans', 'C:/Windows/Fonts/arial.ttf'))
 pdfmetrics.registerFont(TTFont('SansB', 'C:/Windows/Fonts/arialbd.ttf'))
 APP = 'Mammal Discovery Club'
 
-dump = ("Promise.all([import('./src/topics/sight-words.js'), import('./src/topics/sight-word-pictures.js')])"
-        ".then(([a, b]) => console.log(JSON.stringify({weeks: a.SIGHT_WEEKS, pics: b.familyPictures})))")
+dump = ("Promise.all([import('./vendor/literacy/v1/src/sight-words.js'), import('./src/topics/sight-word-pictures.js'),"
+        " import('./vendor/literacy/v1/src/pictures.js')])"
+        ".then(([a, b, c]) => console.log(JSON.stringify({weeks: a.SIGHT_WEEKS, pics: {...Object.fromEntries("
+        "Object.entries(c.NEUTRAL_PICTURES).map(([k, v]) => [k, 'vendor/literacy/' + v])), ...b.familyPictures}})))")
 data = json.loads(subprocess.run(['node', '--input-type=module', '-e', dump], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 weeks, pics = data['weeks'], data['pics']
 

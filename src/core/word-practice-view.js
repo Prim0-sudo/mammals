@@ -4,9 +4,7 @@
 // word-sound-plans.js), the meaning and Previous / Next. The blend step says the whole word from the
 // af_heart narration bank. Listen & Read (17 November 2026) uses the same card for one sentence at a
 // time: the reading sentences first, then every word's sentence, each lit word by word as it plays.
-import { el, button } from "./foundation-dom.js";
-import { playVoice } from "./shared-voice-player.js";
-import { phonicsLife } from "./phonics-life.js";
+import { el, button, playVoice, phonicsLife } from "./literacy.js";
 import { mountWheelReading } from "../topics/word-reading.js";
 import { PRONUNCIATION_NOTES } from "../topics/word-sound-plans.js";
 import { readingTimings } from "../audio/reading-timings.js";
