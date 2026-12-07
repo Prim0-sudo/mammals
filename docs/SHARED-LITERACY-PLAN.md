@@ -1,6 +1,6 @@
 # Shared literacy pack: plan (7 December 2026)
 
-Status: **plan only.** Nothing has moved. The owner wants this done later, once every theme is finished and debloated (the debloat rule of 7 Dec).
+Status: **built for Mammals, not pushed (8 Dec 2026).** The owner said "start building the literacy pack" (7 Dec). The pack is the local repo E:/Projects/Codex/ludimi-literacy (cfc7878, no GitHub repo yet); Mammals loads it (9255b4f); ludimi-field-guide serves it (branch literacy/shared-pack, 04da868). Insects and Plants are next. HANDOFF.md has the push order.
 
 The question: can the parts that are the same in every Ludimi theme move out of each app into one shared package? Those parts are phonics, the weekly sight words, Word Play, their voice clips, the take-home sheets and the theme-neutral family pictures. Would that make each app smaller?
 
