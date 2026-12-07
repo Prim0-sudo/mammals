@@ -1,0 +1,2240 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0-alpha.17
+--------
+workdir: E:\Projects\Codex\mammals-weekly-game
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a24efd-a9bb-7992-b367-01b49d818014
+--------
+user
+Follow docs/word-art-redo/2026-12-07-sight-families/BRIEF-batch-2.md exactly. Make all 21 pictures.
+2026-12-07T05:32:56.910462Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-12-07T05:32:56.910511Z  WARN codex_mcp_startup: MCP server unavailable server_name="cloudflare" reason="authentication required; sign in to the MCP server"
+2026-12-07T05:32:57.798972Z  WARN codex_mcp_startup: MCP server unavailable server_name="context7" reason="startup still pending; omitted from this turn"
+warning: failed to parse plugin hooks config E:\.codex\plugins\cache\claude-plugins-official\claude-security\0.13.1\hooks\hooks.json: unknown field `modules`, expected `description` or `hooks` at line 3 column 11
+2026-12-07T05:32:57.977155Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-07T05:32:58.071093Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.cloudflare.com/.well-known/oauth-protected-resource/mcp\", scope=\"user:read account:read\"" })
+2026-12-07T05:32:58.071179Z  WARN codex_mcp_startup: MCP server unavailable server_name="cloudflare" reason="authentication required; sign in to the MCP server"
+codex
+I’ll read the batch brief and use the imagegen skill to make and check all 21 pictures.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg --files -g AGENTS.md -g '"'!node_modules'"' -g '"'!dist'"'" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'E:/ .codex/skills/.system/imagegen/SKILL.md'.Replace('/ ','/') -Raw" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/BRIEF-batch-2.md' -Raw" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 39ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural â€” candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup â€” product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup â€” app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram â€” diagrams/infographics with structured layout and text.
+- scientific-educational â€” classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing â€” campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual â€” slide, chart, workflow, and data-heavy business visuals.
+- logo-brand â€” logo/mark exploration, vector-friendly.
+- illustration-story â€” comics, childrenâ€™s book art, narrative scenes.
+- stylized-concept â€” style-driven concept art, 3D/stylized renders.
+- historical-scene â€” period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization â€” translate/replace in-image text, preserve layout.
+- identity-preserve â€” try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit â€” remove/replace a specific element (including interior swaps).
+- lighting-weather â€” time-of-day/season/atmosphere changes only.
+- background-extraction â€” transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer â€” apply reference style while changing subject/scene.
+- compositing â€” multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render â€” drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command 'git status --short' in E:\Projects\Codex\mammals-weekly-game
+ exited 1 in 124ms:
+rg : The term 'rg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:2 char:1
++ rg --files -g AGENTS.md -g '!node_modules' -g '!dist'
++ ~~
+    + CategoryInfo          : ObjectNotFound: (rg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+
+ succeeded in 48ms:
+# Codex brief: new word-family pictures, batch 2 of 2 (7 December 2026)
+
+The weekly word families grew to 36 weeks (src/topics/sight-words.js). These family words need a phonics picture. Style: **A, studio photo**, the same as every Mammals word picture and the same as `../2026-12-06-sight-families/batch-1/*.png` (look at a few first). Read `../codex-redo-brief.md` and `../codex-new-words-brief.md` first; all their rules apply. The picture must make a 4-to-7-year-old say the word.
+
+Delivery: PNG 1024 Ã— 1024 RGBA, named `<id>.png`, in `docs/word-art-redo/2026-12-07-sight-families/batch-2/`, with `notes.txt` and `contact-sheet.png`. Work one picture at a time. Write only inside that folder; do not change any other file and do not commit.
+
+| id | subject |
+|---|---|
+| bud | A single closed pink rose bud on a short green stem with two leaves. |
+| thud | A big ripe coconut landing on sand with a puff of sand flying up (thud). |
+| spud | One whole brown potato (spud) with a little soil on it. |
+| dish | A round white pet food dish full of dry dog food. |
+| swish | A horse's long brown tail swishing sideways in motion, shown from behind the horse's back legs. |
+| squish | A child's hand squishing a soft yellow stress ball, the ball bulging between fingers. |
+| dash | A cheetah running at full speed, side view, legs stretched (dash). |
+| crash | Two toy wooden building blocks towers crashing down, blocks tumbling in the air. |
+| splash | A sea otter splashing into water, a big splash of droplets around it. |
+| flash | An old-style camera with its flash going off, a bright white burst of light. |
+| king | A golden king's crown with red velvet and jewels. |
+| ring | A gold ring with a single sparkling clear stone. |
+| wing | One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones. |
+| lamp | A table lamp with a cream lampshade, switched on and glowing. |
+| ramp | A wooden ramp sloping up to a box, a guinea pig walking up it. |
+| damp | A damp folded blue towel with water drops on it and a small puddle under it. |
+| stamp | A rubber ink stamp with a wooden handle, and a red paw-print it has stamped beside it. |
+| bump | A small bump on the ground: a mole hill of fresh brown soil with a mole peeking out. |
+| pump | A red bicycle pump standing upright, with its hose. |
+| lump | A big lump of grey rock, rough and round. |
+| dump | A yellow toy dump truck tipping a load of sand out of its back. |
+
+## `bud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A single closed pink rose bud on a short green stem with two leaves.
+```
+
+## `thud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big ripe coconut landing on sand with a puff of sand flying up (thud).
+```
+
+## `spud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One whole brown potato (spud) with a little soil on it.
+```
+
+## `dish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A round white pet food dish full of dry dog food.
+```
+
+## `swish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A horse's long brown tail swishing sideways in motion, shown from behind the horse's back legs.
+```
+
+## `squish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A child's hand squishing a soft yellow stress ball, the ball bulging between fingers.
+```
+
+## `dash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A cheetah running at full speed, side view, legs stretched (dash).
+```
+
+## `crash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+Two toy wooden building blocks towers crashing down, blocks tumbling in the air.
+```
+
+## `splash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A sea otter splashing into water, a big splash of droplets around it.
+```
+
+## `flash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+An old-style camera with its flash going off, a bright white burst of light.
+```
+
+## `king.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A golden king's crown with red velvet and jewels.
+```
+
+## `ring.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A gold ring with a single sparkling clear stone.
+```
+
+## `wing.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones.
+```
+
+## `lamp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A table lamp with a cream lampshade, switched on and glowing.
+```
+
+## `ramp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A wooden ramp sloping up to a box, a guinea pig walking up it.
+```
+
+## `damp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A damp folded blue towel with water drops on it and a small puddle under it.
+```
+
+## `stamp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A rubber ink stamp with a wooden handle, and a red paw-print it has stamped beside it.
+```
+
+## `bump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A small bump on the ground: a mole hill of fresh brown soil with a mole peeking out.
+```
+
+## `pump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A red bicycle pump standing upright, with its hose.
+```
+
+## `lump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big lump of grey rock, rough and round.
+```
+
+## `dump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4â€“7. One isolated subject in a 1024 Ã— 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A yellow toy dump truck tipping a load of sand out of its back.
+```
+
+
+ succeeded in 82ms:
+ M assets/printables/sight-words/sight-words-week-01-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-01-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-02-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-02-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-03-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-03-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-04-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-04-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-05-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-05-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-06-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-06-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-07-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-07-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-08-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-08-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-09-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-09-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-10-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-10-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-11-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-11-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-12-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-12-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-13-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-13-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-14-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-14-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-15-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-15-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-16-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-16-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-17-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-17-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-18-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-18-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-19-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-19-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-20-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-20-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-21-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-21-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-22-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-22-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-23-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-23-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-24-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-24-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-25-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-25-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-26-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-26-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-27-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-27-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-28-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-28-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-29-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-29-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-30-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-30-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-31-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-31-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-32-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-32-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-33-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-33-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-34-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-34-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-35-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-35-compact-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-36-a4-v2.pdf
+ M assets/printables/sight-words/sight-words-week-36-compact-a4-v2.pdf
+ M docs/webp-twins.json
+ M src/topics/sight-word-pictures.js
+?? assets/topics/mammals/phonics-pictures/bin.png
+?? assets/topics/mammals/phonics-pictures/bin.webp
+?? assets/topics/mammals/phonics-pictures/blob.png
+?? assets/topics/mammals/phonics-pictures/blob.webp
+?? assets/topics/mammals/phonics-pictures/cab.png
+?? assets/topics/mammals/phonics-pictures/cab.webp
+?? assets/topics/mammals/phonics-pictures/dab.png
+?? assets/topics/mammals/phonics-pictures/dab.webp
+?? assets/topics/mammals/phonics-pictures/grid.png
+?? assets/topics/mammals/phonics-pictures/grid.webp
+?? assets/topics/mammals/phonics-pictures/job.png
+?? assets/topics/mammals/phonics-pictures/job.webp
+?? assets/topics/mammals/phonics-pictures/lid.png
+?? assets/topics/mammals/phonics-pictures/lid.webp
+?? assets/topics/mammals/phonics-pictures/link.png
+?? assets/topics/mammals/phonics-pictures/link.webp
+?? assets/topics/mammals/phonics-pictures/mud.png
+?? assets/topics/mammals/phonics-pictures/mud.webp
+?? assets/topics/mammals/phonics-pictures/pin.png
+?? assets/topics/mammals/phonics-pictures/pin.webp
+?? assets/topics/mammals/phonics-pictures/pink.png
+?? assets/topics/mammals/phonics-pictures/pink.webp
+?? assets/topics/mammals/phonics-pictures/rack.png
+?? assets/topics/mammals/phonics-pictures/rack.webp
+?? assets/topics/mammals/phonics-pictures/rob.png
+?? assets/topics/mammals/phonics-pictures/rob.webp
+?? assets/topics/mammals/phonics-pictures/sink.png
+?? assets/topics/mammals/phonics-pictures/sink.webp
+?? assets/topics/mammals/phonics-pictures/skid.png
+?? assets/topics/mammals/phonics-pictures/skid.webp
+?? assets/topics/mammals/phonics-pictures/sob.png
+?? assets/topics/mammals/phonics-pictures/sob.webp
+?? assets/topics/mammals/phonics-pictures/tab.png
+?? assets/topics/mammals/phonics-pictures/tab.webp
+?? assets/topics/mammals/phonics-pictures/tan.png
+?? assets/topics/mammals/phonics-pictures/tan.webp
+?? assets/topics/mammals/phonics-pictures/tin.png
+?? assets/topics/mammals/phonics-pictures/tin.webp
+?? assets/topics/mammals/phonics-pictures/wink.png
+?? assets/topics/mammals/phonics-pictures/wink.webp
+?? docs/word-art-redo/2026-12-07-sight-families/batch-1/
+?? docs/word-art-redo/2026-12-07-sight-families/batch-2/
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'docs/word-art-redo/codex-redo-brief.md','docs/word-art-redo/codex-new-words-brief.md' -Encoding UTF8 -Raw" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Item -ErrorAction SilentlyContinue -LiteralPath 'AGENTS.md','docs/AGENTS.md','docs/word-art-redo/AGENTS.md','docs/word-art-redo/2026-12-07-sight-families/AGENTS.md','docs/word-art-redo/2026-12-07-sight-families/batch-2/AGENTS.md' | Select-Object -ExpandProperty FullName" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'E:/.codex/skills/.system/imagegen/SKILL.md' -Encoding UTF8 -TotalCount 72" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 58ms:
+# Codex brief: Mammals word pictures, full redo in studio photo (21 November 2026)
+
+The owner picked **A, studio photo** from the three-style pilot on 21 November 2026. All 123 current word pictures are being replaced in that style. The eight pilot subjects are already done: `lion`, `whale`, `hedgehog`, `kangaroo`, `zebra`, `bat`, `paw` and `burrow` (`2026-11-21-style-pilot/*-studio.png`). That leaves **115 pictures in 4 batches**, listed in `redo-list.csv`. The exact prompt for every picture is in `redo-batch-1.md` to `redo-batch-4.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 1 | 20 | Pets, farm and woodland mammals |
+| 2 | 24 | Wild, Australian and water mammals |
+| 3 | 32 | Body parts and young |
+| 4 | 39 | Food, homes, movement, survival and habitats |
+
+## The look
+
+Match `2026-11-21-style-pilot/*-studio.png`. Each picture should look like a studio photograph of the real animal, cut out cleanly. Use real fur and skin texture, natural colour and sheen, soft directional studio light and a gentle depth of field.
+
+## Rules for every picture
+
+- **True anatomy** for the species, with the right numbers of legs, toes, ears, eyes, horns and tails.
+- **The game reads it out.** The subject paragraph is what the game reads out, so the picture must show it.
+- **Nothing extra.** No faces, smiles, eyelashes, human poses, people, props or text beyond what the paragraph names. A small rock, branch, ice slab or earth patch named in the paragraph stays small, under or beside the animal.
+- **Calm animals only.** No snarling, no open jaws (except `tooth`, which stays gentle), no prey, no blood.
+- **No drawn marks.** No arrows, circles, labels, speed lines, motion trails or panels. Show movement through the pose.
+- **Focus words.** These are body parts on a whole animal or a head. The named part stays sharp and in full colour, and the rest is a little softer and paler.
+- **Close-ups.** Any part of the animal outside the frame fades softly into transparency, never a hard straight cut.
+- **Scene words.** These are small natural scenes cut out like a diorama piece, with soft, irregular edges and no frame, sky or horizon.
+- **Look-alike pairs must be easy to tell apart.** The pairs are bear and polar bear, seal and sea lion, dolphin and porpoise, manatee and dugong, cheetah and leopard, monkey and chimpanzee, and hedgehog and echidna.
+- **Transparent background.** Every pixel outside the subject has alpha zero, including the gaps between legs. There must be no matte, halo or drop shadow. Clean any faint matte with a follow-up edit.
+- **Framing.** The subject is centred and about 85% of the square along its longest side, with nothing cut off. It must read at 120 px.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-21-redo/batch-1/` to `batch-4/`.
+- With each batch, add three files: `notes.txt` (anything you could not match), `prompts.md` (your exact prompts and any follow-up edits) and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+# Codex brief: Mammals new word pictures, studio photo (22 November 2026)
+
+The owner approved the vocabulary plan (`docs/VOCABULARY-PLAN.md`) on 22 November 2026: **145 new words**, 268 in all. Every new word needs one picture in the same style as the 123 already redone: **A, studio photo** (`2026-11-21-style-pilot/*-studio.png` and the installed pictures from `2026-11-21-redo/`).
+
+All the rules in `codex-redo-brief.md` still apply: true anatomy, nothing extra, calm animals, no drawn marks, focus words, close-ups, scene words, transparent background, about 85% fill, readable at 120 px. The pictures are in 5 batches, listed in `new-words-list.csv`. The exact prompt for every picture is in `new-batch-5.md` to `new-batch-9.md`.
+
+| Batch | Pictures | What |
+|---|---|---|
+| 5 | 32 | Other Animals: birds, reptiles, amphibians, fish, minibeasts, sea animals |
+| 6 | 34 | Animal Watching, Homes & Shelters, Senses & Survival |
+| 7 | 32 | Meet the Mammals (new) |
+| 8 | 28 | Bodies Up Close, Mothers & Young, Food & Feeding (new) |
+| 9 | 19 | On the Move, Habitats & Seasons (new) |
+
+## What is new in these batches
+
+- **Not only mammals.** Batch 5 has birds, reptiles, amphibians, fish, insects and other animals without backbones. Use the same studio photo look for feathers, scales, damp skin and shells.
+- **Objects.** Some words are things (binoculars, hay, nest, barn, egg). Their style line says "the real object". Show just the object, cut out cleanly.
+- **People.** A few words show children and grown-ups (grown-up, quiet, stay back, gentle, wash hands, human). Show real-looking, ordinary people in plain everyday clothes, calm and friendly, with no logos or text. They should not look like any real, famous person.
+- **Look-alikes that must be easy to tell apart:** frog and toad, tortoise and turtle, owl and eagle, newt, lizard and salamander, snake and worm, rabbit and hare, mouse, vole and shrew, stoat and ferret, otter and beaver, leopard, jaguar and snow leopard, reindeer and moose, donkey and pony, camel and llama, wolf and dingo, monkey, baboon and gibbon, kangaroo and wallaby, dolphin and shark, stable and barn, roost and hang.
+- **Roar** is the one open-mouthed animal. Keep it powerful, not frightening.
+- **Meat-eater** shows a seal holding a whole fish. Not gory, and no blood.
+
+## Delivery
+
+- PNG, 1024 × 1024, RGBA, transparent background, named `<id>.png` as in the list.
+- Folders: `docs/word-art-redo/2026-11-22-new/batch-5/` to `batch-9/`.
+- With each batch, add `notes.txt`, `prompts.md` and `contact-sheet.png`.
+- Write only inside the batch folder. Do not change any other file, and do not commit.
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -Name -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-2','docs/word-art-redo/2026-12-06-sight-families/batch-1','docs/word-art-redo/2026-12-07-sight-families/batch-1'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 118ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+
+ exited 1 in 147ms:
+ succeeded in 180ms:
+codex-log.txt
+rejected
+codex-log-tip.txt
+codex-log.txt
+contact-sheet.png
+fan.png
+mat.png
+net.png
+notes.txt
+pet.png
+prompts.md
+tip.png
+well.png
+wet.png
+bin.png
+blob.png
+cab.png
+codex-log.txt
+contact-sheet.png
+dab.png
+grid.png
+jet.png
+job.png
+lid.png
+link.png
+mud.png
+notes.txt
+pin.png
+pink.png
+prompts.md
+rack.png
+rob.png
+sink.png
+skid.png
+sob.png
+tab.png
+tan.png
+tin.png
+wink.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-ChildItem -Force -Recurse -File -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-2' | Select-Object FullName,Length | Format-List; Get-Content -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-1/notes.txt' -Encoding UTF8 -TotalCount 50; Get-Command python,magick -ErrorAction SilentlyContinue | Select-Object Name,Source" in E:\Projects\Codex\mammals-weekly-game
+ exited 1 in 132ms:
+
+
+FullName : E:\Projects\Codex\mammals-weekly-game\docs\word-art-redo\2026-12-07-sight-families\batch-2\codex-log.txt
+Length   : 0
+
+
+
+Batch 1 review
+
+All 21 pictures were generated one at a time with the built-in image generation tool. The final files are 1024 × 1024 RGBA PNGs with transparent margins. Each cutout was centred and fitted to about 870 px along its longest side. The contact sheet shows the pictures in brief order at 120 px.
+
+The jet received a cutout edge pass. The cat revision keeps both ears and a soft fade below the face. The raccoon revision shows one apple being pulled clear of the basket and keeps the full tail in frame. The pig in the mud has a closed mouth and a relaxed rolling pose.
+
+Name       Source                                                                   
+----       ------                                                                   
+python.exe C:\Users\Administrator\AppData\Local\Programs\Python\Python312\python.exe
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Get-Content -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/BRIEF-batch-2.md' -Encoding UTF8 -Raw" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 31ms:
+# Codex brief: new word-family pictures, batch 2 of 2 (7 December 2026)
+
+The weekly word families grew to 36 weeks (src/topics/sight-words.js). These family words need a phonics picture. Style: **A, studio photo**, the same as every Mammals word picture and the same as `../2026-12-06-sight-families/batch-1/*.png` (look at a few first). Read `../codex-redo-brief.md` and `../codex-new-words-brief.md` first; all their rules apply. The picture must make a 4-to-7-year-old say the word.
+
+Delivery: PNG 1024 × 1024 RGBA, named `<id>.png`, in `docs/word-art-redo/2026-12-07-sight-families/batch-2/`, with `notes.txt` and `contact-sheet.png`. Work one picture at a time. Write only inside that folder; do not change any other file and do not commit.
+
+| id | subject |
+|---|---|
+| bud | A single closed pink rose bud on a short green stem with two leaves. |
+| thud | A big ripe coconut landing on sand with a puff of sand flying up (thud). |
+| spud | One whole brown potato (spud) with a little soil on it. |
+| dish | A round white pet food dish full of dry dog food. |
+| swish | A horse's long brown tail swishing sideways in motion, shown from behind the horse's back legs. |
+| squish | A child's hand squishing a soft yellow stress ball, the ball bulging between fingers. |
+| dash | A cheetah running at full speed, side view, legs stretched (dash). |
+| crash | Two toy wooden building blocks towers crashing down, blocks tumbling in the air. |
+| splash | A sea otter splashing into water, a big splash of droplets around it. |
+| flash | An old-style camera with its flash going off, a bright white burst of light. |
+| king | A golden king's crown with red velvet and jewels. |
+| ring | A gold ring with a single sparkling clear stone. |
+| wing | One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones. |
+| lamp | A table lamp with a cream lampshade, switched on and glowing. |
+| ramp | A wooden ramp sloping up to a box, a guinea pig walking up it. |
+| damp | A damp folded blue towel with water drops on it and a small puddle under it. |
+| stamp | A rubber ink stamp with a wooden handle, and a red paw-print it has stamped beside it. |
+| bump | A small bump on the ground: a mole hill of fresh brown soil with a mole peeking out. |
+| pump | A red bicycle pump standing upright, with its hose. |
+| lump | A big lump of grey rock, rough and round. |
+| dump | A yellow toy dump truck tipping a load of sand out of its back. |
+
+## `bud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A single closed pink rose bud on a short green stem with two leaves.
+```
+
+## `thud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big ripe coconut landing on sand with a puff of sand flying up (thud).
+```
+
+## `spud.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One whole brown potato (spud) with a little soil on it.
+```
+
+## `dish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A round white pet food dish full of dry dog food.
+```
+
+## `swish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A horse's long brown tail swishing sideways in motion, shown from behind the horse's back legs.
+```
+
+## `squish.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A child's hand squishing a soft yellow stress ball, the ball bulging between fingers.
+```
+
+## `dash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A cheetah running at full speed, side view, legs stretched (dash).
+```
+
+## `crash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+Two toy wooden building blocks towers crashing down, blocks tumbling in the air.
+```
+
+## `splash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A sea otter splashing into water, a big splash of droplets around it.
+```
+
+## `flash.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+An old-style camera with its flash going off, a bright white burst of light.
+```
+
+## `king.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A golden king's crown with red velvet and jewels.
+```
+
+## `ring.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A gold ring with a single sparkling clear stone.
+```
+
+## `wing.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones.
+```
+
+## `lamp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A table lamp with a cream lampshade, switched on and glowing.
+```
+
+## `ramp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A wooden ramp sloping up to a box, a guinea pig walking up it.
+```
+
+## `damp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A damp folded blue towel with water drops on it and a small puddle under it.
+```
+
+## `stamp.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A rubber ink stamp with a wooden handle, and a red paw-print it has stamped beside it.
+```
+
+## `bump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A small bump on the ground: a mole hill of fresh brown soil with a mole peeking out.
+```
+
+## `pump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A red bicycle pump standing upright, with its hose.
+```
+
+## `lump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big lump of grey rock, rough and round.
+```
+
+## `dump.png`
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A yellow toy dump truck tipping a load of sand out of its back.
+```
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "python -c \"from PIL import Image; print(Image.__version__)\"; Get-ChildItem -Force -Recurse -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-2' | Select-Object Name,Length,Mode; Get-Content -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-1/prompts.md' -Encoding UTF8 -TotalCount 25" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 205ms:
+12.3.0
+
+Name          Length Mode  
+----          ------ ----  
+codex-log.txt      0 -a----
+# Batch 1 image generation prompts
+
+Each subject used a separate call to the built-in image generation tool with transparent background enabled. Follow-up edits used the preceding generated image as a reference.
+
+## jet.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A white passenger jet aeroplane flying, seen from the side.
+```
+
+### Follow-up 1 (selected)
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A white passenger jet aeroplane flying, seen from the side.
+
+Keep the same white airliner in flight and its side view. Refine the cutout edge around the wings, tail and fuselage so the surrounding area is clear transparent alpha, with no white residue, flecks, fringe or ground shadow. Maintain the photo style and the complete silhouette.
+```
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+python -c "'$wordImageCode '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-7fd5213c-13f0-4cf6-af7a-c53fd7db44aa.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/bud.png'" in E:\Projects\Codex\mammals-weekly-game
+ exited 1 in 80ms:
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+ValueError: too many values to unpack (expected 2)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-7fd5213c-13f0-4cf6-af7a-c53fd7db44aa.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/bud.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 254ms:
+bud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 23, 1224, 1254), visible bounds (136, 55, 1134, 1215), final bounds (36, 53, 954, 976)
+
+codex
+I’ve checked the batch 1 reference sheets. The rose bud is saved, and I’ll use the same framing for the rest so the pictures read at 120 px.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-a063bc42-57c1-4195-9c9a-660ea3264f47.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/thud.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 279ms:
+thud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 9, 1238, 1254), visible bounds (40, 137, 1210, 1115), final bounds (47, 54, 967, 979)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-b4683832-45ac-46de-b55e-1abd4b1f0080.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/spud.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 324ms:
+spud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1251, 1254), visible bounds (86, 265, 1169, 1049), final bounds (8, 0, 1013, 991)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-e6d96eaa-e587-421a-9566-8fa477730a31.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dish.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 472ms:
+dish.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1244, 1222), visible bounds (53, 225, 1183, 1121), final bounds (36, 5, 993, 927)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-ef3ea8e4-7b57-4ddf-8e86-4dfeef96242f.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/swish.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 302ms:
+swish.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 10, 1254, 1254), visible bounds (52, 41, 1060, 1227), final bounds (104, 54, 1024, 967)
+
+codex
+The first five pictures are saved. I’m moving on to the action words and checking that the poses and effects carry the meaning without drawn motion lines.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-ea1fa6a0-c147-4fe9-9117-320bb2b0ad4a.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/squish.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 420ms:
+squish.png: (1254, 1254), alpha (0, 255), alpha bounds (53, 19, 1254, 1254), visible bounds (95, 70, 1254, 1254), final bounds (56, 40, 937, 947)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-75085b48-f96d-4b60-806e-afda77a7a3bc.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dash.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 192ms:
+dash.png: (1254, 1254), alpha (0, 255), alpha bounds (24, 21, 1240, 1254), visible bounds (28, 431, 1235, 812), final bounds (74, 79, 951, 968)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-c29ae5e0-a81e-402c-9a49-b594533e0403.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/crash.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 443ms:
+crash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1254, 1254), visible bounds (68, 95, 1185, 1193), final bounds (24, 10, 1001, 987)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-b9a6a8ea-53af-40d4-80cf-15272e5f33c3.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/splash.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 316ms:
+splash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1240, 1254), visible bounds (34, 75, 1217, 1208), final bounds (52, 40, 964, 962)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-704dec12-0366-4773-82b1-31e740d7771e.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/flash.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 349ms:
+flash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1250, 1254), visible bounds (158, 65, 1098, 1215), final bounds (37, 28, 983, 977)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-d7007359-5453-47c0-93dd-8d090790f036.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/king.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 333ms:
+king.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1250, 1254), visible bounds (94, 52, 1161, 1182), final bounds (29, 48, 991, 1002)
+
+codex
+Eleven pictures are saved. The first version of the squeezing hand has a hard crop at the wrist, so I’ll give it a follow-up pass for the soft fade specified in the brief.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-f7968521-3160-4927-b425-a80689c1151a.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/ring.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 321ms:
+ring.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 21, 1248, 1254), visible bounds (116, 163, 1127, 1111), final bounds (0, 0, 1024, 1024)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-349bb344-0c9b-4d07-bb28-53108e5ad142.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/wing.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 241ms:
+wing.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 21, 1254, 1254), visible bounds (11, 258, 1246, 995), final bounds (69, 86, 952, 954)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-24aaac7e-8de8-48ef-965e-dbd5d266451f.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/lamp.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 245ms:
+lamp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1238, 1234), visible bounds (235, 18, 1019, 1216), final bounds (57, 64, 955, 961)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-040ae72c-c495-44f8-9f72-5b1c736c29f8.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/ramp.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 299ms:
+ramp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 37, 1234, 1232), visible bounds (33, 119, 1224, 1154), final bounds (53, 75, 953, 947)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-5d8d5bc8-f479-45d1-9f4d-28c31407d768.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/damp.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 265ms:
+damp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 23, 1240, 1254), visible bounds (49, 345, 1210, 1071), final bounds (40, 0, 970, 921)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-553dd4bc-2207-45d2-9138-b6b5826a50ff.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/stamp.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 279ms:
+stamp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 19, 1242, 1254), visible bounds (74, 65, 1175, 1188), final bounds (28, 42, 988, 998)
+
+codex
+Seventeen pictures are saved. Four subjects remain, then I’ll review the full set together at the game’s display size.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-c16c3c19-ee04-4ef2-95f0-811d43eff7ff.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/bump.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 272ms:
+bump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1254, 1254), visible bounds (33, 254, 1216, 1069), final bounds (53, 26, 975, 948)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-b8d4cbe3-ed51-4caa-b69e-2937f32d0656.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/pump.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 353ms:
+pump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1254, 1254), visible bounds (0, 0, 918, 1215), final bounds (183, 77, 1024, 975)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-f31f3bec-abfb-440a-a371-71205ee54b1e.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/lump.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 308ms:
+lump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 8, 1236, 1254), visible bounds (40, 94, 1215, 1174), final bounds (47, 49, 962, 971)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+src, out = map(Path, sys.argv[1:])
+with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    canvas.paste(subject, offset)
+    assert not any(canvas.getchannel(\"A\").getpixel(p) for p in [(0,0),(0,1023),(1023,0),(1023,1023)])
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-804c064b-dd25-4b76-b7b6-e7ce8a50abdc.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dump.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 347ms:
+dump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 9, 1251, 1254), visible bounds (25, 131, 1232, 1115), final bounds (59, 69, 961, 967)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordContactCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path(sys.argv[1])
+words = sys.argv[2:]
+background = \"#f5f7fa\"
+ink = \"#192536\"
+sheet = Image.new(\"RGB\", (960, 544), background)
+draw = ImageDraw.Draw(sheet)
+fonts = Path(\"C:/Windows/Fonts\")
+title = ImageFont.truetype(str(fonts / \"segoeuib.ttf\"), 24)
+label = ImageFont.truetype(str(fonts / \"seguisb.ttf\"), 16)
+draw.text((24, 18), \"Sight-word families, batch 2\", fill=ink, font=title)
+checker = Image.new(\"RGBA\", (120, 120), \"#fbfcfd\")
+tiles = ImageDraw.Draw(checker)
+for row in range(10):
+    for col in range(10):
+        if (row + col) % 2:
+            x, y = col * 12, row * 12
+            tiles.rectangle((x, y, x + 11, y + 11), fill=\"#e1e6ed\")
+for i, word in enumerate(words):
+    col, row = i % 7, i // 7
+    x, y = 24 + col * 132, 62 + row * 158
+    path = folder / f\"{word}.png\"
+    with Image.open(path) as art:
+        assert (art.format, art.mode, art.size) == (\"PNG\", \"RGBA\", (1024, 1024)), path
+        tile = Image.alpha_composite(checker, art.resize((120, 120), Image.Resampling.LANCZOS))
+    sheet.paste(tile.convert(\"RGB\"), (x, y))
+    draw.text((x + 60, y + 138), word, font=label, fill=ink, anchor=\"mm\")
+sheet.save(folder / \"contact-sheet.png\", optimize=True)
+'@
+"'$wordContactCode | python - '"'docs/word-art-redo/2026-12-07-sight-families/batch-2' bud thud spud dish swish squish dash crash splash flash king ring wing lamp ramp damp stamp bump pump lump dump" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 520ms:
+codex
+All 21 subjects are generated. The contact sheet exposed two things to fix before delivery, a faint background patch around the pump and the hard wrist edge on “squish.” I’ll also sharpen the contrast between the fruit bat’s wing and body.
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordImageCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image
+for source, target in zip(sys.argv[1::2], sys.argv[2::2], strict=True):
+ src, out = Path(source), Path(target)
+ with Image.open(src) as raw:
+    assert raw.mode == \"RGBA\", f\"Expected generated RGBA, found {raw.mode}\"
+    alpha = raw.getchannel(\"A\")
+    bounds = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert bounds and alpha.getextrema() == (0, 255), \"Missing a cutout or true alpha\"
+    x0, y0, x1, y1 = bounds
+    span = max(x1-x0, y1-y0)
+    scale = 870/span
+    subject = raw.resize(tuple(round(n*scale) for n in raw.size), Image.Resampling.LANCZOS)
+    canvas = Image.new(\"RGBA\", (1024, 1024))
+    offset = tuple(round(512 - n*scale/2) for n in (x0+x1, y0+y1))
+    paste_x, paste_y = offset
+    # Keep a transparent frame outside the centred image, including its soft edge.
+    left, top = max(32, paste_x), max(32, paste_y)
+    right, bottom = min(992, paste_x + subject.width), min(992, paste_y + subject.height)
+    framed = subject.crop((left-paste_x, top-paste_y, right-paste_x, bottom-paste_y))
+    canvas.paste(framed, (left, top))
+    final_bbox = canvas.getchannel('A').point(lambda p: 255 if p >= 16 else 0).getbbox()
+    assert abs(max(final_bbox[2]-final_bbox[0], final_bbox[3]-final_bbox[1])-870) <= 3, final_bbox
+    canvas.save(out, optimize=True)
+    print(f\"{out.name}: {raw.size}, alpha {alpha.getextrema()}, alpha bounds {alpha.getbbox()}, visible bounds {bounds}, final bounds {canvas.getchannel('A').getbbox()}\")
+'@
+"'$wordImageCode | python - '"'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-7fd5213c-13f0-4cf6-af7a-c53fd7db44aa.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/bud.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-a063bc42-57c1-4195-9c9a-660ea3264f47.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/thud.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-b4683832-45ac-46de-b55e-1abd4b1f0080.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/spud.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-e6d96eaa-e587-421a-9566-8fa477730a31.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dish.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-ef3ea8e4-7b57-4ddf-8e86-4dfeef96242f.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/swish.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-cfe983bc-7c15-4c5b-9b0a-adcfa3811aef.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/squish.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-75085b48-f96d-4b60-806e-afda77a7a3bc.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dash.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-c29ae5e0-a81e-402c-9a49-b594533e0403.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/crash.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-b9a6a8ea-53af-40d4-80cf-15272e5f33c3.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/splash.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-704dec12-0366-4773-82b1-31e740d7771e.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/flash.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-d7007359-5453-47c0-93dd-8d090790f036.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/king.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-f7968521-3160-4927-b425-a80689c1151a.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/ring.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-15ca030f-be1f-47ed-b6bb-c1b5b36a5b74.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/wing.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-24aaac7e-8de8-48ef-965e-dbd5d266451f.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/lamp.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-040ae72c-c495-44f8-9f72-5b1c736c29f8.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/ramp.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-5d8d5bc8-f479-45d1-9f4d-28c31407d768.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/damp.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-553dd4bc-2207-45d2-9138-b6b5826a50ff.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/stamp.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-c16c3c19-ee04-4ef2-95f0-811d43eff7ff.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/bump.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-976feef4-a51e-46b8-8712-0fe539abfa26.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/pump.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-f31f3bec-abfb-440a-a371-71205ee54b1e.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/lump.png' 'E:\\.codex\\generated_images\\01a24efd-a9bb-7992-b367-01b49d818014\\exec-804c064b-dd25-4b76-b7b6-e7ce8a50abdc.png' 'docs/word-art-redo/2026-12-07-sight-families/batch-2/dump.png'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 3659ms:
+bud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 23, 1224, 1254), visible bounds (136, 55, 1134, 1215), final bounds (36, 53, 954, 976)
+thud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 9, 1238, 1254), visible bounds (40, 137, 1210, 1115), final bounds (47, 54, 967, 979)
+spud.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1251, 1254), visible bounds (86, 265, 1169, 1049), final bounds (33, 32, 992, 991)
+dish.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1244, 1222), visible bounds (53, 225, 1183, 1121), final bounds (36, 32, 991, 927)
+swish.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 10, 1254, 1254), visible bounds (52, 41, 1060, 1227), final bounds (104, 54, 992, 967)
+squish.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 23, 1230, 1254), visible bounds (118, 86, 1116, 1212), final bounds (35, 32, 986, 980)
+dash.png: (1254, 1254), alpha (0, 255), alpha bounds (24, 21, 1240, 1254), visible bounds (28, 431, 1235, 812), final bounds (74, 79, 951, 968)
+crash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1254, 1254), visible bounds (68, 95, 1185, 1193), final bounds (32, 32, 992, 987)
+splash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1240, 1254), visible bounds (34, 75, 1217, 1208), final bounds (52, 40, 964, 962)
+flash.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1250, 1254), visible bounds (158, 65, 1098, 1215), final bounds (37, 32, 983, 977)
+king.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 15, 1250, 1254), visible bounds (94, 52, 1161, 1182), final bounds (48, 48, 983, 987)
+ring.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 21, 1248, 1254), visible bounds (116, 163, 1127, 1111), final bounds (32, 32, 992, 990)
+wing.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1241, 1254), visible bounds (15, 259, 1238, 995), final bounds (66, 66, 949, 958)
+lamp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1238, 1234), visible bounds (235, 18, 1019, 1216), final bounds (57, 64, 955, 961)
+ramp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 37, 1234, 1232), visible bounds (33, 119, 1224, 1154), final bounds (53, 75, 953, 947)
+damp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 23, 1240, 1254), visible bounds (49, 345, 1210, 1071), final bounds (40, 32, 970, 921)
+stamp.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 19, 1242, 1254), visible bounds (74, 65, 1175, 1188), final bounds (35, 42, 988, 989)
+bump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1254, 1254), visible bounds (33, 254, 1216, 1069), final bounds (53, 38, 975, 948)
+pump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 0, 1222, 1223), visible bounds (326, 50, 928, 1212), final bounds (43, 40, 958, 956)
+lump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 8, 1236, 1254), visible bounds (40, 94, 1215, 1174), final bounds (47, 49, 962, 971)
+dump.png: (1254, 1254), alpha (0, 255), alpha bounds (0, 9, 1251, 1254), visible bounds (25, 131, 1232, 1115), final bounds (59, 69, 961, 967)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordContactCode = @'"'
+import sys
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+folder = Path(sys.argv[1])
+words = sys.argv[2:]
+background = \"#f5f7fa\"
+ink = \"#192536\"
+sheet = Image.new(\"RGB\", (960, 544), background)
+draw = ImageDraw.Draw(sheet)
+fonts = Path(\"C:/Windows/Fonts\")
+title = ImageFont.truetype(str(fonts / \"segoeuib.ttf\"), 24)
+label = ImageFont.truetype(str(fonts / \"seguisb.ttf\"), 16)
+draw.text((24, 18), \"Sight-word families, batch 2\", fill=ink, font=title)
+checker = Image.new(\"RGBA\", (120, 120), \"#fbfcfd\")
+tiles = ImageDraw.Draw(checker)
+for row in range(10):
+    for col in range(10):
+        if (row + col) % 2:
+            x, y = col * 12, row * 12
+            tiles.rectangle((x, y, x + 11, y + 11), fill=\"#e1e6ed\")
+for i, word in enumerate(words):
+    col, row = i % 7, i // 7
+    x, y = 24 + col * 132, 62 + row * 158
+    path = folder / f\"{word}.png\"
+    with Image.open(path) as art:
+        assert (art.format, art.mode, art.size) == (\"PNG\", \"RGBA\", (1024, 1024)), path
+        tile = Image.alpha_composite(checker, art.resize((120, 120), Image.Resampling.LANCZOS))
+    sheet.paste(tile.convert(\"RGB\"), (x, y))
+    draw.text((x + 60, y + 138), word, font=label, fill=ink, anchor=\"mm\")
+sheet.save(folder / \"contact-sheet.png\", optimize=True)
+'@
+"'$wordContactCode | python - '"'docs/word-art-redo/2026-12-07-sight-families/batch-2' bud thud spud dish swish squish dash crash splash flash king ring wing lamp ramp damp stamp bump pump lump dump" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordPromptText = @'"'
+# Batch 2 image generation prompts
+
+Each picture used a separate call to the built-in image generation tool with transparent background enabled. Each selected follow-up used the original generated image as a reference.
+
+## bud.png
+
+"'```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A single closed pink rose bud on a short green stem with two leaves.
+```
+
+## thud.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big ripe coconut landing on sand with a puff of sand flying up (thud).
+```
+
+## spud.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One whole brown potato (spud) with a little soil on it.
+```
+
+## dish.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A round white pet food dish full of dry dog food.
+```
+
+## swish.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A horse'"'s long brown tail swishing sideways in motion, shown from behind the horse's back legs.
+"'```
+
+## squish.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A child'"'s hand squishing a soft yellow stress ball, the ball bulging between fingers.
+"'```
+
+### Follow-up 1 (selected)
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A child'"'s hand squishing a soft yellow stress ball, the ball bulging between fingers.
+
+Keep the same realistic child's hand with five anatomically correct digits and the soft yellow ball visibly bulging between the fingers. Frame the complete yellow ball and hand with generous clear margins. Shorten the visible forearm and let its end fade gently and naturally to zero alpha below the wrist, entirely inside the image. Use actual transparent alpha. No straight cut or hard edge where the forearm ends, no backdrop or cast shadow. Keep the grip and ball crisp.
+"'```
+
+## dash.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A cheetah running at full speed, side view, legs stretched (dash).
+```
+
+## crash.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+Two toy wooden building blocks towers crashing down, blocks tumbling in the air.
+```
+
+## splash.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A sea otter splashing into water, a big splash of droplets around it.
+```
+
+## flash.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+An old-style camera with its flash going off, a bright white burst of light.
+```
+
+## king.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A golden king'"'s crown with red velvet and jewels.
+"'```
+
+## ring.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A gold ring with a single sparkling clear stone.
+```
+
+## wing.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones.
+```
+
+### Follow-up 1 (selected)
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+One outstretched wing of a fruit bat, showing the thin skin stretched between the long finger bones.
+
+Keep one outstretched anatomically accurate fruit bat wing, with all its finger bones, thin membranes and full wingtip within the square. Make the wing crisply focused and naturally coloured. Keep the attached small fruit bat head and upper body a little softer and paler, with any cropped lower body fading gently to zero alpha instead of ending in a hard cut. Use a truly transparent background and clean cutout.
+```
+
+## lamp.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A table lamp with a cream lampshade, switched on and glowing.
+```
+
+## ramp.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A wooden ramp sloping up to a box, a guinea pig walking up it.
+```
+
+## damp.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A damp folded blue towel with water drops on it and a small puddle under it.
+```
+
+## stamp.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A rubber ink stamp with a wooden handle, and a red paw-print it has stamped beside it.
+```
+
+## bump.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A small bump on the ground: a mole hill of fresh brown soil with a mole peeking out.
+```
+
+## pump.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A red bicycle pump standing upright, with its hose.
+```
+
+### Follow-up 1 (selected)
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A red bicycle pump standing upright, with its hose.
+
+Keep the same single red upright bicycle floor pump with its entire black handle, footplate, curved hose and metal valve connector visible in a centred studio product photo. Clean the cutout: remove all grey and white haze around and above the handle and make every pixel outside the pump fully transparent, including the openings between the hose and barrel. Use true alpha and keep every part of the pump well inside the square. No floor, background, shadow, lettering or extra objects.
+```
+
+## lump.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A big lump of grey rock, rough and round.
+```
+
+## dump.png
+
+```text
+Scientific educational word picture for Mammal Discovery Club, ages 4–7. One isolated subject in a 1024 × 1024 square with real transparent alpha. Center the complete intended subject, roughly 85% of the square along its longest dimension, with clear margin and a silhouette legible at 120 px. True anatomy, faithful natural colors, realistic texture, no ink outlines, anthropomorphism, text, watermark, background or ground shadow.
+
+Lifelike studio photograph cutout, soft directional studio light, neutral colour balance, subtle optical depth of field.
+
+A yellow toy dump truck tipping a load of sand out of its back.
+```
+
+'"'@
+"'$wordNotesText = @'"'
+Batch 2 review
+
+All 21 pictures were generated one at a time with the built-in image generation tool. The final pictures are 1024 × 1024 RGBA PNGs. The visible subjects are centred and span roughly 870 pixels along their longest dimension. The contact sheet shows the pictures in brief order at 120 px.
+
+The selected squish revision softens the end of the wrist. The selected pump revision removes the background haze and clears the opening beside the hose. The selected wing revision clears the framing around the wingtip and softens the body so the wing is the focus.
+
+'@
+Set-Content -LiteralPath 'docs/word-art-redo/2026-12-07-sight-families/batch-2/prompts.md' -Value "'$wordPromptText -Encoding UTF8 -NoNewline
+Set-Content -LiteralPath '"'docs/word-art-redo/2026-12-07-sight-families/batch-2/notes.txt' -Value "'$wordNotesText -Encoding UTF8 -NoNewline' in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 36ms:
+ succeeded in 521ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "git status --short -- 'docs/word-art-redo/2026-12-07-sight-families/batch-2'" in E:\Projects\Codex\mammals-weekly-game
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$wordVerifyCode = @'"'
+import re
+import sys
+from pathlib import Path
+from PIL import Image
+
+folder = Path(sys.argv[1])
+brief = (folder.parent / \"BRIEF-batch-2.md\").read_text(encoding=\"utf-8-sig\")
+prompts = (folder / \"prompts.md\").read_text(encoding=\"utf-8-sig\")
+pairs = re.findall(r\""'^## '"\\x60([a-z]+)\\.png\\x60\\s*\\x60{3}text\\n(.*?)\\n\\x60{3}\", brief, re.M | re.S)
+assert len(pairs) == 21
+assert {p.name for p in folder.glob(\"*.png\")} == {f\"{word}.png\" for word, _ in pairs} | {\"contact-sheet.png\"}
+for word, prompt in pairs:
+    assert f\"## {word}.png\\n\\n\\x60\\x60\\x60text\\n{prompt}\\n\\x60\\x60\\x60\" in prompts, word
+    file = folder / f\"{word}.png\"
+    with Image.open(file) as art:
+        assert (art.format, art.mode, art.size) == (\"PNG\", \"RGBA\", (1024, 1024)), file
+        alpha = art.getchannel(\"A\")
+        assert alpha.getextrema() == (0, 255), file
+        x0, y0, x1, y1 = alpha.getbbox()
+        assert min(x0, y0, 1024 - x1, 1024 - y1) >= 32, file
+        x0, y0, x1, y1 = alpha.point(lambda p: 255 if p >= 16 else 0).getbbox()
+        assert 867 <= max(x1 - x0, y1 - y0) <= 873, file
+        assert max(abs(x0 + x1 - 1024), abs(y0 + y1 - 1024)) <= 4, file
+with Image.open(folder / \"contact-sheet.png\") as sheet:
+    sheet.verify()
+assert (folder / \"notes.txt\").stat().st_size > 0
+print(\"Verified 21 brief IDs, exact prompts, RGBA PNG encoding, 1024-pixel square, subject scale and centring, fully transparent margins, notes and contact sheet.\")
+print(\"Folder contents:\", \", \".join(sorted(file.name for file in folder.iterdir())))
+'@
+"'$wordVerifyCode | python - '"'docs/word-art-redo/2026-12-07-sight-families/batch-2'" in E:\Projects\Codex\mammals-weekly-game
+ succeeded in 28ms:
+?? docs/word-art-redo/2026-12-07-sight-families/batch-2/
+
+ succeeded in 297ms:
+Verified 21 brief IDs, exact prompts, RGBA PNG encoding, 1024-pixel square, subject scale and centring, fully transparent margins, notes and contact sheet.
+Folder contents: bud.png, bump.png, codex-log.txt, contact-sheet.png, crash.png, damp.png, dash.png, dish.png, dump.png, flash.png, king.png, lamp.png, lump.png, notes.txt, prompts.md, pump.png, ramp.png, ring.png, splash.png, spud.png, squish.png, stamp.png, swish.png, thud.png, wing.png
+
+codex
+Made all 21 studio-photo pictures with the built-in image generator and saved them in [batch-2](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2). Verified every picture is a 1024 × 1024 RGBA PNG with transparent margins and reviewed the full set at 120 px.
+
+[Contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/contact-sheet.png) · [Review notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/notes.txt) · [Exact prompts and follow-up edits](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/prompts.md)
+tokens used
+82,444
+Made all 21 studio-photo pictures with the built-in image generator and saved them in [batch-2](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2). Verified every picture is a 1024 × 1024 RGBA PNG with transparent margins and reviewed the full set at 120 px.
+
+[Contact sheet](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/contact-sheet.png) · [Review notes](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/notes.txt) · [Exact prompts and follow-up edits](/E:/Projects/Codex/mammals-weekly-game/docs/word-art-redo/2026-12-07-sight-families/batch-2/prompts.md)

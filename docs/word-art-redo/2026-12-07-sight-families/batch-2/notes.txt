@@ -1,0 +1,5 @@
+﻿Batch 2 review
+
+All 21 pictures were generated one at a time with the built-in image generation tool. The final pictures are 1024 × 1024 RGBA PNGs. The visible subjects are centred and span roughly 870 pixels along their longest dimension. The contact sheet shows the pictures in brief order at 120 px.
+
+The selected squish revision softens the end of the wrist. The selected pump revision removes the background haze and clears the opening beside the hose. The selected wing revision clears the framing around the wingtip and softens the body so the wing is the focus.

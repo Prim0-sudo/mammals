@@ -472,3 +472,5 @@ Codex drew 30 outlines from `docs/line-art/` (originals, prompts and notes in `d
 - Plan, if the owner upgrades: Workers Paid ($5 a month) raises the limit to 100,000 files per version. It also needs Wrangler 4.34 or later, and the release script's hard-coded 20,000 check changed. The Pro plan doesn't help here.
 - Owner question: upgrade to Workers Paid, bundle the voice clips on Free, or both?
 - Done 7 Dec 2026: the owner bought Workers Paid ($5 a month). Wrangler is already 4.152. Still to do: in ludimi-field-guide, change scripts/package-games.mjs (branch auto-release/deployed, lines 36-37) from 20000 to 100000, then push with the owner's OK so the next auto-release goes out. Bundling the voice clips can wait until all the themes are done.
+- Done 7 Dec 2026: the release limit is raised to 100,000 in ludimi-field-guide (design/field-guide a1ce3e8, pushed with the owner's OK). A dry-run release (run 47760673163) is checking it.
+- Done: family pictures batch 2 (21 Codex studio photos) are wired in. Every family word in all 36 weeks now has a picture. The sheets are rebuilt.

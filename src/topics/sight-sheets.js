@@ -2,13 +2,13 @@
 export const sightSheetsPack = {
   "title": "Take-home sight words",
   "path": "assets/printables/sight-words/sight-words-all-a4-v2.pdf",
-  "bytes": 6063606,
+  "bytes": 6565074,
   "pageCount": 36,
   "pages": 91,
   "compactPath": "assets/printables/sight-words/sight-words-all-compact-a4-v2.pdf",
-  "compactBytes": 5944550,
+  "compactBytes": 6446139,
   "a5Path": "assets/printables/sight-words/sight-words-all-compact-a5-v2.pdf",
-  "a5Bytes": 9014138,
+  "a5Bytes": 9516986,
   "weeks": [
     {
       "week": 1,
@@ -253,50 +253,50 @@ export const sightSheetsPack = {
     {
       "week": 31,
       "path": "assets/printables/sight-words/sight-words-week-31-a4-v2.pdf",
-      "bytes": 273722,
+      "bytes": 350771,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-31-compact-a4-v2.pdf",
-      "compactBytes": 268926
+      "compactBytes": 345985
     },
     {
       "week": 32,
       "path": "assets/printables/sight-words/sight-words-week-32-a4-v2.pdf",
-      "bytes": 252810,
+      "bytes": 312093,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-32-compact-a4-v2.pdf",
-      "compactBytes": 247705
+      "compactBytes": 307004
     },
     {
       "week": 33,
       "path": "assets/printables/sight-words/sight-words-week-33-a4-v2.pdf",
-      "bytes": 245730,
+      "bytes": 350491,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-33-compact-a4-v2.pdf",
-      "compactBytes": 241410
+      "compactBytes": 346188
     },
     {
       "week": 34,
       "path": "assets/printables/sight-words/sight-words-week-34-a4-v2.pdf",
-      "bytes": 193492,
+      "bytes": 266983,
       "pages": 2,
       "compactPath": "assets/printables/sight-words/sight-words-week-34-compact-a4-v2.pdf",
-      "compactBytes": 192078
+      "compactBytes": 265594
     },
     {
       "week": 35,
       "path": "assets/printables/sight-words/sight-words-week-35-a4-v2.pdf",
-      "bytes": 173106,
+      "bytes": 257208,
       "pages": 2,
       "compactPath": "assets/printables/sight-words/sight-words-week-35-compact-a4-v2.pdf",
-      "compactBytes": 170943
+      "compactBytes": 255098
     },
     {
       "week": 36,
       "path": "assets/printables/sight-words/sight-words-week-36-a4-v2.pdf",
-      "bytes": 160787,
+      "bytes": 263527,
       "pages": 2,
       "compactPath": "assets/printables/sight-words/sight-words-week-36-compact-a4-v2.pdf",
-      "compactBytes": 158849
+      "compactBytes": 261589
     }
   ]
 };
