@@ -1,4 +1,4 @@
-"""Word Play take-home sheets (owner, 6 Dec 2026): one A4 sheet per week (25), plus all-weeks packs in A4
+"""Word Play take-home sheets (owner, 6 Dec 2026): one A4 sheet per week (36), plus all-weeks packs in A4
 and A5, like the take-home sight word sheets. No pictures: big words in two colours, and the shared school
 print tracing letters (scripts/school_print.py). Writes src/topics/word-play-sheets.js.
 
@@ -151,7 +151,7 @@ for wk in weeks:
     size = a4(os.path.join(OUTDIR, name), [wk], f'{APP}: Word Play week {wk["week"]}')
     weekly.append({'week': wk['week'], 'path': rel(name), 'bytes': size})
 ALL4, ALL5 = 'word-play-all-a4-v1.pdf', 'word-play-all-a5-v1.pdf'
-all4 = a4(os.path.join(OUTDIR, ALL4), weeks, f'{APP}: take-home Word Play, weeks 1 to 25')
+all4 = a4(os.path.join(OUTDIR, ALL4), weeks, f'{APP}: take-home Word Play, weeks 1 to {len(weeks)}')
 c5 = canvas.Canvas(os.path.join(OUTDIR, ALL5), pagesize=landscape(A4))
 c5.setTitle(f'{APP}: take-home Word Play (A5)'); c5.setAuthor(APP)
 for wk in weeks:

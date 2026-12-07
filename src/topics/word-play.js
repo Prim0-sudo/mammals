@@ -647,8 +647,8 @@ export const meaningLine = ({ word, meanings }) => `${cap(word)}. ${meanings.map
 export const verbLine = ([now, past]) => `Today I ${now}. Yesterday I ${past}.`;
 export const wordLine = (word) => `The word is ${word}.`;
 
-// 25 weeks: 2 opposite pairs, 1 similar pair, 1 two-meaning word and 1 verb, in list order.
-export const WORD_PLAY_WEEKS = Array.from({ length: 25 }, (_, i) => ({
+// 36 weeks (a school year, owner 7 Dec 2026): 2 opposite pairs, 1 similar pair, 1 two-meaning word and 1 verb, in list order.
+export const WORD_PLAY_WEEKS = Array.from({ length: 36 }, (_, i) => ({
   week: i + 1,
   opposites: [OPPOSITES[2 * i], OPPOSITES[2 * i + 1]],
   similar: SIMILAR[i],

@@ -1,5 +1,10 @@
 # Continue here — 24 November 2026
 
+## Word Play goes to 36 weeks (7 Dec 2026, owner) — committed, not pushed
+- WORD_PLAY_WEEKS is now 36 long (the lists already had enough items). There are 36 week sheets plus rebuilt all-weeks packs in A4 and A5, and 68 new voice clips.
+- Insects and Plants need the same change (port note to follow with the 36-week sight words).
+- Owner: "We will replace the images with own art later" (for selling).
+
 ## Readers move to 36 books and all ~300 Peter and Jane key words (7 Dec 2026, owner) — planning
 - Owner: "moving to 36 books and with all the 300 total keywords". Told StoryLoom (Weekly readers session) and sent it a proposal; waiting for its reply.
 - Plan and the list of app changes: docs/READERS-36-PLAN.md. Nothing in the app has changed yet.

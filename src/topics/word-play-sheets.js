@@ -2,10 +2,10 @@
 export const wordPlaySheetsPack = {
   "title": "Take-home Word Play",
   "path": "assets/printables/word-play/word-play-all-a4-v1.pdf",
-  "bytes": 884283,
+  "bytes": 1287148,
   "a5Path": "assets/printables/word-play/word-play-all-a5-v1.pdf",
-  "a5Bytes": 1658444,
-  "pageCount": 25,
+  "a5Bytes": 2458099,
+  "pageCount": 36,
   "weeks": [
     {
       "week": 1,
@@ -131,6 +131,61 @@ export const wordPlaySheetsPack = {
       "week": 25,
       "path": "assets/printables/word-play/word-play-week-25-a4-v1.pdf",
       "bytes": 130416
+    },
+    {
+      "week": 26,
+      "path": "assets/printables/word-play/word-play-week-26-a4-v1.pdf",
+      "bytes": 132666
+    },
+    {
+      "week": 27,
+      "path": "assets/printables/word-play/word-play-week-27-a4-v1.pdf",
+      "bytes": 128794
+    },
+    {
+      "week": 28,
+      "path": "assets/printables/word-play/word-play-week-28-a4-v1.pdf",
+      "bytes": 133012
+    },
+    {
+      "week": 29,
+      "path": "assets/printables/word-play/word-play-week-29-a4-v1.pdf",
+      "bytes": 129776
+    },
+    {
+      "week": 30,
+      "path": "assets/printables/word-play/word-play-week-30-a4-v1.pdf",
+      "bytes": 136622
+    },
+    {
+      "week": 31,
+      "path": "assets/printables/word-play/word-play-week-31-a4-v1.pdf",
+      "bytes": 131086
+    },
+    {
+      "week": 32,
+      "path": "assets/printables/word-play/word-play-week-32-a4-v1.pdf",
+      "bytes": 123825
+    },
+    {
+      "week": 33,
+      "path": "assets/printables/word-play/word-play-week-33-a4-v1.pdf",
+      "bytes": 136570
+    },
+    {
+      "week": 34,
+      "path": "assets/printables/word-play/word-play-week-34-a4-v1.pdf",
+      "bytes": 136054
+    },
+    {
+      "week": 35,
+      "path": "assets/printables/word-play/word-play-week-35-a4-v1.pdf",
+      "bytes": 138550
+    },
+    {
+      "week": 36,
+      "path": "assets/printables/word-play/word-play-week-36-a4-v1.pdf",
+      "bytes": 136130
     }
   ]
 };

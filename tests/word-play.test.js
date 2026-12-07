@@ -40,8 +40,8 @@ test("Word Play: British spelling", () => {
   assert.doesNotMatch(text, american);
 });
 
-test("Word Play: 25 weeks taken from the front of each list", () => {
-  assert.equal(WORD_PLAY_WEEKS.length, 25);
+test("Word Play: 36 weeks taken from the front of each list", () => {
+  assert.equal(WORD_PLAY_WEEKS.length, 36);
   WORD_PLAY_WEEKS.forEach((w, i) => {
     assert.equal(w.week, i + 1);
     assert.deepEqual(w.opposites, [OPPOSITES[2 * i], OPPOSITES[2 * i + 1]]);

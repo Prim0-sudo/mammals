@@ -1,6 +1,6 @@
 // Word Play (owner, 6 Dec 2026): its own Home card, shared by every Ludimi app. No pictures at all:
 // big word cards in the theme's colours. Every word and meaning plays from the af_heart bank.
-//   Top: 25 weeks. Each week has 2 opposite pairs, 1 similar-word pair, 1 two-meaning word and
+//   Top: 36 weeks. Each week has 2 opposite pairs, 1 similar-word pair, 1 two-meaning word and
 //        1 verb with its past form, a Find the word check and "The class knows week N" tick.
 //   Below: the full lists (opposites, similar words, two meanings, verbs) with a search box.
 //        Tapping a row opens it as a big centred card and says it.
