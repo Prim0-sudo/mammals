@@ -1,5 +1,10 @@
 # Continue here — 24 November 2026
 
+## Readers move to 36 books and all ~300 Peter and Jane key words (7 Dec 2026, owner) — planning
+- Owner: "moving to 36 books and with all the 300 total keywords". Told StoryLoom (Weekly readers session) and sent it a proposal; waiting for its reply.
+- Plan and the list of app changes: docs/READERS-36-PLAN.md. Nothing in the app has changed yet.
+- **Owner questions:** the sheet layout for weeks with 16 to 30 words; whether word families carry on to 36 weeks; whether Word Play stays at 25 weeks.
+
 ## Pixel pictures fill the whole square (6 Dec 2026, owner) — pushed 6 Dec (2b77dbc)
 - Owner: pixel art "should be a full cube, not just the animal". Their example is the KS1 pixel art colour-by-number sheets: every square has a number, the background too.
 - All six pictures are now 16 x 16 with no blank squares: light blue sky above, green grass below (the whale has sea green water, and its belly and spout are now white). Sky and ground are the last two colours in each key.
