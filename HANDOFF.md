@@ -1,5 +1,12 @@
 # Continue here — 7 December 2026
 
+## Nursery Round-up: four more pairs (8 Dec 2026, owner: "do the no 4") — committed, not pushed
+- New pairs: hedgehog–hoglet, rabbit–kit, hare–leveret, llama–cria. That makes 15 pairs, so every round is all new.
+- The babies are game pictures, not word pictures: assets/topics/mammals/games/babies/<id>.webp (BABY_ART in nursery.js). Codex made them from docs/game-art/codex-nursery-babies-2.md; originals are in docs/game-art/babies-2/.
+- 117 new af_heart lines recorded. All checks pass (tests 88, check, build, browser, homeward, layout).
+- Port note sent to Insects and Plants (only if their Nursery game has pairs).
+- Literacy pack: the owner said build it (8 Dec). That work is in its own session.
+
 ## Debloat run (7 Dec 2026, owner) — committed 3fa8caf, not pushed
 - 252 unused files removed: 209 orphan voice clips, 31 sprite frames (games use the sheets), detective/, landing-animations/, two old woodland backgrounds, club-badge.
 - The Homeward Trail background went from 2.2 MB to 0.4 MB.

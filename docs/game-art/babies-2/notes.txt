@@ -1,0 +1,7 @@
+Four lone baby pictures for Nursery Round-up.
+
+The built-in image tool generated each picture individually in transparent-background mode using the exact three-paragraph prompt and the rabbit.png and hare.png style references. The kit and leveret were regenerated with the same prompts to compare their silhouettes.
+
+The four deliverables are 1024 x 1024 RGBA PNGs. The cutouts were resampled and centred on transparent canvases, retaining the generated alpha edges. Each cutout spans about 85% of the canvas along its longest dimension.
+
+Each baby appears alone. Dark-charcoal review showed clear edges free of visible matte, halo, background box and cast ground shadow. All four silhouettes were reviewed at 120 px. The selected leveret has tucked hind legs and a fairly upright chest.
