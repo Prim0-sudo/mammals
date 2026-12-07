@@ -1,5 +1,12 @@
 # Continue here — 7 December 2026
 
+## Debloat run (7 Dec 2026, owner) — committed 3fa8caf, not pushed
+- 252 unused files removed: 209 orphan voice clips, 31 sprite frames (games use the sheets), detective/, landing-animations/, two old woodland backgrounds, club-badge.
+- The Homeward Trail background went from 2.2 MB to 0.4 MB.
+- All checks pass. Port note sent to Insects and Plants.
+- Not done: menu and vocabulary pictures are 1024–1254 px (about 0.4 MB each). They could be resized; that's left for the owner to decide.
+- Next: the final blueprint, after the readers (waiting on StoryLoom).
+
 ## Offline play and "Save for offline" button (7 Dec 2026, owner) — pushed by Web (197023b)
 - Done in ludimi-field-guide, not this repo: worktree E:/Projects/Codex/ludimi-offline-wt, branch offline-games (35baffd, a2ccc5e). Not pushed, not deployed.
 - Each topic page (/games/<topic>/) gets a Save for offline button. It saves the game minus videos and PDFs (Mammals is 250 MB) and has a Remove button. Games already played also open offline.
