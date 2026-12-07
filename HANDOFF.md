@@ -1,4 +1,16 @@
-# Continue here — 7 December 2026
+# Continue here — 8 December 2026
+
+## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — committed, NOT pushed
+- **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
+- **Mammals (9255b4f):** src/core/literacy.js loads the pack, and literacy.lock.json pins it. npm start, test and check link vendor/literacy to the pack (scripts/link-literacy.mjs). 3,041 files are out of this repo. npm test 81/81, browser tests 28/28 and 9/9, and check all pass. Checked in the browser: Word Play, sight words (all 36 weeks, no broken pictures) and the alphabet.
+- **Site (ludimi-field-guide, worktree E:/Projects/Codex/ludimi-field-guide-literacy, branch literacy/shared-pack, 04da868, from design/field-guide):** serves the pack at /_shared/literacy/v1/ and /_shared/literacy/assets/, tells each game with a lock where it is, and check-build checks it. Built with Mammals on the pack: check-build passes, and Mammals on the built site loads its code, clips and sheets from /_shared/.
+- **Owner questions:**
+  1. May I create the GitHub repo Prim0-sudo/ludimi-literacy (private) and push the pack?
+  2. The push order must be pack, then site, then Mammals. If Mammals main goes first, the auto-release ships a Mammals that can't find the pack. OK to push in that order when you say?
+  3. Insects and Plants next (same move; their own pictures and sheets stay)?
+- **Offline:** the site's offline saving (the Web session's work) must also save /_shared/literacy/ for games that use it. The Mammals session has been told.
+- **Merge note:** the main checkout has uncommitted changes to src/audio/heart-manifest.json. After merging this branch, rerun node tools/voice/build.mjs to regenerate it.
+- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. Worth a look in a real browser.
 
 ## Debloat run (7 Dec 2026, owner) — committed 3fa8caf, not pushed
 - 252 unused files removed: 209 orphan voice clips, 31 sprite frames (games use the sheets), detective/, landing-animations/, two old woodland backgrounds, club-badge.
