@@ -471,3 +471,4 @@ Codex drew 30 outlines from `docs/line-art/` (originals, prompts and notes in `d
 - Cloudflare: ludimi-main was last deployed 6 Dec 15:26 by wrangler with the old pins. No Pages project is involved.
 - Plan, if the owner upgrades: Workers Paid ($5 a month) raises the limit to 100,000 files per version. It also needs Wrangler 4.34 or later, and the release script's hard-coded 20,000 check changed. The Pro plan doesn't help here.
 - Owner question: upgrade to Workers Paid, bundle the voice clips on Free, or both?
+- Done 7 Dec 2026: the owner bought Workers Paid ($5 a month). Wrangler is already 4.152. Still to do: in ludimi-field-guide, change scripts/package-games.mjs (branch auto-release/deployed, lines 36-37) from 20000 to 100000, then push with the owner's OK so the next auto-release goes out. Bundling the voice clips can wait until all the themes are done.
