@@ -26,3 +26,10 @@ The owner changed the plan: there are now 36 weekly readers covering all of Pete
 - Families: one a week for all 36 (StoryLoom agrees), so 11 more families.
 - StoryLoom builds the list (its draft is pj-new-words-by-level.md in its notes). It wants 7a and 12a (lost in the OCR) checked against the archive.org scans. The owner approves the sort of key words versus names and nouns.
 - StoryLoom is holding Book 13 until the list is agreed.
+
+## Owner's answers (7 Dec, later)
+- Get the full key word list right. 7a and 12a still need checking; archive.org has text scans of 4c and 12c, but a first search found no 7a scan.
+- Sheets: 2 or 3 sheets a week, plus one compact sheet with all the week's words that the teacher can pick by age and level. Smaller text is fine, and all worksheets should waste less space.
+- Add the 11 remaining word families (36 in all). StoryLoom chooses them.
+- Word Play goes to 36 weeks.
+- c books: yes, in Peter and Jane the c books are writing and phonics workbooks, not more story. **Proposal (owner to confirm):** every one of our weeks keeps a real story, and the c books' job is done by that week's take-home sheets, word family and Word Play.

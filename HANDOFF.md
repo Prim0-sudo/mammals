@@ -3,7 +3,9 @@
 ## Readers move to 36 books and all ~300 Peter and Jane key words (7 Dec 2026, owner) — planning
 - Owner: "moving to 36 books and with all the 300 total keywords". Told StoryLoom (Weekly readers session) and sent it a proposal; waiting for its reply.
 - Plan and the list of app changes: docs/READERS-36-PLAN.md. Nothing in the app has changed yet.
-- **Owner questions:** the sheet layout for weeks with 16 to 30 words; whether word families carry on to 36 weeks; whether Word Play stays at 25 weeks.
+- Owner answered (7 Dec): 2-3 sheets a week plus one compact all-words sheet, less wasted space; 36 word families; Word Play to 36 weeks; get the full key word list right. Told StoryLoom; it picks families 26-36 and builds the list. I check 7a/12a.
+- c books are writing/phonics workbooks in Peter and Jane, not story. Proposal: every week keeps a story; our sheets, family and Word Play do the c-book job.
+- **Owner questions:** OK with the c-book plan? Keep Books 1-12 as they are (StoryLoom recommends) or redo them? Approve the key-word vs names/nouns sort when StoryLoom sends it.
 
 ## Pixel pictures fill the whole square (6 Dec 2026, owner) — pushed 6 Dec (2b77dbc)
 - Owner: pixel art "should be a full cube, not just the animal". Their example is the KS1 pixel art colour-by-number sheets: every square has a number, the background too.
