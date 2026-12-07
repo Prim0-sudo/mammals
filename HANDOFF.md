@@ -4,6 +4,7 @@
 - **New rule:** every theme gets a debloat and efficiency run just before its final blueprint is written and work moves to the next app (also in E:/Projects/AGENTS.md). **Task for Mammals:** do this run before its final blueprint.
 - Books: wait for StoryLoom. Owner watched the new videos: "much more consistent quality", better than the old ones by far. Insects video scripts approved (sent to Insects).
 - Nursery Round-up young-animal art: later, when there's a chance. Owner's own art: drop it from the list; the owner will raise it.
+- **Done:** Media > Presentation lesson picker is now a "Lesson" dropdown, not four buttons (owner: "this should probably be a drop down"). Port note sent to Insects and Plants.
 - Shared literacy packs: discussed in their own session from now on (the plan session needs the repository trusted first).
 
 ## Owner answers and new tasks (7 Dec 2026)

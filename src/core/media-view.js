@@ -100,7 +100,7 @@ export class MediaView {
     m.deck = DECKS.some(([id, d]) => id === m.deck && d.slides.length) ? m.deck : DECKS.find(([, d]) => d.slides.length)?.[0] ?? "full";
     m.slides ??= {};
     const [, deck, , about] = DECKS.find(([id]) => id === m.deck), slides = deck.slides, count = slides.length;
-    const picker = DECKS.filter(([, d]) => d.slides.length).length > 1 ? `<div class="presentation-decks" role="group" aria-label="Lesson">${DECKS.map(([id, , label]) => `<button type="button" data-presentation-deck="${id}" aria-pressed="${id === m.deck}">${label}</button>`).join("")}</div>` : "";
+    const picker = DECKS.filter(([, d]) => d.slides.length).length > 1 ? `<label class="presentation-decks">Lesson <select data-presentation-deck>${DECKS.filter(([, d]) => d.slides.length).map(([id, , label]) => `<option value="${id}"${id === m.deck ? " selected" : ""}>${label}</option>`).join("")}</select></label>` : "";
     if (!count) { body.innerHTML = `<section class="printables-library media-empty" aria-labelledby="presentation-title"><h2 id="presentation-title">${esc(deck.title)}</h2>${soon("The slides")}</section>`; return; }
     let index = Math.max(0, Math.min(count - 1, (m.deck === "full" ? m.slide : m.slides[m.deck]) | 0));
     const firstCheck = slides.findIndex((x) => x.id.startsWith("is-it-"));
@@ -154,12 +154,13 @@ export class MediaView {
       show(index === count - 1 ? 0 : index + 1);
     };
     const back = () => { if (!game.paused && index > 0) show(index - 1); };
-    body.querySelectorAll("[data-presentation-deck]").forEach((b) => (b.onclick = () => {
-      if (game.paused || b.dataset.presentationDeck === m.deck) return;
-      m.deck = b.dataset.presentationDeck;
+    const deckPick = $("[data-presentation-deck]");
+    if (deckPick) deckPick.onchange = () => {
+      if (game.paused || deckPick.value === m.deck) { deckPick.value = m.deck; return; }
+      m.deck = deckPick.value;
       game.media();
-      game.focus(`[data-presentation-deck="${m.deck}"]`);
-    }));
+      game.focus("[data-presentation-deck]");
+    };
     previous.onclick = back;
     next.onclick = forward;
     jump.onchange = () => { if (!game.paused) show(Number(jump.value)); };
