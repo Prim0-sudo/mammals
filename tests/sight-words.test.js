@@ -5,21 +5,25 @@ import { SIGHT_WEEKS, FIRST_100, wordsUpTo, splitFamilyWord, sightWordLines } fr
 import { familyPictures } from "../src/topics/sight-word-pictures.js";
 import { PHONICS_SECTIONS } from "../src/core/phonics-view.js";
 
-test("Sight words: 25 weeks of 4 sight words and 1 word family of 4 words", () => {
-  assert.equal(SIGHT_WEEKS.length, 25);
+test("Sight words: 36 weeks of 4 to 15 sight words and 1 word family of 4 words", () => {
+  assert.equal(SIGHT_WEEKS.length, 36);
   SIGHT_WEEKS.forEach((w, i) => {
-    assert.equal(w.week, i + 1, "weeks run 1 to 25 in order");
-    assert.equal(w.words.length, 4, `week ${w.week} sight words`);
+    assert.equal(w.week, i + 1, "weeks run 1 to 36 in order");
+    assert.ok(w.words.length >= 4 && w.words.length <= 15, `week ${w.week} has ${w.words.length} sight words`);
+    assert.match(w.pj, /^([1-9]|1[0-2])[abc]$/);
+    for (const x of w.extra || []) assert.ok(w.words.includes(x), `week ${w.week} extra ${x} is not one of its words`);
     assert.equal(w.familyWords.length, 4, `week ${w.week} family words`);
     assert.match(w.family, /^[a-z]{2,3}$/);
   });
 });
 
-test("Sight words: 100 words in Peter and Jane order, each taught once", () => {
-  assert.equal(FIRST_100.length, 100);
-  assert.equal(new Set(FIRST_100.map((w) => w.toLowerCase())).size, 100, "a sight word is taught twice");
-  assert.deepEqual(FIRST_100.slice(0, 8), ["and", "here", "is", "the", "like", "I", "a", "in"]);
-  assert.deepEqual(FIRST_100.slice(-4), ["so", "run", "after", "pull"]);
+test("Sight words: 330 words (300 plus 30 exception words), each taught once, never also a family word", () => {
+  assert.equal(FIRST_100.length, 330);
+  assert.equal(new Set(FIRST_100.map((w) => w.toLowerCase())).size, 330, "a sight word is taught twice");
+  assert.equal(SIGHT_WEEKS.flatMap((w) => w.extra || []).length, 30);
+  assert.deepEqual(FIRST_100.slice(0, 5), ["a", "and", "in", "here", "is"]);
+  const sight = new Set(FIRST_100.map((w) => w.toLowerCase()));
+  for (const w of SIGHT_WEEKS) for (const f of w.familyWords) assert.ok(!sight.has(f.toLowerCase()), `${f} is both a sight word and a family word`);
 });
 
 test("Sight words: every family word ends with its family and splits into start and ending", () => {
@@ -35,9 +39,9 @@ test("Sight words: every family word ends with its family and splits into start 
 });
 
 test("Sight words: a book's allowed words grow week by week", () => {
-  assert.equal(wordsUpTo(1).sight.length, 4);
-  assert.equal(wordsUpTo(25).sight.length, 100);
-  assert.equal(wordsUpTo(25).families.length, 100);
+  assert.equal(wordsUpTo(1).sight.length, 5);
+  assert.equal(wordsUpTo(36).sight.length, 330);
+  assert.equal(wordsUpTo(36).families.length, 144);
   assert.ok(sightWordLines().includes("The word is the.") && sightWordLines().includes("The word is gull."));
 });
 

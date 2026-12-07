@@ -20,7 +20,7 @@ export const PHONICS_SECTIONS = [
   { id: "families", label: "Sound families", image: art("sheep"), sound: "ee" },
   { id: "words", label: "Sound & Blend", image: art("rabbit"), sound: "rabbit" },
   { id: "reading", label: "Listen & Read", image: art("lion"), sound: "read" },
-  // The weekly class plan: 4 sight words and 1 word family a week (sight-words.js).
+  // The weekly class plan: 4 to 15 sight words and 1 word family a week, 36 weeks (sight-words.js).
   { id: "sight", label: "Weekly sight words", image: art("meerkat"), sound: "the" },
 ];
 let dataPromise;

@@ -1,5 +1,5 @@
-// Weekly sight words (owner, 2 December 2026): the class plan of 4 sight words and 1 word family a
-// week, for 25 weeks, with a reader book for each week. The week list shows every week with a tick
+// Weekly sight words (owner, 2 December 2026; 36 weeks since 7 Dec): the class plan of 4 to 15 sight
+// words and 1 word family a week, for 36 weeks, with a reader book for each week. The week list shows every week with a tick
 // once the teacher marks it done (kept on this device). A week page has three parts:
 //   1. Sight words: four big word cards (tap to hear) and a Find the word check.
 //   2. Word family: the four family words, start and family ending in two colours, with pictures.
@@ -50,7 +50,7 @@ export class SightWordsView {
     this.game.state.sightWeek = null;
     this.fresh();
     const next = SIGHT_WEEKS.find((w) => !this.done.has(w.week))?.week;
-    this.box.append(el("p", "sight-intro", "Each week: 4 sight words, 1 word family and a reading book. Tick a week when the class knows it."));
+    this.box.append(el("p", "sight-intro", "Each week: new sight words, 1 word family and a reading book. Tick a week when the class knows it."));
     const grid = el("div", "sight-weeks");
     for (const w of SIGHT_WEEKS) {
       const b = el("button", "sight-week-tile");
@@ -132,10 +132,13 @@ export class SightWordsView {
     const sheet = sightSheetsPack?.weeks.find((x) => x.week === n);
     const take = sheet ? el("section", "sight-panel sight-panel--sheet") : null;
     if (take) {
-      const link = el("a", "learn-action sight-action primary-button", "Print this week's sheet");
+      const link = el("a", "learn-action sight-action primary-button", `Print the full sheets (${sheet.pages} pages)`);
       link.href = sheet.path; link.target = "_blank"; link.rel = "noopener"; link.dataset.sightSheet = "";
-      link.setAttribute("aria-label", `Print the week ${n} take-home sheet (PDF, A4, new tab)`);
-      take.append(el("h3", "", "Take-home sheet"), el("p", "sight-hint", "Read, trace and write this week's words, with a box to tick each day."), link);
+      link.setAttribute("aria-label", `Print the week ${n} take-home sheets, ${sheet.pages} pages (PDF, A4, new tab)`);
+      const one = el("a", "learn-action sight-action", "Print one page");
+      one.href = sheet.compactPath; one.target = "_blank"; one.rel = "noopener"; one.dataset.sightSheetCompact = "";
+      one.setAttribute("aria-label", `Print the week ${n} take-home words on one page (PDF, A4, new tab)`);
+      take.append(el("h3", "", "Take-home sheets"), el("p", "sight-hint", "Full sheets: big letters, a page for the word family and a sentence to write. One page: every word in smaller print. Pick one for each child."), link, one);
     }
 
     this.box.append(words, fam, ...(take ? [take] : []), book, doneBox);

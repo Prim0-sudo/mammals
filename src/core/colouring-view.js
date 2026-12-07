@@ -256,7 +256,9 @@ export class WorksheetsView {
       // Colour by number (owner, 5 Dec 2026): the Pixels pictures from Draw, Trace & Colour, one per page.
       pixelSheetsPack && card(pixelSheetsPack.title, pixelSheetsPack.path, a5 ? pixelSheetsPack.a5Path : pixelSheetsPack.path, `${pixelSheetsPack.pageCount} pictures · ${size(a5 ? pixelSheetsPack.a5Bytes : pixelSheetsPack.bytes)}`, 'Easy', { pack: true }),
       // Take-home sight words (6 Dec 2026): one sheet a week for Weekly sight words; each week page prints its own.
-      sightSheetsPack && card(sightSheetsPack.title, sightSheetsPack.path, a5 ? sightSheetsPack.a5Path : sightSheetsPack.path, `${sightSheetsPack.pageCount} weeks · ${size(a5 ? sightSheetsPack.a5Bytes : sightSheetsPack.bytes)}`, 'Easy', { pack: true }),
+      // Since 7 Dec 2026: the full sheets (2 or 3 pages a week) and a one-page-a-week version; A5 is the one-page version.
+      sightSheetsPack && card(sightSheetsPack.title, sightSheetsPack.path, a5 ? sightSheetsPack.a5Path : sightSheetsPack.path, a5 ? `${sightSheetsPack.pageCount} weeks, one page each · ${size(sightSheetsPack.a5Bytes)}` : `${sightSheetsPack.pageCount} weeks · ${sightSheetsPack.pages} pages · ${size(sightSheetsPack.bytes)}`, 'Easy', { pack: true }),
+      sightSheetsPack && !a5 && card(`${sightSheetsPack.title}: one page a week`, sightSheetsPack.compactPath, sightSheetsPack.compactPath, `${sightSheetsPack.pageCount} pages · ${size(sightSheetsPack.compactBytes)}`, 'Older', { pack: true }),
       // Take-home Word Play (6 Dec 2026): one sheet a week for Word Play; each week page prints its own.
       wordPlaySheetsPack && card(wordPlaySheetsPack.title, wordPlaySheetsPack.path, a5 ? wordPlaySheetsPack.a5Path : wordPlaySheetsPack.path, `${wordPlaySheetsPack.pageCount} weeks · ${size(a5 ? wordPlaySheetsPack.a5Bytes : wordPlaySheetsPack.bytes)}`, 'Easy', { pack: true }),
     ].filter(Boolean);
