@@ -1,4 +1,4 @@
-# Continue here — 24 November 2026
+# Continue here — 7 December 2026
 
 ## Owner answers and new tasks (7 Dec 2026)
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.
@@ -6,14 +6,14 @@
 - Retired videos: the video session (7 Dec) found 6 of the 7 already replaced by the new one-animal storybooks; What Is a Mammal? is skipped (it would repeat the lesson). All 8 approved videos were already wired in. Bat or bird? is now v2 (ludimi-video-production 3ef4330), dropping a line that wasn't in the approved script.
 - **Done:** the Word Play and Weekly sight words week lists are now Look C cards (src/styles/look-c.css, end): white card, framed art (the family's first picture, or the opposite pair), the family and word count on it, a green "Week n" band. Six to a row on PC, four on tablet, two on phone. Week pages have Look C panels and smaller word buttons that fit 15 words. Owner said the old look was "really bad compared to the rest of the app".
 
-## Sight words: 36 weeks, 330 words, new sheets (7 Dec 2026, owner) — committed, not pushed
+## Sight words: 36 weeks, 330 words, new sheets (7 Dec 2026, owner) — live 7 Dec (c438e62)
 - SIGHT_WEEKS copies storyloom-books 840fc78: 36 weeks, 4 to 15 words a week (300 high-frequency words at the per-level counts plus 30 Year 1/2 exception words, marked extra), a pj field and one family a week (no family word repeats a sight word).
 - Sheets v2 (scripts/create-sight-sheets.py): full sheets of 2 or 3 pages a week (up to 8 words a page, then a family page with every word and a sentence to write) and a one-page version. The week page has two print buttons; Media has both packs (A5 is the one-page version). The v1 PDFs are removed.
-- 221 new voice clips. Pictures: set, big, man and back dropped; pig, fin, crab, kid, fish and swing reuse vocabulary pictures; 42 new pictures come from Codex (docs/word-art-redo/2026-12-07-sight-families, 2 batches), still in progress.
+- 221 new voice clips. Pictures: set, big, man and back dropped; pig, fin, crab, kid, fish and swing reuse vocabulary pictures; 42 new pictures come from Codex (docs/word-art-redo/2026-12-07-sight-families, 2 batches), all in (batch 2 done 7 Dec).
 - Owner: redo Books 1–12 to the new weeks (StoryLoom is on it). The new 2023 books need not be bought; the list comes from the old edition.
-- To port to Insects and Plants after the pictures are in.
+- Port note sent to Insects and Plants 7 Dec (side-session-notes mammals-port-2026-12-07.md); waiting on their replies.
 
-## Word Play goes to 36 weeks (7 Dec 2026, owner) — committed, not pushed
+## Word Play goes to 36 weeks (7 Dec 2026, owner) — live 7 Dec (c438e62)
 - WORD_PLAY_WEEKS is now 36 long (the lists already had enough items). There are 36 week sheets plus rebuilt all-weeks packs in A4 and A5, and 68 new voice clips.
 - Insects and Plants need the same change (port note to follow with the 36-week sight words).
 - Owner: "We will replace the images with own art later" (for selling).
