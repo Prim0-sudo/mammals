@@ -1,5 +1,11 @@
 # Continue here — 7 December 2026
 
+## Offline play and "Save for offline" button (7 Dec 2026, owner) — handed to the Web session
+- Done in ludimi-field-guide, not this repo: worktree E:/Projects/Codex/ludimi-offline-wt, branch offline-games (35baffd, a2ccc5e). Not pushed, not deployed.
+- Each topic page (/games/<topic>/) gets a Save for offline button. It saves the game minus videos and PDFs (Mammals is 250 MB) and has a Remove button. Games already played also open offline.
+- Tested locally: saved, server off, Mammals menus and games never seen online all opened with pictures.
+- With the Web session now: merge it, decide whether the /app/ library gets the button, and push when the owner says.
+
 ## Owner answers, 7 Dec 2026 (later)
 - **New rule:** every theme gets a debloat and efficiency run just before its final blueprint is written and work moves to the next app (also in E:/Projects/AGENTS.md). **Task for Mammals:** do this run before its final blueprint.
 - Books: wait for StoryLoom. Owner watched the new videos: "much more consistent quality", better than the old ones by far. Insects video scripts approved (sent to Insects).
