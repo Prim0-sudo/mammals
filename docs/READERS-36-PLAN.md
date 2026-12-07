@@ -33,3 +33,10 @@ The owner changed the plan: there are now 36 weekly readers covering all of Pete
 - Add the 11 remaining word families (36 in all). StoryLoom chooses them.
 - Word Play goes to 36 weeks.
 - c books: yes, in Peter and Jane the c books are writing and phonics workbooks, not more story. **Proposal (owner to confirm):** every one of our weeks keeps a real story, and the c books' job is done by that week's take-home sheets, word family and Word Play.
+
+## Owner's decision (7 Dec, final)
+- Backbone: the 2023 Key Words with Peter and Jane edition. It has 36 stories, three per level (the new c books are stories), and 300 Key Words at 14, 16, 20, 23, 25, 27, 30, 33, 35, 37 and 40 new words for levels 1 to 11, with level 12 as consolidation (Ladybird parent guide).
+- Mixed in: every National Curriculum Year 1 and Year 2 common exception word, plus one word family a week (phonics). 36 readers, one story every week.
+- Each reader uses only its week's words, earlier words and decodable family words (StoryLoom's checker).
+- Our copies are the old edition. We still need the 2023 word list (from the 2023 a books or the flash cards). StoryLoom drafts from the old order, capped at those counts, until then.
+- Selling on Amazon, TPT and Etsy: no "Peter and Jane", "Ladybird" or "Key Words" in titles, covers or text, and no copied sentences or art. AI-made art has to be disclosed where the shop asks.

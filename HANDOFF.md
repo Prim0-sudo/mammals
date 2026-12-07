@@ -6,7 +6,8 @@
 - Owner answered (7 Dec): 2-3 sheets a week plus one compact all-words sheet, less wasted space; 36 word families; Word Play to 36 weeks; get the full key word list right. Told StoryLoom; it picks families 26-36 and builds the list. I check 7a/12a.
 - c books are writing/phonics workbooks in Peter and Jane, not story. Proposal: every week keeps a story; our sheets, family and Word Play do the c-book job.
 - StoryLoom (7 Dec): families 26-36 chosen (og, in, ab, id, ob, ud, ish, ash, ing, amp, ump; notes word-families-26-36.md). Agrees with the c-book plan. Without names/nouns the books teach ~600 words, not 300.
-- **Owner questions:** A) official 300 Key Words (~8 a week, StoryLoom recommends) or B) all ~600 book words? Readers switch to past tense from level 7 (StoryLoom leans yes)? OK with the c-book plan? Keep Books 1-12 as they are (StoryLoom recommends) or redo them? Approve the key-word vs names/nouns sort when StoryLoom sends it.
+- Owner decided (7 Dec): the 2023 edition is the backbone, plus the curriculum's Y1/Y2 tricky words and a word family a week; 36 stories. Wants to sell on Amazon/TPT/Etsy (no P&J/Ladybird names). See docs/READERS-36-PLAN.md.
+- **Owner questions:** can they get the 2023 a books or the flash cards for the official list? (Old: A) official 300 Key Words (~8 a week, StoryLoom recommends) or B) all ~600 book words? Readers switch to past tense from level 7 (StoryLoom leans yes)? OK with the c-book plan? Keep Books 1-12 as they are (StoryLoom recommends) or redo them? Approve the key-word vs names/nouns sort when StoryLoom sends it.
 
 ## Pixel pictures fill the whole square (6 Dec 2026, owner) — pushed 6 Dec (2b77dbc)
 - Owner: pixel art "should be a full cube, not just the animal". Their example is the KS1 pixel art colour-by-number sheets: every square has a number, the background too.
