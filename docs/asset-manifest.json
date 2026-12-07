@@ -2249,42 +2249,6 @@
       "bytes": 2826827
     },
     {
-      "path": "assets/topics/mammals/landing-animations/squirrel-idle.webp",
-      "status": "installed-draft",
-      "sha256": "40c6500125aa7011dd8f5c345027340242ea3cb273d0b88bf774ce592bcd5ea0",
-      "bytes": 204436
-    },
-    {
-      "path": "assets/topics/mammals/landing-animations/squirrel-acorn-run.webp",
-      "status": "installed-draft",
-      "sha256": "fd6e3f1d07ca8fc082cc0fe500c1c81482f378fdac740777a051630ec882737d",
-      "bytes": 174104
-    },
-    {
-      "path": "assets/topics/mammals/landing-animations/mouse-run.png",
-      "status": "installed-draft",
-      "sha256": "9498cf596d2261cfa87144326f8908ed694cc49e3e164880deb264610ca30f9b",
-      "bytes": 1059182
-    },
-    {
-      "path": "assets/topics/mammals/landing-animations/bat-flight.webp",
-      "status": "installed-draft",
-      "sha256": "4973d406e17e704c394eb5fecaa082e177d1755244c3b577d4769aea31aa6080",
-      "bytes": 99080
-    },
-    {
-      "path": "assets/topics/mammals/detective/elephant-scene.png",
-      "status": "installed-draft",
-      "sha256": "d2bec18f539d1c2bd2eeacf2f4a1d188e0f71adc828286b44dd62ac068cd24ef",
-      "bytes": 3055746
-    },
-    {
-      "path": "assets/topics/mammals/detective/elephant-cutout.png",
-      "status": "installed-draft",
-      "sha256": "ba6b255233dbd7d50e17216f9900cf95f0fe5a150e24fc80f07321b67f9faf9b",
-      "bytes": 2561335
-    },
-    {
       "path": "assets/topics/mammals/menu/learn.png",
       "status": "installed-draft",
       "sha256": "02c1c45e5eecc44ab24114308c4ccda593bea3452c532b418c7608d6e0205434",

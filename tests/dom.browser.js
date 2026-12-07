@@ -659,7 +659,7 @@ await test("Second pack changes categories, item count, scene and spelling adapt
     {
       id: "forms",
       label: "Forms",
-      image: "assets/topics/mammals/generated/club-badge.webp",
+      image: "assets/topics/mammals/generated/club-badge-rabbit.webp",
       imageAlt: "Badge",
     },
   ];
@@ -670,7 +670,7 @@ await test("Second pack changes categories, item count, scene and spelling adapt
     categoryId: "forms",
     definition: "A " + name + " shape.",
     sentence: "This is a " + name + ".",
-    image: "assets/topics/mammals/generated/club-badge.webp",
+    image: "assets/topics/mammals/generated/club-badge-rabbit.webp",
     imageAlt: "Sample badge artwork",
   }));
   synthetic.modeSkins.spelling = {

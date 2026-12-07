@@ -280,8 +280,8 @@ export const trailAssets = {
     ],
     "width": 1672,
     "height": 941,
-    "bytes": 2188554,
-    "sha256": "9778909902c2bd6148c1d5bf46a5ff095f4316d46eed6f2ea4a8bbc6aff3b25c"
+    "bytes": 399400,
+    "sha256": "5f12bb76676142b97763015dbd1298b1b0aae0b70e4d04994a0e67d5a0cead14"
   },
   "chance-token": {
     "file": "assets/topics/mammals/homeward-trail/chance-token.webp",

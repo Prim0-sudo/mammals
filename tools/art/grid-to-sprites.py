@@ -5,7 +5,7 @@
 # usage: python -I tools/art/grid-to-sprites.py <grid.png> <sheet name> [--frames N] [--cols C] [--rows R] [--cell 512]
 #        [--float]   (centre poses vertically instead of on one ground line, for flying animals)
 #        [--anchor nose|centre]   (nose, the default: every pose's front edge on one line, since the animals face right)
-# writes assets/topics/mammals/games/sprites/<name>.webp and <name>-1..N.webp, and a check sheet next to the grid.
+# writes assets/topics/mammals/games/sprites/<name>.webp (the games draw only the sheet; debloat 7 Dec 2026) and a check sheet next to the grid.
 import argparse, os
 from PIL import Image, ImageDraw
 
@@ -60,7 +60,6 @@ os.makedirs(out, exist_ok=True)
 sheet = Image.new('RGBA', (a.cell * len(frames), a.cell), (0, 0, 0, 0))
 for i, f in enumerate(frames):
     sheet.alpha_composite(f, (i * a.cell, 0))
-    f.save(os.path.join(out, f'{a.name}-{i + 1}.webp'), 'WEBP', quality=90, method=6)
 sheet.save(os.path.join(out, f'{a.name}.webp'), 'WEBP', quality=90, method=6)
 
 # check sheet: frames on dark and on light, with the ground line and centre line drawn
