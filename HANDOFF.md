@@ -19,6 +19,7 @@
 - Nursery Round-up young-animal art: later, when there's a chance. Owner's own art: drop it from the list; the owner will raise it.
 - **Done:** Media > Presentation lesson picker is now a "Lesson" dropdown, not four buttons (owner: "this should probably be a drop down"). Port note sent to Insects and Plants.
 - Shared literacy packs: discussed in their own session from now on (the plan session needs the repository trusted first).
+- **Shared literacy plan written (7 Dec):** docs/SHARED-LITERACY-PLAN.md. Nothing moved; for after all themes are done and debloated. About 2,930 files and 104 MB per app are shared (36% of what Mammals ships); at 20 themes the site would hold about 55,700 fewer files (about 76,600 down to about 20,900). **Owner questions** (section 9): neutral "Ludimi" footer on Word Play sheets; does any standalone copy still need to run alone; should shared fixes go live in all apps at once; offline play later?
 
 ## Owner answers and new tasks (7 Dec 2026)
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.
