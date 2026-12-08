@@ -1,5 +1,14 @@
 # Continue here — 8 December 2026
 
+## Word card buttons stay put (8 Dec 2026, laptop, owner: "pinned to the bottom of the container in line with the bottom line of the photo") — committed, not pushed
+- Meet the Words: the four buttons sit at the bottom of the copy, level with the picture's bottom edge, so Next never moves however long the meaning is. All CSS in src/styles/shell.css ("Meet the Words word card").
+- Side by side: the copy is as tall as the picture and the grid row is the card's height (the picture used to run off the bottom of short screens). Screens 800 px tall or less get slightly smaller text so the longest meaning fits.
+- Upright tablet: buttons are 80 px tall (the longest "Say …" wraps to three lines), copy 300 px. Phone: the copy keeps one height at the bottom; the picture takes the space above (207 px, a little smaller for 27 long words).
+- Checked all 374 words at 1920×1080, 1440×900, 1366×640, 1280×800, 1280×720, 1024×768, 768×1024 and 375×812: one Next position at each size, nothing off screen. npm test 81/81, check, build pass.
+- **Browser suites can't run on the laptop:** tools/test/cdp.mjs loads ws from E:/Projects/Codex/city-hunt. Run them at home, or point it at a local ws.
+- Port note sent to Insects and Plants.
+- **Sight word clips (owner liked the pilot):** "The word is... cat." then cut the last word: clean for cat, hat, mat and bat; plain "The word is hat." merges. Next: do every sight word and family word in the shared pack (ludimi-literacy). Pilot script: none in the repo yet.
+
 ## Auto-release every 30 minutes (8 Dec 2026, owner: "this six hour bullshit during development isnt working") — PUSHED d453ff1 on site main, 8 Dec 02:15 UTC
 
 - Site main (E:/Projects/Codex/ludimi-field-guide-main): cron changed from `17 */6 * * *` to `7,37 * * * *`. The cheap `--check` step still skips runs where no game moved (private repo, so idle runs cost a few Actions minutes).
