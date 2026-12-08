@@ -1,5 +1,10 @@
 # Continue here — 8 December 2026
 
+## START HERE AT HOME (owner left the laptop, 8 Dec afternoon)
+- **Sight words play the word alone: pack v2.** ludimi-literacy 9b6941c is pushed (release v2): each sight and family word is recorded as "The word is... cat." and the clip keeps only the last word (tools/voice/cut-word.mjs; recut.mjs cuts again from the WAV masters, which are only on the laptop in ../ludimi-literacy-audio-masters). 474 clips, 0.24 s (a) to 0.73 s (sometimes); 369 old sentence clips removed.
+- **The Mammals switch to v2 is on branch literacy-v2 (67a721c), not main.** Merging it before the site serves v2 would break the auto-release. Order: (1) owner OKs it, then the site pins ludimi-literacy 9b6941c9d09d186b1ccf32448a7939ef26903538, release v2, manifestSha256 b6b9d7b949cdf6b3cd5180a65a67903492b0a0979b8dda11c2f660dde416e1e7 in src/data/shared-releases.json, check-build, deploy; (2) then merge literacy-v2 into Mammals main and push. The site serves one pack version to every app, so the old v1 path goes away; only Mammals is on the pack so far. Insects and Plants move their locks to v2 when they adopt it.
+- On the laptop: no Python (sheets and png-to-webp.py can't run there; ffmpeg was used for WebP), and the browser suites need tools/test/cdp.mjs's ws from E:.
+
 ## Word card buttons stay put (8 Dec 2026, laptop, owner: "pinned to the bottom of the container in line with the bottom line of the photo") — committed, not pushed
 - Meet the Words: the four buttons sit at the bottom of the copy, level with the picture's bottom edge, so Next never moves however long the meaning is. All CSS in src/styles/shell.css ("Meet the Words word card").
 - Side by side: the copy is as tall as the picture and the grid row is the card's height (the picture used to run off the bottom of short screens). Screens 800 px tall or less get slightly smaller text so the longest meaning fits.
