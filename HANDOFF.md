@@ -5,6 +5,12 @@
 - **The Mammals switch to v2 is on branch literacy-v2 (67a721c), not main.** Merging it before the site serves v2 would break the auto-release. Order: (1) owner OKs it, then the site pins ludimi-literacy 9b6941c9d09d186b1ccf32448a7939ef26903538, release v2, manifestSha256 b6b9d7b949cdf6b3cd5180a65a67903492b0a0979b8dda11c2f660dde416e1e7 in src/data/shared-releases.json, check-build, deploy; (2) then merge literacy-v2 into Mammals main and push. The site serves one pack version to every app, so the old v1 path goes away; only Mammals is on the pack so far. Insects and Plants move their locks to v2 when they adopt it.
 - On the laptop: no Python (sheets and png-to-webp.py can't run there; ffmpeg was used for WebP), and the browser suites need tools/test/cdp.mjs's ws from E:.
 
+## Knowledge toggles, Worksheets preview, phoneme cut test (8 Dec 2026, owner screenshots) — committed, not pushed
+- Knowledge: with both "Show question picture" and "Show answer pictures", the stacked toggles hung about 35 px over the answer cards. The heading now grows to 104 px when two toggles stack (shell.css; reset on phones, where they sit in the flow). Checked at 1280×800 and 1024×768.
+- Worksheets: "Take-home sight words: one page a week" had a broken preview; tools/art/worksheet-previews.py now also renders sight-words-all-compact.webp.
+- **Port:** Insects and Plants have the same Knowledge toggles and Worksheets cards; check both there.
+- **Phoneme cut test:** tools/voice/phoneme-cut-test.py cuts a–z from the pack's word-alone clips (b from bat, s from sit, a from cat, x from six, z from his; q uses the k of keg). Stops have a tight cut and a soft cut with 45 ms of vowel. Listen at http://localhost:4186/docs/voice-tests/phonemes/ (WAVs not committed). Owner to say which letters sound right.
+
 ## Word card buttons stay put (8 Dec 2026, laptop, owner: "pinned to the bottom of the container in line with the bottom line of the photo") — committed, not pushed
 - Meet the Words: the four buttons sit at the bottom of the copy, level with the picture's bottom edge, so Next never moves however long the meaning is. All CSS in src/styles/shell.css ("Meet the Words word card").
 - Side by side: the copy is as tall as the picture and the grid row is the card's height (the picture used to run off the bottom of short screens). Screens 800 px tall or less get slightly smaller text so the longest meaning fits.
