@@ -8,17 +8,19 @@ import { letterPictures } from "../topics/letter-pictures.js";
 import { blendPictures, familyPictures } from "../topics/sound-pictures.js";
 import { WordPracticeView } from "./word-practice-view.js";
 
-const art = (id) => `assets/topics/mammals/vocabulary/${id}.webp`;
+// Each tile shows its activity (owner, 8 Dec 2026: a random animal told nobody what a tile does). Codex
+// painted the seven, with no animals so every theme app can share them: docs/menu-art/2026-12-08-phonics-tiles/.
+const art = (id) => `assets/topics/mammals/menu/phonics-${id}.webp`;
 // Menu order runs simple to hard (blueprint GAME-CONTENTS).
 export const PHONICS_SECTIONS = [
-  { id: "alphabet", label: "Alphabet names & sounds", image: art("antlers"), sound: "Aa" },
-  { id: "cvc", label: "Short vowels (CVC)", image: art("cat"), sound: "cat" },
-  { id: "blends", label: "Consonant blends", image: art("sloth"), sound: "sl" },
-  { id: "families", label: "Sound families", image: art("sheep"), sound: "ee" },
-  { id: "words", label: "Sound & Blend", image: art("rabbit"), sound: "rabbit" },
-  { id: "reading", label: "Listen & Read", image: art("lion"), sound: "read" },
+  { id: "alphabet", label: "Alphabet names & sounds", image: art("alphabet") },
+  { id: "cvc", label: "Short vowels (CVC)", image: art("cvc") },
+  { id: "blends", label: "Consonant blends", image: art("blends") },
+  { id: "families", label: "Sound families", image: art("families") },
+  { id: "words", label: "Sound & Blend", image: art("sound-blend") },
+  { id: "reading", label: "Listen & Read", image: art("listen-read") },
   // The weekly class plan: 4 to 15 sight words and 1 word family a week, 36 weeks (the shared literacy pack).
-  { id: "sight", label: "Weekly sight words", image: art("meerkat"), sound: "the" },
+  { id: "sight", label: "Weekly sight words", image: art("sight-words") },
 ];
 
 export class PhonicsView {
@@ -45,7 +47,7 @@ export class PhonicsView {
       b.type = "button";
       b.className = "phonics-tile";
       b.dataset.phonics = s.id;
-      b.innerHTML = `<span class="phonics-tile__art" aria-hidden="true"><img src="${s.image}" alt="" loading="lazy"><span class="phonics-tile__sound">${s.sound}</span></span><span class="phonics-tile__label">${s.label}</span>${s.pending ? '<span class="tile-note">Coming soon</span>' : ""}`;
+      b.innerHTML = `<span class="phonics-tile__art" aria-hidden="true"><img src="${s.image}" alt="" loading="lazy">${s.sound ? `<span class="phonics-tile__sound">${s.sound}</span>` : ""}</span><span class="phonics-tile__label">${s.label}</span>${s.pending ? '<span class="tile-note">Coming soon</span>' : ""}`;
       b.onclick = () => { if (!this.game.paused) this.game.phonics(s.id); };
       grid.append(b);
     }
