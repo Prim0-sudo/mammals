@@ -69,5 +69,5 @@ createServer(async (req, res) => {
     res.writeHead(404).end("Not found");
   }
 }).listen(port, "127.0.0.1", () =>
-  console.log(`Little Bug Club: http://127.0.0.1:${port}/ (${root})`),
+  console.log(`Mammal Discovery Club: http://127.0.0.1:${port}/ (${root})`),
 );

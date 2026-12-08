@@ -1,4 +1,4 @@
-> **Superseded (2 Dec 2026).** This v4.2 master from October is kept only as history. Do not follow it. The current rules are the shared blueprint v7.0 (E:/Projects/claude-blueprint on the home PC) plus the newer changes listed in [BLUEPRINT-DELTA.md](BLUEPRINT-DELTA.md). [THREE-APP-COMPARISON.md](THREE-APP-COMPARISON.md) compares Mammals, Insects and Plants, the three reference apps.
+> **Superseded (2 Dec 2026).** This v4.2 master from October is kept only as history. Do not follow it. The current rules are the shared blueprint v8.0 (8 Dec 2026, E:/Projects/claude-blueprint), where Mammals is the benchmark. [THREE-APP-COMPARISON.md](THREE-APP-COMPARISON.md) compares Mammals, Insects and Plants, the three reference apps.
 
 # Master Blueprint for Early-Years Curriculum Games
 
