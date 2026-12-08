@@ -1,9 +1,10 @@
 # Continue here — 8 December 2026
 
-## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — committed, NOT pushed
+## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
 - **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
 - **Mammals (9255b4f):** src/core/literacy.js loads the pack, and literacy.lock.json pins it. npm start, test and check link vendor/literacy to the pack (scripts/link-literacy.mjs). 3,041 files are out of this repo. npm test 81/81, browser tests 28/28 and 9/9, and check all pass. Checked in the browser: Word Play, sight words (all 36 weeks, no broken pictures) and the alphabet.
 - **Site (ludimi-field-guide, worktree E:/Projects/Codex/ludimi-field-guide-literacy, branch literacy/shared-pack, 04da868, from design/field-guide):** serves the pack at /_shared/literacy/v1/ and /_shared/literacy/assets/, tells each game with a lock where it is, and check-build checks it. Built with Mammals on the pack: check-build passes, and Mammals on the built site loads its code, clips and sheets from /_shared/.
+- **Pushed 8 Dec:** pack to the new private repo Prim0-sudo/ludimi-literacy (cfc7878); site design/field-guide f03debe (with Web 80efca2 offline shared packs). Web asked to deploy (local Node too old for Astro). Mammals pushes main only after that deploy is live: the auto-release builds on the live site commit. Owner said yes to Insects and Plants next.
 - **Owner questions:**
   1. May I create the GitHub repo Prim0-sudo/ludimi-literacy (private) and push the pack?
   2. The push order must be pack, then site, then Mammals. If Mammals main goes first, the auto-release ships a Mammals that can't find the pack. OK to push in that order when you say?
