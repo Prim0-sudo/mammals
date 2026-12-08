@@ -233,12 +233,12 @@ fin|A flat part that helps an animal steer and balance in water.|A dolphin's gre
 hump|A big lump on a camel's back that stores fat.|A sandy-coloured camel standing side-on, with one big hump on its back.|The camel has one hump.
 spines|Stiff, sharp hairs that keep some animals, like a hedgehog, safe.|A hedgehog side-on, its back covered in sharp brown and cream spines.|The hedgehog has sharp spines.
 webbed feet|Feet with skin between the toes, for swimming.|An otter on a rock, one webbed back foot spread out in front.|The otter has webbed feet.
-baby|A very young animal.|A baby elephant standing close beside its mother's legs.|The baby stays close to its mother.
+baby|A very young animal.|A baby orangutan hugged to its mother's chest; an arrow points at the baby.|The baby stays close to its mother.
 born|Come into the world from the mother's body.|A newborn foal lying in straw while its mother bends down to it.|The foal was born today.
 egg|A case with a shell that a baby grows in; the platypus and echidna are the only mammals that lay eggs.|One small cream egg resting on a dry brown leaf.|The platypus lays an egg.
 fawn|A young deer.|A spotted fawn standing in the grass on its own.|The fawn has white spots.
 litter|A group of babies born to one mother at the same time.|A mother pig lying on straw, with a row of piglets feeding.|The pig has a litter of piglets.
-mother|A female animal that has babies.|A mother orangutan hugging her baby to her chest.|The mother hugs her baby.
+mother|A female animal that has babies.|A mother orangutan hugging her baby to her chest; an arrow points at the mother.|The mother hugs her baby.
 piglet|A young pig.|A small pink piglet standing on straw.|The piglet is pink.
 pup|A young seal; young dogs and some other mammals are called pups too.|A fluffy white seal pup lying on the sand.|The seal pup is fluffy.
 bamboo|A tall, woody grass that giant pandas eat.|A clump of green bamboo stems with leaves.|The panda eats bamboo.

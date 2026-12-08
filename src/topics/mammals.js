@@ -159,6 +159,8 @@ export const topic = {
     claw: [65, 82, 270], hoof: [74, 87, 180], "webbed-feet": [44, 82, 180], tail: [54, 16, 180], mane: [28, 30, 45],
     hump: [41, 16, 0], horn: [20, 13, 270], antlers: [79, 26, 180], tusk: [57, 81, 270], trunk: [77, 32, 180],
     pouch: [46, 66, 180], flipper: [30, 79, 270], fin: [63, 32, 180], blowhole: [54, 32, 135],
+    // Mother and baby share one picture (an orangutan hugging her baby); the arrow shows which is which (owner, 8 Dec 2026).
+    mother: [41, 27, 0], baby: [66, 46, 180],
   },
   knowledgeQuestions,
   modes: modeRows.map(([id, label, description, visual]) => ({
