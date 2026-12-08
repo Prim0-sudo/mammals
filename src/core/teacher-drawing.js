@@ -9,7 +9,7 @@ const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '
 export function installTeacherDrawing({ root, onChange }) {
   let draft = getSettings(), armed = null, busy = false, chosen = '';
   root.innerHTML = `<h3 id="drawingTitle">Drawing</h3>
-    <p class="drawing-hint">For Draw &amp; Trace in Arts &amp; Crafts.</p>
+    <p class="drawing-hint">For Draw &amp; Trace in Arts &amp; Sheets.</p>
     ${KEYS.map(key => `<div class="drawing-row"><span id="drawing-${key}">${drawOptions[key].label}</span><div class="drawing-choices" role="group" aria-labelledby="drawing-${key}">${drawOptions[key].choices.map(([, label], index) => `<button type="button" data-draw-option="${key}" data-index="${index}" aria-pressed="false">${escape(label)}</button>`).join('')}</div></div>`).join('')}
     <div class="drawing-row drawing-row--files"><span id="drawing-files">My pictures</span><div class="drawing-files" role="group" aria-labelledby="drawing-files">
       <button type="button" class="scope-reset" data-draw-file="import">Import picture or file</button>
