@@ -1,5 +1,11 @@
 # Continue here — 8 December 2026
 
+## Auto-release every 30 minutes (8 Dec 2026, owner: "this six hour bullshit during development isnt working") — committed f0d0273 on site main, NOT pushed yet
+
+- Site main (E:/Projects/Codex/ludimi-field-guide-main): cron changed from `17 */6 * * *` to `7,37 * * * *`. The cheap `--check` step still skips runs where no game moved (private repo, so idle runs cost a few Actions minutes).
+- Held back on purpose: Mammals main (eda3779, pushed) needs /_shared/literacy/, but ludimi.org still runs site 389477c (7 Dec). The auto-release builds from the LIVE site, so a run now would ship Mammals without the pack. Web was asked to hand-deploy design/field-guide f03debe. Push f0d0273 as soon as build-info shows f03debe or later.
+- Next 6-hour run is 06:17 UTC 8 Dec; the site must be live before then.
+
 ## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
 - **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
 - **Mammals (9255b4f):** src/core/literacy.js loads the pack, and literacy.lock.json pins it. npm start, test and check link vendor/literacy to the pack (scripts/link-literacy.mjs). 3,041 files are out of this repo. npm test 81/81, browser tests 28/28 and 9/9, and check all pass. Checked in the browser: Word Play, sight words (all 36 weeks, no broken pictures) and the alphabet.
