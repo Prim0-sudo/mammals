@@ -335,6 +335,8 @@ a { text-decoration: none; color: inherit; }
 #app .teacher-tools--heading { position: absolute; top: 0; right: 86px; margin: 0; }
 /* Two toggles (question picture and answer pictures) stack in the heading, so the title keeps its width. */
 #app .teacher-tools--heading:has(.toggle + .toggle) { flex-direction: column; align-items: stretch; gap: 6px; }
+/* The stack is taller than the heading: the heading grows to hold it, so it never sits on the answers (owner, 8 Dec 2026). */
+#app .card-heading.has-listen:has(.toggle + .toggle) { min-height: 104px; }
 #app .sort-clue.concealed { visibility: hidden; }
 #app .teacher-tools--heading .toggle { height: 44px; min-height: 0; padding: 6px 14px; white-space: nowrap; }
 #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: clamp(24px, 2.6vw, 32px); }
@@ -675,6 +677,7 @@ a { text-decoration: none; color: inherit; }
   #app .teacher-tools { flex-wrap: nowrap; gap: 6px; margin-bottom: 8px; }
   #app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 82px; }
   #app .teacher-tools--heading { position: static; justify-content: flex-start; margin: 6px 0 0; }
+  #app .card-heading.has-listen:has(.toggle + .toggle) { min-height: 0; }
   #app .teacher-tools--heading .toggle { height: 36px; }
   #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: 22px; }
   #app .teacher-tools .toggle { font-size: 12.8px; padding: 6px 9px; min-height: 0; white-space: nowrap; }
