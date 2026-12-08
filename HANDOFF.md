@@ -17,7 +17,7 @@
   3. Insects and Plants next (same move; their own pictures and sheets stay)?
 - **Offline:** the site's offline saving (the Web session's work) must also save /_shared/literacy/ for games that use it. The Mammals session has been told.
 - **Merge note:** the main checkout has uncommitted changes to src/audio/heart-manifest.json. After merging this branch, rerun node tools/voice/build.mjs to regenerate it.
-- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. Worth a look in a real browser.
+- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. **Checked 8 Dec (laptop): not a bug.** All 7 sounds of "house cat" and the blend play. The gap between sounds is a GSAP delayedCall, which runs on requestAnimationFrame. A hidden browser pane slows that down, so the 200 ms gap stretched to 1–7 s and the run looked stuck. Test it only with the pane in view.
 
 ## Nursery Round-up: four more pairs (8 Dec 2026, owner: "do the no 4") — committed, not pushed
 - New pairs: hedgehog–hoglet, rabbit–kit, hare–leveret, llama–cria. That makes 15 pairs, so every round is all new.
