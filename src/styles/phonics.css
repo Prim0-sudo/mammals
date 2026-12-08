@@ -115,7 +115,7 @@
 #app .sight-week-words { font-size:1.05rem; font-weight:800; line-height:1.25; }
 #app .sight-week-family { padding:1px 10px; font-weight:800; color:#7a3d00; background:#ffe7c2; border-radius:999px; }
 #app .sight-week-tick { position:absolute; right:6px; top:4px; font-size:1.2rem; font-weight:900; color:#3f8a2c; }
-#app .sight-week-next { position:absolute; right:8px; top:-11px; border:2px solid #e0a73a; padding:1px 6px; font-size:.65rem; font-weight:800; text-transform:uppercase; color:#6b5200; background:#fff1a8; border-radius:999px; }
+#app .sight-week-next { position:absolute; right:8px; top:-13px; border:2px solid #e0a73a; padding:1px 8px; font-size:1rem; font-weight:800; text-transform:uppercase; color:#6b5200; background:#fff1a8; border-radius:999px; }
 #app .sight-week-top { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 #app .sight-week-title { margin:0 auto 0 8px; font-size:1.6rem; }
 #app .sight-root .learn-action { min-height:44px; padding:8px 18px; font:inherit; font-size:1rem; font-weight:800; border-radius:14px; cursor:pointer; }
