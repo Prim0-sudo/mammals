@@ -1,9 +1,9 @@
 # Continue here — 8 December 2026
 
-## Auto-release every 30 minutes (8 Dec 2026, owner: "this six hour bullshit during development isnt working") — committed f0d0273 on site main, NOT pushed yet
+## Auto-release every 30 minutes (8 Dec 2026, owner: "this six hour bullshit during development isnt working") — PUSHED d453ff1 on site main, 8 Dec 02:15 UTC
 
 - Site main (E:/Projects/Codex/ludimi-field-guide-main): cron changed from `17 */6 * * *` to `7,37 * * * *`. The cheap `--check` step still skips runs where no game moved (private repo, so idle runs cost a few Actions minutes).
-- Held back on purpose: Mammals main (eda3779, pushed) needs /_shared/literacy/, but ludimi.org still runs site 389477c (7 Dec). The auto-release builds from the LIVE site, so a run now would ship Mammals without the pack. Web was asked to hand-deploy design/field-guide f03debe. Push f0d0273 as soon as build-info shows f03debe or later.
+- Held back on purpose: Mammals main (eda3779, pushed) needs /_shared/literacy/, but ludimi.org still runs site 389477c (7 Dec). The auto-release builds from the LIVE site, so a run now would ship Mammals without the pack. Web was asked to hand-deploy design/field-guide f03debe. Web hand-deployed 36487d0 (02:12 UTC, pack live), then d453ff1 was pushed on top of Web's a2fd2fd.
 - Next 6-hour run is 06:17 UTC 8 Dec; the site must be live before then.
 
 ## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
