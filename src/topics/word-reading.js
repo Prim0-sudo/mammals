@@ -1,7 +1,4 @@
-import {el,button} from '../core/foundation-dom.js';
-import {playVoice} from '../core/shared-voice-player.js';
-import {recordedSound} from '../audio/alphabet-resolver.js';
-import {soundVolume} from '../audio/sound-volume.js';
+import {el,button,playVoice,recordedSound,soundVolume,soundUrl} from '../core/literacy.js';
 
 import {soundPlan,PHONEMES} from './word-sound-plans.js';
 export {soundPlan,PHONEMES} from './word-sound-plans.js';
@@ -32,7 +29,7 @@ export function mountWheelReading(root,item,life,settings){
    else advance();
   };
   if(settings.muted||current.silent){delay(advance);return;}
-  if(current.kind==='sound'){const recording=recordedSound(current.sound);if(!recording?.path){stop();status.textContent='Audio unavailable. Practise with your teacher.';return;}audio=new Audio(new URL('../../'+recording.path,import.meta.url).href);audio.volume=soundVolume(current.sound);audio.preservesPitch=true;audio.onended=afterAudio;audio.onerror=()=>{if(token!==run)return;stop();status.textContent='Audio unavailable. Practise with your teacher.';};audio.play().catch(()=>{if(token!==run)return;stop();status.textContent='Audio could not play. Try again.';});return;}
+  if(current.kind==='sound'){const recording=recordedSound(current.sound);if(!recording?.path){stop();status.textContent='Audio unavailable. Practise with your teacher.';return;}audio=new Audio(soundUrl(recording.path));audio.volume=soundVolume(current.sound);audio.preservesPitch=true;audio.onended=afterAudio;audio.onerror=()=>{if(token!==run)return;stop();status.textContent='Audio unavailable. Practise with your teacher.';};audio.play().catch(()=>{if(token!==run)return;stop();status.textContent='Audio could not play. Try again.';});return;}
   voice=playVoice(current.text,{onEnded:afterAudio,onError:()=>{if(token!==run)return;stop();status.textContent=current?.blend?'Word audio unavailable. Say it together.':'This letter recording is unavailable.';}});
  }
  function start(kind){stop();lastKind=kind;playing=true;index=0;steps=kind==='spell'?letters.flatMap((l,i)=>/[a-z]/i.test(l.textContent)?[{indices:[i],text:l.textContent.toUpperCase(),kind:'letter'}]:[]):plan.map(g=>({...g,text:g.indices.map(i=>letters[i].textContent).join(''),kind:'sound',silent:!g.sound}));steps.push({indices:letters.map((_,i)=>i),text:item.speechText||item.label,blend:true});playStep();}

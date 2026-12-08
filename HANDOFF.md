@@ -1,4 +1,17 @@
-# Continue here — 7 December 2026
+# Continue here — 8 December 2026
+
+## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
+- **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
+- **Mammals (9255b4f):** src/core/literacy.js loads the pack, and literacy.lock.json pins it. npm start, test and check link vendor/literacy to the pack (scripts/link-literacy.mjs). 3,041 files are out of this repo. npm test 81/81, browser tests 28/28 and 9/9, and check all pass. Checked in the browser: Word Play, sight words (all 36 weeks, no broken pictures) and the alphabet.
+- **Site (ludimi-field-guide, worktree E:/Projects/Codex/ludimi-field-guide-literacy, branch literacy/shared-pack, 04da868, from design/field-guide):** serves the pack at /_shared/literacy/v1/ and /_shared/literacy/assets/, tells each game with a lock where it is, and check-build checks it. Built with Mammals on the pack: check-build passes, and Mammals on the built site loads its code, clips and sheets from /_shared/.
+- **Pushed 8 Dec:** pack to the new private repo Prim0-sudo/ludimi-literacy (cfc7878); site design/field-guide f03debe (with Web 80efca2 offline shared packs). Web asked to deploy (local Node too old for Astro). Mammals pushes main only after that deploy is live: the auto-release builds on the live site commit. Owner said yes to Insects and Plants next.
+- **Owner questions:**
+  1. May I create the GitHub repo Prim0-sudo/ludimi-literacy (private) and push the pack?
+  2. The push order must be pack, then site, then Mammals. If Mammals main goes first, the auto-release ships a Mammals that can't find the pack. OK to push in that order when you say?
+  3. Insects and Plants next (same move; their own pictures and sheets stay)?
+- **Offline:** the site's offline saving (the Web session's work) must also save /_shared/literacy/ for games that use it. The Mammals session has been told.
+- **Merge note:** the main checkout has uncommitted changes to src/audio/heart-manifest.json. After merging this branch, rerun node tools/voice/build.mjs to regenerate it.
+- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. Worth a look in a real browser.
 
 ## Nursery Round-up: four more pairs (8 Dec 2026, owner: "do the no 4") — committed, not pushed
 - New pairs: hedgehog–hoglet, rabbit–kit, hare–leveret, llama–cria. That makes 15 pairs, so every round is all new.
@@ -26,6 +39,7 @@
 - Nursery Round-up young-animal art: later, when there's a chance. Owner's own art: drop it from the list; the owner will raise it.
 - **Done:** Media > Presentation lesson picker is now a "Lesson" dropdown, not four buttons (owner: "this should probably be a drop down"). Port note sent to Insects and Plants.
 - Shared literacy packs: discussed in their own session from now on (the plan session needs the repository trusted first).
+- **Shared literacy plan written (7 Dec):** docs/SHARED-LITERACY-PLAN.md. Nothing moved; for after all themes are done and debloated. About 2,930 files and 104 MB per app are shared (36% of what Mammals ships); at 20 themes the site would hold about 55,700 fewer files (about 76,600 down to about 20,900). **Owner questions** (section 9): neutral "Ludimi" footer on Word Play sheets; does any standalone copy still need to run alone; should shared fixes go live in all apps at once; offline play later?
 
 ## Owner answers and new tasks (7 Dec 2026)
 - Readers switch to the past tense from level 7 (week 19); StoryLoom told.

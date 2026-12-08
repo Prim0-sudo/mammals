@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { topic } from "../src/topics/mammals.js";
 import { AUTHORED_SOUND_PLANS, PHONEMES, soundPlan } from "../src/topics/word-sound-plans.js";
-import { recordedSound } from "../src/audio/alphabet-resolver.js";
+import { recordedSound } from "../src/core/literacy.js";
 import { CVC_IDS, cvcWord } from "../src/core/word-practice-view.js";
 
 const words = topic.items.filter((i) => i.kind === "word");

@@ -7,3 +7,4 @@ node_modules/
 .env.*
 docs/generated-originals/
 __pycache__/
+vendor/literacy/

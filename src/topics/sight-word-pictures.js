@@ -1,52 +1,12 @@
-// Mammals pictures for the weekly word families (sight-words.js), keyed by the family word.
-// The no-blanks rule (owner, 2 December 2026) fills each word in this order: a Mammals vocabulary
-// picture, then a Mammals-themed phonics-only picture, then a plain generic picture. Words that
-// still have no picture show as a big word card until their painting arrives.
+// Mammals pictures for the weekly word families (the shared literacy pack's sight words), keyed by the
+// family word. The no-blanks rule (owner, 2 December 2026) fills each word in this order: a Mammals
+// vocabulary picture, then a Mammals-themed phonics-only picture (both listed here), then the pack's
+// plain generic picture (48 words, ludimi-literacy assets/pictures). Words that still have no picture
+// show as a big word card until their painting arrives.
 const vocab = (id) => `assets/topics/mammals/vocabulary/${id}.webp`;
 const phonics = (id) => `assets/topics/mammals/phonics-pictures/${id}.webp`;
 
 export const familyPictures = {
-  tan: phonics("tan"),
-  rack: phonics("rack"),
-  pink: phonics("pink"),
-  sink: phonics("sink"),
-  wink: phonics("wink"),
-  link: phonics("link"),
-  pin: phonics("pin"),
-  tin: phonics("tin"),
-  bin: phonics("bin"),
-  cab: phonics("cab"),
-  tab: phonics("tab"),
-  dab: phonics("dab"),
-  lid: phonics("lid"),
-  skid: phonics("skid"),
-  grid: phonics("grid"),
-  job: phonics("job"),
-  sob: phonics("sob"),
-  rob: phonics("rob"),
-  blob: phonics("blob"),
-  mud: phonics("mud"),
-  bud: phonics("bud"),
-  thud: phonics("thud"),
-  spud: phonics("spud"),
-  dish: phonics("dish"),
-  swish: phonics("swish"),
-  squish: phonics("squish"),
-  dash: phonics("dash"),
-  crash: phonics("crash"),
-  splash: phonics("splash"),
-  flash: phonics("flash"),
-  king: phonics("king"),
-  ring: phonics("ring"),
-  wing: phonics("wing"),
-  lamp: phonics("lamp"),
-  ramp: phonics("ramp"),
-  damp: phonics("damp"),
-  stamp: phonics("stamp"),
-  bump: phonics("bump"),
-  pump: phonics("pump"),
-  lump: phonics("lump"),
-  dump: phonics("dump"),
   pig: vocab("pig"),
   fin: vocab("fin"),
   crab: vocab("crab"),
@@ -143,11 +103,4 @@ export const familyPictures = {
   toss: phonics("toss"),
   troll: phonics("troll"),
   tuck: phonics("tuck"),
-  mat: phonics("mat"),
-  pet: phonics("pet"),
-  net: phonics("net"),
-  wet: phonics("wet"),
-  fan: phonics("fan"),
-  well: phonics("well"),
-  tip: phonics("tip"),
 };

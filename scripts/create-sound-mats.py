@@ -7,7 +7,7 @@ Writes to assets/printables/sound-mats/:
   mammals-<mat>-mat-a4-v1.pdf     one A4 portrait mat (alphabet, blends, families)
   mammals-<mat>-mat-a5-v1.pdf     the same mat twice on landscape A4 (A5 each), cut in half
   mammals-letter-cards-a4-v1.pdf  cut-out letter cards, 6 per A4 page
-and src/topics/sound-mats.js. Sounds come from src/topics/shared-foundations.json; pictures are the
+and src/topics/sound-mats.js. Sounds come from the shared literacy pack (vendor/literacy/v1/src/foundations.json); pictures are the
 full-size word art (sharper on paper than the small phonics cards). A sound with no Mammals picture
 yet prints as the sound alone.
 """
@@ -36,7 +36,7 @@ PALE = (1, .98, .93)
 FONT = 'Helvetica-Bold'
 
 IMAGE = {**SRC.get('phonicsImages', {}), **{w['id']: w['image'] for w in SRC['words']}}
-DATA = json.load(open(os.path.join(ROOT, 'src', 'topics', 'shared-foundations.json'), encoding='utf8'))
+DATA = json.load(open(os.path.join(ROOT, 'vendor', 'literacy', 'v1', 'src', 'foundations.json'), encoding='utf8'))
 
 
 def entry(source):

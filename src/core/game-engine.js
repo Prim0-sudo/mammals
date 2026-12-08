@@ -25,7 +25,7 @@ import { familyById, familiesOf, familySections, inPick } from "../topics/famili
 import { DetectiveView, REVEAL_KINDS, REVEAL_TIMES, canSilhouette, createReveal, detectiveChoices } from "./detective.js";
 import { drawIcons, setIcon, installHolds, installSettings, installTeacher } from "./shell-controls.js";
 import { PhonicsView, PHONICS_SECTIONS } from "./phonics-view.js";
-import { WordPlayView } from "./word-play-view.js";
+import { WordPlayView } from "./literacy.js";
 import { MediaView, openStartHere } from "./media-view.js";
 import { introPresentation } from "../topics/presentation.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";

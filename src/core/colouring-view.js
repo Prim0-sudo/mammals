@@ -4,7 +4,7 @@ import { worksheets, worksheetsPack } from '../topics/worksheets.js';
 import { tracingPrintables } from '../topics/tracing-printables.js';
 import { pixelSheetsPack } from '../topics/pixel-sheets.js';
 import { sightSheetsPack } from '../topics/sight-sheets.js';
-import { wordPlaySheetsPack } from '../topics/word-play-sheets.js';
+import { wordPlaySheetsPack } from './literacy.js';
 
 // Colouring moved into Draw & Trace (owner, 2 December 2026): its Colour tab colours the ready-made pictures
 // with every tool, and a child's own traced or drawn picture can be coloured with the brushes but not Fill
