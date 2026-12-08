@@ -25,12 +25,20 @@ export const PAIRS = [
   { mother: "bear", baby: "cub", line: "A bear cub drinks its mother's milk in the winter den.", more: ["A bear cub is born very small, in the middle of winter.", "A bear cub stays with its mother for more than a year."] },
   // The deer mother is drawn as a hind (games/hind.webp): the deer word picture is a stag, and a mother
   // with antlers would teach the wrong thing.
+  // Four more pairs (owner, 7 Dec 2026: "do the no 4"). Their babies are game pictures in games/babies/,
+  // not word pictures (see BABY_ART).
+  { mother: "hedgehog", baby: "hoglet", line: "A hoglet drinks its mother's milk in a nest of leaves.", more: ["A new hoglet has soft, white spines.", "After a few weeks, a hoglet follows its mother out of the nest."] },
+  { mother: "rabbit", baby: "kit", line: "A rabbit kit drinks its mother's milk in a nest of fur and grass.", more: ["A kit is born with no fur and its eyes shut.", "A mother rabbit feeds her kits just once or twice a day."] },
+  { mother: "hare", baby: "leveret", line: "A leveret drinks its mother's milk once a day, at dusk.", more: ["A leveret is born with fur and its eyes open.", "A leveret hides alone in the grass and keeps very still."] },
+  { mother: "llama", baby: "cria", line: "A cria stands up soon after it is born, then drinks its mother's milk.", more: ["A cria has soft, fluffy wool.", "A cria stays close to its mother in the herd."] },
   { mother: "deer", baby: "fawn", line: "A fawn hides in the long grass between drinks of milk.", more: ["A fawn has white spots that help it hide.", "A fawn keeps still and quiet while its mother finds food."] },
 ];
 
 // Other mothers on the list whose young can share a baby's name, so they never meet in a round:
 // a dog's puppy is also called a pup, and a red deer's young is called a calf.
 export const ALSO = { pup: ["dog"], calf: ["deer"] };
+// Babies with no word picture: their game picture.
+export const BABY_ART = { hoglet: "hoglet", kit: "kit", leveret: "leveret", cria: "cria" };
 
 export const nameOf = (id) => id.replaceAll("-", " ");
 const an = (word) => (/^[aeiou]/i.test(word) ? "an" : "a");
@@ -56,8 +64,8 @@ function shuffled(list, rand) {
 
 // A pure, seeded round: the babies in the meadow (in order) and the mothers along the bottom (in order).
 // No baby could fairly go to two mothers on the board. recent: the babies of the last round, which only
-// come back once every other pair is used (owner, 25 November 2026: rounds felt the same), so with 11
-// pairs Easy and Medium rounds are all new and a Hard round brings back just one.
+// come back once every other pair is used (owner, 25 November 2026: rounds felt the same), so with 15
+// pairs every round is all new.
 export function buildRound(level, rand = Math.random, recent = []) {
   const cfg = SETTINGS[level];
   const seen = new Set(recent);

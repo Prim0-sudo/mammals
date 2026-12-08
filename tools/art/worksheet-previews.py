@@ -11,6 +11,7 @@ PDFTOPPM = shutil.which('pdftoppm') or sys.exit('pdftoppm (Poppler) is needed')
 pdfs = sorted(glob.glob(os.path.join(ROOT, 'assets/printables/worksheets/*-a4-v*.pdf')) +
               glob.glob(os.path.join(ROOT, 'assets/printables/tracing/*-a4-v*.pdf')) +
               glob.glob(os.path.join(ROOT, 'assets/printables/sight-words/sight-words-all-a4-v*.pdf')) +
+              glob.glob(os.path.join(ROOT, 'assets/printables/sight-words/sight-words-all-compact-a4-v*.pdf')) +
               # The Word Play sheets are in the shared literacy pack (npm start links it into vendor/literacy).
               glob.glob(os.path.join(ROOT, 'vendor/literacy/v1/sheets/word-play/word-play-all-a4-v*.pdf')))
 os.makedirs(OUT, exist_ok=True)

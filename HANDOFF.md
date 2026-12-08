@@ -1,7 +1,8 @@
 # Continue here — 8 December 2026
 
 ## Insects and Plants on the shared pack (8 Dec 2026, owner: "Start Insects and Plants") — PUSHED 8 Dec (owner: "Yes, push in order")
-- **Pushed 8 Dec:** pack 8158c3a; site design/field-guide 8478302 (v2 pin); Insects main 1363bab (merge; phonics tiles keep main's new pictures); Plants main ba8eef4 + dd147cf (dist rebuilt). Temporary literacy branches and worktrees removed (Plants is main only). At push time ludimi.org served /_shared/literacy/v1/ (200), not yet v2 (404); the auto-release should ship it. Asking Web to deploy was blocked by the permission check. Mammals merges its literacy-v2 only once v2 is live.
+- **Now (8 Dec):** all of it is pushed and ludimi.org serves pack v2 (manifest 200). The "not pushed" notes below are history.
+- **Pushed 8 Dec:** pack 8158c3a; site design/field-guide 8478302 (v2 pin); Insects main 1363bab (merge; phonics tiles keep main's new pictures); Plants main ba8eef4 + dd147cf (dist rebuilt). Temporary literacy branches and worktrees removed (Plants is main only). At push time ludimi.org served /_shared/literacy/v1/ (200), not yet v2 (404); v2 was live (200) by the time this was merged.
 - **Pack v2** (ludimi-literacy main, 0e6a239 + 19d123d, not pushed): optional adapters for apps built like Plants (week ticks on the game, refreshBackButton, "button secondary"), week tiles show the first family word with a picture, and an app's own clips may sit in assets/audio/ or assets/audio/polly/. Same manifest as v1 apart from the release name. Tests 19/19. Mammals (still locked to v1) passes 81/81 on it.
 - **Site** (worktree E:/Projects/Codex/ludimi-field-guide-literacy, branch literacy/shared-pack; 8f57fbf + 8a8b274, not pushed): pins pack v2 19d123d, and a game's lock now has to match the major only, so one pin moves every theme.
 - **Insects** (worktree E:/Projects/Codex/insects-literacy-wt, branch literacy/shared-pack; c66a86d + 511c5fa): 3,040 files out. npm test 70/70, check passes, browser.html 50/50, npm run build works without the pack (as the site builds it). flying-bugs is 4/6, the same on Insects main. In the browser: Word Play, all 36 sight word weeks with pictures, no broken pictures.
@@ -9,6 +10,52 @@
 - **Plants voice:** its own renders of the 2,405 sight word and Word Play lines are gone; it now plays the pack's (same af_heart voice, slightly different takes).
 - **Owner question:** push in this order: pack (19d123d), then site (8a8b274), then Insects and Plants (merge each literacy/shared-pack into main, then push). Plants has an owner rule (10 Nov): main only. So its branch stays local: on the yes, merge it into Plants main, push main only, then delete the local branch. Mammals goes on v2 by itself once the site pin is live.
 - **Update 8 Dec (owner via Mammals: "Yes, ask Literacy"):** pack main merged with origin 9b6941c (Release v2: words play alone) as 8158c3a, manifest b6b9d7b9, tests 19/19. New heads to push: pack 8158c3a, site 8478302 (pin 8158c3a), Insects 335e064, Plants 27249ba (tests and check pass on both).
+
+
+## Measured faults fixed (8 Dec 2026, owner: "Only if it werent things we changed for a reason") — PUSHED 8 Dec (owner: "Yes, push both")
+- **Now 16 px:** Start here banner button (shell.css), Worksheets level badges, size line and print note (draw-trace.css), sight words and Word Play week cards: count circle (now 32 px), words, "Up next", family pill, ↔ (look-c.css, phonics.css), video playlist titles, "1 of 13", credit (media.css), Teacher scope note and drawing choices, phone Flip tile number (`max(16px, …)`).
+- **Sizes:** phone Knowledge picture toggle 36 → 44 px. Phonics menu fits at 1024 × 768 (picture box `clamp(110px, calc(24vh - 18px), 190px)`, was 33 px over). Presentation side column: tighter padding and gaps on wide screens ≤ 900 px tall, so the Start here deck fits at 1024 × 768 and every deck fits at 1366 × 900.
+- **Left alone on purpose:** Meet the Words 15 px sentence and 44 px actions on short wide screens, and the phone top pair at 41 px (8 Dec word card fit); phone Home/Activities tile names at 15 px (5 Dec phone menu fix); Flip tile words (21 Nov exception). The Field Basket chips aren't buttons (aria-hidden), so they aren't a fault.
+- **Still open (owner call):** at 1024 × 768 the Whole topic and look-alike decks run 77–128 px past the card in Presentation. The 2–3 line deck titles and descriptions, plus the Start here bar, are taller than the slide. One option is shorter deck descriptions.
+- Checked: re-measured every screen at tablet, upright, PC and phone; nothing new under 16 px; week-card words already clipped to two lines before (30 of 36 → 33 of 36). npm test 81/81, check, browser (0 fail), homeward 8/8, layout no overflow. The blueprint benchmark is updated (claude-blueprint 9a834bc, pushed).
+- **Port:** Insects done (f035900, not pushed; 70 tests, browser 49/49; its Whole topic deck runs over at 1024 × 768 too). Plants done on tablet and PC (not committed; waiting on the owner in Plants). Its phones keep the compact Plants sizes; its Presentation still scrolls inside the card.
+
+## Final blueprint v8.0 written (8 Dec 2026, owner: "make this the best blue print ever") — blueprint PUSHED 06fb3d6; Mammals docs pushed (owner: "Yes, push both")
+- E:/Projects/claude-blueprint/blueprint/curriculum-game is now v8.0: **Mammals is the benchmark.** New: MAMMALS-BENCHMARK.md (every number measured from this repo at 2b595da: content, menus, settings, design tokens, screens at five sizes, art, narration, tools, owner calls 21 Nov–8 Dec, open items) and WHATS-NEW-v8.0.md (incl. "Build it right first time" lessons). START-HERE and NEXT-APP-PROMPT rewritten; RELEASE-AND-HANDOFF has the ludimi.org release section; manifest v8.0, 83 files. docs/BLUEPRINT-DELTA.md is folded in.
+- **Faults the measurement found in Mammals (documented as "don't copy", not fixed yet):** text under 16 px (Start here 14, phone tile names 15, Worksheets badges 11.5–14.4, week cards 10.4–14.1, video playlist 13.3–15.2, Teacher scope note, Meet the Words sentence at 1024×768); phone targets under size (Knowledge toggle 36, Meet the Words top pair 41, Field Basket chips 40); Phonics and Presentation overflow by 33–34 px at 1024×768. Fixing these is the next Mammals job (then port to Insects and Plants).
+- Pushed after npm test 81/81, check, build, browser (0 fail), homeward 8/8, layout no overflow.
+
+## START HERE AT HOME (owner left the laptop, 8 Dec afternoon)
+- **Sight words play the word alone: pack v2.** ludimi-literacy 9b6941c is pushed (release v2): each sight and family word is recorded as "The word is... cat." and the clip keeps only the last word (tools/voice/cut-word.mjs; recut.mjs cuts again from the WAV masters, which are only on the laptop in ../ludimi-literacy-audio-masters). 474 clips, 0.24 s (a) to 0.73 s (sometimes); 369 old sentence clips removed.
+- **The Mammals switch to v2 is on branch literacy-v2 (67a721c), not main.** Merging it before the site serves v2 would break the auto-release. Order: (1) owner OKs it, then the site pins ludimi-literacy 9b6941c9d09d186b1ccf32448a7939ef26903538, release v2, manifestSha256 b6b9d7b949cdf6b3cd5180a65a67903492b0a0979b8dda11c2f660dde416e1e7 in src/data/shared-releases.json, check-build, deploy; (2) then merge literacy-v2 into Mammals main and push. The site serves one pack version to every app, so the old v1 path goes away; only Mammals is on the pack so far. Insects and Plants move their locks to v2 when they adopt it.
+- On the laptop: no Python (sheets and png-to-webp.py can't run there; ffmpeg was used for WebP), and the browser suites need tools/test/cdp.mjs's ws from E:.
+
+## Release fixed, pack v2 live, Mammals on v2 (8 Dec 2026, owner: "Fix the fucking release check") — PUSHED
+- Why releases stalled: GitHub dropped the scheduled runs (the 30-minute cron fired once in 29 hours). The one run that did fire failed, because the release never checked out the shared literacy pack (prepare-shared is not part of npm run build). The build cache also dropped each game's literacy.lock.json.
+- Fixed on site main: 3781d4c (prepare-shared before the build; the lock is kept in the cache; cache format :2). The release run at 13:49 deployed site 572dea9 (14:04 UTC): /_shared/literacy/v2/ returns 200, and Mammals gets data-literacy="/_shared/literacy/v2/".
+- **Kicker:** Windows Task Scheduler "Ludimi auto-release kick" runs ludimi-field-guide-main/tools/auto-release/kick.vbs → kick.mjs every 10 minutes. It starts the workflow when a game main or the site branch differs from live, never while a run is going, and never again for the same state within 3 hours. Log: tools/auto-release/logs/kick.log. It only works while the PC is on; the GitHub cron stays as a backup.
+- Mammals main: literacy-v2 merged (lock on pack 8158c3a, v2). Tests 81, check, build, browser, homeward and layout all pass.
+
+## Knowledge toggles, Worksheets preview, phoneme cut test (8 Dec 2026, owner screenshots) — PUSHED 8 Dec
+- Knowledge: with both "Show question picture" and "Show answer pictures", the stacked toggles hung about 35 px over the answer cards. The heading now grows to 104 px when two toggles stack (shell.css; reset on phones, where they sit in the flow). Checked at 1280×800 and 1024×768.
+- Worksheets: "Take-home sight words: one page a week" had a broken preview; tools/art/worksheet-previews.py now also renders sight-words-all-compact.webp.
+- **Port:** Insects and Plants have the same Knowledge toggles and Worksheets cards; check both there.
+- **Phoneme cut test:** tools/voice/phoneme-cut-test.py cuts a–z from the pack's word-alone clips (b from bat, s from sit, a from cat, x from six, z from his; q uses the k of keg). Stops have a tight cut and a soft cut with 45 ms of vowel. Listen at http://localhost:4186/docs/voice-tests/phonemes/ (WAVs not committed). Owner, 8 Dec: "it didnt work"; the owner's wife will record the a–z sounds instead. The script stays as a reference only.
+
+## Word card buttons stay put (8 Dec 2026, laptop, owner: "pinned to the bottom of the container in line with the bottom line of the photo") — PUSHED 8 Dec
+- Meet the Words: the four buttons sit at the bottom of the copy, level with the picture's bottom edge, so Next never moves however long the meaning is. All CSS in src/styles/shell.css ("Meet the Words word card").
+- Side by side: the copy is as tall as the picture and the grid row is the card's height (the picture used to run off the bottom of short screens). Screens 800 px tall or less get slightly smaller text so the longest meaning fits.
+- Upright tablet: buttons are 80 px tall (the longest "Say …" wraps to three lines), copy 300 px. Phone: the copy keeps one height at the bottom; the picture takes the space above (207 px, a little smaller for 27 long words).
+- Checked all 374 words at 1920×1080, 1440×900, 1366×640, 1280×800, 1280×720, 1024×768, 768×1024 and 375×812: one Next position at each size, nothing off screen. npm test 81/81, check, build pass.
+- **Browser suites can't run on the laptop:** tools/test/cdp.mjs loads ws from E:/Projects/Codex/city-hunt. Run them at home, or point it at a local ws.
+- Port note sent to Insects and Plants.
+- **Sight word clips (owner liked the pilot):** "The word is... cat." then cut the last word: clean for cat, hat, mat and bat; plain "The word is hat." merges. Next: do every sight word and family word in the shared pack (ludimi-literacy). Pilot script: none in the repo yet.
+
+## Auto-release every 30 minutes (8 Dec 2026, owner: "this six hour bullshit during development isnt working") — PUSHED d453ff1 on site main, 8 Dec 02:15 UTC
+
+- Site main (E:/Projects/Codex/ludimi-field-guide-main): cron changed from `17 */6 * * *` to `7,37 * * * *`. The cheap `--check` step still skips runs where no game moved (private repo, so idle runs cost a few Actions minutes).
+- Held back on purpose: Mammals main (eda3779, pushed) needs /_shared/literacy/, but ludimi.org still runs site 389477c (7 Dec). The auto-release builds from the LIVE site, so a run now would ship Mammals without the pack. Web was asked to hand-deploy design/field-guide f03debe. Web hand-deployed 36487d0 (02:12 UTC, pack live), then d453ff1 was pushed on top of Web's a2fd2fd.
+- Next 6-hour run is 06:17 UTC 8 Dec; the site must be live before then.
 
 ## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
 - **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
@@ -18,12 +65,19 @@
 - **Owner questions:**
   1. May I create the GitHub repo Prim0-sudo/ludimi-literacy (private) and push the pack?
   2. The push order must be pack, then site, then Mammals. If Mammals main goes first, the auto-release ships a Mammals that can't find the pack. OK to push in that order when you say?
-  3. Insects and Plants next (same move; their own pictures and sheets stay)? (Done 8 Dec: see the section above.)
+  3. Insects and Plants next (same move; their own pictures and sheets stay)?
 - **Offline:** the site's offline saving (the Web session's work) must also save /_shared/literacy/ for games that use it. The Mammals session has been told.
 - **Merge note:** the main checkout has uncommitted changes to src/audio/heart-manifest.json. After merging this branch, rerun node tools/voice/build.mjs to regenerate it.
-- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. Worth a look in a real browser.
+- Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. **Checked 8 Dec (laptop): not a bug.** All 7 sounds of "house cat" and the blend play. The gap between sounds is a GSAP delayedCall, which runs on requestAnimationFrame. A hidden browser pane slows that down, so the 200 ms gap stretched to 1–7 s and the run looked stuck. Test it only with the pane in view.
 
-## Debloat run (7 Dec 2026, owner) — committed 3fa8caf, not pushed
+## Nursery Round-up: four more pairs (8 Dec 2026, owner: "do the no 4") — PUSHED 8 Dec
+- New pairs: hedgehog–hoglet, rabbit–kit, hare–leveret, llama–cria. That makes 15 pairs, so every round is all new.
+- The babies are game pictures, not word pictures: assets/topics/mammals/games/babies/<id>.webp (BABY_ART in nursery.js). Codex made them from docs/game-art/codex-nursery-babies-2.md; originals are in docs/game-art/babies-2/.
+- 117 new af_heart lines recorded. All checks pass (tests 88, check, build, browser, homeward, layout).
+- No port needed: Insects and Plants have no Nursery Round-up.
+- Literacy pack: the owner said build it (8 Dec). That work is in its own session.
+
+## Debloat run (7 Dec 2026, owner) — PUSHED (3fa8caf)
 - 252 unused files removed: 209 orphan voice clips, 31 sprite frames (games use the sheets), detective/, landing-animations/, two old woodland backgrounds, club-badge.
 - The Homeward Trail background went from 2.2 MB to 0.4 MB.
 - All checks pass. Port note sent to Insects and Plants.

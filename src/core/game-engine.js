@@ -501,7 +501,7 @@ export class GameEngine {
     document.getElementById("home").hidden = false;
     if (!section) {
       this.state = { screen: "arts-folder" };
-      this.chooser("Arts & Crafts", ARTS_SECTIONS.map((x) => ({ data: `data-arts="${x.id}"`, title: x.title, line: x.line, art: x.art || this.topic.items.find((i) => i.id === x.image)?.image || "" })));
+      this.chooser("Arts & Sheets", ARTS_SECTIONS.map((x) => ({ data: `data-arts="${x.id}"`, title: x.title, line: x.line, art: x.art || this.topic.items.find((i) => i.id === x.image)?.image || "" })));
       this.bind("back", () => this.menu("arts"));
       this.app.querySelectorAll("[data-arts]").forEach((el) => (el.onclick = () => this.arts(el.dataset.arts)));
       this.focus(focusId ? `[data-arts="${focusId}"]` : "h1");
@@ -617,7 +617,7 @@ export class GameEngine {
     if (s.mode === "wordplay") return this.view?.backLabel?.() || "Games";
     if (s.mode === "media") return "Games";
     if (s.mode === "games") return this.view?.backLabel?.() || "Mammal Games";
-    if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Crafts";
+    if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Sheets";
     if (s.stage === "play" && COUNT_OPTIONS[s.mode]) return "Word count";
     if (s.mode === "flip" && s.stage === "groups") return "Matching game";
     if (s.mode === "flip" && s.stage === "flipcount") return s.flipMixed ? "Matching game" : (s.category && (s.category.startsWith("pick:") || familyById(s.category) || this.familyList(s.category).length)) ? "Families" : "Categories";

@@ -42,7 +42,7 @@ export class ArtsSectionView {
     return (this.section === "trace" && (s.tracePicture || s.colourPicture || s.pixelPicture)) || (this.section === "crafts" && s.craftItem) || null;
   }
   backLabel() {
-    if (!this.open()) return "Arts & Crafts";
+    if (!this.open()) return "Arts & Sheets";
     return this.section === "crafts" ? "Crafts" : "Pictures";
   }
   // A picture or craft goes back to its list (focus on it); otherwise the engine leaves to the folder.

@@ -3,17 +3,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { topic } from "../src/topics/mammals.js";
 import { seeded, LEVELS } from "../src/topics/topic-games.js";
-import { SETTINGS, PAIRS, buildRound, motherOf, matchesOnBoard, rightLine, wrongLine } from "../src/topics/games/nursery.js";
+import { existsSync } from "node:fs";
+import { SETTINGS, PAIRS, BABY_ART, buildRound, motherOf, matchesOnBoard, rightLine, wrongLine } from "../src/topics/games/nursery.js";
 import { RULES, rulesFor } from "../src/topics/games/nursery-rules.js";
 
 const levels = LEVELS.map((l) => l.id);
 const words = ["no", "one", "two", "three", "four", "five", "six", "seven"];
 
-test("Nursery Round-up: every mother and baby is a word with a picture; every line is about milk", () => {
+test("Nursery Round-up: every mother is a word with a picture, every baby has a picture; every line is about milk", () => {
   const ids = new Set(topic.items.filter((x) => x.image).map((x) => x.id));
   for (const p of PAIRS) {
     assert.ok(ids.has(p.mother), p.mother);
-    assert.ok(ids.has(p.baby), p.baby);
+    assert.ok(BABY_ART[p.baby] ? existsSync(`assets/topics/mammals/games/babies/${BABY_ART[p.baby]}.webp`) : ids.has(p.baby), p.baby);
     assert.match(p.line, /milk/);
   }
   assert.equal(new Set(PAIRS.map((p) => p.baby)).size, PAIRS.length, "no baby name twice");

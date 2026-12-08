@@ -8,3 +8,4 @@ node_modules/
 docs/generated-originals/
 __pycache__/
 vendor/literacy/
+docs/voice-tests/

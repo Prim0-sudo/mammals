@@ -1,3 +1,5 @@
+> **Folded into blueprint v8.0 (8 Dec 2026).** Everything here is now in E:/Projects/claude-blueprint/blueprint/curriculum-game (MAMMALS-BENCHMARK.md, WHATS-NEW-v8.0.md). Kept as history.
+
 # Mammals changes to fold into the next blueprint version
 
 The current blueprint is v7.0 (Insects benchmark, 21 Nov 2026), at E:/Projects/claude-blueprint/blueprint/curriculum-game.

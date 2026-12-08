@@ -276,10 +276,28 @@ a { text-decoration: none; color: inherit; }
 #app .learn-copy .say-together { margin: 0; }
 .word-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 190px)); gap: 10px; }
 #app .word-actions .button { min-height: 48px; padding: 8px 12px; }
+/* Side by side, the copy is as tall as the picture: the word sits at its top and the buttons at its bottom,
+   so Next stays in one place however long the meaning is (owner, 8 Dec 2026). Stacked layouts undo it below. */
+#app .learn-layout .learn-copy { min-height: min(508px, 100%); }
+/* The row is the card's height, so on short screens the picture shrinks to fit instead of running off the bottom */
+#app .learn-layout { grid-template-rows: minmax(0, 1fr); }
+/* Short wide screens (a 1366 x 768 laptop): smaller text so the longest meaning still fits beside the picture */
+@media (min-width: 901px) and (max-height: 800px) {
+  #app .learn-copy { gap: 8px; }
+  #app .learn-copy .vocab-word { font-size: 36px; }
+  #app .learn-copy .kind-of-tag { font-size: 17px; margin: 0; }
+  #app .learn-copy .definition { padding: 8px 12px; font-size: 17px; line-height: 1.3; }
+  #app .learn-copy .say-together { padding: 6px 12px; }
+  #app .learn-copy .say-together p { font-size: 15px; }
+  #app .word-actions { gap: 8px; }
+  #app .word-actions .button { min-height: 44px; }
+}
+#app .learn-layout .word-actions { margin-top: auto; }
 /* Big screens: the word card grows into the space instead of sitting small in the middle */
 @media (min-width: 1400px) and (min-height: 860px) {
   #app .learn-layout { grid-template-columns: minmax(360px, 660px) minmax(0, 560px); gap: 56px; }
   #app .learn-layout .word-picture { height: min(740px, 100%); }
+  #app .learn-layout .learn-copy { min-height: min(740px, 100%); }
   #app .learn-copy { gap: 16px; }
   #app .learn-copy .vocab-word { font-size: 68px; }
   #app .learn-copy .kind-of-tag { font-size: 25px; }
@@ -317,6 +335,8 @@ a { text-decoration: none; color: inherit; }
 #app .teacher-tools--heading { position: absolute; top: 0; right: 86px; margin: 0; }
 /* Two toggles (question picture and answer pictures) stack in the heading, so the title keeps its width. */
 #app .teacher-tools--heading:has(.toggle + .toggle) { flex-direction: column; align-items: stretch; gap: 6px; }
+/* The stack is taller than the heading: the heading grows to hold it, so it never sits on the answers (owner, 8 Dec 2026). */
+#app .card-heading.has-listen:has(.toggle + .toggle) { min-height: 104px; }
 #app .sort-clue.concealed { visibility: hidden; }
 #app .teacher-tools--heading .toggle { height: 44px; min-height: 0; padding: 6px 14px; white-space: nowrap; }
 #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: clamp(24px, 2.6vw, 32px); }
@@ -540,6 +560,7 @@ a { text-decoration: none; color: inherit; }
   #app .learn-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; justify-items: center; gap: 16px; }
   .word-picture { height: 100%; aspect-ratio: 1; padding: 0; }
   #app .learn-copy { width: 100%; max-width: 640px; align-items: center; text-align: center; }
+  #app .learn-layout .learn-copy { min-height: 0; }
   #app .learn-copy .vocab-word { font-size: 38.4px; }
   #app .kind-of-tag { font-size: 16px; margin-top: 2px; }
   #app .learn-copy .say-together { display: none; }
@@ -572,7 +593,17 @@ a { text-decoration: none; color: inherit; }
 }
 /* Upright tablets: the word copy keeps one height, so the picture stays the same size from word to word */
 @media (max-width: 900px) and (min-height: 700px) {
-  #app .learn-layout .learn-copy { min-height: 270px; justify-content: flex-start; }
+  #app .learn-layout .learn-copy { min-height: 300px; justify-content: flex-start; }
+  /* A long name ("Say “African pygmy hedgehog”") wraps to three lines; every button keeps that height, so the row never moves */
+  #app .learn-layout .word-actions .button { min-height: 80px; }
+}
+/* Phones: the copy keeps one height at the bottom of the card, so the buttons stay put. The picture takes the
+   space above it, and shrinks a little only for the few words whose copy is taller than that. */
+@media (max-width: 500px) {
+  #app .game-card .learn-layout { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; align-items: stretch; }
+  #app .game-card .learn-layout .word-picture { width: auto; height: 100%; max-height: 230px; aspect-ratio: 1; align-self: end; justify-self: center; }
+  #app .learn-layout .learn-copy { min-height: 300px; }
+  #app .learn-layout .word-actions .button { min-height: 0; }
 }
 /* Under 900px there is no room beside Otter Dive, so Start here becomes its own bar just below the banner. */
 @media (max-width: 900px) {
@@ -646,6 +677,7 @@ a { text-decoration: none; color: inherit; }
   #app .teacher-tools { flex-wrap: nowrap; gap: 6px; margin-bottom: 8px; }
   #app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 82px; }
   #app .teacher-tools--heading { position: static; justify-content: flex-start; margin: 6px 0 0; }
+  #app .card-heading.has-listen:has(.toggle + .toggle) { min-height: 0; }
   #app .teacher-tools--heading .toggle { height: 36px; }
   #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: 22px; }
   #app .teacher-tools .toggle { font-size: 12.8px; padding: 6px 9px; min-height: 0; white-space: nowrap; }

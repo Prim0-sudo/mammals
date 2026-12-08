@@ -2,7 +2,7 @@
 // bottom. Tap a baby, then its mother (or drag the baby onto her). The right mother calls it home along an
 // arc and gives a small nuzzle; a wrong one says who she is and the baby goes back.
 import { TopicGameView, esc } from "../topic-games-kit.js";
-import { SETTINGS, buildRound, nameOf, motherOf, rightLine, wrongLine, PICK_FIRST, START_PICTURES, START_CARDS } from "../../topics/games/nursery.js";
+import { SETTINGS, buildRound, nameOf, motherOf, rightLine, wrongLine, PICK_FIRST, START_PICTURES, START_CARDS, BABY_ART } from "../../topics/games/nursery.js";
 
 let lastBabies = []; // the babies of the last round played, at any level
 import { roundStars } from "../../topics/topic-games.js";
@@ -22,6 +22,7 @@ export class View extends TopicGameView {
   }
   // The deer mother is a hind with no antlers, not the stag of the deer word picture.
   art(id) {
+    if (BABY_ART[id]) return `assets/topics/mammals/games/babies/${BABY_ART[id]}.webp`;
     return id === "deer" ? "assets/topics/mammals/games/hind.webp" : super.art(id);
   }
   levelNote(level) {
