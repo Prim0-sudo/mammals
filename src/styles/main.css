@@ -1495,6 +1495,8 @@ img {
 .layered-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .layered-scene__plane, .layered-scene__clouds { position: absolute; inset: -3% -4%; will-change: transform; }
 .layered-scene__plane { background: center / cover no-repeat; }
+/* A shade of the plane's picture (the backdrop's greener grass), drawn the same way and faded in over it */
+.layered-scene__shade { position: absolute; inset: 0; opacity: 0; background-repeat: no-repeat; background-size: inherit; background-position: inherit; }
 /* Check-up: the visitor's feet stand at 78% of the stage and the mat is painted at 78% of the picture, so crop
    around that line: on any wide stage the mat stays under the feet (4 Dec 2026). */
 .layered-scene--checkup .layered-scene__plane { background-position: 50% 78%; }

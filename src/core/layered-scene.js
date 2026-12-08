@@ -55,6 +55,26 @@ export function mountScene(host, key, { gsap = window.gsap, reduced = false, sou
         }
       });
     }
+    // Shades of the first plane (the backdrop's grass, owner 8 Dec 2026): each sits on top of the plane
+    // and fades in turn, gold to green and back, one step every shadeMinutes. A shade's picture loads a
+    // minute before its first fade, so nothing extra downloads at the start.
+    if (i === 0 && spec.shades) {
+      const shades = spec.shades.filter((sid) => source(sid)).map((sid) => {
+        const s = document.createElement("div");
+        s.className = "layered-scene__shade";
+        el.append(s);
+        return { s, url: source(sid) };
+      });
+      const hold = (spec.shadeMinutes ?? 10) * 60, fade = Math.min(40, hold / 4);
+      const tl = gsap.timeline({ repeat: -1 });
+      const step = (shade, opacity) => {
+        tl.call(() => { if (!shade.s.style.backgroundImage) shade.s.style.backgroundImage = `url("${shade.url}")`; }, null, `+=${Math.max(0, hold - 60)}`);
+        tl.to(shade.s, { opacity, duration: fade, ease: "sine.inOut" }, `+=${Math.min(60, hold)}`);
+      };
+      shades.forEach((shade) => step(shade, 1));
+      shades.slice().reverse().forEach((shade) => step(shade, 0));
+      if (shades.length) tweens.push(tl); else tl.kill();
+    }
   });
   host.insertBefore(root, before || host.firstChild);
 

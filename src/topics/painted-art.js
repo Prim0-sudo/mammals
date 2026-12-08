@@ -4,7 +4,9 @@
 // so nothing breaks while art is out.
 // 29 November 2026: the owner replaced the Burrow Bank with a savanna safari scene, seen from a high
 // three-quarter angle (docs/landing-art/2026-11-29-safari/).
-const LANDING = ["ground", "emblem"];
+// 8 December 2026: the owner found the gold grass "to yellow" and asked for it to change over time; the
+// ground also comes in three greener shades (the yellow grass recoloured with ffmpeg huesaturation).
+const LANDING = ["ground", "ground-soft", "ground-olive", "ground-green", "emblem"];
 // 25 November 2026: the owner approved the six painted game cards (docs/menu-art/).
 const GAME_CARDS = ["checkup", "homes", "nursery", "otter", "dash", "bat"];
 // 4 December 2026: the owner approved the education game scenes (docs/game-art/originals/scenery/education/).
@@ -25,6 +27,9 @@ export const SCENES = {
   backdrop: {
     layers: [["landing/ground", 0.3]],
     clouds: [],
+    // The grass slowly turns from gold to green and back: one step every shadeMinutes, a slow fade between.
+    shades: ["landing/ground-soft", "landing/ground-olive", "landing/ground-green"],
+    shadeMinutes: 10,
   },
   // The three education games without scenery (owner, 4 Dec 2026). Brief: docs/game-art/codex-scenery-education.md.
   // Each is a painted back plane and a front plane with a transparent top; until both are in READY the
