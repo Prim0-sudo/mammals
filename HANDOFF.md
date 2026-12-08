@@ -1,9 +1,9 @@
 # Continue here — 8 December 2026
 
-## Final blueprint v8.0 written (8 Dec 2026, owner: "make this the best blue print ever") — blueprint committed 06fb3d6, not pushed
+## Final blueprint v8.0 written (8 Dec 2026, owner: "make this the best blue print ever") — blueprint PUSHED 06fb3d6; Mammals docs pushed (owner: "Yes, push both")
 - E:/Projects/claude-blueprint/blueprint/curriculum-game is now v8.0: **Mammals is the benchmark.** New: MAMMALS-BENCHMARK.md (every number measured from this repo at 2b595da: content, menus, settings, design tokens, screens at five sizes, art, narration, tools, owner calls 21 Nov–8 Dec, open items) and WHATS-NEW-v8.0.md (incl. "Build it right first time" lessons). START-HERE and NEXT-APP-PROMPT rewritten; RELEASE-AND-HANDOFF has the ludimi.org release section; manifest v8.0, 83 files. docs/BLUEPRINT-DELTA.md is folded in.
 - **Faults the measurement found in Mammals (documented as "don't copy", not fixed yet):** text under 16 px (Start here 14, phone tile names 15, Worksheets badges 11.5–14.4, week cards 10.4–14.1, video playlist 13.3–15.2, Teacher scope note, Meet the Words sentence at 1024×768); phone targets under size (Knowledge toggle 36, Meet the Words top pair 41, Field Basket chips 40); Phonics and Presentation overflow by 33–34 px at 1024×768. Fixing these is the next Mammals job (then port to Insects and Plants).
-- **Owner question:** push the blueprint repo?
+- Pushed after npm test 81/81, check, build, browser (0 fail), homeward 8/8, layout no overflow.
 
 ## START HERE AT HOME (owner left the laptop, 8 Dec afternoon)
 - **Sight words play the word alone: pack v2.** ludimi-literacy 9b6941c is pushed (release v2): each sight and family word is recorded as "The word is... cat." and the clip keeps only the last word (tools/voice/cut-word.mjs; recut.mjs cuts again from the WAV masters, which are only on the laptop in ../ludimi-literacy-audio-masters). 474 clips, 0.24 s (a) to 0.73 s (sometimes); 369 old sentence clips removed.
