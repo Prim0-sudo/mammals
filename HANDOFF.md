@@ -12,6 +12,7 @@
 - **Update 8 Dec (owner via Mammals: "Yes, ask Literacy"):** pack main merged with origin 9b6941c (Release v2: words play alone) as 8158c3a, manifest b6b9d7b9, tests 19/19. New heads to push: pack 8158c3a, site 8478302 (pin 8158c3a), Insects 335e064, Plants 27249ba (tests and check pass on both).
 
 
+
 ## Measured faults fixed (8 Dec 2026, owner: "Only if it werent things we changed for a reason") — PUSHED 8 Dec (owner: "Yes, push both")
 - **Now 16 px:** Start here banner button (shell.css), Worksheets level badges, size line and print note (draw-trace.css), sight words and Word Play week cards: count circle (now 32 px), words, "Up next", family pill, ↔ (look-c.css, phonics.css), video playlist titles, "1 of 13", credit (media.css), Teacher scope note and drawing choices, phone Flip tile number (`max(16px, …)`).
 - **Sizes:** phone Knowledge picture toggle 36 → 44 px. Phonics menu fits at 1024 × 768 (picture box `clamp(110px, calc(24vh - 18px), 190px)`, was 33 px over). Presentation side column: tighter padding and gaps on wide screens ≤ 900 px tall, so the Start here deck fits at 1024 × 768 and every deck fits at 1366 × 900.

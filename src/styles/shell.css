@@ -91,9 +91,9 @@ a { text-decoration: none; color: inherit; }
 .featured-start:hover, .featured-start:focus-visible { background: #2d6a4c; }
 .featured-start img { width: 104px; height: 86px; object-fit: contain; flex: none; filter: drop-shadow(0 2px 3px #0005); }
 .featured-start-copy { display: flex; flex-direction: column; gap: 3px; }
-.featured-start-copy b { align-self: start; padding: 2px 12px; border-radius: 999px; background: #f2c94c; color: #1d4a35; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+.featured-start-copy b { align-self: start; padding: 2px 12px; border-radius: 999px; background: #f2c94c; color: #1d4a35; font-size: 16px; letter-spacing: 0.5px; text-transform: uppercase; }
 .featured-start-copy strong { font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
-.featured-start-copy span { font-size: 14px; opacity: 0.9; }
+.featured-start-copy span { font-size: 16px; opacity: 0.9; }
 .featured-start-go { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: #f2c94c; color: #1d4a35; font-size: 28px; font-weight: 700; line-height: 1; padding-bottom: 3px; }
 .featured-art { width: 150px; height: 104px; flex: none; display: grid; place-items: center; }
 .featured-art img { width: 100%; height: 100%; max-height: 104px; object-fit: contain; }
@@ -535,7 +535,7 @@ a { text-decoration: none; color: inherit; }
 .scope-field { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .scope-field span { width: 96px; }
 .scope-field select { flex: 1; height: 44px; padding: 7px; font: inherit; font-weight: 700; background: #fff; border: 2px solid var(--button-green); border-radius: 10px; }
-.scope-note { color: var(--muted-ink); font-size: 14.4px; }
+.scope-note { color: var(--muted-ink); font-size: 16px; }
 .teacher-footer { position: sticky; bottom: -24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0 0; background: #fffdf2; }
 .teacher-summary { font-size: 16px; font-weight: 700; }
 #teacherDone {
@@ -678,7 +678,7 @@ a { text-decoration: none; color: inherit; }
   #app .card-heading.has-listen:has(.teacher-tools--heading) { padding-right: 82px; }
   #app .teacher-tools--heading { position: static; justify-content: flex-start; margin: 6px 0 0; }
   #app .card-heading.has-listen:has(.toggle + .toggle) { min-height: 0; }
-  #app .teacher-tools--heading .toggle { height: 36px; }
+  #app .teacher-tools--heading .toggle { height: 44px; }
   #app .game-panel[data-game="knowledge"] .answers.conceal-answers .answer { font-size: 22px; }
   #app .teacher-tools .toggle { font-size: 12.8px; padding: 6px 9px; min-height: 0; white-space: nowrap; }
   #app .game-panel[data-game="identify"] .answers { grid-template-columns: minmax(0, 1fr); }
@@ -808,7 +808,7 @@ a { text-decoration: none; color: inherit; }
 #app .flip-board .tile-front span { font-size: clamp(8px, calc(var(--tile, 132px) * .085), 12px); }
 /* Flip card backs (owner, 4 Dec 2026): a savanna card instead of a plain number. Faint paw prints on the
    green, a cream inner frame, and the number set in a cream diamond with a gold edge. All CSS, no image file. */
-#app .flip-board .tile-back { isolation: isolate; overflow: hidden; color: #1f4f39; font-size: calc(var(--tile, 132px) * .2);
+#app .flip-board .tile-back { isolation: isolate; overflow: hidden; color: #1f4f39; font-size: max(16px, calc(var(--tile, 132px) * .2));
   background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27 viewBox=%270 0 40 40%27%3E%3Cg fill=%27%23fff8d6%27 fill-opacity=%27.13%27%3E%3Cellipse cx=%2710%27 cy=%2713%27 rx=%274%27 ry=%273.4%27/%3E%3Ccircle cx=%275.6%27 cy=%278.4%27 r=%271.6%27/%3E%3Ccircle cx=%278.6%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%2711.8%27 cy=%276%27 r=%271.6%27/%3E%3Ccircle cx=%2714.6%27 cy=%278.4%27 r=%271.6%27/%3E%3Cellipse cx=%2730%27 cy=%2733%27 rx=%274%27 ry=%273.4%27/%3E%3Ccircle cx=%2725.6%27 cy=%2728.4%27 r=%271.6%27/%3E%3Ccircle cx=%2728.6%27 cy=%2726%27 r=%271.6%27/%3E%3Ccircle cx=%2731.8%27 cy=%2726%27 r=%271.6%27/%3E%3Ccircle cx=%2734.6%27 cy=%2728.4%27 r=%271.6%27/%3E%3C/g%3E%3C/svg%3E") center / calc(var(--tile, 132px) * .34) repeat, radial-gradient(circle at 50% 45%, #5aa96c, #2e6e4c 70%, #22573d); }
 #app .flip-board .tile-back::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--tile, 132px) * .38); height: calc(var(--tile, 132px) * .38);
   transform: translate(-50%, -50%) rotate(45deg); background: linear-gradient(145deg, #fffbe8, #f3e3a8); border: max(2px, calc(var(--tile, 132px) * .022)) solid #d8a93a; border-radius: calc(var(--tile, 132px) * .05); box-shadow: 0 0 0 calc(var(--tile, 132px) * .025) #2e6e4c, 0 0 0 calc(var(--tile, 132px) * .04) #f3e3a866; }

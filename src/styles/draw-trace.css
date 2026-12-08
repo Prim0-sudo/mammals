@@ -124,12 +124,12 @@
 .drawing-controls .drawing-hint { margin:2px 0 4px; }
 .drawing-row { display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:6px 10px; margin-top:8px; font-weight:800; }
 .drawing-choices, .drawing-files { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
-.drawing-choices button { flex:1 1 0; min-height:44px; margin:0; padding:6px 10px; border:2px solid #b9cba5; border-radius:10px; background:#fff; color:#244e3b; font-size:.95rem; font-weight:800; white-space:nowrap; cursor:pointer; }
+.drawing-choices button { flex:1 1 0; min-height:44px; margin:0; padding:6px 10px; border:2px solid #b9cba5; border-radius:10px; background:#fff; color:#244e3b; font-size:1rem; font-weight:800; white-space:nowrap; cursor:pointer; }
 .drawing-choices button[aria-pressed="true"] { border-color:#2f6b3a; background:#2f6b3a; color:#fff; }
 .drawing-files .scope-reset { flex:1 1 auto; width:auto; margin:0; }
 .drawing-files select { flex:1 1 150px; min-width:0; min-height:44px; font-size:1rem; }
 .drawing-status { min-height:1.5em; margin:8px 0 0; font-weight:700; line-height:1.4; }
-@media (max-width:500px) { .drawing-row { grid-template-columns:minmax(0,1fr); } .drawing-choices button { padding:6px; font-size:.9rem; } }
+@media (max-width:500px) { .drawing-row { grid-template-columns:minmax(0,1fr); } .drawing-choices button { padding:6px; font-size:1rem; } }
 .trace-play--own .trace-finish > .learn-action { padding-inline:12px; }
 /* The dialog is taller now and can scroll on short screens: Apply stays in view. */
 #teacherPanel > footer { position:sticky; bottom:-24px; margin-bottom:-24px; padding:10px 0 24px; background:#fffdf2; }
@@ -219,7 +219,7 @@
 /* Worksheets as picture cards (owner list 4 Dec 2026): page preview, level badge, Open / Download. */
 #app .ws-options { align-items:center; margin:0 0 6px; }
 #app .ws-options > .media-sections { margin:0; }
-#app .ws-how { margin:0; font-size:.9rem; color:#52665a; }
+#app .ws-how { margin:0; font-size:1rem; color:#52665a; }
 #app .ws-section { margin:8px 0 18px; }
 #app .ws-heading { margin:0 0 10px; font-size:1.2rem; color:#1f4f39; }
 #app .ws-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(176px, 1fr)); gap:14px; }
@@ -230,8 +230,8 @@
 #app .ws-card__page img { display:block; width:100%; height:100%; object-fit:cover; }
 #app .ws-card__text { display:flex; flex-direction:column; gap:3px; flex:1 1 auto; }
 #app .ws-card h3 { margin:0; font-size:1rem; line-height:1.25; color:#1f4f39; }
-#app .ws-card p { margin:0; font-size:.8rem; color:#52665a; }
-#app .ws-level { align-self:flex-start; padding:2px 9px; border-radius:999px; font-size:.72rem; font-weight:800; letter-spacing:.02em; background:#e3eed4; color:#2f5d3a; }
+#app .ws-card p { margin:0; font-size:1rem; color:#52665a; }
+#app .ws-level { align-self:flex-start; padding:2px 10px; border-radius:999px; font-size:1rem; font-weight:800; letter-spacing:.02em; background:#e3eed4; color:#2f5d3a; }
 #app .ws-level--medium { background:#fdf0cf; color:#7a5310; }
 #app .ws-level--hard { background:#fbe0d8; color:#8a3420; }
 #app .ws-level--all-levels { background:#dbeaf3; color:#1f4a66; }
