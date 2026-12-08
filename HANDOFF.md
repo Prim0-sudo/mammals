@@ -9,7 +9,7 @@
 - Knowledge: with both "Show question picture" and "Show answer pictures", the stacked toggles hung about 35 px over the answer cards. The heading now grows to 104 px when two toggles stack (shell.css; reset on phones, where they sit in the flow). Checked at 1280×800 and 1024×768.
 - Worksheets: "Take-home sight words: one page a week" had a broken preview; tools/art/worksheet-previews.py now also renders sight-words-all-compact.webp.
 - **Port:** Insects and Plants have the same Knowledge toggles and Worksheets cards; check both there.
-- **Phoneme cut test:** tools/voice/phoneme-cut-test.py cuts a–z from the pack's word-alone clips (b from bat, s from sit, a from cat, x from six, z from his; q uses the k of keg). Stops have a tight cut and a soft cut with 45 ms of vowel. Listen at http://localhost:4186/docs/voice-tests/phonemes/ (WAVs not committed). Owner to say which letters sound right.
+- **Phoneme cut test:** tools/voice/phoneme-cut-test.py cuts a–z from the pack's word-alone clips (b from bat, s from sit, a from cat, x from six, z from his; q uses the k of keg). Stops have a tight cut and a soft cut with 45 ms of vowel. Listen at http://localhost:4186/docs/voice-tests/phonemes/ (WAVs not committed). Owner, 8 Dec: "it didnt work"; the owner's wife will record the a–z sounds instead. The script stays as a reference only.
 
 ## Word card buttons stay put (8 Dec 2026, laptop, owner: "pinned to the bottom of the container in line with the bottom line of the photo") — committed, not pushed
 - Meet the Words: the four buttons sit at the bottom of the copy, level with the picture's bottom edge, so Next never moves however long the meaning is. All CSS in src/styles/shell.css ("Meet the Words word card").
