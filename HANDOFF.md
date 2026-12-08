@@ -1,5 +1,13 @@
 # Continue here — 8 December 2026
 
+## Insects and Plants on the shared pack (8 Dec 2026, owner: "Start Insects and Plants") — committed, NOT pushed
+- **Pack v2** (ludimi-literacy main, 0e6a239 + 19d123d, not pushed): optional adapters for apps built like Plants (week ticks on the game, refreshBackButton, "button secondary"), week tiles show the first family word with a picture, and an app's own clips may sit in assets/audio/ or assets/audio/polly/. Same manifest as v1 apart from the release name. Tests 19/19. Mammals (still locked to v1) passes 81/81 on it.
+- **Site** (worktree E:/Projects/Codex/ludimi-field-guide-literacy, branch literacy/shared-pack; 8f57fbf + 8a8b274, not pushed): pins pack v2 19d123d, and a game's lock now has to match the major only, so one pin moves every theme.
+- **Insects** (worktree E:/Projects/Codex/insects-literacy-wt, branch literacy/shared-pack; c66a86d + 511c5fa): 3,040 files out. npm test 70/70, check passes, browser.html 50/50, npm run build works without the pack (as the site builds it). flying-bugs is 4/6, the same on Insects main. In the browser: Word Play, all 36 sight word weeks with pictures, no broken pictures.
+- **Plants** (worktree E:/Projects/Codex/plants-literacy-wt, branch literacy/shared-pack; e8b4bec): about 2,960 files out, dist rebuilt (Plants commits its dist; the pack is left out of it). npm test 55/55, check, build, check:build pass, browser check 13/13. In the browser: week ticks save, the pack's sight word clips and Plants' own clips both load, alphabet buttons keep "button secondary". Week tiles with a picture went from 20 to 23.
+- **Plants voice:** its own renders of the 2,405 sight word and Word Play lines are gone; it now plays the pack's (same af_heart voice, slightly different takes).
+- **Owner question:** push in this order: pack (19d123d), then site (8a8b274), then Insects and Plants (merge each literacy/shared-pack into main, then push). Mammals goes on v2 by itself once the site pin is live.
+
 ## Shared literacy pack built, Mammals first (8 Dec 2026, owner: "start building the literacy pack") — pack and site PUSHED 8 Dec (owner: "Yes, push in order"); Mammals waits for the site deploy
 - **Pack:** new local repo E:/Projects/Codex/ludimi-literacy (main, cfc7878). It holds Weekly sight words, Word Play, the phonics sounds, the voice player, 2,405 shared clips, the phonics recordings, 48 plain pictures and 38 Word Play sheets with a Ludimi footer. 19 tests pass. No GitHub repo yet.
 - **Mammals (9255b4f):** src/core/literacy.js loads the pack, and literacy.lock.json pins it. npm start, test and check link vendor/literacy to the pack (scripts/link-literacy.mjs). 3,041 files are out of this repo. npm test 81/81, browser tests 28/28 and 9/9, and check all pass. Checked in the browser: Word Play, sight words (all 36 weeks, no broken pictures) and the alphabet.
@@ -8,7 +16,7 @@
 - **Owner questions:**
   1. May I create the GitHub repo Prim0-sudo/ludimi-literacy (private) and push the pack?
   2. The push order must be pack, then site, then Mammals. If Mammals main goes first, the auto-release ships a Mammals that can't find the pack. OK to push in that order when you say?
-  3. Insects and Plants next (same move; their own pictures and sheets stay)?
+  3. Insects and Plants next (same move; their own pictures and sheets stay)? (Done 8 Dec: see the section above.)
 - **Offline:** the site's offline saving (the Web session's work) must also save /_shared/literacy/ for games that use it. The Mammals session has been told.
 - **Merge note:** the main checkout has uncommitted changes to src/audio/heart-manifest.json. After merging this branch, rerun node tools/voice/build.mjs to regenerate it.
 - Side finding (not caused by the pack; same on main): in the browser pane, Sound it out fetched only the first phoneme clip. Worth a look in a real browser.
