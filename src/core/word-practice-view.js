@@ -9,12 +9,8 @@ import { mountWheelReading } from "../topics/word-reading.js";
 import { PRONUNCIATION_NOTES } from "../topics/word-sound-plans.js";
 import { readingTimings } from "../audio/reading-timings.js";
 
-// CVC here means consonant, short vowel, consonant sounds: sh, th, ck, ng, tch, ll and ss are one sound each.
-export const CVC_IDS = new Set(["cat", "dog", "rat", "pig", "bat", "cub", "kid", "den", "dig", "run", "hop"]);
-// Since vocabulary plan v2 (30 November 2026) the animals show their species names ("house cat"), which
-// cannot be sounded out. Phonics keeps the short word to read under the same picture.
-export const CVC_READ = { cat: "cat", dog: "dog", rat: "rat", bat: "bat" };
-export const cvcWord = (item) => (CVC_READ[item.id] ? { ...item, name: CVC_READ[item.id] } : item);
+import { CVC_IDS, CVC_READ, cvcWord, cvcLine } from "../topics/cvc-words.js";
+export { CVC_IDS, CVC_READ, cvcWord };
 
 export class WordPracticeView {
   constructor(game, root, kind) {
@@ -81,7 +77,8 @@ export class WordPracticeView {
     }
     const reader = el("div", "bug-word-reader");
     body.append(reader);
-    mountWheelReading(reader, { ...item, label: item.name, speechText: item.name }, this.cardLife, this.settings);
+    // Short vowels play the word-alone clip ("The word is... cat.", cut to the last word), like Weekly sight words.
+    mountWheelReading(reader, { ...item, label: item.name, speechText: this.kind === "cvc" ? cvcLine(item.name) : item.name }, this.cardLife, this.settings);
     body.append(el("p", "phonics-word-definition", item.definition));
     const notes = item.name.toLowerCase().split(/\s+/).map((w) => PRONUNCIATION_NOTES[w]).filter(Boolean);
     if (notes.length) {

@@ -8,6 +8,8 @@ import { drawTracePlanned } from "./draw-trace-pictures.js";
 import { voiceLines as checkupLines } from "./games/checkup.js";
 import { voiceLines as homesLines } from "./games/homes.js";
 import { voiceLines as nurseryLines } from "./games/nursery.js";
+import { CVC_IDS, cvcWord, cvcLine } from "./cvc-words.js";
+import { SIGHT_WEEKS } from "../core/literacy.js";
 
 // Screen titles the Listen button reads (static ones; per-word titles are built below).
 export const SCREEN_LINES = [
@@ -42,6 +44,10 @@ export function narrationLines() {
   // Reading sentences for Listen & Read (the talk prompts with gaps are not read aloud).
   for (const r of topic.curriculum.readingPractice || []) if (!r.text.includes("…")) add(r.text, `reading:${r.id}`);
   for (const text of SCREEN_LINES) add(text, "screen");
+  // Short vowels (CVC): each word alone, recorded in a sentence and cut (tools/voice/build.mjs). Words the
+  // shared pack already says as sight or family words (cat, dog...) play its clip; only the rest are ours.
+  const packWords = new Set(SIGHT_WEEKS.flatMap((w) => [...w.words, ...w.familyWords]));
+  for (const w of words.filter((i) => CVC_IDS.has(i.id) && !packWords.has(cvcWord(i).name))) add(cvcLine(cvcWord(w).name), `cvc:${w.id}`);
   // Topic Games: the education games speak every status line and say names when tapped.
   const gameName = (id) => (topic.items.find((i) => i.id === id)?.name || id).toLowerCase();
   for (const text of checkupLines(gameName)) add(text, "game:checkup");

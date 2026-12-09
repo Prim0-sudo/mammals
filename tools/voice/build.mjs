@@ -11,6 +11,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { narrationLines } from "../../src/topics/narration-lines.js";
+import { cutLastWord } from "./cut-word.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const config = JSON.parse(fs.readFileSync(new URL("./config.json", import.meta.url), "utf8"));
@@ -33,7 +34,9 @@ const respell = (text) => wordRules.reduce((out, r) => out.replace(new RegExp(`\
   return m[0] === m[0].toUpperCase() ? r.say[0].toUpperCase() + r.say.slice(1) : r.say;
 }), text);
 const spoken = (text) => fixes.find((r) => r.text === text)?.spokenText || respell(text);
-const key = (text) => crypto.createHash("sha256").update(JSON.stringify({ schema: 1, text, spokenText: spoken(text), voice: config.voice, model: config.model, dtype: config.dtype, speed: config.speed, bitrate: config.mp3Bitrate })).digest("hex");
+// "The word is... cat." clips keep only the last word, as in the shared pack (ludimi-literacy tools/voice/keys.mjs).
+const cutsLastWord = (text) => text.startsWith("The word is... ");
+const key = (text) => crypto.createHash("sha256").update(JSON.stringify({ schema: 1, text, spokenText: spoken(text), voice: config.voice, model: config.model, dtype: config.dtype, speed: config.speed, bitrate: config.mp3Bitrate, ...(cutsLastWord(text) ? { cut: "last-word-1" } : {}) })).digest("hex");
 const lines = narrationLines().map((l) => ({ ...l, key: key(l.text), spokenText: spoken(l.text) }));
 const fileFor = (l) => `assets/audio/heart/${l.key}.mp3`;
 const pending = lines.filter((l) => !fs.existsSync(path.join(root, fileFor(l))));
@@ -71,6 +74,13 @@ for (const l of pending.slice(0, limit)) {
       await audio.save(master);
     }
     const file = path.join(root, fileFor(l)), tmp = file + ".tmp.mp3";
+    if (cutsLastWord(l.text)) {
+      // The master keeps the whole sentence; the clip keeps the last word (tools/voice/cut-word.mjs).
+      const raw = execFileSync(config.ffmpeg, ["-nostdin", "-hide_banner", "-loglevel", "error", "-i", master, "-ac", "1", "-ar", "24000", "-f", "f32le", "-"], { windowsHide: true, maxBuffer: 1 << 26 });
+      const cut = cutLastWord(new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4), 24000);
+      execFileSync(config.ffmpeg, ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-f", "f32le", "-ar", "24000", "-ac", "1", "-i", "-", "-codec:a", "libmp3lame", "-b:a", config.mp3Bitrate, tmp], { windowsHide: true, input: Buffer.from(cut.samples.buffer, cut.samples.byteOffset, cut.samples.byteLength) });
+      console.log("cut", JSON.stringify(l.text), cut.ms + " ms");
+    } else
     execFileSync(config.ffmpeg, ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", master, "-ac", "1", "-codec:a", "libmp3lame", "-b:a", config.mp3Bitrate, tmp], { windowsHide: true });
     fs.renameSync(tmp, file);
     made++;
