@@ -65,7 +65,7 @@ export function mountScene(host, key, { gsap = window.gsap, reduced = false, sou
         el.append(s);
         return { s, url: source(sid) };
       });
-      const hold = (spec.shadeMinutes ?? 10) * 60, fade = Math.min(40, hold / 4);
+      const hold = (spec.shadeMinutes ?? 10) * 60, fade = spec.shadeFade ?? Math.min(40, hold / 4);
       const tl = gsap.timeline({ repeat: -1 });
       const step = (shade, opacity) => {
         tl.call(() => { if (!shade.s.style.backgroundImage) shade.s.style.backgroundImage = `url("${shade.url}")`; }, null, `+=${Math.max(0, hold - 60)}`);

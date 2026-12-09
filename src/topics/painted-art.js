@@ -29,7 +29,8 @@ export const SCENES = {
     clouds: [],
     // The grass slowly turns from gold to green and back: one step every shadeMinutes, a slow fade between.
     shades: ["landing/ground-soft", "landing/ground-olive", "landing/ground-green"],
-    shadeMinutes: 10,
+    shadeMinutes: 3, // owner 9 Dec 2026: 3 minutes with a 30-second fade for a demo; set back to about 10 after
+    shadeFade: 30,
   },
   // The three education games without scenery (owner, 4 Dec 2026). Brief: docs/game-art/codex-scenery-education.md.
   // Each is a painted back plane and a front plane with a transparent top; until both are in READY the
