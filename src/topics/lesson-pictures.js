@@ -7,3 +7,5 @@ export const lessonPictures = {
   11: "rainforest", 12: "sea-ice", 13: "gallop", 14: "swim", 15: "camouflage",
   16: "bird", 17: "dolphin", 18: "binoculars", 19: "stay-back", 20: "lion",
 };
+// The painted group picture on each week's button (owner picked "Picture and dots", 9 Dec 2026).
+export const weekPictures = { 1: "mammals", 2: "life-cycle", 3: "homes", 4: "watching" };

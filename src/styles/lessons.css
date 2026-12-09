@@ -17,8 +17,12 @@
 }
 #app .lesson-weektab:hover { border-color: #1e5631; }
 #app .lesson-weektab[aria-pressed="true"] { background: #1e5631; color: #fff; border-color: #16552e; box-shadow: 0 4px 0 #12441f; }
-#app .lesson-weektab__pics { height: 100%; max-height: 110px; min-height: 56px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-#app .lesson-weektab__pics img { width: 100%; height: 100%; object-fit: contain; }
+#app .lesson-weektab__art { height: 100%; max-height: 110px; min-height: 56px; aspect-ratio: 1; border-radius: 12px; object-fit: cover; }
+#app .lesson-weektab__dots { display: flex; gap: 5px; margin-top: 6px; }
+#app .lesson-weektab__dots i { width: 16px; height: 16px; border-radius: 50%; background: #e4edcf; border: 2px solid #9fb88a; }
+#app .lesson-weektab__dots i.is-done { background: #247b41; border-color: #247b41; }
+#app .lesson-weektab__dots i.is-part { background: linear-gradient(90deg, #f4c542 50%, #e4edcf 50%); }
+#app .lesson-weektab[aria-pressed="true"] .lesson-weektab__dots i { border-color: #cfe0bf; }
 #app .lesson-weektab__text { display: grid; gap: 2px; min-width: 0; }
 #app .lesson-weektab__text b { font-size: 1.25rem; }
 #app .lesson-weektab__text small { font-size: 1rem; opacity: .9; }
@@ -104,7 +108,8 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
   #app .lesson-list { flex: none; grid-template-columns: 1fr; grid-template-rows: auto auto; }
   #app .lesson-weektabs { grid-template-rows: none; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #app .lesson-weektab { grid-template-columns: 1fr; padding: 8px; text-align: center; }
-  #app .lesson-weektab__pics { display: none; }
+  #app .lesson-weektab__art { display: none; }
+  #app .lesson-weektab__dots { justify-content: center; }
   #app .lesson-days { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   #app .lesson-tile__art { height: 150px; }
 }

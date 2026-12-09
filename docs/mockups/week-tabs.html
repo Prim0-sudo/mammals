@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Week button mockups</title>
+<style>
+/* Mockups only (9 Dec 2026): four looks for the Lessons list week buttons. Week 2 is the chosen one; Week 1 done, Lesson 6 part done. */
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:#f7f9ef;color:#1f2a1c;display:grid;grid-template-columns:repeat(4,250px);gap:28px;justify-content:center;padding:18px}
+h2{margin:0 0 8px;font-size:1rem;color:#1e5631}
+.col{display:grid;gap:10px;align-content:start}
+.wk{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;height:132px;padding:8px 12px 8px 8px;background:#fffbed;border:2px solid #c5d0ae;border-radius:16px;box-shadow:0 4px 0 #c5d0ae}
+.wk.on{background:#1e5631;color:#fff;border-color:#16552e;box-shadow:0 4px 0 #12441f}
+.wk b{display:block;font-size:1.25rem}.wk small{font-size:.95rem;opacity:.9}
+.art{width:108px;height:108px;border-radius:12px;object-fit:cover}
+.n{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#e4edcf;color:#1e5631;font-size:2.4rem;font-weight:900}
+.on .n{background:#fff}
+.dots{display:flex;gap:5px;margin-top:6px}.dots i{width:16px;height:16px;border-radius:50%;background:#e4edcf;border:2px solid #9fb88a}
+.dots i.d{background:#247b41;border-color:#247b41}.dots i.h{background:linear-gradient(90deg,#f4c542 50%,#e4edcf 50%)}
+.on .dots i{border-color:#cfe0bf}
+.c3{grid-template-columns:1fr;text-align:center;justify-items:center}
+</style></head><body>
+<script type="module">
+const W=[["mammals","What is a mammal?","ddddd"],["life-cycle","Mothers and young","h...."],["homes","Homes and habitats","....."],["watching","Moving and watching","....."]];
+const art=g=>`../../assets/topics/mammals/groups/${g}.webp`;
+const dots=s=>`<span class="dots">${[...s].map(c=>`<i class="${c==="d"?"d":c==="h"?"h":""}"></i>`).join("")}</span>`;
+const opts=[
+ ["1 · Painted picture",(w,i)=>`<img class="art" src="${art(w[0])}" alt=""><span><b>Week ${i+1}</b><small>${w[1]}</small></span>`],
+ ["2 · Number and theme",(w,i)=>`<span class="n">${i+1}</span><span><b>Week ${i+1}</b><small>${w[1]}</small></span>`],
+ ["3 · Day dots",(w,i)=>`<span><b>Week ${i+1}</b><small>${w[1]}</small>${dots(w[2])}</span>`,"c3"],
+ ["4 · Picture and dots",(w,i)=>`<img class="art" src="${art(w[0])}" alt=""><span><b>Week ${i+1}</b>${dots(w[2])}</span>`],
+];
+document.body.innerHTML=opts.map(([t,f,c=""])=>`<div class="col"><h2>${t}</h2>${W.map((w,i)=>`<div class="wk ${c}${i===1?" on":""}">${f(w,i)}</div>`).join("")}</div>`).join("");
+</script></body></html>

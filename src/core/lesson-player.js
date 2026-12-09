@@ -12,7 +12,7 @@ import { drawIcons } from "./shell-controls.js";
 import { painted } from "../topics/painted-art.js";
 import { worksheets } from "../topics/worksheets.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
-import { lessonPictures } from "../topics/lesson-pictures.js";
+import { lessonPictures, weekPictures } from "../topics/lesson-pictures.js";
 
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 // Bold, and anything in double quotes is something to say to the class (highlighted).
@@ -111,7 +111,10 @@ export class LessonPlayer {
     const weeks = [1, 2, 3, 4].map((w) => {
       const ls = guidedLessons.filter((l) => l.week === w), n = ls.filter(allDone).length;
       const note = n === ls.length ? "All done" : n ? `${n} of ${ls.length} done` : `Lessons ${ls[0].n}–${ls.at(-1).n}`;
-      return `<button class="lesson-weektab" type="button" data-week="${w}" aria-pressed="${w === this.week}" aria-label="${esc(`Week ${w}. ${note}`)}"><span class="lesson-weektab__pics" aria-hidden="true">${ls.slice(0, 4).map((l) => `<img src="${esc(picture(l))}" alt="" draggable="false">`).join("")}</span><span class="lesson-weektab__text"><b>Week ${w}</b><small>${esc(note)}</small></span></button>`;
+      // A painted group picture for the week, and one dot per lesson: green when done, half yellow while part done.
+      const art = game.topic.categories.find((c) => c.id === weekPictures[w])?.image || "";
+      const dots = ls.map((l) => { const d = this.doneSteps(l.n).size; return `<i class="${d >= l.steps.length ? "is-done" : d ? "is-part" : ""}"></i>`; }).join("");
+      return `<button class="lesson-weektab" type="button" data-week="${w}" aria-pressed="${w === this.week}" aria-label="${esc(`Week ${w}. ${note}`)}"><img class="lesson-weektab__art" src="${esc(art)}" alt="" draggable="false"><span class="lesson-weektab__text"><b>Week ${w}</b><span class="lesson-weektab__dots" aria-hidden="true">${dots}</span></span></button>`;
     }).join("");
     const days = guidedLessons.filter((l) => l.week === this.week).map((l) => {
       const done = this.doneSteps(l.n).size, total = l.steps.length;
