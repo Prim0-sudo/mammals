@@ -89,7 +89,8 @@
 
 /* Listen & Read (17 November 2026): one sentence, lit word by word as it plays. */
 #app .phonics-reading-sentence { margin:4px auto 0; max-width:30ch; font-size:clamp(1.35rem,3vw,2rem); line-height:1.5; font-weight:800; text-align:center; color:#25402a; }
-#app .phonics-reading-sentence .reading-word { display:inline; padding:0 .06em; border-radius:.18em; transition:background-color .12s, box-shadow .12s; }
+/* main.css has an older big single-word .reading-word (min-height 285px, up to 100px type); a sentence word must not take it. */
+#app .phonics-reading-sentence .reading-word { display:inline; min-height:0; font-size:inherit; line-height:inherit; overflow-wrap:normal; padding:0 .06em; border-radius:.18em; transition:background-color .12s, box-shadow .12s; }
 #app .phonics-reading-sentence .reading-word.is-reading { background:#ffe58c; color:#173b2a; box-shadow:0 0 0 .1em #ffe58c; }
 #app .phonics-reading-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:12px; }
 #app .phonics-reading-actions > button { flex:0 1 180px; min-height:50px; padding:8px 16px; font:inherit; font-weight:800; border-radius:16px; cursor:pointer; }
