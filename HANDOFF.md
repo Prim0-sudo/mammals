@@ -1,5 +1,13 @@
 # Continue here — 8 December 2026
 
+## Guided lessons (9 Dec 2026, owner idea; owner: "Lets start")
+- **Idea:** Explore splits into Lessons and Library. Lessons = 20 one-hour lessons (4 weeks x 5 days); each step is a button that opens that screen, with a bottom bar (Back to lesson / Next step). Teacher PDFs come from the same data.
+- **Hour (owner):** Hello song 2 min, two song breaks of 3–4 min, Goodbye song 2 min; the rest is teaching blocks. Core and extra steps.
+- **Written:** docs/lessons/LESSON-FRAME.md (frame, step fields, routes, 20-day outline), docs/lessons/INVENTORY.md (everything a lesson may use, read from the code), docs/lessons/LESSON-01.md (model lesson, waiting for the owner OK).
+- **Next, after the owner OKs Lesson 1:** four agents draft one week each from the inventory and Lesson 1; two review (coverage, teacher view); then merge, build the lesson player and the PDFs. Owner may send the school lesson plan template.
+- **Gaps found:** Mammal Games ignore the Teacher selection; Sort It and Detective play the whole pool; videos have no id (use the file key); no readers in the app.
+- **Later (owner, 9 Dec):** 3 Hello + 3 Goodbye songs (new songs in the feel of the school's three; owner will share them), phonics, ABC and theme songs; optional review decks (supplementary, not one of the 20); CVC and CVCC worksheets in a style the owner will show.
+
 ## Insects and Plants on the shared pack (8 Dec 2026, owner: "Start Insects and Plants") — PUSHED 8 Dec (owner: "Yes, push in order")
 - **Now (8 Dec):** all of it is pushed and ludimi.org serves pack v2 (manifest 200). The "not pushed" notes below are history.
 - **Pushed 8 Dec:** pack 8158c3a; site design/field-guide 8478302 (v2 pin); Insects main 1363bab (merge; phonics tiles keep main's new pictures); Plants main ba8eef4 + dd147cf (dist rebuilt). Temporary literacy branches and worktrees removed (Plants is main only). At push time ludimi.org served /_shared/literacy/v1/ (200), not yet v2 (404); v2 was live (200) by the time this was merged.
