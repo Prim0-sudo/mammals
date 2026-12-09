@@ -17,7 +17,7 @@ class, a teacher may finish ten steps or three. Whatever is not reached carries 
 | 2 | Warm-up and recall | Knowledge & Safety on the words the last lesson taught (see the rule below), or picture talk. |
 | 3 | Teach | The new idea: a slide deck or a narrated lesson. |
 | 4 | Song break | A theme (mammal) song, standing up and moving. |
-| 5 | New words | Meet the Words for this lesson's group, about ten to twelve words. |
+| 5 | New words | Meet the Words for this lesson's whole range of words. |
 | 6 | Play | A game, sort or activity using the new idea. |
 | 7 | Song break | A second theme song (no ABC songs: too young for ages 3–6, owner 9 Dec). |
 | 8 | Phonics and sight words | That week's sight words and word family; take-home sheet. |
@@ -28,11 +28,10 @@ The order can bend to the topic, but songs keep cutting it up and every lesson e
 
 ## Rules for every lesson
 
-1. **Teach, then recall the next day (owner, 9 Dec).** Each lesson teaches about ten to twelve new words in Meet the
-   Words. The next lesson's warm-up is Knowledge & Safety on that same group, about six to eight questions as a class
+1. **Teach, then recall the next day (owner, 9 Dec).** Each lesson teaches its range of new words in Meet the Words. The next lesson's warm-up is Knowledge & Safety on that same group, as many questions as the class enjoys, played as a class
    vote. The last lesson of each topic ends with a short Knowledge round on that topic.
 2. **Big groups run over several lessons.** Meet the Words and Knowledge & Safety remember where a class stopped, so
-   a group of 32 words is taught across three lessons without repeats. Say in the step where to stop.
+   a group of 32 words is taught across lessons without repeats. The step names the range, not a stopping point.
 3. **Every step has a swap** that does the same job in a different way.
 4. **Written like a teacher's plan:** purpose, numbered steps, the questions to ask, leading questions when children
    get stuck, what to look for. No age notes.
@@ -85,8 +84,9 @@ A test opens every route in all 20 lessons and fails if any screen, clip or shee
    looks at three or four animals.
 2. **Eggs are a fair "not a mammal" clue (owner, 9 Dec):** mammal babies are born; birds, reptiles and fish lay
    eggs. The platypus and echidna are rare exceptions: a fun fact if a child asks, never a caveat on the clue.
-3. **New words:** about ten to twelve per lesson. When a range is longer, the step names a good stopping word; the rest
-   carry over to the start of the next lesson's new-words step (the app keeps the place).
+3. **No cap on learning (owner, 9 Dec):** "some kids can learn 2 and some can learn 12 new animals, so it shouldn't be
+   the teacher that stops the amount of learning." A step never tells the teacher to stop after a number of words; it
+   teaches the whole range. Only class time ends a step, and what is left carries over (the app keeps the place).
 4. **Knowledge recall shuffles the group:** questions about words not taught yet are a "sneak peek"; the app keeps only
    one Knowledge place at a time, so a plan never relies on two groups being part-way at once.
 5. **No times, no age notes,** anywhere (not "two calm minutes" either).

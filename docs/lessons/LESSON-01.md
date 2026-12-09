@@ -109,8 +109,8 @@ Everyone stands up. Play a mammal song and move to it.
    its meaning and its sentence. Everyone says the word together.
 3. Find it on a real body when you can: "Show me your ear. Your nose. Your tongue." "Who has a pet with whiskers?"
 4. Ask one question per card: "Which animals have spines?" "Do we have fur, or hair?" "What is a backbone for?"
-5. Stop after **whiskers** (fur to whiskers is fourteen words; if the class tires sooner, **nose** is a good place).
-   The app remembers the place; Lesson 2 carries on from there.
+5. Today's words end at **whiskers** (fur to whiskers is fourteen words). A keen class can carry on; Lesson 2
+   starts wherever you stop (the app keeps the place).
 
 **Look for:** children saying the word and pointing to the part.
 
@@ -179,8 +179,8 @@ Sing the Goodbye song with the actions and wave goodbye.
 The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child
 who cannot yet, and ask them first in Lesson 2's warm-up.
 
-**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close, about six to eight questions as a
-class vote, on the words taught in step 5.
+**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close as a class vote, as many questions
+as the class enjoys, on the words taught in step 5.
 
 ## Support and extend
 

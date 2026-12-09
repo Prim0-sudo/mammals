@@ -32,13 +32,14 @@ whiskers, backbone, lungs)
 | 2 | Recall: Knowledge & Safety: Bodies Up Close | Bodies Up Close flashcards |
 | 3 | Picture Pick: Dog family | Meet the Words: Dog family |
 | 4 | Video: Mammal bodies | Storybook: Whiskers, Paws and Tails |
-| 5 | Song break | — |
-| 6 | Meet the Words: Bodies Up Close | Slides: Bodies Up Close (slides 59 to 62) |
-| 7 | Detective (10 words) | Which One Is It? (10 words) |
-| 8 | Song break | — |
-| 9 | Sight words: Week 1 | Word Play: Week 1 |
-| 10 | Every part has a job | Flip the Tiles: Bodies Up Close (10 words) |
-| 11 | Goodbye song | — |
+| 5 | Slides: Bodies Up Close | Bodies Up Close flashcards (on screen) |
+| 6 | Song break | — |
+| 7 | Meet the Words: Bodies Up Close | Slides: Bodies Up Close (slides 59 to 62) |
+| 8 | Detective (10 words) | Which One Is It? (10 words) |
+| 9 | Song break | — |
+| 10 | Sight words: Week 1 | Word Play: Week 1 |
+| 11 | Every part has a job | Flip the Tiles: Bodies Up Close (10 words) |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 3 (after the Hello song). If Lesson 1 left steps over, do
 those first and start this list where you can.
@@ -67,7 +68,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 4. The group has 19 questions, and some are about words the class has not met yet (trunk, tusk, pouch, flipper,
    hoof, antlers, webbed feet). If one comes up, call it a sneak peek: "We meet this word later. Look at the picture.
    What do you think?" Vote anyway, then read the explanation.
-5. Stop after about six to eight questions. The app keeps the place; Lesson 3 carries on from here.
+5. Play as many questions as the class enjoys; the app keeps the place, and Lesson 3 carries on from there.
 6. If the class is stuck, lead them: "Is it the part you breathe with, or the part you see with?" "Show me where your
    backbone is. Now, which answer says backbone?"
 7. Before you open the next step, everyone does three of yesterday's actions (stroke your fur, draw your whiskers,
@@ -119,16 +120,38 @@ it (stroke your arm for fur, touch your nose for nose, cup your ear for ear).
 **Swap:** the storybook Whiskers, Paws and Tails (Media > Videos, Storybook videos). Ask: "What did the cat's whiskers
 do? Its paws? Its tail?" (felt the way in the dark; crept quietly; helped it balance on the fence)
 
-## Step 5 · Song break
+## Step 5 · Slides: Bodies Up Close
+
+**Purpose:** see every body word with a clear picture, and practise choosing on a quick check.
+
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 55 (Bodies Up Close). Show it full screen.
+2. Slides 56 to 63 show four body parts each. Point at each picture, say the word, and ask a quick question:
+   - Slide 56: "Which of these would feel soft? Which would feel prickly?" (fur and wool soft, spines prickly)
+   - Slide 57: "Spots or stripes: which does the cheetah have?"
+   - Slide 59: "Show me your mouth. Show me your teeth." "The platypus has a bill. What bird has a bill too?"
+   - Slide 60: "The horse has a hoof. The dog has a paw. Which one is soft? Which one is hard?"
+   - Slide 61: "Which animal has a hump?" (camel) "Who has a mane?" (lion)
+   - Slide 62: "A goat has horns. A deer has antlers. Which ones look like branches?"
+   - Slide 63: "What does a kangaroo carry in her pouch?" (her joey)
+3. Slides 64 and 65 are quick checks (backbone, lungs). Everyone stands. Read the question and point to each answer
+   with its move, as in step 2; children make the move for their answer, then tap once to show the answer.
+4. Leading questions for a stuck class: "Feel your back. Is it soft all the way down, or can you feel bones?" "Do
+   mammals breathe with gills, like fish, or with lungs?"
+
+**Look for:** children spotting the difference between paw and hoof, horn and antlers.
+
+**Swap:** Media > Flashcards on Bodies Up Close, on screen. Show each card, name the part and ask: "What is it for?"
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it: stomp like a horse on hooves, pad like a cat on soft paws.
 
-## Step 6 · Meet the Words: Bodies Up Close
+## Step 7 · Meet the Words: Bodies Up Close
 
 **Purpose:** teach today's twelve body words. Lesson 3's warm-up checks them.
 
-1. Open step 6. It opens Meet the Words > Bodies Up Close where Lesson 1 stopped, at **mouth**. If Lesson 1 stopped
-   earlier, finish its words first and stop today at **hump**; Lesson 3 then starts at horn.
+1. Open step 7. It opens Meet the Words > Bodies Up Close where Lesson 1 stopped, at **mouth**. If Lesson 1 stopped
+   earlier, the cards start there: teach those words first, then carry on.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Do something with each word. Today's words, in order:
@@ -147,18 +170,19 @@ Everyone stands up. Play a mammal song and move to it: stomp like a horse on hoo
    - **horn** (a goat's curved horns): point two fingers up from your head. "Straight or curved?"
    - **antlers** (a red deer's antlers): spread both hands above your head like branches. "Which looks more like a
      tree: a horn or antlers?"
-4. Stop after **antlers**. The app keeps the place; Lesson 3 carries on from tusk.
+4. Today's words end at **antlers**. A keen class can carry on into tusk and beyond; Lesson 3 starts wherever you
+   stop (the app keeps the place).
 
 **Look for:** children saying the word and showing the part or the action.
 
 **Swap:** Slides: Bodies Up Close, slides 59 to 62 (mouth to antlers). Cover the word with your hand, the class
 names the part, then you uncover it.
 
-## Step 7 · Detective (10 words)
+## Step 8 · Detective (10 words)
 
 **Purpose:** use close looking to recognise animals and body parts from a part of the picture.
 
-1. Open step 7. The button opens Activities > Detective with only Lesson 1's words (animals and body parts).
+1. Open step 8. The button opens Activities > Detective with only Lesson 1's words (animals and body parts).
 2. On "Choose your picture clues", choose **Mosaic** and the longest time. Under How many words?, choose **10**.
 3. As the picture is revealed, ask: "What can you see so far? Fur or skin? A paw or a hoof?" Children whisper a
    guess to a partner before a child taps one of the four choices.
@@ -170,15 +194,15 @@ names the part, then you uncover it.
 
 **Swap:** Which One Is It?, 10 words, with the same words: the class hears a word and a child picks its picture.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up. Children choose an animal and move like it: hop, stomp, pad or paddle.
 
-## Step 9 · Sight words: Week 1
+## Step 10 · Sight words: Week 1
 
 **Purpose:** day 2 of the week: say the words again, then the -at listening game.
 
-1. Open step 9. It opens Phonics & Sight Words > Weekly sight words > Week 1. Tap each word (a, and, in, here, is)
+1. Open step 10. It opens Phonics & Sight Words > Weekly sight words > Week 1. Tap each word (a, and, in, here, is)
    to hear it. Say it together.
 2. Quick flash: point to a word, the class says it. Then say a word and a child points to it on the screen.
 3. Do the **Find the word** check, with children taking turns.
@@ -191,11 +215,11 @@ A second mammal song, standing up. Children choose an animal and move like it: h
 
 **Swap:** Word Play Week 1 (big and small, hot and cold) for a class that is secure with the words.
 
-## Step 10 · Every part has a job
+## Step 11 · Every part has a job
 
 **Purpose:** remember today's big idea: each body part helps a mammal live its life.
 
-1. Open step 10. It opens Whole topic at slide 60 (tongue, paw, claw and hoof).
+1. Open step 11. It opens Whole topic at slide 60 (tongue, paw, claw and hoof).
 2. Point to each picture: "What is this part for?" (tasting and eating; a soft foot; for gripping and digging; a
    hard foot for walking)
 3. Partner talk: children turn to a partner and tell them one body part and its job. "A hoof is a hard foot."
@@ -205,7 +229,7 @@ A second mammal song, standing up. Children choose an animal and move like it: h
 **Swap:** Flip the Tiles on Bodies Up Close, a board of 10 words. When a pair matches, the class says the word and
 what the part is for.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -222,11 +246,11 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who shows a paw or a hoof and names an animal with it has met objectives 1 and
+The exit question in step 11. A child who shows a paw or a hoof and names an animal with it has met objectives 1 and
 3. A child who says what the part does has met objective 2. Note anyone who mixes up horn and antlers.
 
 **Next lesson's recall:** Lesson 3 starts with Knowledge & Safety > Bodies Up Close, carrying on from where today
-stopped, about six to eight questions as a class vote, on fur to antlers.
+stopped, as a class vote for as many questions as the class enjoys, on the words taught so far.
 
 ## Support and extend
 
@@ -247,11 +271,12 @@ stopped, about six to eight questions as a class vote, on fur to antlers.
 | 2 | `{ knowledge: "body" }` · swap: `{ media: "flashcards", scope: "body" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "dogs" }` · swap: `{ words: "mammals", family: "dogs" }` |
 | 4 | `{ video: "mammal-bodies" }` · swap: `{ video: "whiskers" }` |
-| 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "body" }` · swap: `{ deck: "full", slide: 58 }` |
-| 7 | `{ mode: "detective", count: 10, scope: { lesson: "mammals" } }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
-| 8 | `{ song: "theme-4" }` |
-| 9 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
-| 10 | `{ deck: "full", slide: 59 }` · swap: `{ mode: "flip", group: "body", count: 10 }` |
-| 11 | `{ song: "goodbye-2" }` |
+| 5 | `{ deck: "full", slide: 54 }` · swap: `{ media: "flashcards", scope: "body" }` |
+| 6 | `{ song: "theme-3" }` |
+| 7 | `{ words: "body" }` · swap: `{ deck: "full", slide: 58 }` |
+| 8 | `{ mode: "detective", count: 10, scope: { lesson: "mammals" } }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
+| 9 | `{ song: "theme-4" }` |
+| 10 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
+| 11 | `{ deck: "full", slide: 59 }` · swap: `{ mode: "flip", group: "body", count: 10 }` |
+| 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "label-the-mammal" }` · `{ arts: "trace", item: "easy-07-fox" }` · `{ arts: "pixels", item: "fox" }` · `{ arts: "worksheets", item: "fox-mask" }` |

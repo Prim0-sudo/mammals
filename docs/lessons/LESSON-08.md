@@ -67,7 +67,7 @@ krill, water).
 4. Some questions are a sneak peek at today's new words (plant-eaters, meat-eater, predator, gnaw, graze). Let the
    class guess, then say: "That is one of today's words. Listen out for it."
 5. The hedgehog question says never give a hedgehog milk. Stop on it: "Why not?" (it makes them ill)
-6. Stop after about six to eight questions. (The topic close in step 10 opens a different Knowledge card, so the app
+6. Play as many questions as the class enjoys. (The topic close in step 10 opens a different Knowledge card, so the app
    will not keep today's place in Food & Feeding. That is fine: Lesson 9 plays Food & Feeding again.)
 7. Before you open the next step, everyone does three of yesterday's actions (munch grass, stretch for a leaf, lap
    water), then sits.
@@ -127,7 +127,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Purpose:** teach how mammals eat and who eats whom. Lesson 9's warm-up checks them.
 
-1. Open step 6. The cards carry on from where Lesson 7 stopped (water), so the first card should be **chew**.
+1. Open step 6. The cards carry on from where Lesson 7 stopped, usually at **chew**. Start wherever they open.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Every word today is something to do or be. Do the action for each:
@@ -157,7 +157,7 @@ Everyone stands up. Play a mammal song and move to it.
 3. A child plays: tap to hop over stones; when the eagle cries and its shadow comes, swipe down or tap **Hide** near a
    burrow. The class helps by calling "Hop!" and "Hide!"
 4. After each round, ask: "Who was the predator? Who was the prey? Why did the rabbit hide?"
-5. Give two or three children a turn.
+5. Give children turns for as long as the class is keen.
 
 **Look for:** children using predator, prey and plant-eater about the game.
 
@@ -192,7 +192,7 @@ A second mammal song, standing up.
 
 1. Open step 10. The class finished the Mothers & Young card in Lesson 7, so it starts again with a fresh shuffle.
 2. Everyone stands and chooses with the moves, as in step 2. Read the explanation aloud.
-3. Go faster this time. Play about five or six questions, then stop.
+3. Go faster this time. Play as many questions as the class enjoys.
 4. Praise what the class now knows: "You know the names of ten baby animals. And every mammal baby drinks...?"
    (milk)
 
@@ -231,9 +231,9 @@ Sing the Goodbye song with the actions and wave goodbye.
 The exit question in step 11. A child who names the predator and the prey the right way round, or sorts a cow as a
 plant-eater with a reason, has met objectives 2 and 3. Watch the actions in step 6 for objective 1.
 
-**Next lesson's recall:** Lesson 9 starts with Knowledge & Safety > Food & Feeding again, about six to eight questions
-as a class vote. It starts with a fresh shuffle (step 10 used the Knowledge place), so some questions repeat; ask most
-about today's words (plant-eater, meat-eater, predator, gnaw, graze).
+**Next lesson's recall:** Lesson 9 starts with Knowledge & Safety > Food & Feeding again as a class vote, as many
+questions as the class enjoys. It starts with a fresh shuffle (step 10 used the Knowledge place), so some questions
+repeat; ask most about today's words (plant-eater, meat-eater, predator, gnaw, graze).
 
 ## Support and extend
 

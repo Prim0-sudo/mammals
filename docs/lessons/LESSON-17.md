@@ -4,8 +4,8 @@ Draft, revision 2 (9 December 2026), after the teacher and coverage reviews. Eve
 INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last
 lesson of topic 5, so it ends with a short Knowledge round on Other Animals.
 
-**Topic lesson:** 5. Mammal or not? · **New words:** Other Animals (second part: Hermann's tortoise to blacktip reef
-shark) · **Sight words:** Week 4
+**Topic lesson:** 5. Mammal or not? · **New words:** Other Animals (last part: roach to moon jellyfish) ·
+**Sight words:** Week 4
 
 ## Objectives
 
@@ -14,7 +14,9 @@ By the end of the lesson, children can:
 1. Say why a bat is a mammal and a robin is a bird, giving at least two clues (fur, not feathers; teeth, not a beak; a
    hand for a wing; its baby drinks milk).
 2. Sort animals into "mammal" and "not a mammal", and give the clue that decided it.
-3. Read the Week 4 sight words **some, they, are, for, this, can**, and hear the **-ot** family (cot, dot, pot, hot).
+3. Name some fish, minibeasts and sea animals, say why they are not mammals, and say what to do near a bee or a
+   jellyfish.
+4. Read the Week 4 sight words **some, they, are, for, this, can**, and hear the **-ot** family (cot, dot, pot, hot).
 
 ## Preparation
 
@@ -24,7 +26,7 @@ By the end of the lesson, children can:
 
 ## Key words
 
-mammal, bird, reptile, amphibian, fish, feathers, beak, teeth, wing, fur, gills, eggs, milk, lookalike
+mammal, bird, fish, insect, minibeast, feathers, beak, teeth, wing, fur, gills, legs, eggs, milk, lookalike
 
 ## Steps
 
@@ -54,7 +56,7 @@ out a dolphin is a mammal and a shark is a fish. Today: two animals with wings. 
 
 ## Step 2 · Recall: Knowledge & Safety: Other Animals
 
-**Purpose:** recall yesterday's birds and reptiles.
+**Purpose:** recall yesterday's birds, reptiles and amphibians (house sparrow to fire salamander).
 
 1. Open step 2. A fresh shuffled round of Other Animals starts (Lesson 16's round was Senses & Survival); step 10
    carries on from it.
@@ -66,14 +68,16 @@ out a dolphin is a mammal and a shark is a fish. Today: two animals with wings. 
    - "Does a penguin have fur, or feathers? So what kind of animal is it?"
    - "Is a snake's skin soft and furry, or dry and scaly?"
    - "Make owl eyes. When do owls hunt?"
-5. Some questions are a sneak peek at animals we have not met yet (fish, spiders, an octopus). Take the vote, read the
-   answer, and say "We meet that animal soon."
-6. Stop after six to eight questions. Everyone does three of yesterday's actions (owl eyes, a penguin waddle, a snake
-   arm), then sits down.
+   - "What does a tadpole grow into?"
+5. Some questions are a sneak peek at animals we meet today (fish, spiders, an octopus). Take the vote, read the
+   answer, and say "We meet that animal today."
+6. Play as many questions as the class enjoys; the app keeps the place for next time. Everyone does three of
+   yesterday's actions (owl eyes, a penguin waddle, a frog jump), then sits down.
 
-**Look for:** children using the group names (bird, reptile) and the clue words (feathers, scales).
+**Look for:** children using the group names (bird, reptile, amphibian) and the clue words (feathers, scales, damp
+skin).
 
-**Swap:** hold up the Other Animals flashcards from house sparrow to common lizard. Children call out the name, then
+**Swap:** hold up the Other Animals flashcards from house sparrow to fire salamander. Children call out the name, then
 show thumbs down for "not a mammal" and say the clue.
 
 ## Step 3 · Picture Pick: Bats
@@ -133,33 +137,42 @@ Everyone stands up. Play a mammal song and move to it. Flap like a bat, then gli
 
 ## Step 6 · Meet the Words: Other Animals
 
-**Purpose:** meet more animals that are not mammals: the rest of the reptiles, the amphibians and the first fish.
+**Purpose:** meet the rest of the animals that are not mammals: the fish, the minibeasts and the other sea animals.
 Lesson 18's warm-up checks them.
 
-1. Open step 6 (Other Animals, all families). The cards carry on from where Lesson 16 stopped (Hermann's tortoise).
+1. Open step 6 (Other Animals, all families). The cards carry on from where Lesson 16 stopped (roach). If Lesson 16
+   stopped earlier, start from there.
 2. For each card: show the picture, let the class say what they think it is, then tap **Listen**. Everyone says the
    name together.
-3. Today's twelve words, in order: Hermann's tortoise, green sea turtle, Nile crocodile (reptiles); common frog, common
-   toad, tadpole, smooth newt, fire salamander (amphibians); roach, goldfish, Atlantic salmon, blacktip reef shark
-   (fish).
+3. Today's words, in order: roach, goldfish, Atlantic salmon, blacktip reef shark, spiny seahorse (fish); red wood ant,
+   honey bee, red admiral, seven-spot ladybird, garden spider, garden snail, common earthworm (minibeasts); shore crab,
+   common octopus, moon jellyfish (other sea animals).
 4. One question or action for some cards:
-   - **Hermann's tortoise:** "What does it do when it is scared?" Pull your head into your shoulders.
-   - **Green sea turtle:** "Tortoise or turtle: which one lives in the sea?"
-   - **Common frog:** jump like a frog. "Is its skin dry or damp?"
-   - **Tadpole:** "What will the tadpole grow into?"
    - **Goldfish:** "Who has a goldfish? How does a fish breathe under water?" (with gills) Open and close your hands at
      your neck like gills.
-   - **Atlantic salmon:** "It swims up rivers to lay its eggs. Does a mammal lay eggs? So is it a mammal?" Leap like
-     a salmon.
+   - **Atlantic salmon:** "It swims up rivers to lay its eggs. Do mammals lay eggs? So is it a mammal?" Leap like a
+     salmon.
    - **Blacktip reef shark:** "We met a shark in Lesson 16. Mammal or fish? What was the clue?"
-5. After each family, ask: "Is it a mammal? How do you know?" (Dry scales; damp skin and it starts life in water as a
-   tadpole; gills; they lay eggs. No fur, and no milk for the babies.)
-6. Stop after **blacktip reef shark**. The app remembers the place; Lesson 19 starts at spiny seahorse.
+   - **Spiny seahorse:** "Why is it called a seahorse? Is it a horse?" (No: a small fish with a head like a horse.)
+   - **Honey bee:** "How many legs does an insect have?" (six) Buzz quietly. "A bee buzzes near us. What do we do?"
+     (Stay calm and still; tell a grown-up if it stings.)
+   - **Seven-spot ladybird:** count the spots together.
+   - **Garden spider:** "Count its legs. Is a spider an insect?" (No: eight legs.)
+   - **Common earthworm:** "How many legs?" (none) Wriggle.
+   - **Shore crab:** walk sideways like a crab. "The front two legs are big claws."
+   - **Common octopus:** wave your arms and wiggle your fingers like eight bendy arms. "Does it have any bones?"
+     (none at all)
+   - **Moon jellyfish:** "It is soft and see-through, and it can sting, even on the sand. Do we touch one on the
+     beach?" (No: leave it and tell a grown-up.)
+5. After each family, ask: "Is it a mammal? How do you know?" (Gills; six or eight legs; a shell; no fur, and no milk
+   for the babies.)
+6. Moon jellyfish is the end of the group: the class has now met all 32 Other Animals words.
 
-**Look for:** children giving a "not a mammal" clue for each family.
+**Look for:** children giving a "not a mammal" clue for each family, and knowing a spider is not an insect.
 
-**Swap:** the Whole topic deck from slide 117 (common lizard, Hermann's tortoise, green sea turtle and Nile crocodile)
-to slide 120, which starts with blacktip reef shark. Read each name; the class says the clue.
+**Swap:** the Whole topic deck from slide 119 (fire salamander, roach, goldfish and Atlantic salmon) to slide 122
+(common earthworm, shore crab, common octopus and moon jellyfish). Read each name; the class says the clue, and the
+safe action for the bee and the jellyfish.
 
 ## Step 7 · Sort It: Mammal or not? (10 words)
 
@@ -204,10 +217,9 @@ A second mammal song, standing up.
    class today.
 2. Play it as in step 2: everyone stands, votes with their body, a child taps, read the explanation.
 3. Make it a little more of a challenge: after each answer, ask "Is that animal a mammal? How do you know?"
-4. Stop after about five questions, or at the end of the card. The app keeps the place for Lesson 18's warm-up.
+4. Play as many questions as the class enjoys; the app keeps the place for Lesson 18's warm-up.
 
-**Look for:** children answering the questions on today's animals (fish breathe with gills; a tadpole grows into a
-frog).
+**Look for:** children answering the questions on today's animals (fish breathe with gills; a spider has eight legs).
 
 **Swap:** the Whole topic deck, slides 123 and 124 (the two Other Animals quick checks): vote before you tap to
 reveal.
@@ -245,8 +257,9 @@ The exit question in step 11, and the clues children give in step 7. A child who
 clues has met objective 1; a child who sorts and gives the clue has met objective 2. Note any child who still thinks
 "it flies, so it is a bird" and ask them first in Lesson 18's warm-up.
 
-**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (Continue from step 10), about six
-to eight questions as a standing class vote, on the reptiles, amphibians and fish taught in step 6.
+**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (Continue from step 10) as a
+standing class vote, as many questions as the class enjoys, on the fish, minibeasts and sea animals taught in step 6
+(roach to moon jellyfish).
 
 ## Support and extend
 
@@ -270,7 +283,7 @@ to eight questions as a standing class vote, on the reptiles, amphibians and fis
 | 3 | `{ mode: "wheel", group: "mammals", family: "bats" }` · swap: `{ video: "night" }` |
 | 4 | `{ deck: "bat-bird", slide: 0 }` · swap: `{ video: "bat-or-bird" }` |
 | 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 116 }` |
+| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 118 }` |
 | 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { lesson: "neighbours" } }` · swap: `{ game: "checkup", level: "hard" }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families", item: "short-o" }` |

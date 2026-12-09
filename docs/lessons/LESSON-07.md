@@ -18,7 +18,7 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the giraffe
   cards.
-- For the swap in step 6: **Food & Feeding** picture flashcards, 4 a page (Media > Flashcards).
+- For the swap in step 7: **Food & Feeding** picture flashcards, 4 a page (Media > Flashcards).
 - Optional: an apple cut in half, to show the seeds inside when you meet **fruit**. Do not bring nuts into class.
 
 ## Key words
@@ -32,14 +32,15 @@ food, grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass, krill, wat
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Mothers & Young | Slides: Mothers & Young quick checks |
 | 3 | Picture Pick: Giraffes & okapi | Meet the Mammals flashcards |
-| 4 | Video: What mammals eat | Slides: Food & Feeding |
-| 5 | Song break | — |
-| 6 | Meet the Words: Food & Feeding | Food & Feeding flashcards |
-| 7 | Flip the Tiles: Food & Feeding (10 words) | Picture Pick: Food & Feeding |
-| 8 | Song break | — |
-| 9 | Sight words: Week 2 | Word Play: Week 2 |
-| 10 | Remember the food | Which One Is It? (10 words) |
-| 11 | Goodbye song | — |
+| 4 | Video: What mammals eat | Food & Feeding flashcards (on screen) |
+| 5 | Slides: Food & Feeding | Video: What mammals eat, paused at each food |
+| 6 | Song break | — |
+| 7 | Meet the Words: Food & Feeding | Food & Feeding flashcards |
+| 8 | Flip the Tiles: Food & Feeding (10 words) | Picture Pick: Food & Feeding |
+| 9 | Song break | — |
+| 10 | Sight words: Week 2 | Word Play: Week 2 |
+| 11 | Remember the food | Which One Is It? (10 words) |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 8 (after the Hello song).
 
@@ -54,8 +55,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 **Purpose:** recall the baby names from Lesson 6 (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey).
 
-1. Open step 2. The Mothers & Young card shows **Continue**: it carries on from where Lesson 6 stopped. About four to
-   six questions are left.
+1. Open step 2. The Mothers & Young card shows **Continue**: it carries on from where Lesson 6 stopped.
 2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms
    out wide for the second, crouch down for the third. Children make the move for their answer; a child taps the
    class choice. Read the explanation aloud, and ask one child: "How did you know?"
@@ -114,20 +114,34 @@ food.
 
 **Look for:** children linking an animal to its food ("Pandas eat bamboo").
 
-**Swap:** Slides: Whole topic at slide 74 (Food & Feeding). Ask: "What does your pet eat?" Slides 75 to 77 show the
-food words four at a time: read each word and do a quick action (munch for grass, stretch up for leaf, nibble for
-nuts, slurp for water). On slide 77, leave chew for tomorrow. Skip slides 78 and 79 (tomorrow's words) and use **Jump
-to** for the quick checks on slides 80 and 81.
+**Swap:** Media > Flashcards on Food & Feeding, on screen. Show each card: "What is it? Who eats it?"
 
-## Step 5 · Song break
+## Step 5 · Slides: Food & Feeding
+
+**Purpose:** see today's food words with clear pictures, straight after the video.
+
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 74 (Food & Feeding). Ask what the class already
+   knows: "What does your pet eat?"
+2. Slides 75, 76 and 77 show the food words four at a time. Read each word and point to its picture. Children do a
+   quick action for each: munch (grass), stretch up (leaf), crack and nibble (nuts), slurp (water).
+3. Slides 78 and 79 (graze, gnaw, drink, plant-eater, meat-eater, predator, prey) are tomorrow's words. Show them as a
+   sneak peek, or use **Jump to** for slides 80 and 81.
+4. Slides 80 and 81 are quick checks ("What does a cow eat?" and "Where does a dugong find seagrass to eat?").
+   Everyone stands and chooses with the moves, as in step 2; tap once to show the answer.
+
+**Look for:** children doing the action and naming an animal that eats the food.
+
+**Swap:** play What mammals eat again, pausing on each food: "What is it? Who eats it?"
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 6 · Meet the Words: Food & Feeding
+## Step 7 · Meet the Words: Food & Feeding
 
 **Purpose:** teach the food words. Lesson 8's warm-up checks them.
 
-1. Open step 6. This is the first time the class meets Food & Feeding, so the cards start at **grass**.
+1. Open step 7. This is the first time the class meets Food & Feeding, so the cards start at **grass**.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Ask one question or do one action per card:
@@ -142,18 +156,19 @@ Everyone stands up. Play a mammal song and move to it.
    - **seagrass:** "Where does seagrass grow?" (under the water, in shallow seas) "Who eats it?" (the dugong)
    - **krill:** "Krill are tiny sea animals. Who eats them?" (whales)
    - **water:** "Which mammals need water?" (all of them) Lap like a cat drinking from a bowl.
-4. Stop after **water**, before chew. The app remembers the place; Lesson 8 carries on from **chew**.
-5. Use the sight word **like**: "The panda likes bamboo. What do you like?" Two or three children say "I like ...".
+4. Today's words end at **water**. A keen class can carry on into chew and beyond; Lesson 8 starts wherever you stop
+   (the app keeps the place).
+5. Use the sight word **like**: "The panda likes bamboo. What do you like?" Children take turns to say "I like ...".
 
 **Look for:** children saying the food word and the animal that eats it.
 
 **Swap:** the Food & Feeding picture flashcards. Hold up each card from grass to water: "What is it? Who eats it?"
 
-## Step 7 · Flip the Tiles: Food & Feeding (10 words)
+## Step 8 · Flip the Tiles: Food & Feeding (10 words)
 
 **Purpose:** use the food words in a memory game, then say who eats each one.
 
-1. Open step 7. It opens Flip the Tiles on Food & Feeding, a board of **10 words**.
+1. Open step 8. It opens Flip the Tiles on Food & Feeding, a board of **10 words**.
 2. A child turns two tiles. Before turning the second, ask the class: "Where do you think the match is?"
 3. When a pair matches, the class names the picture together, then acts the animal that eats it: munch like a cow for
    grass, stretch like a giraffe for a leaf, nibble like a mouse for a seed, open wide like a whale for krill.
@@ -166,15 +181,15 @@ Everyone stands up. Play a mammal song and move to it.
 **Swap:** Picture Pick on the Food & Feeding words. A child taps **Spin**. When it stops, the class names the
 picture; point to the first letter and say its sound together. Then ask: "Who eats this?"
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Sight words: Week 2
+## Step 10 · Sight words: Week 2
 
 **Purpose:** read this week's sight words again, then listen for the **-ed** family (week page, day 2).
 
-1. Open step 9. Tap each word to hear it: **has, the, like, dog, ball**. Say them together. Point and ask: "Which word
+1. Open step 10. Tap each word to hear it: **has, the, like, dog, ball**. Say them together. Point and ask: "Which word
    is this?"
 2. Do the **Find the word** check, with children taking turns at the screen.
 3. Read the **-ed** family together: red, bed, fed, Ted. Ask: "What sound is the same at the end?" (-ed)
@@ -186,16 +201,16 @@ A second mammal song, standing up.
 
 **Swap:** Word Play Week 2 (up and down, open and shut) for a class that already knows the words.
 
-## Step 10 · Remember the food
+## Step 11 · Remember the food
 
-1. Open step 10: Whole topic slide 75 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
+1. Open step 11: Whole topic slide 75 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
 2. Children turn to a partner and each tell one animal and its food.
 3. Exit question, one child at a time: "What did you eat today? Did you eat a plant?" Then: "What does every mammal
    need to drink?" (water)
 
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -212,11 +227,11 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit questions in step 10. A child who names an animal and its food has met objective 2; a child who says "water"
+The exit questions in step 11. A child who names an animal and its food has met objective 2; a child who says "water"
 has met objective 3. Note who could not yet, and ask them first in Lesson 8's warm-up.
 
-**Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding, about six to eight of its 13
-questions as a class vote. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); a few are a
+**Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding as a class vote, as many of its 13
+questions as the class enjoys. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); a few are a
 sneak peek at tomorrow's words.
 
 ## Support and extend
@@ -238,12 +253,13 @@ sneak peek at tomorrow's words.
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "life-cycle" }` · swap: `{ deck: "full", slide: 71 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "giraffes" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "what-mammals-eat" }` · swap: `{ deck: "full", slide: 73 }` |
-| 5 | `{ song: "theme-1" }` |
-| 6 | `{ words: "food" }` · swap: `{ media: "flashcards", scope: "food" }` |
-| 7 | `{ mode: "flip", group: "food", count: 10 }` · swap: `{ mode: "wheel", group: "food" }` |
-| 8 | `{ song: "theme-2" }` |
-| 9 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
-| 10 | `{ deck: "full", slide: 74 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
-| 11 | `{ song: "goodbye-1" }` |
+| 4 | `{ video: "what-mammals-eat" }` · swap: `{ media: "flashcards", scope: "food" }` |
+| 5 | `{ deck: "full", slide: 73 }` · swap: `{ video: "what-mammals-eat" }` |
+| 6 | `{ song: "theme-1" }` |
+| 7 | `{ words: "food" }` · swap: `{ media: "flashcards", scope: "food" }` |
+| 8 | `{ mode: "flip", group: "food", count: 10 }` · swap: `{ mode: "wheel", group: "food" }` |
+| 9 | `{ song: "theme-2" }` |
+| 10 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
+| 11 | `{ deck: "full", slide: 74 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "trace", item: "medium-05-giraffe" }` · `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "pixels", item: "rabbit" }` · `{ arts: "worksheets", item: "match-the-words" }` |

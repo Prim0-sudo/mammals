@@ -68,7 +68,8 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    - "Who lives by the river: an otter or a rabbit?"
 5. Some questions are a sneak peek at today's words (lodge, hutch, stable). Let the class guess, then say: "Listen out
    for that word later today."
-6. Stop after about six to eight questions. The card keeps the place and shows **Continue**; Lesson 11 finishes it.
+6. Play as many questions as the class enjoys. The card keeps the place and shows **Continue**; Lesson 11 carries on
+   from there.
 7. Before you open the next step, everyone does three of yesterday's actions (dig a burrow, swim to the holt, climb
    to the drey), then sits.
 
@@ -128,7 +129,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Purpose:** teach the last home words, then sort homes by who builds them. Lesson 11's warm-up checks them.
 
-1. Open step 6. The cards carry on from where Lesson 9 stopped (drey), so the first card should be **tree hollow**.
+1. Open step 6. The cards carry on from where Lesson 9 stopped, usually at **tree hollow**. Start wherever they open.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Ask one question or do one action per card:
@@ -162,6 +163,8 @@ Everyone stands up. Play a mammal song and move to it.
    should it go?"
 4. Dark comes later than in Easy, but there are more animals to get home. Each animal that gets home lights a star.
 5. Medium uses only the wild homes (warren, sett, drey, holt, lodge, den, roost, nest, tree hollow).
+6. Stretch: a keen class can go on to **Hard** (in More swaps): farm homes (stable, kennel, hutch) join the wild ones,
+   and two animals walk at once.
 
 **Look for:** children naming the home with no picture clue.
 
@@ -211,6 +214,7 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 | Button | When |
 | --- | --- |
+| Game: Home Before Dark (Hard) | A stretch after step 7: farm homes (stable, kennel, hutch) join the wild ones. |
 | Trace: Farm friends (Draw & Trace, Hard) | A confident table: "Where does each animal sleep?" |
 | Trace: Beaver lodge (Draw & Trace, Hard) | Links to today's word lodge. |
 | Trace: Zebra (Draw & Trace, Medium) | Links to the animal of the day. |
@@ -222,8 +226,8 @@ The exit question in step 10. A child who names a hutch for a pet rabbit and a b
 met objectives 1 and 2. In step 4, note who can retell one season of the badgers' year (objective 3).
 
 **Next lesson's recall:** Lesson 11 starts with Knowledge & Safety > Homes & Shelters, carrying on from where today
-stopped (the rest of the 11 questions), as a class vote. These include today's hutch and stable questions. Lesson 11's
-new words then start a new group, Habitats & Seasons, at **habitat**.
+stopped, as a class vote for as many questions as the class enjoys. These include today's hutch and stable questions.
+Lesson 11's new words then start a new group, Habitats & Seasons, at **habitat**.
 
 ## Support and extend
 
@@ -253,4 +257,4 @@ today.
 | 9 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
 | 10 | `{ deck: "full", slide: 85 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
 | 11 | `{ song: "goodbye-1" }` |
-| Extras | `{ arts: "trace", item: "hard-02-farm-friends" }` · `{ arts: "trace", item: "hard-04-beaver-lodge" }` · `{ arts: "trace", item: "medium-08-zebra" }` · `{ arts: "worksheets", item: "animal-homes" }` |
+| Extras | `{ game: "homes", level: "hard" }` · `{ arts: "trace", item: "hard-02-farm-friends" }` · `{ arts: "trace", item: "hard-04-beaver-lodge" }` · `{ arts: "trace", item: "medium-08-zebra" }` · `{ arts: "worksheets", item: "animal-homes" }` |

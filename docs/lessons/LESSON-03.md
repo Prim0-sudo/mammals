@@ -64,7 +64,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    - Snout: push your nose forward like a pig sniffing the ground.
 4. Questions on trunk, tusk, pouch, flipper, fin or blowhole are a sneak peek at today's new words. Vote, read the
    explanation, and say: "Listen out for that word later today."
-5. Stop after about six to eight questions. The app keeps the place; Lesson 4 finishes the group.
+5. Play as many questions as the class enjoys; the app keeps the place, and Lesson 4 carries on from there.
 6. Leading questions when the class is stuck: "Is a hoof soft or hard? Which answer is a hard-footed animal?" "Look at
    the picture. What is the animal doing with that part?"
 7. Before you open the next step, everyone does three of yesterday's actions (stamp a hoof, make antlers, shake a
@@ -132,8 +132,8 @@ each time the music changes.
 
 **Purpose:** teach the last six body words. Lesson 4's warm-up checks them.
 
-1. Open step 6. Meet the Words > Bodies Up Close starts where Lesson 2 stopped, at **tusk** (or at horn, if Lesson 2
-   stopped at hump: teach horn and antlers first).
+1. Open step 6. Meet the Words > Bodies Up Close starts where Lesson 2 stopped, usually at **tusk**. If Lesson 2
+   stopped earlier, teach those words first; if a keen class went further, start where the cards open.
 2. For each card: show the picture, let the class guess the word, tap **Listen**, and everyone says it together.
 3. Today's words, in order:
    - **tusk** (a walrus with two long tusks): point two fingers down from your mouth. "A tusk is a very long tooth.
@@ -233,7 +233,7 @@ note children who match each of the six new parts to its animal (objective 1). I
 large in children's own sentences (objective 3).
 
 **Next lesson's recall:** Lesson 4 starts with Knowledge & Safety > Bodies Up Close, carrying on from where today
-stopped, to the end of the group (about five or six questions), on all the body words.
+stopped, as a class vote for as many questions as the class enjoys, on all the body words.
 
 ## Support and extend
 

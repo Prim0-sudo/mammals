@@ -65,7 +65,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    - Tusk: two fingers down from your mouth. "What is a tusk?" (a very long tooth)
    - Pouch: hands make a pocket on your tummy. "Who rides in it?"
    - Flipper: flap your arms. Blowhole: pat your head and blow, "pfff!"
-4. Play to the end of the group (about five or six questions are left). When the app shows the group is done, praise
+4. Play to the end of the group. When the app shows the group is done, praise
    the class: "You know all the Bodies Up Close words!"
 5. Leading questions: "Does a dolphin breathe through its mouth or through the top of its head?" "Which animal from
    our pictures had a pouch?"
@@ -121,8 +121,9 @@ questions.
    - Slide 9 (African wild dog, coyote, brown bear, polar bear): "Which ones are bears? How can you tell?" (big, thick
      fur, strong paws, short tails)
    - Slide 10 (giant panda, American black bear, sun bear, sloth bear): "Is a giant panda a bear?" (yes)
-4. Stop at slide 10. For a keen class, slides 11 to 15 bring the weasel family, the raccoon family and the
-   meerkats: name each animal and ask, "Does it look like a cat, a dog or a bear? Or something new?"
+4. Today's slides end at slide 10 (cats, dogs and bears). A keen class can carry on: slides 11 to 15 bring the
+   weasel family, the raccoon family and the meerkats. Name each animal and ask, "Does it look like a cat, a dog or a
+   bear? Or something new?"
 5. Leading questions when a child is unsure: "Look at its nose. Long like a dog's, or short like a cat's?" "Look at
    its tail. Short like a bear's?"
 
@@ -159,7 +160,8 @@ paws.
    - **snowshoe hare**: "Look at its back feet. Why do big feet help on snow?" Children walk with big, wide steps.
    - **American pika**: "Are its ears long or short?" (short and round) "It is a small round cousin of the rabbit
      that lives on mountains."
-5. Stop after **American pika**. That finishes both families.
+5. **American pika** is the last card: that finishes both families. A keen class can tap **Back** and choose another
+   family.
 
 **Look for:** children telling a rabbit from a hare, and naming at least three bears.
 
@@ -213,10 +215,11 @@ bat (fifth card). The second card is dog: "Is dog an -at word? Listen to the mid
 that mammals come in families.
 
 1. Open step 10. It opens Knowledge & Safety > Meet the Mammals.
-2. Everyone stands and chooses with the moves, as in step 2: about six questions. Read the explanation aloud.
+2. Everyone stands and chooses with the moves, as in step 2. Read the explanation aloud.
    Questions that fit today well: "A giant panda is a kind of which animal?" (a bear), "Is a koala a kind of bear?"
    (no, it is a pouched mammal; Lesson 5's animal of the day).
-3. Stop after about six. The app keeps the place; Lesson 5's warm-up carries on with the rest.
+3. Play as many questions as the class enjoys; the app keeps the place, and Lesson 5's warm-up carries on from
+   there.
 4. Partner talk: "Tell your partner one family, and one animal in it." ("The bear family. A polar bear.")
 5. Exit question, one child at a time: "Is a giant panda in the bear family or the cat family? How do you know? Tell
    me one clue that it is a mammal."
@@ -247,7 +250,8 @@ objectives 1 and 3. In step 6, note who can tell a rabbit from a hare (objective
 without help (objective 4).
 
 **Next lesson's recall:** Lesson 5 starts with Knowledge & Safety > Meet the Mammals, carrying on from where step 10
-stopped, about six to eight questions as a class vote. Bring back the bears, rabbits and hares as the questions allow.
+stopped, as a class vote for as many questions as the class enjoys. Bring back the bears, rabbits and hares as the
+questions allow.
 
 ## Support and extend
 

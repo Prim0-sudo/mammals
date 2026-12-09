@@ -21,7 +21,7 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on. A little space to stand and move.
 - For the swap in step 2: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the camel and llama cards pulled out.
-- For the swap in step 6: **Habitats & Seasons** picture flashcards, 4 a page.
+- For the swap in step 7: **Habitats & Seasons** picture flashcards, 4 a page.
 - Nothing goes home today. The Week 3 take-home sheet goes home in Lesson 15.
 
 ## Key words
@@ -35,14 +35,15 @@ habitat, land, forest, rainforest, branch, hedge, garden, farm, grassland, mount
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Homes & Shelters | Homes & Shelters flashcards |
 | 3 | Picture Pick: Camels & llamas | Meet the Mammals flashcards |
-| 4 | Video: Where mammals live | Slides: Habitats & Seasons |
-| 5 | Song break | — |
-| 6 | Meet the Words: Habitats & Seasons | Habitats & Seasons flashcards |
-| 7 | Sort It: Land or water? (10 words) | Flip the Tiles: Habitats & Seasons (10 words) |
-| 8 | Song break | — |
-| 9 | Sight words: Week 3 | Word Play: Week 3 |
-| 10 | Remember: every mammal fits its habitat | Listen & Read: Where does it live? |
-| 11 | Goodbye song | — |
+| 4 | Video: Where mammals live | Habitats & Seasons flashcards (on screen) |
+| 5 | Slides: Habitats & Seasons | Picture Pick: Habitats & Seasons |
+| 6 | Song break | — |
+| 7 | Meet the Words: Habitats & Seasons | Habitats & Seasons flashcards |
+| 8 | Sort It: Land or water? (10 words) | Flip the Tiles: Habitats & Seasons (10 words) |
+| 9 | Song break | — |
+| 10 | Sight words: Week 3 | Word Play: Week 3 |
+| 11 | Remember: every mammal fits its habitat | Listen & Read: Where does it live? |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 12 (after the Hello song).
 
@@ -66,8 +67,8 @@ hutch, stable) before we widen out from a home to a whole habitat.
 3. Read the explanation aloud. Ask one follow-up: "Who lives in a sett?" "Who builds a lodge from sticks and mud?"
 4. If children are stuck, lead: "A drey is up high, in a tree. Which animal climbs trees and hides nuts?" "A holt is
    by the river. Which animal swims and catches fish?"
-5. Stop after about six to eight questions, or at the end of the round. Then everyone does three home actions from
-   last week (dig a burrow, curl up in a den, climb to a drey) and sits down.
+5. Play as many questions as the class enjoys; the app keeps the place for next time. Then everyone does three home
+   actions from last week (dig a burrow, curl up in a den, climb to a drey) and sits down.
 
 **Look for:** children naming the animal that goes with each home, not only the right answer.
 
@@ -116,19 +117,42 @@ hutch, stable) before we widen out from a home to a whole habitat.
 
 **Look for:** children saying "habitat" and matching at least one animal to its place.
 
-**Swap:** the Whole topic deck from slide 105, "Habitats & Seasons". On slide 106 act each word (habitat: a roof with
-your hands; land: stamp; forest: arms up like trees; rainforest: wiggle your fingers down like rain). On slide 108
-ask: "Which place is hot and dry? Which is very high?" Then vote on the quick checks, slides 112 and 113.
+**Swap:** Media > Flashcards on Habitats & Seasons, on screen (forest, desert, grassland, mountain, ocean). For each,
+ask: "What is this place like? Hot or cold? Wet or dry? Which mammal could live here?"
 
-## Step 5 · Song break
+## Step 5 · Slides: Habitats & Seasons
+
+**Purpose:** see the habitat words big and clear, and vote on the quick checks.
+
+1. Open step 5 (the Whole topic deck at slide 105, "Habitats & Seasons"). Show it full screen.
+2. Slide 106 (habitat, land, forest, rainforest): read each word and its line. Act it together:
+   - Habitat: make a roof with your hands. "A habitat is an animal's natural home."
+   - Land: stamp your feet. "Solid ground, not water."
+   - Forest: stand tall with arms up like trees.
+   - Rainforest: tall trees, then wiggle your fingers down like rain. "It rains nearly every day."
+3. Slide 107 (branch, hedge, garden, farm): ask "Which of these is near our school?" "Who has a garden?" "Who has seen
+   a hedge? What animal is named after the hedge?" (a hedgehog)
+4. Slide 108 (grassland, mountain, desert, snow): point to each picture. "Which one is hot and dry? Which one is very
+   high? Which one is open and flat?"
+5. Slides 109 to 111 are the next lesson's words (water, sea ice and the seasons). Show them quickly as a sneak peek.
+6. Slides 112 and 113 are quick checks. Read the question and the three answers. Everyone stands and chooses with the
+   moves, as in step 2, then tap to reveal. Ask one child: "Why?"
+   - 112, "Which animal spends its whole life in water but breathes air?" (a dolphin)
+   - 113, "Where does a polar bear live?" (on the Arctic sea ice)
+
+**Look for:** children answering "Where does it live?" with a habitat word.
+
+**Swap:** Picture Pick > Habitats & Seasons. Spin; for each place the class says one mammal that could live there.
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 6 · Meet the Words: Habitats & Seasons
+## Step 7 · Meet the Words: Habitats & Seasons
 
 **Purpose:** teach the first eleven habitat words. Lesson 12's warm-up checks them.
 
-1. Open step 6. The cards start at the first word (habitat).
+1. Open step 7. The cards start at the first word (habitat).
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Today's words, with a question or action for each:
@@ -143,18 +167,18 @@ Everyone stands up. Play a mammal song and move to it.
    - **grassland:** sweep a flat hand across. "Is the grassland full of trees, or open?"
    - **mountain:** hands together in a peak. "Snow leopards live on the mountain. Warm or cold at the top?"
    - **desert:** fan your face. "The camel walks in the desert. Does it rain a lot or a little?"
-4. Stop after **desert**. The app remembers the place; Lesson 12 starts at snow.
+4. Today's words end at **desert**. A keen class can carry on; the next lesson starts wherever you stop.
 
 **Look for:** children saying the word and doing its action; children naming an animal for each place.
 
 **Swap:** hold up the Habitats & Seasons flashcards from habitat to desert. The class does the action and a child says
 the word.
 
-## Step 7 · Sort It: Land or water? (10 words)
+## Step 8 · Sort It: Land or water? (10 words)
 
 **Purpose:** use the big idea: every mammal lives on land or in water, and sea mammals still come up to breathe air.
 
-1. Open step 7 (Activities > Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the
+1. Open step 8 (Activities > Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the
    first time.
 2. For each animal, ask first: "What is it? Where does it live?" Then everyone shows the action: stamp feet for
    **Land**, swimming arms for **Water**.
@@ -170,15 +194,15 @@ the word.
 **Swap:** Flip the Tiles > Habitats & Seasons, 10 words. When a pair is found, the class says the word and does its
 action.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Sight words: Week 3
+## Step 10 · Sight words: Week 3
 
 **Purpose:** meet this week's four sight words: yes, no, to, I.
 
-1. Open step 9. Tap each word to hear it. Say it together, then whisper it, then say it in a big voice.
+1. Open step 10. Tap each word to hear it. Say it together, then whisper it, then say it in a big voice.
 2. Give each word an action:
    - **yes:** nod your head.
    - **no:** shake your head.
@@ -194,9 +218,9 @@ A second mammal song, standing up.
 
 **Swap:** Word Play Week 3 (happy and sad, day and night) for a class that already knows the words.
 
-## Step 10 · Remember: every mammal fits its habitat
+## Step 11 · Remember: every mammal fits its habitat
 
-1. Open step 10 (slide 106: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
+1. Open step 11 (slide 106: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
 2. Children turn to a partner. One says an animal; the partner says where it lives.
 3. Exit question, one child at a time: "Where does a camel live? Why is it good at living there?" (Or: "Where does a
    whale live?" "Where does a deer live?")
@@ -204,7 +228,7 @@ A second mammal song, standing up.
 **Swap:** Listen & Read, "Where does it live?" (a Talk together line). Play it, then each child answers it for one
 mammal.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -221,11 +245,11 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who names an animal's habitat and gives a reason (wide feet, thick fur, flippers)
+The exit question in step 11. A child who names an animal's habitat and gives a reason (wide feet, thick fur, flippers)
 has met objectives 1 and 2. Note any child who cannot yet, and ask them first in Lesson 12's warm-up.
 
-**Next lesson's recall:** Lesson 12 starts with Knowledge & Safety > Habitats & Seasons, about six to eight questions
-as a standing class vote, on the words taught in step 6 (habitat to desert).
+**Next lesson's recall:** Lesson 12 starts with Knowledge & Safety > Habitats & Seasons as a standing class vote, as
+many questions as the class enjoys, on the words taught in step 7 (habitat to desert).
 
 ## Support and extend
 
@@ -248,12 +272,13 @@ there?"
 | 1 | `{ song: "hello-2" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "camels" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "where-mammals-live" }` · swap: `{ deck: "full", slide: 104 }` |
-| 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
-| 7 | `{ mode: "sort", rule: "land-or-water", count: 10 }` · swap: `{ mode: "flip", group: "habitats", count: 10 }` |
-| 8 | `{ song: "theme-4" }` |
-| 9 | `{ phonics: "sight", week: 3 }` · swap: `{ wordplay: 3 }` |
-| 10 | `{ deck: "full", slide: 105 }` · swap: `{ phonics: "reading", line: "read-19" }` |
-| 11 | `{ song: "goodbye-2" }` |
+| 4 | `{ video: "where-mammals-live" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
+| 5 | `{ deck: "full", slide: 104 }` · swap: `{ mode: "wheel", group: "habitats" }` |
+| 6 | `{ song: "theme-3" }` |
+| 7 | `{ words: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
+| 8 | `{ mode: "sort", rule: "land-or-water", count: 10 }` · swap: `{ mode: "flip", group: "habitats", count: 10 }` |
+| 9 | `{ song: "theme-4" }` |
+| 10 | `{ phonics: "sight", week: 3 }` · swap: `{ wordplay: 3 }` |
+| 11 | `{ deck: "full", slide: 105 }` · swap: `{ phonics: "reading", line: "read-19" }` |
+| 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "animal-homes" }` · `{ arts: "trace", item: "hard-10-monkeys-in-the-trees" }` · `{ arts: "pixels", item: "whale" }` · `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |

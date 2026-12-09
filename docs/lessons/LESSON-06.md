@@ -70,7 +70,8 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    class guess, then say: "Listen out for that word later today."
 5. The question about a deer and her fawn is a safety question. Stop on it: "Why do we stay far back?" (a mother
    protects her baby)
-6. Stop after about six to eight questions. The card keeps the place and shows **Continue**; Lesson 7 finishes it.
+6. Play as many questions as the class enjoys. The card keeps the place and shows **Continue**; Lesson 7 carries on
+   from there.
 7. Before you open the next step, everyone does three of yesterday's actions (hug like a mother, rock a baby, play
    like a kitten), then sits.
 
@@ -114,7 +115,7 @@ family.
    - "Why was it hard to find Mum?" (all the sheep look the same)
    - "How did the lamb find her?" (she knew Mum's voice) "How did Mum make sure?" (she sniffed her lamb)
 4. Play "Find your mum" standing up: one child is the mother sheep and says "Baa!"; a second child, the lamb, closes
-   their eyes and points to where the baa came from. Swap children two or three times.
+   their eyes and points to where the baa came from. Swap children as often as the class enjoys.
 
 **Look for:** children retelling with words like milk, mum and voice.
 
@@ -131,7 +132,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Purpose:** teach the baby names. Lesson 7's warm-up checks them.
 
-1. Open step 6. The cards carry on from where Lesson 5 stopped (kitten), so the first card should be **puppy**.
+1. Open step 6. The cards carry on from where Lesson 5 stopped, usually at **puppy**. Start wherever they open.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Ask one question or do one action per card:
@@ -223,7 +224,7 @@ The exit question in step 10. A child who names the baby and says it drinks milk
 4, note who can retell the story in order (objective 3). Ask anyone who struggled first in Lesson 7's warm-up.
 
 **Next lesson's recall:** Lesson 7 starts with Knowledge & Safety > Mothers & Young, carrying on from where today
-stopped (the rest of the 12 questions), as a class vote. These now include today's babies.
+stopped, as a class vote for as many questions as the class enjoys. These now include today's babies.
 
 ## Support and extend
 

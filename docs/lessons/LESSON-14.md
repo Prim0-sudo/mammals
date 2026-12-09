@@ -34,13 +34,14 @@ stretch, carry, dig, swim, paddle, dive, float, glide, fly, surface, breathe, we
 | 2 | Recall: Knowledge & Safety: On the Move | On the Move flashcards |
 | 3 | Picture Pick: Dolphins & porpoises | Meet the Mammals flashcards |
 | 4 | Storybook: The Otter's River Day | Video: How mammals move |
-| 5 | Song break | — |
-| 6 | Meet the Words: On the Move | Slides: Stretch to fly |
-| 7 | Game: Otter Dive | Flip the Tiles: On the Move (10 words) |
-| 8 | Song break | — |
-| 9 | Sound & Blend: short i words | Short vowels (CVC) |
-| 10 | Remember: in the water and in the air | Sort It: Body part or movement? (10 words) |
-| 11 | Goodbye song | — |
+| 5 | Storybook: The Cheetah Cubs Learn to Run | Slides: Run, gallop, scamper and hop |
+| 6 | Song break | — |
+| 7 | Meet the Words: On the Move | Slides: Stretch to fly |
+| 8 | Game: Otter Dive | Flip the Tiles: On the Move (10 words) |
+| 9 | Song break | — |
+| 10 | Sound & Blend: short i words | Short vowels (CVC) |
+| 11 | Remember: in the water and in the air | Sort It: Body part or movement? (10 words) |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 15 (after the Hello song).
 
@@ -62,8 +63,8 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 4. If children are stuck, lead with the body: "Show me how a gibbon moves. Arms or legs?" "Lift your knees high
    through the water. What is that word?"
 5. Some questions are a sneak peek at today's words (digging, paddling, gliding). Let the class guess.
-6. Stop after about six to eight questions. The app keeps the place for Lesson 15. Everyone does three of yesterday's
-   movements (gallop, pounce, swing), then sits down.
+6. Play as many questions as the class enjoys; the app keeps the place for next time. Everyone does three of
+   yesterday's movements (gallop, pounce, swing), then sits down.
 
 **Look for:** children doing the movement and saying its word.
 
@@ -107,15 +108,35 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 **Swap:** play How mammals move from Lesson 13 and listen for "swim", "dive" and "glide"; children do each one.
 
-## Step 5 · Song break
+## Step 5 · Storybook: The Cheetah Cubs Learn to Run
+
+**Purpose:** a land contrast: running and stretching, and learning to move by practising.
+
+1. Open step 5. Say: "The otter swims. Now meet a mammal that runs. Watch how the cubs learn."
+2. Play the story.
+3. Talk about it, open question first: "What did the cubs do to get faster?" (They played and practised, again and
+   again.)
+4. Then leading questions:
+   - "Where did the cubs hide?" (In the long grass, on the grassy plain.)
+   - "What did Mum do before she ran?" (She crouched low.) Everyone crouches.
+   - "What helps her run so fast?" (Her long legs stretch; her tail helps her turn.)
+   - "What happened the first time the cubs tried?" (They wobbled and fell over.) "Did they give up?"
+5. Everyone stretches long like the cheetah (arms forward, one leg back), ready for today's first word.
+
+**Look for:** children linking practising to getting better ("They tried again").
+
+**Swap:** open slide 91 (run, gallop, scamper and hop). Ask: "Which one is the cheetah's way to move?" (run) Act each
+word on the spot.
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 6 · Meet the Words: On the Move
+## Step 7 · Meet the Words: On the Move
 
 **Purpose:** teach the last nine movement words. Lesson 15's warm-up checks them.
 
-1. Open step 6. The cards carry on from where Lesson 13 stopped (stretch).
+1. Open step 7. The cards carry on from where Lesson 13 stopped (stretch).
 2. For each card: show the picture, let the class guess, then tap **Listen** for the word, its meaning and its
    sentence. Everyone says the word, then does it.
 3. Today's words, with an action and a question for each:
@@ -137,11 +158,11 @@ Everyone stands up. Play a mammal song and move to it.
 **Swap:** the Whole topic deck from slide 93 (hang, stretch, carry and dig) to slide 95 (glide and fly). Read each
 word and act it.
 
-## Step 7 · Game: Otter Dive
+## Step 8 · Game: Otter Dive
 
 **Purpose:** use the big idea in play: an otter swims and dives, but it is a mammal, so it must come up for air.
 
-1. Open step 7 (Easy: a slow river, a long breath and a few snags). Read the How to play panel aloud the first time.
+1. Open step 8 (Easy: a slow river, a long breath and a few snags). Read the How to play panel aloud the first time.
 2. Ask before playing: "Can an otter breathe under water?" (No: it breathes air, so it must come up.)
 3. A child steers the otter (drag up and down) to catch fish. The class watches the air bar. When it gets low,
    everyone calls "Up for air!" and takes one big breath with the otter.
@@ -152,16 +173,16 @@ word and act it.
 
 **Swap:** Flip the Tiles > On the Move, 10 words. When a pair is found, the class does the movement.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Sound & Blend: short i words
+## Step 10 · Sound & Blend: short i words
 
 **Purpose:** hear and blend the short **i** sound from this week's -ip family (lip, dip, tip, sip) in Mammals words.
 
 1. Remind the class of the -ip family: "lip, dip, tip, sip. What is the sound in the middle?" (i)
-2. Open step 9 (Phonics & Sight Words > Sound & Blend, at **pig**). Then use the search box to find each other word in
+2. Open step 10 (Phonics & Sight Words > Sound & Blend, at **pig**). Then use the search box to find each other word in
    turn: **dig, kid, fin, swim, skin**.
 3. For each: show the picture, ask "What is it?", then sound it out together, pointing under each sound: p-i-g, d-i-g,
    k-i-d, f-i-n. Blend it: "pig!"
@@ -173,9 +194,9 @@ A second mammal song, standing up.
 
 **Swap:** Short vowels (CVC): the pig, kid and dig cards (Spell the word, then Sound it out).
 
-## Step 10 · Remember: in the water and in the air
+## Step 11 · Remember: in the water and in the air
 
-1. Open step 10 (slide 94: swim, paddle, dive and float).
+1. Open step 11 (slide 94: swim, paddle, dive and float).
 2. Call out a word; the class does it: swim, dive, float, paddle. Then tap Next to slide 95: glide, fly.
 3. Partner talk: "Tell your partner one mammal that swims and one that flies."
 4. Exit question, one child at a time: "Why must an otter come up to the surface?" (to breathe air) or "Is a bat
@@ -184,7 +205,7 @@ A second mammal song, standing up.
 **Swap:** Sort It > Body part or movement?, 10 words. The class does the movement or points to the body part before a
 child taps.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -194,19 +215,18 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 | Button | When |
 | --- | --- |
-| Storybook: The Cheetah Cubs Learn to Run | A land contrast: "What did the cubs do to get faster?" (They practised.) |
 | Trace: Otter floating (Draw & Trace, Medium) | Fine motor practice; talk about floating. |
 | Trace: Dolphin jumping (Draw & Trace, Medium) | Links to the dolphin family. |
 | Trace: Bats in the barn (Draw & Trace, Hard) | Talk about hanging and flying. |
 
 ## Checking understanding
 
-The exit question in step 10. A child who says an otter or a dolphin comes up to breathe air has met objective 2; a
+The exit question in step 11. A child who says an otter or a dolphin comes up to breathe air has met objective 2; a
 child who shows still arms for glide and flapping for fly has met objective 3. Note who mixes up dive and float, and
 ask them first in Lesson 15's warm-up.
 
-**Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Continue), about six to eight
-questions as a standing class vote, on the words taught in step 6 (stretch to fly).
+**Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Continue) as a standing class vote,
+as many questions as the class enjoys, on the words taught in step 7 (stretch to fly).
 
 ## Support and extend
 
@@ -229,11 +249,12 @@ dog?"
 | 2 | `{ knowledge: "movement" }` · swap: `{ media: "flashcards", scope: "movement" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "dolphins" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "otter" }` · swap: `{ video: "how-mammals-move" }` |
-| 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "movement" }` · swap: `{ deck: "full", slide: 92 }` |
-| 7 | `{ game: "otter", level: "easy" }` · swap: `{ mode: "flip", group: "movement", count: 10 }` |
-| 8 | `{ song: "theme-4" }` |
-| 9 | `{ phonics: "words", word: "pig" }` · swap: `{ phonics: "cvc" }` |
-| 10 | `{ deck: "full", slide: 93 }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
-| 11 | `{ song: "goodbye-2" }` |
-| Extras | `{ video: "cheetah" }` · `{ arts: "trace", item: "medium-07-otter-floating" }` · `{ arts: "trace", item: "medium-10-dolphin-jumping" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` |
+| 5 | `{ video: "cheetah" }` · swap: `{ deck: "full", slide: 90 }` |
+| 6 | `{ song: "theme-3" }` |
+| 7 | `{ words: "movement" }` · swap: `{ deck: "full", slide: 92 }` |
+| 8 | `{ game: "otter", level: "easy" }` · swap: `{ mode: "flip", group: "movement", count: 10 }` |
+| 9 | `{ song: "theme-4" }` |
+| 10 | `{ phonics: "words", word: "pig" }` · swap: `{ phonics: "cvc" }` |
+| 11 | `{ deck: "full", slide: 93 }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
+| 12 | `{ song: "goodbye-2" }` |
+| Extras | `{ arts: "trace", item: "medium-07-otter-floating" }` · `{ arts: "trace", item: "medium-10-dolphin-jumping" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` |

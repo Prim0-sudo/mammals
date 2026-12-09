@@ -20,8 +20,8 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the badger,
   otter and stoat cards.
-- For the swap in step 6: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).
-- For the swap in step 7: **Animal homes** worksheet, one per child (Arts & Sheets > Worksheets).
+- For the swap in step 7: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).
+- For the swap in step 8: **Animal homes** worksheet, one per child (Arts & Sheets > Worksheets).
 
 ## Key words
 
@@ -34,14 +34,15 @@ home, burrow, warren, sett, den, holt, cave, roost, nest, drey, safe
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Food & Feeding | Slides: Food & Feeding quick checks |
 | 3 | Picture Pick: Weasel family | Meet the Mammals flashcards |
-| 4 | Video: Mammal homes | Slides: Homes & Shelters |
-| 5 | Song break | — |
-| 6 | Meet the Words: Homes & Shelters | Homes & Shelters flashcards |
-| 7 | Game: Home Before Dark (Easy) | Worksheet: Animal homes |
-| 8 | Song break | — |
-| 9 | Sound & Blend: den, nest, sett | Short vowels (CVC): den |
-| 10 | Remember the homes | Which One Is It? (10 words) |
-| 11 | Goodbye song | — |
+| 4 | Video: Mammal homes | Homes & Shelters flashcards (on screen) |
+| 5 | Slides: Homes & Shelters | Video: Mammal homes, paused at each home |
+| 6 | Song break | — |
+| 7 | Meet the Words: Homes & Shelters | Homes & Shelters flashcards |
+| 8 | Game: Home Before Dark (Easy) | Worksheet: Animal homes |
+| 9 | Song break | — |
+| 10 | Sound & Blend: den, nest, sett | Short vowels (CVC): den |
+| 11 | Remember the homes | Which One Is It? (10 words) |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 10 (after the Hello song).
 
@@ -66,7 +67,7 @@ the foods from Lesson 7.
    - "Remember fox and rabbits. Who was hunting? That one is the predator."
    - "A cow, a rabbit and a horse eat only plants. Are they plant-eaters or meat-eaters?"
    - "A beaver cuts down small trees. Does it kick them, or gnaw them with its teeth?"
-5. Stop after about six to eight questions. Lesson 10 moves on to the Homes & Shelters card, so the rest of Food &
+5. Play as many questions as the class enjoys. Lesson 10 moves on to the Homes & Shelters card, so the rest of Food &
    Feeding is not needed (the app keeps one Knowledge place at a time).
 6. Before you open the next step, everyone does three of yesterday's actions (chew, gnaw a log, creep like a fox),
    then sits.
@@ -114,20 +115,34 @@ badger's sett, an otter's holt).
 
 **Look for:** children linking an animal to its home ("Badgers live in a sett").
 
-**Swap:** Slides: Whole topic at slide 82 (Homes & Shelters). Ask: "Have you ever seen a hole in the ground, or a nest
-in a tree?" Slides 83 to 85 show the wild homes: "Is this home under the ground, in a tree, or by the water?" On slide
-85, talk about nest and drey and leave tree hollow and lodge for tomorrow. Skip slide 86 (tomorrow) and use **Jump to**
-for the quick checks on slides 87 and 88.
+**Swap:** Media > Flashcards on Homes & Shelters, on screen. Show each card: "What is this home? Who lives there?"
 
-## Step 5 · Song break
+## Step 5 · Slides: Homes & Shelters
+
+**Purpose:** see the wild homes with clear pictures, straight after the video.
+
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 82 (Homes & Shelters). Ask what the class already
+   knows: "Have you ever seen a hole in the ground, or a nest in a tree?"
+2. Slides 83 and 84 show burrow, warren and sett, then den, holt, cave and roost. Point to each picture: "Is this home
+   under the ground, in a tree, or by the water?"
+3. On slide 85, talk about nest and drey; tree hollow and lodge come next. Slide 86 (hutch, kennel, stable and barn)
+   is tomorrow's: show it as a sneak peek, or use **Jump to** for slides 87 and 88.
+4. Slides 87 and 88 are quick checks ("What is a burrow?" and "Where do wild rabbits live?"). Everyone stands and
+   chooses with the moves, as in step 2; tap once to show the answer.
+
+**Look for:** children saying where each home is (under the ground, in a tree, by the water).
+
+**Swap:** play Mammal homes again, pausing on each home: "What is it called? Who lives there?"
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 6 · Meet the Words: Homes & Shelters
+## Step 7 · Meet the Words: Homes & Shelters
 
 **Purpose:** teach the wild home words. Lesson 10's warm-up checks them.
 
-1. Open step 6. This is the first time the class meets Homes & Shelters, so the cards start at **burrow**.
+1. Open step 7. This is the first time the class meets Homes & Shelters, so the cards start at **burrow**.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Ask one question or do one action per card:
@@ -141,7 +156,8 @@ Everyone stands up. Play a mammal song and move to it.
    - **roost:** "Which way up are the bats?" (upside down) Wrap your arms round you like folded wings.
    - **nest:** "What is this nest made of?" (grass) "Who made it?" (a mouse) Make a round nest with your arms.
    - **drey:** "Where is the squirrel's drey? High or low?" (high in a tree) Climb up, up, up.
-4. Stop after **drey**, before tree hollow. The app remembers the place; Lesson 10 carries on from **tree hollow**.
+4. Today's words end at **drey**. A keen class can carry on into tree hollow and beyond; Lesson 10 starts wherever
+   you stop (the app keeps the place).
 5. Quick game to finish: you say an animal, the class calls out its home. "Rabbit!" (warren) "Badger!" (sett)
    "Otter!" (holt) "Squirrel!" (drey) "Bat!" (roost)
 
@@ -150,11 +166,11 @@ Everyone stands up. Play a mammal song and move to it.
 **Swap:** the Homes & Shelters picture flashcards. Hold up each card from burrow to drey: "What is it called? Who lives
 there?"
 
-## Step 7 · Game: Home Before Dark (Easy)
+## Step 8 · Game: Home Before Dark (Easy)
 
 **Purpose:** send each animal to its own home, using today's words.
 
-1. Open step 7. It opens Mammal Games > Home Before Dark on **Easy**: three homes and five animals, one at a time. A
+1. Open step 8. It opens Mammal Games > Home Before Dark on **Easy**: three homes and five animals, one at a time. A
    thought bubble shows each animal's home. Read the How to play panel aloud the first time.
 2. When an animal comes in, the class says its home before anyone touches the screen: "A badger... to the sett!"
 3. A child taps the switches where the path splits. The lit path shows where the animal will go. Ask: "Which way
@@ -171,16 +187,16 @@ there?"
 **Swap:** the Animal homes worksheet at the tables. Walk round and ask each child: "Who lives here? What is it
 called?"
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Sound & Blend: den, nest, sett
+## Step 10 · Sound & Blend: den, nest, sett
 
 **Purpose:** day 4 of the sight-word week: sound out Mammals words with the short **e** sound of the -ed family.
 
 1. Remind the class of the -ed family: "red, bed, fed, Ted. What sound is in the middle?" (e)
-2. Open step 9. It opens Phonics & Sight Words > Sound & Blend at **den**, with the Group filter on Homes & Shelters.
+2. Open step 10. It opens Phonics & Sight Words > Sound & Blend at **den**, with the Group filter on Homes & Shelters.
 3. Tap **Sound it out**. Children say each sound with you, touching a finger for each: d, e, n. Then blend: "den!"
 4. Use the search box for **nest** (n, e, s, t) and **sett** (s, e, t: the two t's make one sound).
 5. Ask: "Which sound is the same in den, nest, sett and bed?" (e, in the middle)
@@ -191,9 +207,9 @@ A second mammal song, standing up.
 **Swap:** Short vowels (CVC), at the **den** card: Spell the word, then Sound it out. If the class is keen, tap on to
 **dig** and **hop** and do the actions.
 
-## Step 10 · Remember the homes
+## Step 11 · Remember the homes
 
-1. Open step 10: Whole topic slide 83 (Burrow, warren and sett). Ask: "Why does a mammal need a home?" (to rest, keep
+1. Open step 11: Whole topic slide 83 (Burrow, warren and sett). Ask: "Why does a mammal need a home?" (to rest, keep
    safe and raise its babies)
 2. Children turn to a partner and each tell one animal and its home.
 3. Exit question, one child at a time: "Who lives in a sett?" or "What is a squirrel's home called?" A child who
@@ -201,7 +217,7 @@ A second mammal song, standing up.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 3's words.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -218,11 +234,11 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who names the home for an animal has met objective 2; a child who says a home
-keeps an animal safe has met objective 3. In step 9, note who can blend **den** on their own (objective 4).
+The exit question in step 11. A child who names the home for an animal has met objective 2; a child who says a home
+keeps an animal safe has met objective 3. In step 10, note who can blend **den** on their own (objective 4).
 
-**Next lesson's recall:** Lesson 10 starts with Knowledge & Safety > Homes & Shelters, about six to eight of its 11
-questions as a class vote. Most are about today's homes (burrow, warren, sett, den, holt, drey, roost); a few are a
+**Next lesson's recall:** Lesson 10 starts with Knowledge & Safety > Homes & Shelters as a class vote, as many of its 11
+questions as the class enjoys. Most are about today's homes (burrow, warren, sett, den, holt, drey, roost); a few are a
 sneak peek at tomorrow's.
 
 ## Support and extend
@@ -244,12 +260,13 @@ sneak peek at tomorrow's.
 | 1 | `{ song: "hello-3" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 79 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "weasels" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "mammal-homes" }` · swap: `{ deck: "full", slide: 81 }` |
-| 5 | `{ song: "theme-5" }` |
-| 6 | `{ words: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
-| 7 | `{ game: "homes", level: "easy" }` · swap: `{ arts: "worksheets", item: "animal-homes" }` |
-| 8 | `{ song: "theme-6" }` |
-| 9 | `{ phonics: "words", group: "homes", word: "den" }` · swap: `{ phonics: "cvc", item: "den" }` |
-| 10 | `{ deck: "full", slide: 82 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
-| 11 | `{ song: "goodbye-3" }` |
+| 4 | `{ video: "mammal-homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
+| 5 | `{ deck: "full", slide: 81 }` · swap: `{ video: "mammal-homes" }` |
+| 6 | `{ song: "theme-5" }` |
+| 7 | `{ words: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
+| 8 | `{ game: "homes", level: "easy" }` · swap: `{ arts: "worksheets", item: "animal-homes" }` |
+| 9 | `{ song: "theme-6" }` |
+| 10 | `{ phonics: "words", group: "homes", word: "den" }` · swap: `{ phonics: "cvc", item: "den" }` |
+| 11 | `{ deck: "full", slide: 82 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
+| 12 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "medium-02-rabbit-by-its-burrow" }` · `{ arts: "trace", item: "hard-01-rabbit-warren" }` · `{ arts: "trace", item: "hard-03-badger-at-its-sett" }` · `{ mode: "spelling", group: "homes", count: 10 }` |

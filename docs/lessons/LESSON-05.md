@@ -20,7 +20,7 @@ By the end of the lesson, children can:
 - Print the **Week 1 take-home Word Play sheet**, one per child (Word Play > Week 1 > Print). It goes home today. If
   the Week 1 take-home sight words did not go home in Lesson 1, send those instead (Phonics & Sight Words > Weekly
   sight words > Week 1 > Print).
-- For the swap in step 7: **Mothers and babies** worksheet (Arts & Sheets > Worksheets), one per child.
+- For the swap in step 8: **Mothers and babies** worksheet (Arts & Sheets > Worksheets), one per child.
 
 ## Key words
 
@@ -34,15 +34,16 @@ mother, baby, born, egg, milk, feed, litter, kitten (and pouch, joey from this w
 | 2 | Recall: Knowledge & Safety: Meet the Mammals | Slides: the bears and the rabbits (slides 9, 10, 20, 21) |
 | 3 | Picture Pick: Pouched & egg-laying mammals | Meet the Words: Pouched & egg-laying mammals |
 | 4 | Video: Mammal babies | Storybook: The Whale and Her Calf |
-| 5 | Song break | — |
-| 6 | Meet the Words: Mothers & Young | Slides: Mothers & Young (slides 67 and 68) |
-| 7 | Game: Nursery Round-up (Easy) | Worksheet: Mothers and babies |
-| 8 | Song break | — |
-| 9 | Sight words: Week 1 | Word Play: Week 1 |
-| 10 | Every baby drinks milk | Which One Is It? (10 words) |
-| 11 | Goodbye song | — |
+| 5 | Slides: Mothers & Young | Mothers & Young flashcards (on screen) |
+| 6 | Song break | — |
+| 7 | Meet the Words: Mothers & Young | Slides: Mothers & Young (slides 67 and 68) |
+| 8 | Game: Nursery Round-up (Easy) | Worksheet: Mothers and babies |
+| 9 | Song break | — |
+| 10 | Sight words: Week 1 | Word Play: Week 1 |
+| 11 | Every baby drinks milk | Which One Is It? (10 words) |
+| 12 | Goodbye song | — |
 
-Steps not reached today carry over to the start of Lesson 6 (after the Hello song). If step 9 is not reached, still
+Steps not reached today carry over to the start of Lesson 6 (after the Hello song). If step 10 is not reached, still
 send the take-home sheet home.
 
 ---
@@ -65,7 +66,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    bear paws for "A giant panda is a kind of which animal?"
 4. One question asks what to do when we see a big wild deer on a walk. Stop and talk about it: "Why should we stay
    back? Who should be with us?" (a grown-up)
-5. Stop after about six to eight questions.
+5. Play as many questions as the class enjoys; the app keeps the place for a later Knowledge round.
 6. Leading questions: "Does a whale breathe air, or water like a fish?" "Which answer has fur in it?" "Think of the
    bear pictures yesterday. Was the panda with the bears or the cats?"
 7. Before you open the next step, everyone does three of yesterday's actions (bear paws, a rabbit hop, a hare's fast
@@ -118,16 +119,36 @@ questions.
 **Swap:** Storybook The Whale and Her Calf (Media > Videos, Storybook videos). Ask: "Who is the mother? Who is the
 baby? How does the mother look after her calf?"
 
-## Step 5 · Song break
+## Step 5 · Slides: Mothers & Young
+
+**Purpose:** see today's words with clear pictures, and preview the baby names coming in Lesson 6.
+
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 66 (Mothers & Young): "See how baby mammals are
+   born, fed and grow."
+2. **Slide 67** (mother, baby, born, egg): "Who is the mother? Who is the baby? Show me how the mother holds her baby."
+   Everyone rocks a baby. "Look at the foal in the straw. It was just born." "Who lays eggs?" (birds, snakes, fish)
+   "Is a chick a mammal?" (no: mammal babies are born)
+3. **Slide 68** (milk, feed, litter, kitten): "What is the calf drinking?" "How many piglets can you count?" Count
+   together. "All those piglets were born to one mother at the same time. That is a litter."
+4. **Slides 69 to 71** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). "We will
+   learn these next lesson. Which ones do you know already?"
+5. **Slides 72 and 73** are quick checks: "What is a young cat called?" and "What is a young dog called?" Everyone
+   stands and chooses with the moves, as in step 2; tap once to show the answer.
+
+**Look for:** children counting the litter and naming the mother and the baby.
+
+**Swap:** Media > Flashcards on Mothers & Young, on screen. Show each card: "Who is the mother? Who is the baby?"
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song. Mothers and babies: children pair up, one is the mother and one the baby,
 and the baby follows the mother around the room; swap roles when the music changes.
 
-## Step 6 · Meet the Words: Mothers & Young
+## Step 7 · Meet the Words: Mothers & Young
 
 **Purpose:** teach today's eight words about mothers and babies. Lesson 6's warm-up checks them.
 
-1. Open step 6. It opens Meet the Words > Mothers & Young, starting at **mother**.
+1. Open step 7. It opens Meet the Words > Mothers & Young, starting at **mother**.
 2. For each card: show the picture, let the class say what they think the word is, tap **Listen**, everyone says it
    together.
 3. Today's words, in order:
@@ -143,23 +164,24 @@ and the baby follows the mother around the room; swap roles when the music chang
      other mammals have a litter?" (cats, dogs, rabbits)
    - **kitten** (a small tabby kitten): "A kitten is a young cat. Show me how a kitten plays." Children pat a pretend
      ball of wool.
-4. Stop after **kitten**. The app keeps the place; Lesson 6 carries on from puppy.
+4. Today's words end at **kitten**. A keen class can carry on into puppy and beyond; Lesson 6 starts wherever you
+   stop (the app keeps the place).
 
 **Look for:** children using mother, baby, milk and feed in a sentence: "The mother feeds her baby milk."
 
 **Swap:** Slides: Whole topic slides 67 and 68 (mother to kitten). Point at each picture and ask the same questions.
 
-## Step 7 · Game: Nursery Round-up (Easy)
+## Step 8 · Game: Nursery Round-up (Easy)
 
 **Purpose:** match babies to their mothers and hear how each mother feeds her baby milk.
 
-1. Open step 7. It opens Mammal Games > Nursery Round-up on **Easy** (three babies and their mothers). Read the How to
+1. Open step 8. It opens Mammal Games > Nursery Round-up on **Easy** (three babies and their mothers). Read the How to
    play panel aloud the first time.
 2. A child taps a baby, then its mother (or drags the baby to her). Before they tap, the class says the baby's name
    and points to the mother they think.
 3. When the right mother calls her baby home, the app says how she feeds it milk. Ask: "What did the baby drink?"
 4. A wrong mother says who she is. That is a slip; ask: "Is that its mother? Who is its mother?" and try again.
-5. Play two or three rounds with different children. Each round brings new pairs.
+5. Play as many rounds as the class enjoys, with a different child each time. Each round brings new pairs.
 6. Leading questions: "This baby has hooves and a long neck. Which mother has hooves and a long neck too?"
 
 **Look for:** children naming the baby and the mother together ("The lamb's mother is the sheep").
@@ -167,16 +189,16 @@ and the baby follows the mother around the room; swap roles when the music chang
 **Swap:** Mothers and babies worksheet at the tables. Children match each baby to its mother and say the pair to a
 partner.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song. Children move like a mother and baby of their choice: a kangaroo with a joey, a cat with a
 kitten, a sheep with a lamb.
 
-## Step 9 · Sight words: Week 1
+## Step 10 · Sight words: Week 1
 
 **Purpose:** day 5 of the week: a quick review of all five words and the family before the sheet goes home.
 
-1. Open step 9. It opens Phonics & Sight Words > Weekly sight words > Week 1.
+1. Open step 10. It opens Phonics & Sight Words > Weekly sight words > Week 1.
 2. Quick flash: point to each word (a, and, in, here, is) in a mixed order; the class says it. Most children will join
    in after the audio; that is fine. Then say a word, a child points to it.
 3. Do the **Find the word** check one last time, with children who have not had a turn this week going first.
@@ -191,11 +213,11 @@ kitten, a sheep with a lamb.
 
 **Swap:** Word Play Week 1: big and small, hot and cold, big and large, bat, go and went.
 
-## Step 10 · Every baby drinks milk
+## Step 11 · Every baby drinks milk
 
 **Purpose:** remember today's big idea: mammal mothers feed their babies milk.
 
-1. Open step 10. It opens Whole topic at slide 68 (milk, feed, litter, kitten).
+1. Open step 11. It opens Whole topic at slide 68 (milk, feed, litter, kitten).
 2. Ask: "What is the calf drinking? Who made the milk? Do all mammal babies drink milk?" (yes)
 3. Partner talk: children tell a partner one mother and her baby, and what the baby drinks. ("A cat feeds her kitten
    milk.")
@@ -204,7 +226,7 @@ kitten, a sheep with a lamb.
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words (babies, mothers and food). The class
 hears a word and a child picks its picture.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye. "Look out for mothers and babies!"
 
@@ -222,13 +244,13 @@ Sing the Goodbye song with the actions and wave goodbye. "Look out for mothers a
 
 ## Checking understanding
 
-The exit question in step 10. A child who says that babies drink milk from their mother has met objective 1. In step
-6, note who can say that mammal babies are born and birds hatch from eggs (objective 2). In step 7, listen for children naming the baby and its
+The exit question in step 11. A child who says that babies drink milk from their mother has met objective 1. In step
+7, note who can say that mammal babies are born and birds hatch from eggs (objective 2). In step 8, listen for children naming the baby and its
 mother together (objective 3).
 
-**Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young, about six to eight questions as
-a class vote, on the words taught in step 6. Many of that group's questions are about baby names (puppy, lamb, foal)
-that Lesson 6 teaches; treat those as a sneak peek.
+**Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young as a class vote, as many questions
+as the class enjoys, on the words taught in step 7. Many of that group's questions are about baby names (puppy, lamb,
+foal) that Lesson 6 teaches; treat those as a sneak peek.
 
 ## Support and extend
 
@@ -251,11 +273,12 @@ Week 1 take-home sheet goes home today.
 | 2 | `{ knowledge: "mammals" }` · swap: `{ deck: "full", slide: 8 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "pouched" }` · swap: `{ words: "mammals", family: "pouched" }` |
 | 4 | `{ video: "mammal-babies" }` · swap: `{ video: "whale" }` |
-| 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 66 }` |
-| 7 | `{ game: "nursery", level: "easy" }` · swap: `{ arts: "worksheets", item: "mothers-and-babies" }` |
-| 8 | `{ song: "theme-4" }` |
-| 9 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
-| 10 | `{ deck: "full", slide: 67 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
-| 11 | `{ song: "goodbye-2" }` |
+| 5 | `{ deck: "full", slide: 65 }` · swap: `{ media: "flashcards", scope: "life-cycle" }` |
+| 6 | `{ song: "theme-3" }` |
+| 7 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 66 }` |
+| 8 | `{ game: "nursery", level: "easy" }` · swap: `{ arts: "worksheets", item: "mothers-and-babies" }` |
+| 9 | `{ song: "theme-4" }` |
+| 10 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
+| 11 | `{ deck: "full", slide: 67 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "mothers-and-babies" }` · `{ arts: "trace", item: "medium-06-kangaroo-and-joey" }` · `{ arts: "trace", item: "medium-09-cow-and-calf" }` · `{ craft: "kangaroo-pouch" }` · `{ video: "whale" }` |

@@ -22,7 +22,7 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on. A clear space for the class to move in.
 - For the swap in step 2: **Habitats & Seasons** picture flashcards, 4 a page (Media > Flashcards).
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the deer cards pulled out.
-- For the swap in step 6: **On the Move** picture flashcards, 4 a page.
+- For the swap in step 7: **On the Move** picture flashcards, 4 a page.
 
 ## Key words
 
@@ -35,14 +35,15 @@ walk, wade, run, gallop, scamper, hop, jump, pounce, climb, swing, hang, legs, c
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Habitats & Seasons | Habitats & Seasons flashcards |
 | 3 | Picture Pick: Deer family | Meet the Mammals flashcards |
-| 4 | Video: How mammals move | Slides: On the Move |
-| 5 | Song break | — |
-| 6 | Meet the Words: On the Move | On the Move flashcards |
-| 7 | Which One Is It? (10 words) | Sort It: Body part or movement? (10 words) |
-| 8 | Song break | — |
-| 9 | Word Play: Week 3 | Sight words: Week 3 |
-| 10 | Remember: mammals move in lots of ways | Slides: On the Move quick checks |
-| 11 | Goodbye song | — |
+| 4 | Video: How mammals move | On the Move flashcards (on screen) |
+| 5 | Slides: On the Move | Picture Pick: On the Move |
+| 6 | Song break | — |
+| 7 | Meet the Words: On the Move | On the Move flashcards |
+| 8 | Which One Is It? (10 words) | Sort It: Body part or movement? (10 words) |
+| 9 | Song break | — |
+| 10 | Word Play: Week 3 | Sight words: Week 3 |
+| 11 | Remember: mammals move in lots of ways | Slides: On the Move quick checks |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 14 (after the Hello song).
 
@@ -65,8 +66,8 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    "Which season comes after autumn?"
 4. If children are stuck, use Lesson 12's movements: "Shiver. Which season is that?" "Make a big circle. Is that a pond
    or a lake?"
-5. Stop after about six to eight questions. Everyone does three of yesterday's actions (a wiggly river, falling
-   leaves, a winter shiver), then sits down.
+5. Play as many questions as the class enjoys; the app keeps the place for next time. Everyone does three of
+   yesterday's actions (a wiggly river, falling leaves, a winter shiver), then sits down.
 
 **Look for:** children using sea ice, ocean floor and the season names correctly.
 
@@ -111,19 +112,38 @@ Lesson 12, and a child names a mammal that lives there or what mammals do in tha
 
 **Look for:** children naming the body part that helps (legs, claws, paws, arms).
 
-**Swap:** the Whole topic deck from slide 89, "On the Move". Slide 90 (walk and wade): "Is the moose swimming or
-wading?" Slide 91 (run, gallop, scamper, hop): "Which one takes quick, small steps?" (the mouse) Slide 92 (jump,
-pounce, climb, swing): "What is the fox doing in the snow?" (pouncing) Act each word on the spot.
+**Swap:** Media > Flashcards on On the Move, on screen. Show each card from walk to hang; the class does the movement,
+then a child says the word.
 
-## Step 5 · Song break
+## Step 5 · Slides: On the Move
+
+**Purpose:** see the movement words big and clear before meeting them one by one.
+
+1. Open step 5 (the Whole topic deck at slide 89, "On the Move"). Show it full screen.
+2. Slide 90 (walk and wade): "Look at the moose. Its legs are in the water. Is it swimming or wading?"
+3. Slide 91 (run, gallop, scamper, hop): "Which animals here are fast? Which one takes quick, small steps?" (the mouse)
+4. Slide 92 (jump, pounce, climb, swing): "Look at the fox. What is it doing in the snow?" (pouncing) "Who is
+   swinging?" (a gibbon) Act each word on the spot.
+5. Slides 93 to 95 show the next lesson's words (stretch, carry, dig, swim, paddle, dive, float, glide, fly). Show them
+   quickly as a sneak peek.
+6. Slides 96 and 97 are quick checks. Read each question and its three answers. Everyone stands and chooses with the
+   moves, as in step 2, then tap to reveal. Ask: "Why?"
+   - 96, "How does a kangaroo move fast?" (It hops on its back legs.)
+   - 97, "What is a monkey good at?" (Climbing trees.)
+
+**Look for:** children saying what the animal in the picture is doing.
+
+**Swap:** Picture Pick > On the Move. Spin; the class does the movement on the card.
+
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 6 · Meet the Words: On the Move
+## Step 7 · Meet the Words: On the Move
 
 **Purpose:** teach the first eleven movement words with the whole body. Lesson 14's warm-up checks them.
 
-1. Open step 6. The cards start at the first word (walk).
+1. Open step 7. The cards start at the first word (walk).
 2. For each card: show the picture, let the class guess, then tap **Listen** for the word, its meaning and its
    sentence. Everyone says the word, then does it, on the spot.
 3. Today's words, with an action and a question for each:
@@ -139,18 +159,18 @@ Everyone stands up. Play a mammal song and move to it.
    - **climb:** climb an imaginary tree, hand over hand. "The squirrel can climb. What does it use to hold on?"
    - **swing:** sway your arms from side to side. "The gibbon swings from branch to branch."
    - **hang:** reach both arms up and hold on to a pretend branch. "The bat hangs upside down. Which way up is it?"
-4. Stop after **hang**. The app remembers the place; Lesson 14 starts at stretch.
+4. Today's words end at **hang**. A keen class can carry on; the next lesson starts wherever you stop.
 5. Calm down: everyone stands still, takes one big breath, and sits.
 
 **Look for:** children doing the right movement when they hear the word, before they see the picture.
 
 **Swap:** hold up the On the Move flashcards from walk to hang. The class does the movement, then a child says the word.
 
-## Step 7 · Which One Is It? (10 words)
+## Step 8 · Which One Is It? (10 words)
 
 **Purpose:** recognise the movement words when they hear them.
 
-1. Open step 7. The button shows only Lesson 4's words (Moving and staying safe), 10 of them.
+1. Open step 8. The button shows only Lesson 4's words (Moving and staying safe), 10 of them.
 2. The app says a word. Before anyone taps, the class does the movement (or points to the body part for words such as
    paw, hoof, tail).
 3. A child taps the picture. Ask: "How did you know?"
@@ -162,15 +182,15 @@ Everyone stands up. Play a mammal song and move to it.
 **Swap:** Sort It > Body part or movement?, 10 words. The class points to the body part or does the movement before a
 child taps.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Word Play: Week 3
+## Step 10 · Word Play: Week 3
 
 **Purpose:** play with this week's words: opposites, a similar pair, a word with two meanings and a doing word.
 
-1. Open step 9. Tap each word to hear it and its line.
+1. Open step 10. Tap each word to hear it and its line.
 2. Opposites, with faces and bodies:
    - **happy** and **sad**: show a happy face, then a sad face. "The opposite of happy is sad."
    - **day** and **night**: eyes wide open for day, eyes shut and hands under your cheek for night. "Which mammals
@@ -186,9 +206,9 @@ A second mammal song, standing up.
 
 **Swap:** the Week 3 sight-words page: read yes, no, to, I again and do the Find the word check.
 
-## Step 10 · Remember: mammals move in lots of ways
+## Step 11 · Remember: mammals move in lots of ways
 
-1. Open step 10 (slide 92: jump, pounce, climb and swing).
+1. Open step 11 (slide 92: jump, pounce, climb and swing).
 2. Everyone stands. Say an animal; the class shows how it moves: "a kangaroo" (hop), "a horse" (gallop), "a mouse"
    (scamper), "a gibbon" (swing), "a bat" (hang).
 3. Partner talk: one partner does a movement; the other names it and says one mammal that moves that way.
@@ -197,7 +217,7 @@ A second mammal song, standing up.
 **Swap:** slides 96 and 97, the quick checks ("How does a kangaroo move fast?" "What is a monkey good at?"). The class
 votes standing, and a child gives the reason.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -214,11 +234,11 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who shows the right movement and names a body part that helps has met objectives
+The exit question in step 11. A child who shows the right movement and names a body part that helps has met objectives
 1 and 2. Note children who confuse run and gallop or jump and climb, and ask them first in Lesson 14's warm-up.
 
-**Next lesson's recall:** Lesson 14 starts with Knowledge & Safety > On the Move, about six to eight questions as a
-standing class vote, on the words taught in step 6 (walk to hang).
+**Next lesson's recall:** Lesson 14 starts with Knowledge & Safety > On the Move as a standing class vote, as many
+questions as the class enjoys, on the words taught in step 7 (walk to hang).
 
 ## Support and extend
 
@@ -238,12 +258,13 @@ standing class vote, on the words taught in step 6 (walk to hang).
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "deer" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "how-mammals-move" }` · swap: `{ deck: "full", slide: 88 }` |
-| 5 | `{ song: "theme-1" }` |
-| 6 | `{ words: "movement" }` · swap: `{ media: "flashcards", scope: "movement" }` |
-| 7 | `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
-| 8 | `{ song: "theme-2" }` |
-| 9 | `{ wordplay: 3 }` · swap: `{ phonics: "sight", week: 3 }` |
-| 10 | `{ deck: "full", slide: 91 }` · swap: `{ deck: "full", slide: 95 }` |
-| 11 | `{ song: "goodbye-1" }` |
+| 4 | `{ video: "how-mammals-move" }` · swap: `{ media: "flashcards", scope: "movement" }` |
+| 5 | `{ deck: "full", slide: 88 }` · swap: `{ mode: "wheel", group: "movement" }` |
+| 6 | `{ song: "theme-1" }` |
+| 7 | `{ words: "movement" }` · swap: `{ media: "flashcards", scope: "movement" }` |
+| 8 | `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
+| 9 | `{ song: "theme-2" }` |
+| 10 | `{ wordplay: 3 }` · swap: `{ phonics: "sight", week: 3 }` |
+| 11 | `{ deck: "full", slide: 91 }` · swap: `{ deck: "full", slide: 95 }` |
+| 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "trace", item: "medium-06-kangaroo-and-joey" }` · `{ arts: "trace", item: "hard-05-stag-in-the-forest" }` · `{ arts: "pixels", item: "rabbit" }` · `{ video: "cheetah" }` |

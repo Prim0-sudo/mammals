@@ -54,7 +54,7 @@ mammals now. Today we learn how to watch them, the kind way, so they stay safe a
 
 ## Step 2 · Recall: Knowledge & Safety: Other Animals
 
-**Purpose:** recall yesterday's reptiles, amphibians and fish.
+**Purpose:** recall yesterday's fish, minibeasts and sea animals (roach to moon jellyfish).
 
 1. Open step 2. Tap **Continue**: the card carries on from where Lesson 17's topic close stopped. If it reaches the
    end, a fresh shuffled round starts.
@@ -64,17 +64,16 @@ mammals now. Today we learn how to watch them, the kind way, so they stay safe a
 3. Ask one child each time: "How do you know?"
 4. If the class is stuck, lead them:
    - "How does a fish breathe under water? Show me your gills." (Hands opening and closing at the neck.)
-   - "What does a tadpole grow into?"
-   - "Tortoise or turtle: which one lives in the sea?"
-5. Some questions are a sneak peek at animals we meet in Lesson 19 (a bee, a spider, a jellyfish). Take the vote and
-   read the answer: "Good guess, we meet that one soon."
-6. Stop after six to eight questions. Everyone does three of yesterday's actions (a frog jump, fish gills, a tortoise
-   pulling in its head), then sits down.
+   - "Count a spider's legs. Is it an insect?" (No: eight legs.)
+   - "A jellyfish on the beach: do we touch it?" (No: leave it and tell a grown-up.)
+5. Some questions are about the birds, reptiles and amphibians from Lesson 16: good revision for the whole group.
+6. Play as many questions as the class enjoys; the app keeps the place for next time. Everyone does three of
+   yesterday's actions (fish gills, a crab walk, octopus arms), then sits down.
 
-**Look for:** children giving a clue (gills, scales, a tadpole) and not only the answer.
+**Look for:** children giving a clue (gills, six or eight legs, a shell) and not only the answer.
 
-**Swap:** hold up the Other Animals flashcards from Hermann's tortoise to blacktip reef shark. The class names each one
-and says the "not a mammal" clue.
+**Swap:** hold up the Other Animals flashcards from roach to moon jellyfish. The class names each one and says the
+"not a mammal" clue.
 
 ## Step 3 · Picture Pick: Hedgehogs, moles & shrews
 
@@ -152,8 +151,8 @@ Everyone stands up. Play a mammal song and move to it. When the music stops, eve
    - **wash hands:** mime washing with soap: palms, backs, between the fingers. "When do we wash our hands?" (after
      touching any animal, and when we get home)
 4. If you have them, show the real binoculars and notebook now.
-5. Stop at **wash hands**, the end of the group. Any words not reached carry over to the start of Lesson 19's
-   new-words step (the app keeps the place).
+5. Wash hands is the end of the group. Any words not reached carry over: Lesson 19's review step starts by finishing
+   them (the app keeps the place).
 
 **Look for:** children doing the action for a word they hear, and saying "never touch" for droppings.
 

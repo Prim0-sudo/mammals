@@ -1,6 +1,6 @@
 # Guided lessons: the 20-lesson outline (9 December 2026)
 
-The lead's plan for Lessons 1–20. After the reviews (9 Dec) the lesson files win where they differ: Lessons 15–19 now split Senses & Survival and Other Animals into ranges of 12 or fewer, and Picture Pick looks at two animals. Writers follow it; where something here is wrong against INVENTORY.md, the
+The lead's plan for Lessons 1–20. After the reviews (9 Dec) the lesson files win where they differ. The ranges below stand: no word caps (owner, 9 Dec).
 inventory wins and the writer says so in their report. Lesson 1 (LESSON-01.md) is the model for style and layout.
 
 ## Fixed parts of every lesson
