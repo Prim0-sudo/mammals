@@ -1,4 +1,4 @@
-# Continue here — 8 December 2026
+# Continue here — 9 December 2026
 
 ## Guided lessons (9 Dec 2026, owner idea; owner: "Lets start")
 - **Idea:** Explore splits into Lessons and Library. Lessons = 20 one-hour lessons (4 weeks x 5 days); each step is a button that opens that screen, with a bottom bar (Back to lesson / Next step). Teacher PDFs come from the same data.
@@ -6,7 +6,15 @@
 - **Written:** docs/lessons/LESSON-FRAME.md (frame, step fields, routes, 20-day outline), docs/lessons/INVENTORY.md (everything a lesson may use, read from the code), docs/lessons/LESSON-01.md (model lesson, waiting for the owner OK).
 - **Done 9 Dec (owner: "Yes, run the team"):** OUTLINE.md, LESSON-02..20 drafted by four writers, reviewed (REVIEW-COVERAGE.md, REVIEW-TEACHER.md: "would teach after one round of fixes"), fixes applied. FRAME now has the only allowed route shapes and the post-review decisions. Owner: eggs ARE a not-a-mammal clue (platypus only a fun fact). Also fixed from the writers' finds: Land or water? sort (water from families), baby slide picture. Lesson player still to build: scope per step restored after, recall order, step progress per lesson.
 - **Owner rulings 9 Dec (after the reviews):** never cut steps for sitting time; no caps on words or questions ("it shouldn't be the teacher that stops the amount of learning"). Picture Pick looks at three or four animals; Lessons 15–19 back to the outline ranges; every step cut for pacing restored.
-- **Was next:** four agents draft one week each from the inventory and Lesson 1; two review (coverage, teacher view); then merge, build the lesson player and the PDFs. Owner may send the school lesson plan template.
+- **Lesson player built 9 Dec (all pushed, last cb8ac21):**
+  - Explore opens two doors: Lessons and Library (the old menu). src/core/lesson-player.js; styles src/styles/lessons.css.
+  - Lessons: 20 lessons by week; a lesson page is a run sheet (owner picked mockup C, docs/mockups/lesson-plan.html): cards for aims, key words, get ready; one row per step with a type tag, Open, Swap; a row opens to Why / How / Look for / Swap; lines to say are highlighted.
+  - While a step is open a bottom bar gives Back to lesson / Next step; a step's own Back goes to the lesson. A step's Teacher scope lasts only for the step. Opened steps are ticked (prefs.guided on the device).
+  - Data: node scripts/build-lessons.mjs turns docs/lessons/LESSON-NN.md into src/topics/lessons.js. Re-run after editing a lesson; tests/lessons.test.js fails if it is stale and checks all 476 step/swap/extra routes exist (src/core/lesson-routes.js).
+  - Browser test "Guided lessons" opens one route of every shape for real.
+- **Also 9 Dec:** Listen & Read sentence words no longer giant (main.css .reading-word clash). Short vowels (CVC) play word-alone clips ("The word is... cat." cut): 9 from the pack, rat and run recorded in Mammals (tools/voice/build.mjs now cuts these lines; src/topics/cvc-words.js). Weekly sight words unchanged (owner: do not touch).
+- **Next for lessons:** owner reviews more lessons in the app; teacher PDFs from the same data; recall of taught words only; songs; port to Insects and Plants.
+- **Was next (done):** four agents draft one week each from the inventory and Lesson 1; two review (coverage, teacher view); then merge, build the lesson player and the PDFs. Owner may send the school lesson plan template.
 - **Done 9 Dec:** Sort It and Detective ask How many words? (10/20/30/All); the six games carry lesson tags (tests/games-lessons.test.js); Lesson 1 revision 3 in full teacher style (owner notes: questions and leading questions per step, no age notes). Picture Pick Listen plays name and description (checked). Port the word count to Insects and Plants.
 - **Gaps found:** videos have no id (use the file key); no readers in the app.
 - **Later (owner, 9 Dec):** 3 Hello + 3 Goodbye songs (new songs in the feel of the school's three; owner will share them), phonics, ABC and theme songs; optional review decks (supplementary, not one of the 20); CVC and CVCC worksheets in a style the owner will show.
