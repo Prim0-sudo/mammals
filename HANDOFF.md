@@ -5,7 +5,8 @@
 - **Hour (owner):** Hello song 2 min, two song breaks of 3–4 min, Goodbye song 2 min; the rest is teaching blocks. Core and extra steps.
 - **Written:** docs/lessons/LESSON-FRAME.md (frame, step fields, routes, 20-day outline), docs/lessons/INVENTORY.md (everything a lesson may use, read from the code), docs/lessons/LESSON-01.md (model lesson, waiting for the owner OK).
 - **Next, after the owner OKs Lesson 1:** four agents draft one week each from the inventory and Lesson 1; two review (coverage, teacher view); then merge, build the lesson player and the PDFs. Owner may send the school lesson plan template.
-- **Gaps found:** Mammal Games ignore the Teacher selection; Sort It and Detective play the whole pool; videos have no id (use the file key); no readers in the app.
+- **Done 9 Dec:** Sort It and Detective ask How many words? (10/20/30/All); the six games carry lesson tags (tests/games-lessons.test.js); Lesson 1 revision 3 in full teacher style (owner notes: questions and leading questions per step, no age notes). Picture Pick Listen plays name and description (checked). Port the word count to Insects and Plants.
+- **Gaps found:** videos have no id (use the file key); no readers in the app.
 - **Later (owner, 9 Dec):** 3 Hello + 3 Goodbye songs (new songs in the feel of the school's three; owner will share them), phonics, ABC and theme songs; optional review decks (supplementary, not one of the 20); CVC and CVCC worksheets in a style the owner will show.
 
 ## Insects and Plants on the shared pack (8 Dec 2026, owner: "Start Insects and Plants") — PUSHED 8 Dec (owner: "Yes, push in order")

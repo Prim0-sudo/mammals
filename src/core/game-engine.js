@@ -53,7 +53,8 @@ function ludimiGamesHref() {
 }
 const ROUND_LABELS = { learn: "Word", knowledge: "Question", spelling: "Word", flip: "Matches", wheel: "Words", detective: "Picture" };
 // Word-count picker choices per game; counts not smaller than the pool are hidden and All is always offered.
-const COUNT_OPTIONS = { identify: [10, 20, 30, 60], spelling: [10, 20, 30] };
+// Sort It and Detective ask too (9 Dec 2026), so a lesson step can play 10 words instead of the whole pool.
+const COUNT_OPTIONS = { identify: [10, 20, 30, 60], spelling: [10, 20, 30], sort: [10, 20, 30], detective: [10, 20, 30] };
 const GROUP_TITLES = {
   learn: "Which words shall we meet?",
   wheel: "Which words shall we pick?",
@@ -621,7 +622,8 @@ export class GameEngine {
     if (s.stage === "play" && COUNT_OPTIONS[s.mode]) return "Word count";
     if (s.mode === "flip" && s.stage === "groups") return "Matching game";
     if (s.mode === "flip" && s.stage === "flipcount") return s.flipMixed ? "Matching game" : (s.category && (s.category.startsWith("pick:") || familyById(s.category) || this.familyList(s.category).length)) ? "Families" : "Categories";
-    if (s.stage === "play" && s.mode === "sort") return "Sorting rules";
+    if (s.stage === "count" && s.mode === "sort") return "Sorting rules";
+    if (s.stage === "count" && s.mode === "detective") return "Picture clues";
     if (s.stage === "play" && s.mode === "knowledge") return "Categories";
     if (s.stage === "families") return "Categories";
     const fromFamilies = s.category && (familyById(s.category) || this.familyList(s.category).length);
@@ -662,7 +664,12 @@ export class GameEngine {
       this.focus(`[data-knowledge-group="${id}"]`);
       return;
     }
-    if (s.screen === "game" && s.stage === "play" && s.mode === "sort") {
+    if (s.screen === "game" && s.stage === "count" && s.mode === "detective") {
+      this.clean();
+      this.detectiveSetup();
+      return;
+    }
+    if (s.screen === "game" && s.stage === "count" && s.mode === "sort") {
       const id = s.category;
       this.returnUnplayed();
       this.clean();
@@ -1206,7 +1213,7 @@ export class GameEngine {
   chooseSortRule(id) {
     this.clean();
     this.state.category = id;
-    this.beginSession("all");
+    this.wordCount();
   }
   sort(item) {
     const s = this.state,
@@ -1255,7 +1262,7 @@ export class GameEngine {
     this.clean();
     this.detectiveSettings = { kind, duration };
     this.state.category = kind === "silhouette" ? "outline" : "all";
-    this.beginSession("all");
+    this.wordCount();
   }
   detective(item) {
     const s = this.state, d = this.detectiveSettings;
@@ -1878,19 +1885,9 @@ export class GameEngine {
   // Next session keeps the chosen group and word count; the word cycle carries on.
   nextSession(previous) {
     const { mode, category, count } = previous;
-    if (mode === "detective" && category) {
-      this.start(mode);
-      this.beginDetective(this.detectiveSettings.kind, this.detectiveSettings.duration);
-      return;
-    }
     if (mode === "knowledge" && category) {
       this.start(mode);
       this.chooseKnowledgeGroup(category);
-      return;
-    }
-    if (mode === "sort" && category) {
-      this.start(mode);
-      this.chooseSortRule(category);
       return;
     }
     if (COUNT_OPTIONS[mode] && count !== undefined) {

@@ -521,8 +521,8 @@ None in the app. Media > Books is a "coming soon" note, and each Weekly sight wo
 - **Songs**: Media > Songs is empty. No Hello, Goodbye, theme or phonics songs exist, though the lesson frame plans four song blocks an hour.
 - **Books / weekly readers**: none in the app (Media > Books and the week page Book panel are placeholders).
 - **No lesson tags on games, worksheets, crafts, videos or Sort It**: only words, Knowledge questions (through their groups) and the Teacher selection know about the six lessons. The "fits lesson" columns above are judgement, not data.
-- **Mammal Games ignore the Teacher selection**: they cannot be limited to a lesson's words.
-- **Sort It and Detective play the whole pool** in one session (up to 220 / 374 words); there is no count picker, so a lesson step must rely on Teacher > Lesson filtering or stopping early.
+- **Mammal Games ignore the Teacher selection** (by design: each has its own animals). Since 9 Dec each game has `lessons` tags in topic-games.js: checkup = mammals, neighbours; homes = homes; nursery = young; otter = moving, neighbours; dash = homes, moving; bat = moving, neighbours. Lesson 6 has no game.
+- **Sort It and Detective** now ask How many words? (10 / 20 / 30 / All) like Which One Is It? (9 Dec), so a step can play 10 words.
 - **No flashcard packs per lesson, collection or family**: only per word group and All.
 - **Full topic deck is 147 slides**; there is no per-lesson deck except `intro`, `lookalike` and `bat-bird`. A step can only open a deck at a slide, not show a range.
 - **Videos have no `id` field** in the data; routes must use the file key or list position given above.

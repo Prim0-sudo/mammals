@@ -45,7 +45,7 @@ else if (mode === "gallery") {
   if (mode === "learn") game.chooseCategory(query.get("category") || "mammals");
   if (mode === "wheel") game.chooseCategory("all");
   if (mode === "knowledge" && !query.has("setup")) game.chooseKnowledgeGroup(query.get("group") || "all");
-  if (mode === "sort" && !query.has("setup")) game.chooseSortRule(query.get("rule") || "land-or-water");
+  if (mode === "sort" && !query.has("setup")) { game.chooseSortRule(query.get("rule") || "land-or-water"); document.querySelector('[data-count="all"]').click(); }
   if (["identify", "spelling"].includes(mode)) {
     if (mode === "spelling") game.chooseCategory("all");
     document.querySelector('[data-count="all"]').click();

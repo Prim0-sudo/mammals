@@ -1,102 +1,197 @@
 # Lesson 1 · Week 1, Day 1 · What is a mammal?
 
-Draft model lesson, revision 2 (9 December 2026; owner notes: too thin, no ABC song for ages 3–6, no time for handing
-out sheets, drop "Say together", keep the swap idea). Every step uses only what is in INVENTORY.md. The step table is
-what the app shows as buttons; the step details and the rest are the teacher PDF.
+Draft model lesson, revision 3 (9 December 2026). Owner notes: write it like a real teacher's plan, step by step, with
+the questions to ask and the leading questions to fall back on; no age notes; keep the swaps. Every step uses only
+what is in INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF.
 
-**Topic lesson:** 1. What is a mammal? (`mammals`) · **Sight words:** Week 1 · **Ages:** 3–6 · **Length:** 60 minutes
+**Topic lesson:** 1. What is a mammal? · **Sight words:** Week 1 · **Length:** 60 minutes
 
-## By the end, children can
+## Objectives
 
-1. Give two clues that an animal is a mammal: it has hair or fur, and its babies drink milk.
-2. Say whether a familiar animal (cat, penguin, whale) is a mammal, and give a clue.
-3. Read the sight words **a, and, in, here, is** (ages 5–6), or point to them when they hear them (ages 3–4), and
-   hear the **-at** family (cat, hat, mat, bat).
+By the end of the lesson, children can:
 
-## Before class
+1. Describe an animal's body using the words fur, tail, ears, whiskers, eyes and feet.
+2. Give two clues that an animal is a mammal: it has hair or fur, and its babies drink milk.
+3. Say whether a familiar animal (cat, penguin, whale) is a mammal, and give a clue.
+4. Recognise the sight words **a, and, in, here, is**, and hear the **-at** family (cat, hat, mat, bat).
+
+## Preparation
 
 - Projector or big screen, sound on.
-- Print **Week 1 take-home sight words** (Phonics & Sight Words > Weekly sight words > Week 1 > Print), one per child.
-  It goes home at the end; no class time is spent handing it out.
-- Optional: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards), for the warm-up swap.
+- Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print).
+  It goes home at the end of the lesson.
+- For the swap in step 2: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards).
 
-## Words for today
+## Key words
 
-mammal, fur, hair, milk, backbone, lungs, breathe, warm · cat, lion, whale, bat, penguin, shark
+mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm
 
 ## Steps
 
-| Step | Min | Button | Opens | Swap |
-| --- | --- | --- | --- | --- |
-| 1 | 2 | Hello song | `{ song: "hello-1" }` | — |
-| 2 | 6 | Picture Pick: Cat family | `{ mode: "wheel", group: "mammals", family: "cats" }` | Meet the Mammals flashcards |
-| 3 | 12 | Slides: Start here | `{ deck: "intro", slide: 0 }` | Videos: What is a mammal? + Mammal bodies |
-| 4 | 4 | Song break | `{ song: "theme-1" }` | — |
-| 5 | 2 | Video: What is a mammal? | `{ video: "what-is-a-mammal" }` | Storybook: Whiskers, Paws and Tails |
-| 6 | 14 | Game: Mammal Check-up | `{ game: "checkup", level: "easy" }` | Knowledge: Meet the Mammals |
-| 7 | 4 | Song break | `{ song: "theme-2" }` | — |
-| 8 | 10 | Sight words: Week 1 | `{ phonics: "sight", week: 1 }` | Word Play: Week 1 (ages 5–6) |
-| 9 | 4 | Remember the clues | `{ deck: "intro", slide: 13 }` | Which One Is It? (10 words) |
-| 10 | 2 | Goodbye song | `{ song: "goodbye-1" }` | — |
+| Step | Min | Button | Swap (same time) |
+| --- | --- | --- | --- |
+| 1 | 2 | Hello song | — |
+| 2 | 8 | Picture Pick: Cat family | Meet the Mammals flashcards |
+| 3 | 12 | Slides: Start here | Videos: What is a mammal? and Mammal bodies |
+| 4 | 4 | Song break | — |
+| 5 | 2 | Video: What is a mammal? | Storybook: Whiskers, Paws and Tails |
+| 6 | 12 | Game: Mammal Check-up | Sort It: Mammal or not? (10 words) |
+| 7 | 4 | Song break | — |
+| 8 | 10 | Sight words: Week 1 | Word Play: Week 1 |
+| 9 | 4 | Remember the clues | Which One Is It? (10 words) |
+| 10 | 2 | Goodbye song | — |
 
-Steps add up to 60 minutes. Each swap fits the same time, for a class that has seen the main step or needs a change.
+Total: 60 minutes.
 
-## Step details
+---
 
-**1 · Hello song (2 min).** Stand in a circle, sing and wave.
+## Step 1 · Hello song (2 min)
 
-**2 · Picture Pick: Cat family (6 min).** Say: "Let's see which animals we already know." Spin; the class names the
-animal. Ask: "Have you seen one? Where?" Do: everyone moves like it (prowl like a lion, pounce like a cat).
-Ages 3–4 name it; ages 5–6 also sound out the first letter.
+Children stand in a circle. Play the Hello song and sing along with the actions. Greet the class and tell them today's
+big question: "Today we are going to find out: what is a mammal?"
 
-**3 · Slides: Start here (12 min).** Go through all 14 slides, with an action for each clue:
-slide 3 (hair or fur) stroke your arm; slide 4 (backbone) feel the bumps down your back; slide 5 (lungs) one big breath
-in and out; slide 6 (milk) rock a pretend baby; slide 7 (warm body) rub your hands and feel them warm.
-Slides 9–13 are questions: thumbs up for "mammal", thumbs down for "not", then Next shows the answer.
+## Step 2 · Picture Pick: Cat family (8 min)
 
-**4 · Song break (4 min).** A mammal song, standing up and moving.
+**Purpose:** warm up by looking closely and describing; this builds the body words the clues need in step 3.
 
-**5 · Video: What is a mammal? (2 min).** Watch once. Ask: "What clue did you hear?" Three children each give one.
+1. Open step 2. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.
+2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name
+   and the description.
+3. Tap the **magnifier** on the picture to zoom in. Ask: "What can you see? Tell me about this animal."
+4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:
+   - **Tail:** "Look at its tail. Is it long or short? Fluffy or smooth?"
+   - **Fur:** "What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?"
+   - **Ears:** "Look at its ears. Are they big or small? Pointy or round? What is on the tips?"
+   - **Face:** "Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?"
+   - **Feet:** "Look at its feet. Big or small? Can you see claws?"
+5. Ask one comparing question: "What makes this cat different from a house cat?" (For a lynx: a short tail, tufts
+   on its ears, big furry feet for walking on snow.)
+6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
 
-**6 · Game: Mammal Check-up (14 min).** Play Easy together, then Medium. For each visitor the class acts the check
-before a child taps: stroke your arm (hair or fur?), big breath (breathes air?), rock a baby (milk for babies?).
-Then a child stamps Mammal or Not a mammal. Ask "How do you know?" after each stamp.
+**Look for:** children using the words fur, tail, ears, whiskers, eyes and feet.
 
-**7 · Song break (4 min).** A second mammal song.
+**Swap:** hold up Meet the Mammals flashcards one at a time and ask the same questions.
 
-**8 · Sight words: Week 1 (10 min).** Tap each word to hear it; say it together, then whisper it, then shout it.
-Do the Find the word check with children taking turns at the screen. Read the -at family: children stand up each time
-they hear an -at word ("cat, hat, dog, mat, sun, bat"). Ages 3–4 point to the word they hear; ages 5–6 read it.
+## Step 3 · Slides: Start here (12 min)
 
-**9 · Remember the clues (4 min).** Slide 14. Each child tells a partner one clue. Exit question at the door or carpet:
-"Is a cat a mammal? Tell me a clue." The take-home sheet goes home today.
+**Purpose:** teach the clues that make an animal a mammal.
 
-**10 · Goodbye song (2 min).** Sing and wave.
+1. Open step 3. Show the slides full screen.
+2. Read each slide aloud. On the clue slides, do the action together so the clue is felt as well as heard:
+   - Slide 3, hair or fur: stroke your arm. "Can you feel your hair? We have hair too!"
+   - Slide 4, a backbone: feel the bumps down the middle of your back.
+   - Slide 5, lungs: one big breath in, and out. "Mammals breathe air, even in the sea."
+   - Slide 6, milk: rock a pretend baby. "Mammal babies drink milk from their mother."
+   - Slide 7, a warm body: rub your hands together and feel them get warm.
+3. Slides 9 to 13 ask "Is it a mammal?" (whale, bat, penguin, shark, person). Before tapping Next, everyone shows
+   thumbs up for "mammal" or thumbs down for "not". Ask one child: "Why do you think so?" Then tap Next to show the
+   answer.
+4. If a child is unsure, ask a leading question: "Does a penguin have fur, or feathers?" "Does a baby whale drink
+   milk?"
+
+**Look for:** children giving a reason, not only a thumb.
+
+**Swap:** play the narrated videos "What is a mammal?" and "Mammal bodies" (3 minutes together), then go back to slides
+9 to 13 for the votes.
+
+## Step 4 · Song break (4 min)
+
+Everyone stands up. Play a mammal song and move to it.
+
+## Step 5 · Video: What is a mammal? (2 min)
+
+1. Open step 5 and play the video once.
+2. Ask: "What clues did you hear?" Take three answers, one clue each. Repeat each clue back in a full sentence:
+   "Yes, a mammal has fur or hair."
+
+**Swap:** the storybook video "Whiskers, Paws and Tails" (34 seconds), then ask: "Which body parts did you see?"
+
+## Step 6 · Game: Mammal Check-up (12 min)
+
+**Purpose:** use the clues to decide whether an animal is a mammal.
+
+1. Open step 6. Choose **Easy**. Read the How to play panel aloud the first time.
+2. For each visitor, the class does the action for each check before a child taps the answer:
+   - Hair or fur? Stroke your arm.
+   - Breathes air? One big breath.
+   - Milk for babies? Rock a baby.
+3. A child stamps **Mammal** or **Not a mammal**. Ask: "How do you know?" Praise a clue, not just a right answer.
+4. When Easy is finished, play **Medium** if there is time.
+
+**Look for:** children naming the clue that decided it ("It has feathers, so it is not a mammal").
+
+**Swap:** Sort It > Mammal or not?, 10 words. A child taps the answer; the class says the clue.
+
+## Step 7 · Song break (4 min)
+
+A second mammal song, standing up.
+
+## Step 8 · Sight words: Week 1 (10 min)
+
+**Purpose:** learn this week's five sight words and hear the -at family.
+
+1. Open step 8. Tap each word to hear it. Say it together, then whisper it, then say it in a big voice.
+2. Point to a word on the screen and ask: "Which word is this?" Then say a word and ask a child to point to it.
+3. Do the **Find the word** check, with children taking turns at the screen.
+4. Read the **-at** family: cat, hat, mat, bat. Then play a listening game: children stand up each time they hear an
+   -at word ("cat, hat, dog, mat, sun, bat"). Ask: "What sound is the same at the end?"
+
+**Look for:** children finding the word when they hear it.
+
+**Swap:** Word Play Week 1 (big and small, hot and cold) for a class that already knows the words.
+
+## Step 9 · Remember the clues (4 min)
+
+1. Open step 9. The last Start here slide lists the clues.
+2. Children turn to a partner and each tell one clue.
+3. Exit question, one child at a time: "Is a cat a mammal? Tell me one clue."
+4. Hand out the take-home sheet as children line up.
+
+**Swap:** Which One Is It?, 10 words: the class hears a word and a child picks its picture.
+
+## Step 10 · Goodbye song (2 min)
+
+Sing the Goodbye song with the actions and wave goodbye.
+
+---
 
 ## More swaps (use any time)
 
-| Min | Button | Opens | When |
-| --- | --- | --- | --- |
-| 10 | Worksheet: Label the mammal | `{ arts: "worksheets", item: "label-the-mammal" }` | A calm table step. |
-| 8 | Trace: Cat | `{ arts: "trace", item: "easy-03-cat" }` | Fine motor; ages 3–4. |
-| 8 | Colour by number: Fox | `{ arts: "pixels", item: "fox" }` | On screen, quiet finish. |
-| 25 | Craft: Paper plate lion | `{ craft: "paper-plate-lion" }` | Prepared in advance; a longer afternoon. |
+| Min | Button | When |
+| --- | --- | --- |
+| 10 | Worksheet: Label the mammal | A calm table step. |
+| 8 | Trace: Cat (Draw & Trace, Easy) | Fine motor practice. |
+| 8 | Colour by number: Fox (on screen) | A quiet finish. |
+| 25 | Craft: Paper plate lion | Prepared in advance, for a longer session. |
 
-## Quick check
+## Checking understanding
 
-Exit question in step 9. A child who names a clue (fur, milk, breathes air) has it.
+The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child
+who cannot yet, and ask them first in Lesson 2's warm-up.
 
-## Help and stretch
+## Support and extend
 
-- **Help (ages 3–4):** point at the fur in the picture and say the clue first; the child repeats it.
-- **Stretch (ages 5–6):** "A whale has almost no hair. Why is it still a mammal?" (It breathes air and feeds its baby
-  milk.)
+- **Support:** point at the fur in the picture and say the clue first; the child repeats it.
+- **Extend:** "A whale has almost no hair. Why is it still a mammal?" (It breathes air and feeds its baby milk.)
 
-## At home
+## Home link
 
 "Find one mammal at home or outside. Does it have fur or hair?" The Week 1 take-home sheet goes home today.
 
-## Notes for the next lessons
+---
 
-- Lesson 2 warm-up recaps the clues with flashcards or Detective.
-- Bodies Up Close (`body`) and the narrated "Mammal bodies" belong in Lessons 2–4.
+## For the app (route data)
+
+| Step | Opens |
+| --- | --- |
+| 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
+| 2 | `{ mode: "wheel", group: "mammals", family: "cats" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
+| 3 | `{ deck: "intro", slide: 0 }` · swap: `{ video: "what-is-a-mammal" }` |
+| 4 | `{ song: "theme-1" }` |
+| 5 | `{ video: "what-is-a-mammal" }` · swap: `{ video: "whiskers" }` |
+| 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |
+| 7 | `{ song: "theme-2" }` |
+| 8 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
+| 9 | `{ deck: "intro", slide: 13 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
+| 10 | `{ song: "goodbye-1" }` |
+| Extras | `{ arts: "worksheets", item: "label-the-mammal" }` · `{ arts: "trace", item: "easy-03-cat" }` · `{ arts: "pixels", item: "fox" }` · `{ craft: "paper-plate-lion" }` |

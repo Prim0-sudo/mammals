@@ -132,8 +132,11 @@ await test("Sort It: picture-pair rules, whole rule pool and gentle retry flow",
   click("[data-sort-info-close]");
   const rule = sortingRules.find((r) => r.id === "land-or-water"), pool = sortingPool(rule, topic.items);
   click(`[data-sort-rule="${rule.id}"]`);
-  assert(game.state.items.length === pool.length, "Missing words");
+  assert(q("h1").textContent === "How many words?" && q('[data-count="10"]'), "Sort needs a word count");
   assert(q(".back-button").textContent.trim() === "Sorting rules", "Back is not named Sorting rules");
+  click('[data-count="all"]');
+  assert(game.state.items.length === pool.length, "Missing words");
+  assert(q(".back-button").textContent.trim() === "Word count", "Back is not named Word count");
   assert(qa(".sort-play .answer").length === 2 && qa(".sort-play .answer-art").length === 2, "Sort needs two picture answers");
   const answer = (i) => sortingGroup(rule, game.state.items[i]).id;
   const wrong = rule.groups.find((g) => g.id !== answer(0)).id;
@@ -152,12 +155,20 @@ await test("Sort It: picture-pair rules, whole rule pool and gentle retry flow",
   click('[data-action="again"]');
   assert(game.state.category === rule.id && game.state.index === 0, "Next session lost the sort");
   game.back();
+  assert(game.state.stage === "count", "Back did not return to the word count");
+  game.back();
   assert(document.activeElement.dataset.sortRule === rule.id, "Back did not return to the rule");
+  click(`[data-sort-rule="${rule.id}"]`);
+  click('[data-count="10"]');
+  assert(game.state.items.length === 10, "Sort 10 words did not play 10");
+  game.menu();
 });
 await test("Detective: reveal styles, guess, practice reveal and one star per first-try guess", () => {
   game.start("detective");
   assert(q("[data-setup-kind]").value === "mosaic" && q("[data-setup-duration]").value === "45", "Detective defaults are Mosaic and 45 seconds");
   click('[data-action="detective-begin"]');
+  assert(q("h1").textContent === "How many words?" && q('[data-count="10"]'), "Detective needs a word count");
+  click('[data-count="all"]');
   assert(game.state.items.length === eligibleCount("detective"), "Detective should offer every picture");
   assert(q("#round-count").textContent === `Picture 1/${game.state.items.length}`, "Picture label missing");
   assert(qa(".detective-mosaic i").length === 120, "Mosaic needs 120 tiles");
@@ -504,12 +515,14 @@ await test("Leaving a short round keeps its place on the device; the same count 
   assert(game.queues.identify.length === wordCount - 1, "All mode discarded short queue");
   game.start("sort");
   click('[data-sort-rule="home-or-food"]');
+  click('[data-count="all"]');
   click('[data-answer="' + sortingGroup(sortingRules[2], game.state.items[0]).id + '"]');
   const sortWords = game.state.items.map((x) => x.id).join();
   game.activities();
   assert(q('[data-mode="sort"] .continue-badge'), "Sort tile has no Continue badge");
   click('[data-mode="sort"]');
   click('[data-sort-rule="home-or-food"]');
+  click('[data-count="all"]');
   assert(game.state.index === 1 && game.state.items.map((x) => x.id).join() === sortWords, "Sort round not resumed");
   game.menu();
 });
@@ -585,6 +598,7 @@ await test("Start over and finishing clear the saved round; a blocked store neve
     assert(blocked.progress.data.version === 1 && blocked.progress.write() === false, "Blocked store broke start-up");
     game.start("sort");
     click('[data-sort-rule="land-or-water"]');
+    click('[data-count="all"]');
     game.menu();
   } finally {
     Storage.prototype.setItem = setItem;
