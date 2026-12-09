@@ -179,3 +179,6 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 /* Key words in three even columns (owner, 9 Dec 2026). */
 #app .lesson-top .lesson-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 #app .lesson-top .lesson-word { display: block; text-align: center; overflow-wrap: anywhere; }
+/* Step rows: number, tag and name each in their own fixed column so every row lines up (owner, 9 Dec 2026). */
+#app .lesson-row__num { flex: none; width: 1.6em; text-align: center; }
+#app .lesson-row__tag { flex: none; width: 11.5em; max-width: none; text-align: center; white-space: normal; line-height: 1.25; text-overflow: clip; box-sizing: border-box; }
