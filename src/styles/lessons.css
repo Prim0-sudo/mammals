@@ -184,3 +184,14 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 #app .lesson-row__tag { flex: none; width: 11.5em; max-width: none; text-align: center; white-space: normal; line-height: 1.25; text-overflow: clip; box-sizing: border-box; }
 /* A say-line never splits across rows: if it won't fit, the whole line drops to the next row (owner, 9 Dec 2026). */
 #app .lesson-say { display: inline-block; max-width: 100%; line-height: 1.45; margin: 1px 0; vertical-align: top; }
+/* Phones: the fixed columns give way so nothing runs off the right edge. */
+@media (max-width: 900px) {
+  #app .lesson-top { grid-template-columns: minmax(0, 1fr); }
+  #app .lesson-top > *, #app .lesson-facts-row > * { min-width: 0; }
+  #app .lesson-pdf { flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  #app .lesson-row__head { flex-wrap: wrap; row-gap: 6px; }
+  #app .lesson-row__tag { width: auto; }
+  #app .lesson-row__name { flex: 1 1 100%; min-width: 0; order: 5; }
+}
