@@ -173,3 +173,6 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
   #app .lesson-top { grid-template-columns: 1fr; }
   #app .lesson-row__body { grid-template-columns: 1fr; gap: 12px; padding: 4px 14px 16px; }
 }
+#app .lesson-facts-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#app .lesson-pdf { display: flex; gap: 8px; }
+#app .lesson-pdf .lesson-extra { display: inline-flex; align-items: center; text-decoration: none; }

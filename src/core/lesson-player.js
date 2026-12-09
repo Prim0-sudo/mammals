@@ -194,7 +194,9 @@ export class LessonPlayer {
     }).join("");
     const extras = l.extras.length ? `<section class="lesson-extras"><h2>Extras</h2><div class="lesson-extras__list">${l.extras.map((r, i) => `<button class="lesson-extra" type="button" data-extra="${i}">${esc(extraLabel(r))}</button>`).join("")}</div></section>` : "";
     const facts = [l.topicLesson && `<b>Topic:</b> ${inline(l.topicLesson)}`, l.newWords && `<b>New words:</b> ${inline(l.newWords)}`, l.sightWords && `<b>Sight words:</b> ${inline(l.sightWords)}`].filter(Boolean).join('<span aria-hidden="true"> · </span>');
-    const cards = `<p class="lesson-facts">${facts}</p>
+    // The plan as an A4 PDF (scripts/create-lesson-plans.py), this lesson or all twenty.
+    const pdf = `<span class="lesson-pdf"><a class="lesson-extra" href="assets/printables/lesson-plans/lesson-${String(n).padStart(2, "0")}-a4-v1.pdf" download>Download plan (PDF)</a><a class="lesson-extra" href="assets/printables/lesson-plans/mammals-lesson-plans-all-a4-v1.pdf" download>All 20 plans</a></span>`;
+    const cards = `<div class="lesson-facts-row"><p class="lesson-facts">${facts}</p>${pdf}</div>
      <div class="lesson-top">
       <section class="lesson-card-box"><h2>By the end, children can</h2>${list(l.objectives)}</section>
       <section class="lesson-card-box"><h2>Key words</h2><div class="lesson-words">${chips}</div>${moreWords ? `<p class="lesson-words__more">${inline(moreWords.replace(/^and\s+/, "Also: "))}</p>` : ""}</section>
