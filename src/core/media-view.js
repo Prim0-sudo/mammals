@@ -32,19 +32,14 @@ export class MediaView {
     this.game = game;
     // Choices survive moving between tabs while the app stays open.
     const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
-    // Presentation already lists Start here first in its Lesson picker, so the bar stays off there (9 Dec 2026:
-    // with it, the side column ran 77–128 px past the card at 1024 × 768).
-    const intro = introPresentation.slides.length && m.section !== "presentation";
-    const pin = intro ? `<aside class="media-start-here"><p><b>Start here</b> ${esc(introPresentation.title.replace(/^Start here: /, ""))} A short first lesson, ${introPresentation.slides.length} slides.</p><button type="button" data-media-start-here>Open</button></aside>` : "";
-    root.innerHTML = `${pin}<nav class="media-sections" aria-label="Media type">${SECTIONS.map(([id, label]) => `<button type="button" data-media-section="${id}" aria-pressed="${id === m.section}">${label}</button>`).join("")}</nav><div class="media-body"></div>`;
+    // No Start here bar above the tabs (owner, 9 Dec 2026: "its redundant"); Start here is the first deck in Presentation.
+    root.innerHTML = `<nav class="media-sections" aria-label="Media type">${SECTIONS.map(([id, label]) => `<button type="button" data-media-section="${id}" aria-pressed="${id === m.section}">${label}</button>`).join("")}</nav><div class="media-body"></div>`;
     root.querySelectorAll("[data-media-section]").forEach((b) => (b.onclick = () => {
       if (game.paused || b.dataset.mediaSection === m.section) return;
       m.section = b.dataset.mediaSection;
       game.media();
       game.focus(`[data-media-section="${m.section}"]`);
     }));
-    const open = root.querySelector("[data-media-start-here]");
-    if (open) open.onclick = () => !game.paused && openStartHere(game);
     const body = root.querySelector(".media-body");
     this.players = [];
     // Narrated lessons are videos, not presentations (owner, 5 Dec 2026): they sit in Videos under the
