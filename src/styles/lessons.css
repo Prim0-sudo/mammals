@@ -4,21 +4,41 @@
 
 /* Lesson list and lesson pages scroll inside the card. */
 #app .lessons-card #content { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 16px; }
-#app .lesson-list { display: grid; gap: 18px; }
-#app .lesson-week h2 { margin: 0 0 8px; font-size: 1.15rem; color: #1e5631; }
-#app .lesson-week__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-#app .lesson-card {
-  display: flex; align-items: flex-start; gap: 10px; min-height: 96px; padding: 12px; text-align: left; cursor: pointer;
-  background: #fffbed; border: 2px solid #c5d0ae; border-radius: 16px; box-shadow: 0 4px 0 #c5d0ae; color: var(--ink, #1f2a1c); font: inherit;
+/* Lessons list as week tabs (owner picked mockup C, 9 Dec 2026): weeks on the left, the week's five lessons as
+   picture cards. Fills the card on one page at 1280x800; narrow screens stack and scroll. */
+#app .lesson-list-card #content { display: flex; flex-direction: column; }
+/* No answers on the list, so its empty feedback row gives its height to the lessons. */
+#app .lesson-list-card .feedback:empty { display: none; }
+#app .lesson-list { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 250px) 1fr; gap: 18px; text-align: left; }
+#app .lesson-weektabs { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; min-height: 0; }
+#app .lesson-weektab {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; min-height: 0; padding: 8px 12px 8px 8px; text-align: left; cursor: pointer;
+  background: #fffbed; color: var(--ink, #1f2a1c); border: 2px solid #c5d0ae; border-radius: 16px; box-shadow: 0 4px 0 #c5d0ae; font: inherit;
 }
-#app .lesson-card:hover { border-color: #1e5631; box-shadow: 0 4px 0 #1e5631; }
-#app .lesson-card.is-last { border-color: #247b41; }
-#app .lesson-card.is-done .lesson-card__num { background: #247b41; color: #fff; }
-#app .lesson-card__num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e4edcf; color: #1e5631; font-weight: 800; }
-#app .lesson-card__text { display: grid; gap: 2px; min-width: 0; }
-#app .lesson-card__text small { color: #5d6d55; font-size: .8rem; }
-#app .lesson-card__text strong { font-size: 1rem; line-height: 1.2; }
-#app .lesson-card__text span { color: #5d6d55; font-size: .85rem; }
+#app .lesson-weektab:hover { border-color: #1e5631; }
+#app .lesson-weektab[aria-pressed="true"] { background: #1e5631; color: #fff; border-color: #16552e; box-shadow: 0 4px 0 #12441f; }
+#app .lesson-weektab__pics { height: 100%; max-height: 110px; min-height: 56px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+#app .lesson-weektab__pics img { width: 100%; height: 100%; object-fit: contain; }
+#app .lesson-weektab__text { display: grid; gap: 2px; min-width: 0; }
+#app .lesson-weektab__text b { font-size: 1.25rem; }
+#app .lesson-weektab__text small { font-size: 1rem; opacity: .9; }
+#app .lesson-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; min-height: 0; }
+#app .lesson-tile {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding: 0; overflow: hidden; text-align: left; cursor: pointer;
+  background: #fffbed; color: var(--ink, #1f2a1c); border: 2px solid #c5d0ae; border-radius: 18px; box-shadow: 0 5px 0 #c5d0ae; font: inherit;
+}
+#app .lesson-tile:hover { border-color: #1e5631; box-shadow: 0 5px 0 #1e5631; }
+#app .lesson-tile.is-last { border-color: #2f6f85; box-shadow: 0 0 0 3px #2f6f85, 0 5px 0 #2f6f85; }
+#app .lesson-tile__art { position: relative; display: block; min-height: 0; overflow: hidden; background: var(--tint, #e4edcf); }
+/* Each picture is fitted whole inside its card with a small margin, so wide ones never touch the edges. */
+#app .lesson-tile__art img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; box-sizing: border-box; }
+#app .lesson-tile__num { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fffbed; color: #1e5631; font-weight: 900; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+#app .lesson-tile__tick { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #247b41; color: #fff; font-weight: 900; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+#app .lesson-tile__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(255, 255, 255, .75); }
+#app .lesson-tile__bar b { display: block; height: 100%; background: #f4c542; }
+#app .lesson-tile__text { display: grid; gap: 2px; padding: 10px 12px 14px; }
+#app .lesson-tile__text small { color: #5d6d55; font-weight: 800; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; }
+#app .lesson-tile__text strong { font-size: 1.2rem; line-height: 1.2; min-height: 2.4em; }
 
 /* A lesson as a run sheet (owner picked mockup C, 9 Dec 2026). */
 #app .lesson-page { display: grid; gap: 14px; text-align: left; }
@@ -79,9 +99,23 @@
 .lesson-bar__now b { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 
-@media (max-width: 1000px) { #app .lesson-week__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Narrower screens: the weeks become a row over the lessons, and the lessons wrap and scroll. */
+@media (max-width: 1000px), (max-height: 560px) {
+  #app .lesson-list { flex: none; grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  #app .lesson-weektabs { grid-template-rows: none; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #app .lesson-weektab { grid-template-columns: 1fr; padding: 8px; text-align: center; }
+  #app .lesson-weektab__pics { display: none; }
+  #app .lesson-days { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  #app .lesson-tile__art { height: 150px; }
+}
 @media (max-width: 640px) {
-  #app .lesson-week__cards { grid-template-columns: 1fr; }
+  #app .lesson-days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  #app .lesson-tile__art { height: 120px; }
+  #app .lesson-tile__text strong { font-size: 1.05rem; }
+  #app .lesson-weektab__text small { display: none; }
+  #app .lesson-weektab__text b { font-size: 1rem; white-space: nowrap; }
+  #app .lesson-weektabs { gap: 6px; }
+  #app .lesson-weektab { padding: 8px 4px; }
   #app .doors-card .choice-cards { grid-template-columns: 1fr; }
   #app .lesson-top { grid-template-columns: 1fr; }
   #app .lesson-row__head { flex-wrap: wrap; }

@@ -1,0 +1,9 @@
+// The picture on each lesson's card in the Lessons list (owner picked the week tabs, 9 Dec 2026): a Mammals word
+// picture taken from that lesson's own key words where one has a picture. Lesson 20 (the celebration) has none,
+// so it gets the lion. Keys are lesson numbers, values are word ids; the test checks every one is a real word.
+export const lessonPictures = {
+  1: "tiger", 2: "paw", 3: "trunk", 4: "giant-panda", 5: "mother",
+  6: "joey", 7: "bamboo", 8: "predator", 9: "burrow", 10: "hutch",
+  11: "rainforest", 12: "sea-ice", 13: "gallop", 14: "swim", 15: "camouflage",
+  16: "bird", 17: "dolphin", 18: "binoculars", 19: "stay-back", 20: "lion",
+};

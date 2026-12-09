@@ -12,6 +12,7 @@ import { drawIcons } from "./shell-controls.js";
 import { painted } from "../topics/painted-art.js";
 import { worksheets } from "../topics/worksheets.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
+import { lessonPictures } from "../topics/lesson-pictures.js";
 
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 // Bold, and anything in double quotes is something to say to the class (highlighted).
@@ -91,7 +92,9 @@ export class LessonPlayer {
     game.focus();
   }
 
-  // The 20 lessons, four weeks of five days.
+  // The 20 lessons as week tabs (owner picked mockup C, 9 Dec 2026; docs/mockups/lesson-list.html): four week
+  // buttons with their lessons' pictures, and the chosen week's five lessons as big picture cards. One page at
+  // 1280x800, little text: a tick when a lesson is done, a thin bar while it is part done.
   list(focusN) {
     const game = this.game;
     this.endStep();
@@ -99,17 +102,32 @@ export class LessonPlayer {
     game.clean();
     game.state = { screen: "game", mode: "lessons", stage: "list", score: 0 };
     document.getElementById("home").hidden = false;
+    const weekOf = (n) => guidedLessons.find((l) => l.n === n)?.week;
+    const allDone = (l) => this.doneSteps(l.n).size >= l.steps.length;
+    // The week to show: the one asked for, else the last lesson opened, else the first not finished.
+    this.week = weekOf(focusN) || this.week || weekOf(this.saved.last) || guidedLessons.find((l) => !allDone(l))?.week || 1;
+    const picture = (l) => game.topic.items.find((i) => i.id === lessonPictures[l.n])?.image || "";
+    const tints = game.topic.theme?.cardColors || [];
     const weeks = [1, 2, 3, 4].map((w) => {
-      const cards = guidedLessons.filter((l) => l.week === w).map((l) => {
-        const done = this.doneSteps(l.n).size, total = l.steps.length;
-        const state = done >= total ? "Done" : done ? `${done} of ${total} steps` : `${total} steps`;
-        return `<button class="lesson-card${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}"><span class="lesson-card__num">${l.n}</span><span class="lesson-card__text"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong><span>${esc(state)}</span></span></button>`;
-      });
-      return `<section class="lesson-week" aria-label="Week ${w}"><h2>Week ${w}</h2><div class="lesson-week__cards">${cards.join("")}</div></section>`;
-    });
-    game.shell("Lessons", "", `<div class="lesson-list">${weeks.join("")}</div>`, 0, 0, { setup: true, label: "20 lessons", listen: false });
-    game.app.querySelector(".game-card").classList.add("lessons-card");
-    game.app.querySelectorAll("[data-lesson]").forEach((el) => (el.onclick = () => this.lesson(+el.dataset.lesson)));
+      const ls = guidedLessons.filter((l) => l.week === w), n = ls.filter(allDone).length;
+      const note = n === ls.length ? "All done" : n ? `${n} of ${ls.length} done` : `Lessons ${ls[0].n}–${ls.at(-1).n}`;
+      return `<button class="lesson-weektab" type="button" data-week="${w}" aria-pressed="${w === this.week}" aria-label="${esc(`Week ${w}. ${note}`)}"><span class="lesson-weektab__pics" aria-hidden="true">${ls.slice(0, 4).map((l) => `<img src="${esc(picture(l))}" alt="" draggable="false">`).join("")}</span><span class="lesson-weektab__text"><b>Week ${w}</b><small>${esc(note)}</small></span></button>`;
+    }).join("");
+    const days = guidedLessons.filter((l) => l.week === this.week).map((l) => {
+      const done = this.doneSteps(l.n).size, total = l.steps.length;
+      const mark = done >= total ? '<span class="lesson-tile__tick" aria-hidden="true">✓</span>' : done ? `<span class="lesson-tile__bar" aria-hidden="true"><b style="width:${Math.round((done / total) * 100)}%"></b></span>` : "";
+      const state = done >= total ? "Done" : done ? `${done} of ${total} steps` : `${total} steps`;
+      return `<button class="lesson-tile${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}" style="--tint:${tints[(l.day - 1) % tints.length] || "#e4edcf"}" aria-label="${esc(`Lesson ${l.n}, Day ${l.day}: ${l.title}. ${state}`)}"><span class="lesson-tile__art"><img src="${esc(picture(l))}" alt="" draggable="false"><span class="lesson-tile__num" aria-hidden="true">${l.n}</span>${mark}</span><span class="lesson-tile__text" aria-hidden="true"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`;
+    }).join("");
+    game.shell("Lessons", "", `<div class="lesson-list"><div class="lesson-weektabs" role="group" aria-label="Weeks">${weeks}</div><div class="lesson-days" role="group" aria-label="Week ${this.week}">${days}</div></div>`, 0, 0, { setup: true, label: "20 lessons", listen: false });
+    game.app.querySelector(".game-card").classList.add("lessons-card", "lesson-list-card");
+    game.app.querySelectorAll("[data-lesson]").forEach((el) => (el.onclick = () => { if (!game.paused) this.lesson(+el.dataset.lesson); }));
+    game.app.querySelectorAll("[data-week]").forEach((el) => (el.onclick = () => {
+      if (game.paused) return;
+      this.week = +el.dataset.week;
+      this.list();
+      game.focus(`[data-week="${this.week}"]`);
+    }));
     game.focus(focusN ? `[data-lesson="${focusN}"]` : "h1");
   }
 

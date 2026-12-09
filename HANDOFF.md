@@ -6,7 +6,7 @@
   - **B · Thumbnail rows:** same grid, small square picture beside the title.
   - **C · Week tabs:** four week buttons (picture mosaic + progress) left, the chosen week's five lessons as big tinted cards.
 - Text dropped: "Day N" on every card (now one header row) and "N steps" (now a tick when done, a thin bar when part done).
-- **Owner to pick** A, B or C (and OK the pictures). Then build it into lesson-player.js list() and lessons.css; port to Insects and Plants.
+- **Owner picked C (9 Dec). Built:** lesson-player.js list(), lessons.css, src/topics/lesson-pictures.js (word id per lesson). Pictures fitted whole in each card (owner: some were too large). Fits 1280x800 and 1024x768; phone and portrait tablet stack and scroll. npm test, check, build, browser and homeward pass; layout suite not rerun (owner stopped the tests to save usage). Not pushed. Port to Insects and Plants still to send.
 
 ## Guided lessons (9 Dec 2026, owner idea; owner: "Lets start")
 - **Idea:** Explore splits into Lessons and Library. Lessons = 20 one-hour lessons (4 weeks x 5 days); each step is a button that opens that screen, with a bottom bar (Back to lesson / Next step). Teacher PDFs come from the same data.

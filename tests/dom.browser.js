@@ -673,7 +673,14 @@ await test("Guided lessons: the list, a lesson page, and every kind of step open
   game.launch();
   click('[data-action="launch"]');
   click('[data-door="lessons"]');
-  assert(qa("[data-lesson]").length === 20 && q("h1").textContent === "Lessons", "Lesson list");
+  // Week tabs (owner picked mockup C): four weeks, the chosen week's five lessons, each with its picture.
+  assert(qa("[data-week]").length === 4 && q("h1").textContent === "Lessons", "Lesson list weeks");
+  click('[data-week="3"]');
+  assert(qa("[data-lesson]").map((b) => b.dataset.lesson).join() === "11,12,13,14,15" && q('[data-week="3"]').getAttribute("aria-pressed") === "true", "Week 3 lessons");
+  const { lessonPictures } = await import("../src/topics/lesson-pictures.js");
+  assert(guidedLessons.every((l) => game.topic.items.some((i) => i.id === lessonPictures[l.n])), "Every lesson has a word picture");
+  assert(qa(".lesson-tile img").every((img) => img.getAttribute("src")), "Lesson pictures");
+  click('[data-week="1"]');
   click('[data-lesson="4"]');
   assert(qa("[data-step]").length === guidedLessons[3].steps.length, "Lesson 4 steps");
   assert(q(".back-button").textContent.trim() === "Lessons", "Lesson page Back");
