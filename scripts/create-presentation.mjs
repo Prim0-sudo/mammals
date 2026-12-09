@@ -10,7 +10,8 @@ const C = { dark: "#1F4F39", cream: "#FFFBED", paper: "#FBF7EC", mint: "#EEF4E4"
 const FONT = "'Trebuchet MS', 'Arial Rounded MT Bold', Arial, sans-serif";
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 const pic = (id) => `assets/presentation/${id}.jpg`;
-const img = (src, alt, size, fit = "contain") => `<img src="${src}" alt="${esc(alt)}" style="width:${size}px;height:${size}px;object-fit:${fit};border-radius:20px">`;
+// Slide pictures have no pointer arrows, so the word card's "; an arrow points at …" is left off the alt (9 Dec 2026).
+const img = (src, alt, size, fit = "contain") => `<img src="${src}" alt="${esc(String(alt).replace(/; an arrow points at [^.]*/, ""))}" style="width:${size}px;height:${size}px;object-fit:${fit};border-radius:20px">`;
 const page = (bg, body, pad = "96px 128px 112px") => `<section style="background:${bg};color:${C.ink};font-family:${FONT};padding:${pad};display:flex;flex-direction:column;gap:32px">${body}</section>`;
 const heading = (kicker, title) => `<div style="display:flex;flex-direction:column;gap:4px"><p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${C.label}">${esc(kicker)}</p><h2 style="font-size:64px;font-weight:600;line-height:1.15;color:${C.head}">${esc(title)}</h2></div>`;
 const darkSlide = (kicker, title, text, footer, picture, alt) =>
