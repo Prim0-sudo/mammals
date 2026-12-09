@@ -9,3 +9,5 @@ export const lessonPictures = {
 };
 // The painted group picture on each week's button (owner picked "Picture and dots", 9 Dec 2026).
 export const weekPictures = { 1: "mammals", 2: "life-cycle", 3: "homes", 4: "watching" };
+// Each week's title, small over "Week N" on its button (owner, 9 Dec 2026), from that week's lessons.
+export const weekTitles = { 1: "Mammals and their bodies", 2: "Babies, food and homes", 3: "Habitats and moving", 4: "Mammal or not? Watching" };

@@ -25,7 +25,7 @@
 #app .lesson-weektab[aria-pressed="true"] .lesson-weektab__dots i { border-color: #cfe0bf; }
 #app .lesson-weektab__text { display: grid; gap: 2px; min-width: 0; }
 #app .lesson-weektab__text b { font-size: 1.25rem; }
-#app .lesson-weektab__text small { font-size: 1rem; opacity: .9; }
+#app .lesson-weektab__text small { font-size: .85rem; font-weight: 700; line-height: 1.15; opacity: .85; }
 #app .lesson-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; min-height: 0; }
 #app .lesson-tile {
   display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding: 0; overflow: hidden; text-align: left; cursor: pointer;
