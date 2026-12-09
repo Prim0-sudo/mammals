@@ -89,6 +89,7 @@
 @media (min-aspect-ratio:5/4) and (min-width:800px) and (max-height:900px) {
   #app .media-presentation { padding:12px 14px; row-gap:6px; }
   #app .presentation-header { gap:4px; }
+  #app .presentation-header h2 { font-size:1.2rem; }
   #app .presentation-controls { gap:6px 8px; }
   #app .presentation-count { line-height:1.1; }
 }

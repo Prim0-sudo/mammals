@@ -11,7 +11,7 @@ const LAYOUTS = [[1, "A4 · 1 large card"], [2, "A4 · 2 cards"], [4, "A4 · 4 c
 const SECTIONS = [["printables", "Flashcards"], ["books", "Books"], ["videos", "Videos"], ["songs", "Songs"], ["presentation", "Presentation"]];
 // Start here (owner, 1 Dec 2026): the short "What is a mammal?" lesson comes before the whole topic,
 // first in Presentation and pinned at the top of Media.
-const DECKS = [["intro", introPresentation, "Start here", "what a mammal is, to use before the words"], ["full", topicPresentation, "Whole topic", "every word, with quick checks and safety"], ["lookalike", lookalikePresentation, "Dolphin or shark?", "mammal or lookalike: six clues, with the narrated lesson in Videos"], ["bat-bird", batBirdPresentation, "Bat or bird?", "mammal or lookalike: six clues, with the narrated lesson in Videos"]];
+const DECKS = [["intro", introPresentation, "Start here", "what a mammal is, to use before the words"], ["full", topicPresentation, "Whole topic", "every word, with quick checks and safety"], ["lookalike", lookalikePresentation, "Dolphin or shark?", "six clues; the narrated lesson is in Videos"], ["bat-bird", batBirdPresentation, "Bat or bird?", "six clues; the narrated lesson is in Videos"]];
 const EMPTY = { books: ["Mammal books", "words in Meet the Words"], songs: ["Mammal songs", "words in Meet the Words"] };
 // A list with nothing in it yet shows this note in place of its cards (Mammals, 21 November 2026).
 const soon = (what) => `<p class="printables-hint media-soon">${what} are coming soon.</p>`;
@@ -32,7 +32,9 @@ export class MediaView {
     this.game = game;
     // Choices survive moving between tabs while the app stays open.
     const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
-    const intro = introPresentation.slides.length && !(m.section === "presentation" && (m.deck ?? "intro") === "intro");
+    // Presentation already lists Start here first in its Lesson picker, so the bar stays off there (9 Dec 2026:
+    // with it, the side column ran 77–128 px past the card at 1024 × 768).
+    const intro = introPresentation.slides.length && m.section !== "presentation";
     const pin = intro ? `<aside class="media-start-here"><p><b>Start here</b> ${esc(introPresentation.title.replace(/^Start here: /, ""))} A short first lesson, ${introPresentation.slides.length} slides.</p><button type="button" data-media-start-here>Open</button></aside>` : "";
     root.innerHTML = `${pin}<nav class="media-sections" aria-label="Media type">${SECTIONS.map(([id, label]) => `<button type="button" data-media-section="${id}" aria-pressed="${id === m.section}">${label}</button>`).join("")}</nav><div class="media-body"></div>`;
     root.querySelectorAll("[data-media-section]").forEach((b) => (b.onclick = () => {
