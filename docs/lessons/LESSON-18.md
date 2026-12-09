@@ -1,10 +1,10 @@
 # Lesson 18 · Week 4, Day 3 · Be an animal watcher
 
-Draft (9 December 2026), written to the Lesson 1 model. Every step uses only what is in INVENTORY.md. The step table is
-what the app shows as buttons; the step details are the teacher PDF. No times: what is not reached carries over to the
-start of Lesson 19 (after the Hello song).
+Draft, revision 2 (9 December 2026), after the teacher and coverage reviews. Every step uses only what is in
+INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF.
 
-**Topic lesson:** 6. Be an animal watcher · **New words:** Animal Watching (all 12) · **Sight words:** Week 4 (Word Play day)
+**Topic lesson:** 6. Be an animal watcher · **New words:** Animal Watching (all 12) · **Sight words:** Week 4 (Word
+Play day)
 
 ## Objectives
 
@@ -17,9 +17,9 @@ By the end of the lesson, children can:
 
 ## Preparation
 
-- Projector or big screen, sound on.
-- For the swap in step 6: **Animal Watching** picture flashcards, 4 a page (Media > Flashcards).
-- Before step 7: set **Settings > Teacher > Lesson** to **6. Be an animal watcher**.
+- Projector or big screen, sound on. A little space to stand and move.
+- For the swap in step 2: **Other Animals** picture flashcards, 4 a page (Media > Flashcards).
+- For the swap in step 6: **Animal Watching** picture flashcards, 4 a page.
 - Optional: print the **Week 4** Word Play sheet from the Word Play week page to send home.
 - Optional: a pair of real binoculars or two cardboard tubes taped together, and a small notebook, to show in step 6.
 
@@ -32,7 +32,7 @@ watcher, grown-up, quiet, stay back, gentle, binoculars, notebook, footprint, dr
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Knowledge & Safety: Other Animals | Which One Is It? (10 words) |
+| 2 | Recall: Knowledge & Safety: Other Animals | Other Animals flashcards |
 | 3 | Picture Pick: Hedgehogs, moles & shrews | Storybook: The Hedgehog's Long Sleep |
 | 4 | Video: Be a mammal watcher | Storybook: The Badger Watcher |
 | 5 | Song break | — |
@@ -52,25 +52,29 @@ Steps not reached today carry over to the start of Lesson 19 (after the Hello so
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class: "We know so much about
 mammals now. Today we learn how to watch them, the kind way, so they stay safe and so do we."
 
-## Step 2 · Knowledge & Safety: Other Animals
+## Step 2 · Recall: Knowledge & Safety: Other Animals
 
-**Purpose:** recall yesterday's fish, minibeasts and sea animals.
+**Purpose:** recall yesterday's reptiles, amphibians and fish.
 
-1. Open step 2. The card carries on from where Lesson 17 stopped. If it reaches the end, it starts again in a new order.
-2. Run it as a class vote: read the question and the three answers aloud, children show one, two or three fingers, a
-   child taps the biggest group's answer, and you read the explanation aloud.
+1. Open step 2. Tap **Continue**: the card carries on from where Lesson 17's topic close stopped. If it reaches the
+   end, a fresh shuffled round starts.
+2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children show their answer: stand
+   tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer, and
+   you read the explanation aloud.
 3. Ask one child each time: "How do you know?"
 4. If the class is stuck, lead them:
    - "How does a fish breathe under water? Show me your gills." (Hands opening and closing at the neck.)
-   - "Count with me: how many legs does a spider have? And an insect, like a bee?"
-   - "An octopus is soft and bendy. Does it have bones?"
-   - "We find a jellyfish on the beach. Do we touch it?" (No. Leave it and tell a grown-up.)
-5. Stop after six to eight questions.
+   - "What does a tadpole grow into?"
+   - "Tortoise or turtle: which one lives in the sea?"
+5. Some questions are a sneak peek at animals we meet in Lesson 19 (a bee, a spider, a jellyfish). Take the vote and
+   read the answer: "Good guess, we meet that one soon."
+6. Stop after six to eight questions. Everyone does three of yesterday's actions (a frog jump, fish gills, a tortoise
+   pulling in its head), then sits down.
 
-**Look for:** children remembering the leg counts and the safety answer for the jellyfish.
+**Look for:** children giving a clue (gills, scales, a tadpole) and not only the answer.
 
-**Swap:** Which One Is It?, 10 words, with Teacher > Lesson set to **5. Mammal or not?** The class hears a word and a
-child picks its picture.
+**Swap:** hold up the Other Animals flashcards from Hermann's tortoise to blacktip reef shark. The class names each one
+and says the "not a mammal" clue.
 
 ## Step 3 · Picture Pick: Hedgehogs, moles & shrews
 
@@ -82,44 +86,37 @@ watching them kindly.
 3. If children get stuck, move to leading questions:
    - **Covering:** "Does it have fur, or spines, or both?" (A hedgehog has stiff spines on its back and fur on its face
      and tummy.)
-   - **Nose:** "Is its nose long and pointed, or short? What do you think it sniffs for?" (Beetles, worms, slugs.)
+   - **Nose:** "Is its nose long and pointed, or short? What do you think it sniffs for?"
    - **Paws:** "Look at its paws. What could they be good for?" (A mole's big paws dig tunnels.)
    - **Size:** "Is it bigger or smaller than your hand?" (A common shrew is tiny.)
-4. Ask one comparing question between two spins: "What is different about these two?" (The European hedgehog lives
-   in our gardens; the African pygmy hedgehog is smaller and paler, often kept as a pet. A mole has velvety fur and
-   lives under the ground; a water shrew is black and white and dives in streams.)
-5. Ask the watcher question: "If we find a hedgehog curled up in the garden, what should we do?" Take ideas, then
+4. Ask the watcher question: "If we find a hedgehog curled up in the garden, what should we do?" Take ideas, then
    agree: leave it alone and tell a grown-up. Its spines are sharp and it is scared.
-6. Spin three or four times.
+5. Spin twice, with a different child answering each time.
 
 **Look for:** children describing spines, nose and paws, and saying "leave it alone" for the hedgehog.
 
 **Swap:** play the storybook **The Hedgehog's Long Sleep**. Ask: "Where did the hedgehog sleep? What is the long winter
-sleep called?" (Hibernation.)
+sleep called?" (hibernation)
 
 ## Step 4 · Video: Be a mammal watcher
 
 **Purpose:** teach how a good mammal watcher behaves, and why.
 
-1. Open step 4. Before you play the narrated video **Be a mammal watcher**, say: "Listen for the things a good watcher
-   does. Count them on your fingers."
-2. The video asks two questions. Pause and let the class answer before it does:
+1. Open step 4. Before you press play, say: "Listen for the things a good watcher does. Count them on your fingers."
+2. The video does not stop by itself: pause it when you hear "Quick question!" and "Your turn!", and let the class
+   answer before the narrator does.
    - "Should you touch or feed a wild animal?" (No! Just watch. Wild animals find their own food.)
    - "What do you do when you get home?" (Wash your hands with soap and water.)
 3. After the video, ask: "How many things did you count? Tell me one." Collect them: go with a grown-up, be quiet,
-   stay back, use binoculars, look for clues, draw in a notebook, wash your hands.
+   stay back, look closely, wash your hands.
 4. Turn the first four into watcher promises, each with an action:
    - **Grown-up:** "I always go with a grown-up." Hold your partner's hand.
    - **Quiet:** finger to lips. "Shh."
    - **Stay back:** take two big steps backwards.
    - **Gentle:** stroke your own arm very softly.
 5. Ask: "Why should we be quiet?" (So the animals do not run away.) "Why stay back?" (So the animal feels safe, and so
-   do we.) If stuck: "If a giant ran up to you shouting, how would you feel?" "Why do we not feed wild animals?"
-   (They find their own food, and our snacks can make them ill.)
-6. The Animal Watching slides in the Whole topic deck (slides 125–130) come later: the word slides are step 6's swap
-   and the two quick checks are the wrap-up in step 10.
-
-**Look for:** children giving a reason for a rule, not only the rule.
+   do we.) If stuck: "If a giant ran up to you shouting, how would you feel?" "Why do we not feed wild animals?" (They
+   find their own food, and our snacks can make them ill.)
 
 **Look for:** children giving a reason for a rule, not only the rule.
 
@@ -134,53 +131,52 @@ Everyone stands up. Play a mammal song and move to it. When the music stops, eve
 
 **Purpose:** teach the twelve Animal Watching words. Lesson 19's warm-up checks them.
 
-1. Open step 6. The cards start at grown-up, or where the class stopped.
+1. Open step 6. The cards start at grown-up.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Today's words, in order, each with an action or a question:
    - **grown-up:** "Who are the grown-ups who look after you?"
    - **quiet:** finger to lips. "Be quiet so the deer stays."
    - **stay back:** two steps back. "How far back should we stay from a seal?"
-   - **gentle:** stroke your arm softly. "Who has a pet? How do you stroke it gently?"
+   - **gentle:** stroke your arm softly. "Who has a pet? How do you stroke a pet you know, when its owner says yes?"
    - **binoculars:** make binoculars with your hands and look at something far away. "What do binoculars do?"
    - **wildlife hide:** crouch down and peep out of a narrow window made with your hands. "Why do people sit inside
      a hide?"
    - **notebook:** draw a small animal in the air. "What would you draw in your notebook?"
    - **field guide:** open your hands like a book. "It helps us name the animals we see."
-   - **footprint:** press your hand flat on the floor, lift it and look. "Where could we find footprints?" (In mud or
-     snow.)
+   - **footprint:** press your hand flat on the floor, lift it and look. "Where could we find footprints?" (in mud or
+     snow)
    - **droppings:** "An animal's poo! Droppings are clues. Do we touch them?" Everyone puts their hands behind their
      back: "Never touch!"
    - **trail camera:** stand like a tree, then "click!" when a child tiptoes past like a fox.
-   - **wash hands:** mime washing with soap: palms, backs, between the fingers. "When do we wash our hands?" (After
-     touching any animal, and when we get home.)
+   - **wash hands:** mime washing with soap: palms, backs, between the fingers. "When do we wash our hands?" (after
+     touching any animal, and when we get home)
 4. If you have them, show the real binoculars and notebook now.
-5. All twelve words are the whole group. Stop at wash hands. If the class tires, stop after binoculars; the app keeps
-   the place and Lesson 19 finishes the words before its warm-up.
+5. Stop at **wash hands**, the end of the group. Any words not reached carry over to the start of Lesson 19's
+   new-words step (the app keeps the place).
 
 **Look for:** children doing the action for a word they hear, and saying "never touch" for droppings.
 
-**Swap:** the Whole topic deck, slides 125–128 (Animal Watching, then the twelve words four to a slide). Read each word
-and its meaning; the class does its action. Or hold up the Animal Watching flashcards one at a time.
+**Swap:** the Whole topic deck from slide 125 (Animal Watching), then slides 126 to 128 (the twelve words, four to a
+slide). Read each word and its meaning; the class does its action. Or hold up the Animal Watching flashcards one at a
+time.
 
 ## Step 7 · Detective (10 words)
 
 **Purpose:** look closely, like a watcher, to name an animal from only part of the picture.
 
-1. Check **Settings > Teacher > Lesson** is set to **6. Be an animal watcher**.
-2. Open step 7. Choose **Silhouette** (like spotting an animal at dusk) or **Mosaic**, and a time of **45** or **60**
-   seconds. Choose **10** words.
-3. As the picture appears bit by bit, children whisper ideas to a partner, like watchers in a hide. Then a child taps
+1. Open step 7. The button shows only Lesson 6's words (Be an animal watcher), 10 of them. Choose **Silhouette** (like
+   spotting an animal at dusk) or **Mosaic**, and a time of **45** or **60** seconds.
+2. As the picture appears bit by bit, children whisper ideas to a partner, like watchers in a hide. Then a child taps
    one of the four choices.
-4. Ask a watcher question after each animal: "Where might we see this animal? How would we watch it kindly?" (A red
+3. Ask a watcher question after each animal: "Where might we see this animal? How would we watch it kindly?" (A red
    fox at dusk, from a window. A seal on the beach, from far back with a grown-up.)
-5. Praise good looking: "You spotted its ears first. That is what a real watcher does."
-6. Set Settings > Teacher > Lesson back to **All lessons** afterwards: Lesson 19's Staying Safe card needs all its questions.
+4. Praise good looking: "You spotted its ears first. That is what a real watcher does."
 
 **Look for:** children naming the part they spotted ("I saw the stripes on its face, so it is a badger").
 
-**Swap:** Which One Is It?, 10 words, with the same Teacher setting. The class hears a word and a child picks its
-picture.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 6's words: the class hears a word and a child picks
+its picture.
 
 ## Step 8 · Song break
 
@@ -198,7 +194,7 @@ doing word.
    fast? Which is slow?"
 4. **Similar words, fast and quick:** "Fast and quick mean nearly the same. Can you say the cheetah is quick?"
 5. **Two meanings, park:** "A park is a place with grass, trees and swings. What animals could we watch in the park?"
-   (Squirrels, birds, a dog with its owner.) "And to park is to stop a car and leave it." Mime both.
+   (squirrels, birds, a dog with its owner) "And to park is to stop a car and leave it." Mime both.
 6. **Doing word, eat and ate:** "Today I eat. Yesterday I ate." Then: "The hedgehog ate a beetle. The rabbit ate the
    grass." Children finish the sentence: "Yesterday I ate …"
 7. Do the **Find the word** check, with children taking turns at the screen.
@@ -209,14 +205,15 @@ doing word.
 
 ## Step 10 · Remember: what a good watcher does
 
-1. Open step 10. Whole topic deck slide 129, the first Animal Watching quick check: "What do binoculars help us do?"
-   Vote with fingers before you tap to reveal. Then slide 130: "What can footprints in the mud tell us?"
+1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: "What do binoculars help us do?"). Vote
+   standing before you tap to reveal. Then slide 130: "What can footprints in the mud tell us?"
 2. Children turn to a partner and each tell one thing a good watcher does.
 3. Exit question, one child at a time: "You see a squirrel in the park. How do you watch it?" Listen for: with a
    grown-up, quiet, stay back, just watch.
 
-**Swap:** show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the wildlife watcher freeze game. Call out a rule; children do the action and freeze: "Quiet!" (finger to lips),
-"Stay back!" (two steps back), "Binoculars!" (hands to eyes), "Wash hands!" (rub hands). Then exit question as above.
+**Swap:** show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a
+rule; children do the action and freeze: "Quiet!" (finger to lips), "Stay back!" (two steps back), "Binoculars!"
+(hands to eyes), "Wash hands!" (rub hands). Then the exit question as above.
 
 ## Step 11 · Goodbye song
 
@@ -236,19 +233,20 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who says two watcher rules (with a grown-up, quiet, stay back) has met objective 1;
-a child who says "never touch droppings" and "wash hands" has met objective 3. Note any child who says they would go
+The exit question in step 10. A child who says two watcher rules (with a grown-up, quiet, stay back) has met objective
+1; a child who says "never touch droppings" and "wash hands" has met objective 3. Note any child who says they would go
 closer or stroke a wild animal, and come back to it gently in Lesson 19.
 
-**Next lesson's recall:** Lesson 19 starts with Knowledge & Safety > Animal Watching, about six to eight questions as a
-class vote, on the words taught in step 6.
+**Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides
+126 to 128, not a Knowledge round: Lesson 19's topic close is the Staying Safe card, which shares six questions with
+Animal Watching.
 
 ## Support and extend
 
 - **Support:** give two choices with actions: "Do we shout, or are we quiet?" The child does the right action and
   says the word.
-- **Extend:** "Why might a wildlife hide have narrow windows?" (So the animals cannot see us, and we stay hidden and
-  quiet.) "What could a trail camera see that we would miss?" (Animals that come out at night.)
+- **Extend:** "Why might a wildlife hide have narrow windows?" (So the animals cannot see us.) "What could a trail
+  camera see that we would miss?" (Animals that come out at night.)
 
 ## Home link
 
@@ -262,7 +260,7 @@ when you get home." The Week 4 Word Play sheet can go home today.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-3" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "neighbours" }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "neighbours" } }` |
+| 2 | `{ knowledge: "neighbours" }` · swap: `{ media: "flashcards", scope: "neighbours" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "insect-eaters" }` · swap: `{ video: "hedgehog-sleep" }` |
 | 4 | `{ video: "be-a-mammal-watcher" }` · swap: `{ video: "watcher" }` |
 | 5 | `{ song: "theme-5" }` |

@@ -1,8 +1,7 @@
 # Lesson 4 · Week 1, Day 4 · Mammal families
 
-Draft, revision 1 (9 December 2026), written to the Lesson 1 model and the 20-lesson outline. No times: whatever the
-class does not reach carries over to the start of Lesson 5 (after the Hello song). Every step uses only what is in
-INVENTORY.md. This is the last lesson of topic 1, so it ends with a short Knowledge round on Meet the Mammals.
+The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last lesson of
+topic 1, so it ends with a short Knowledge round on Meet the Mammals.
 
 **Topic lesson:** 1. What is a mammal? · **New words:** Meet the Mammals: Bear family, then Rabbits, hares & pikas · **Sight words:** Week 1 (day 4: Sound & Blend)
 
@@ -19,7 +18,6 @@ By the end of the lesson, children can:
 ## Preparation
 
 - Projector or big screen, sound on.
-- Check that Settings > Teacher > Lesson is on **All lessons**.
 - For the swap in step 4: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards), cut up.
 - For the swap in step 2: **Bodies Up Close** picture flashcards, 4 a page (from Lesson 2, if printed).
 
@@ -33,15 +31,15 @@ weasel family)
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Recall: Knowledge & Safety, Bodies Up Close | Bodies Up Close flashcards |
+| 2 | Recall: Knowledge & Safety: Bodies Up Close | Bodies Up Close flashcards |
 | 3 | Picture Pick: Monkeys, apes & lemurs | Meet the Words: Monkeys, apes & lemurs |
-| 4 | Slides: Meet the Mammals (slides 4 to 15) | Meet the Mammals flashcards: family piles |
+| 4 | Slides: Meet the Mammals (slides 4 to 10) | Meet the Mammals flashcards: family piles |
 | 5 | Song break | — |
 | 6 | Meet the Words: Bear family, then Rabbits, hares & pikas | Slides: Meet the Mammals (slides 9, 10, 20, 21) |
 | 7 | Sort It: Which family? (10 words) | Which One Is It? (10 words) |
 | 8 | Song break | — |
 | 9 | Sound & Blend: cat, rat, rabbit | Short vowels (CVC): cat, rat, bat |
-| 10 | Topic close: Knowledge & Safety, Meet the Mammals | Slides: quick checks (slides 53 and 54) |
+| 10 | Topic close: Knowledge & Safety: Meet the Mammals | Slides: quick checks (slides 53 and 54) |
 | 11 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 5 (after the Hello song). If step 10 is not reached, do it
@@ -54,13 +52,14 @@ first in Lesson 5: it leads straight into Lesson 5's recall.
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class today's big question:
 "A lion and a house cat look alike. Are they in the same family?"
 
-## Step 2 · Recall: Knowledge & Safety, Bodies Up Close
+## Step 2 · Recall: Knowledge & Safety: Bodies Up Close
 
 **Purpose:** finish the Bodies Up Close questions, including yesterday's words (tusk to blowhole).
 
 1. Open step 2. Knowledge & Safety > Bodies Up Close shows **Continue**: tap it.
-2. Class vote as before: read the question and the answers, children show one, two or three fingers, a child taps
-   the class choice. Read the explanation aloud.
+2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms
+   out wide for the second, crouch down for the third. Children make the move for their answer; a child taps the
+   class choice. Read the explanation aloud.
 3. Actions for yesterday's words when they come up:
    - Trunk: swing an arm from your nose. "What can an elephant do with it?" (smell, drink, pick things up)
    - Tusk: two fingers down from your mouth. "What is a tusk?" (a very long tooth)
@@ -70,6 +69,8 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    the class: "You know all the Bodies Up Close words!"
 5. Leading questions: "Does a dolphin breathe through its mouth or through the top of its head?" "Which animal from
    our pictures had a pouch?"
+6. Before you open the next step, everyone does three of yesterday's actions (swing a trunk, flap flippers, blow
+   like a dolphin), then sits.
 
 **Look for:** children answering yesterday's words as confidently as the Lesson 1 words.
 
@@ -86,24 +87,20 @@ grip.
 2. Ask the class to name the animal first. If nobody knows, read the name or tap **Listen**.
 3. Tap the **magnifier**. Ask: "What can you see? Tell me about this animal."
 4. Leading questions when they are stuck:
-   - **Hands:** "Look at its hands. Can it hold things? Show me how you grip a branch." Children grip an imaginary
-     branch.
-   - **Tail:** "Does it have a tail? Long or short?" Apes such as the chimpanzee, gorilla and orangutan have no tail;
-     most monkeys do. The spider monkey's tail can grip like a hand.
-   - **Face:** "What colour is its face?" (the mandrill: red and blue; the Japanese macaque: red)
-   - **Fur:** "What colour is its hair? Long or short?" (the orangutan: long orange-red hair)
-   - **Where it lives:** "Do you think it lives in the trees or on the ground?" The gibbon swings; the olive baboon
-     spends a lot of time on the ground; the Japanese macaque lives where it snows.
+   - **Hands:** "Can it hold things? Show me how you grip a branch."
+   - **Tail:** "Does it have a tail?" (apes such as the chimpanzee, gorilla and orangutan have none; most monkeys do)
+   - **Face:** "What colour is its face?" (the mandrill: red and blue)
+   - **Hair:** "What colour? Long or short?" (the orangutan: long orange-red hair)
+   - **Where it lives:** "In the trees or on the ground?" (the gibbon swings; the olive baboon walks on the ground)
 5. If **human** comes up: "Who is this? Is she a mammal?" (yes: people are mammals, and people are apes too)
-6. Comparing question: "How is this monkey like you? How is it different?"
-7. Tap **Next** and spin again. Aim for three or four animals.
+6. Tap **Next** and spin again. Aim for two animals.
 
 **Look for:** children noticing what is the same across the family (hands that grip), not only what is different.
 
 **Swap:** Meet the Words > Meet the Mammals > Monkeys, apes & lemurs. Show four or five cards with the same
 questions.
 
-## Step 4 · Slides: Meet the Mammals (slides 4 to 15)
+## Step 4 · Slides: Meet the Mammals (slides 4 to 10)
 
 **Purpose:** teach the idea of a family: mammals that are alike are grouped together.
 
@@ -116,9 +113,7 @@ questions.
 3. Slides 5 to 10 show cats, then dogs, then bears, four animals a slide. On each picture, the class makes the family
    sign they think fits before you say it. Ask one question per slide:
    - Slide 5 (house cat, lion, tiger, cheetah): "What do all these cats have?" (soft paws, sharp claws, whiskers)
-     "Which one is the pet?"
-   - Slide 6 (leopard, snow leopard, jaguar, lynx): "Spots, rings or stripes?" "Which one has a short tail and tufts
-     on its ears?" (the lynx)
+   - Slide 6 (leopard, snow leopard, jaguar, lynx): "Which one has a short tail and tufts on its ears?" (the lynx)
    - Slide 7 (puma, Scottish wildcat, pet dog, red fox): "Here the family changes. Which ones are cats? Which are in
      the dog family?"
    - Slide 8 (arctic fox, fennec fox, grey wolf, dingo): "What do dogs, foxes and wolves have?" (long noses and a
@@ -126,10 +121,8 @@ questions.
    - Slide 9 (African wild dog, coyote, brown bear, polar bear): "Which ones are bears? How can you tell?" (big, thick
      fur, strong paws, short tails)
    - Slide 10 (giant panda, American black bear, sun bear, sloth bear): "Is a giant panda a bear?" (yes)
-4. Slides 11 to 15 bring new families: the weasel family (badger, otter, stoat: long bodies, short legs, thick fur),
-   the raccoon family (bushy tails and bold markings) and the meerkats, mongooses and hyenas. Go faster here: name
-   each animal and ask, "Does it look like a cat, a dog or a bear? Or something new?" Invent a sign with the class
-   for the weasel family (wriggle like a long, thin body).
+4. Stop at slide 10. For a keen class, slides 11 to 15 bring the weasel family, the raccoon family and the
+   meerkats: name each animal and ask, "Does it look like a cat, a dog or a bear? Or something new?"
 5. Leading questions when a child is unsure: "Look at its nose. Long like a dog's, or short like a cat's?" "Look at
    its tail. Short like a bear's?"
 
@@ -154,19 +147,16 @@ paws.
    - **brown bear**: "Show me strong paws." "What is its fur like?" (thick)
    - **polar bear**: "What colour is its fur? Where is it walking?" (on Arctic sea ice) "Why is white fur good there?"
    - **giant panda**: "What colours? What does it eat?" (bamboo) Children pretend to munch bamboo.
-   - **American black bear**: "What colour is its fur? What colour is its muzzle?" (brown) "It can climb trees."
-   - **sun bear**: "It is the smallest bear. What is on its chest?" (a golden patch) "Is it bigger or smaller than
-     the polar bear?"
-   - **sloth bear**: "Its fur is shaggy. It sucks up termites with its long lips." Children make long lips and suck
-     in, "shhhlp!"
+   - **American black bear**: "What colour is its fur? It can climb trees."
+   - **sun bear**: "It is the smallest bear. What is on its chest?" (a golden patch)
+   - **sloth bear**: "It sucks up termites with its long lips." Children make long lips and suck in, "shhhlp!"
 4. Tap **Back** to the families and choose **Rabbits, hares & pikas**. In order:
    - **European rabbit**: "What do you notice about its ears? Its back legs?" (long ears, strong back legs) Everyone
      hops once.
-   - **brown hare**: "How is it different from the rabbit?" (bigger, very long ears and long back legs) "It runs
-     very fast." Children run on the spot.
-   - **mountain hare**: "What colour is it? Why?" (white in winter, on snow) "What colour are its ear tips?" (dark)
-   - **snowshoe hare**: "Look at its back feet. Big or small?" (very big and furry) "Why do big feet help on snow?"
-     Children walk with big, wide steps.
+   - **brown hare**: "How is it different from the rabbit?" (bigger, very long ears and long back legs) Children run
+     on the spot.
+   - **mountain hare**: "What colour is it? Why?" (white in winter, on snow)
+   - **snowshoe hare**: "Look at its back feet. Why do big feet help on snow?" Children walk with big, wide steps.
    - **American pika**: "Are its ears long or short?" (short and round) "It is a small round cousin of the rabbit
      that lives on mountains."
 5. Stop after **American pika**. That finishes both families.
@@ -191,7 +181,7 @@ hares and pika). Ask the same questions.
 
 **Look for:** children giving a body clue for their choice, not just a guess.
 
-**Swap:** Which One Is It?, 10 words (Teacher > Lesson 1. What is a mammal?). After each answer, ask: "Which family
+**Swap:** Which One Is It?, 10 words; the button shows only Lesson 1's words. After each answer, ask: "Which family
 is it in?"
 
 ## Step 8 · Song break
@@ -202,37 +192,37 @@ A second mammal song: hop like a rabbit, run like a hare, lumber like a bear.
 
 **Purpose:** day 4 of the sight-word week: hear and blend the short **a** sound from the -at family in Mammals words.
 
-1. Open step 9. It opens Phonics & Sight Words > Sound & Blend. Use the search box.
-2. Search **cat** and open **house cat**. Tap **Sound it out** for "cat": c, a, t. Everyone says each sound, then
-   blends: "c-a-t, cat!" Ask: "Which -at word is this? What other -at words do you know?" (hat, mat, bat)
-3. Search **rat** and open **brown rat**. "r-a-t, rat!" "Is rat an -at word too?" (yes)
-4. Search **rabbit** and open **European rabbit**: "r-a-b-i-t, rabbit!" Ask: "Which sound is the same as in cat?"
-   (the a) Everyone hops when they hear the a.
-5. If the class is keen, search **camel** and open a camel card: "c-a-m-e-l." "Can you hear the a?"
-6. Leading question for a child who cannot hear it: "Say cat slowly with me. What sound comes in the middle? Now say
+1. Open step 9. It opens Phonics & Sight Words > Sound & Blend at **house cat**. Tap **Sound it out**: the card
+   sounds "house", then "cat". Listen for the second word: c, a, t. Everyone says each sound, then blends: "c-a-t,
+   cat!" Ask: "Which -at word is this? What other -at words do you know?" (hat, mat, bat)
+2. Use the search box: search **rat** and open **brown rat**. Sound out the second word: "r-a-t, rat!" "Is rat an
+   -at word too?" (yes)
+3. Search **rabbit** and open **European rabbit**. Sound out the second word: "r-a-b-i-t, rabbit!" (the two b's make
+   one sound) Ask: "Which sound is the same as in cat?" (the a) Everyone hops when they hear the a.
+4. Leading question for a child who cannot hear it: "Say cat slowly with me. What sound comes in the middle? Now say
    rat slowly."
 
 **Look for:** children blending the sounds into a word without help.
 
-**Swap:** Phonics & Sight Words > Short vowels (CVC): cat (first card), rat (third card) and bat (fifth card). The
-second card is dog: "Is dog an -at word? Listen to the middle."
+**Swap:** Phonics & Sight Words > Short vowels (CVC), which opens at cat (the first card). Then rat (third card) and
+bat (fifth card). The second card is dog: "Is dog an -at word? Listen to the middle."
 
-## Step 10 · Topic close: Knowledge & Safety, Meet the Mammals
+## Step 10 · Topic close: Knowledge & Safety: Meet the Mammals
 
 **Purpose:** close topic 1 (What is a mammal?) with a short quiz on the mammals and their clues; remember the big idea
 that mammals come in families.
 
 1. Open step 10. It opens Knowledge & Safety > Meet the Mammals.
-2. Class vote, about six questions: read the question and the answers, fingers up, a child taps. Read the
-   explanation aloud. Questions that fit today well: "A giant panda is a kind of which animal?" (a bear), "How is a
-   hare different from a rabbit?" (longer ears and back legs), "Is a koala a kind of bear?" (no, it is a pouched
-   mammal; Lesson 5's animal of the day).
+2. Everyone stands and chooses with the moves, as in step 2: about six questions. Read the explanation aloud.
+   Questions that fit today well: "A giant panda is a kind of which animal?" (a bear), "Is a koala a kind of bear?"
+   (no, it is a pouched mammal; Lesson 5's animal of the day).
 3. Stop after about six. The app keeps the place; Lesson 5's warm-up carries on with the rest.
 4. Partner talk: "Tell your partner one family, and one animal in it." ("The bear family. A polar bear.")
-5. Exit question, one child at a time: "Is a giant panda in the bear family or the cat family? How do you know?"
+5. Exit question, one child at a time: "Is a giant panda in the bear family or the cat family? How do you know? Tell
+   me one clue that it is a mammal."
 
 **Swap:** Slides: Whole topic slides 53 and 54, the two Meet the Mammals quick checks (what mothers make to feed
-their babies; what all mammals have). Vote, then tap to show the answer. Then do the partner talk and exit question.
+their babies; what all mammals have). Choose, then tap to show the answer. Then do the partner talk and exit question.
 
 ## Step 11 · Goodbye song
 
@@ -245,16 +235,16 @@ Sing the Goodbye song with the actions and wave goodbye.
 | Button | When |
 | --- | --- |
 | Trace: Rabbit (Draw & Trace, Easy) | Links to today's words. |
-| Trace: Monkeys in the trees (Draw & Trace, Hard) | Links to the animal of the day, for confident drawers. |
+| Trace: Lion (Draw & Trace, Medium) | The cat family, for confident drawers. |
 | Colour by number: Rabbit (on screen) | A quiet finish. |
 | Craft: Cardboard tube rabbit | Prepared in advance, for a longer session. |
 | Worksheet: Match the words | A calm table step. |
 
 ## Checking understanding
 
-The exit question in step 10. A child who says the panda is a bear and gives a reason has met objectives 1 and 3. In
-step 6, note who can tell a rabbit from a hare (objective 2). In step 9, note who blends c-a-t without help
-(objective 4).
+The exit question in step 10. A child who says the panda is a bear, gives a reason and names a mammal clue has met
+objectives 1 and 3. In step 6, note who can tell a rabbit from a hare (objective 2). In step 9, note who blends c-a-t
+without help (objective 4).
 
 **Next lesson's recall:** Lesson 5 starts with Knowledge & Safety > Meet the Mammals, carrying on from where step 10
 stopped, about six to eight questions as a class vote. Bring back the bears, rabbits and hares as the questions allow.
@@ -279,10 +269,10 @@ stopped, about six to eight questions as a class vote. Bring back the bears, rab
 | 3 | `{ mode: "wheel", group: "mammals", family: "primates" }` · swap: `{ words: "mammals", family: "primates" }` |
 | 4 | `{ deck: "full", slide: 3 }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 5 | `{ song: "theme-1" }` |
-| 6 | `{ words: "mammals", family: "bears" }` (then Back > `rabbits`) · swap: `{ deck: "full", slide: 8 }` |
+| 6 | `{ words: "mammals", family: "bears" }` · swap: `{ deck: "full", slide: 8 }` |
 | 7 | `{ mode: "sort", rule: "which-family", count: 10 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
 | 8 | `{ song: "theme-2" }` |
-| 9 | `{ phonics: "words" }` · swap: `{ phonics: "cvc" }` |
+| 9 | `{ phonics: "words", group: "mammals", word: "cat" }` · swap: `{ phonics: "cvc", item: "cat" }` |
 | 10 | `{ knowledge: "mammals" }` · swap: `{ deck: "full", slide: 52 }` |
 | 11 | `{ song: "goodbye-1" }` |
-| Extras | `{ arts: "trace", item: "easy-05-rabbit" }` · `{ arts: "trace", item: "hard-10-monkeys-in-the-trees" }` · `{ arts: "pixels", item: "rabbit" }` · `{ craft: "tube-rabbit" }` · `{ arts: "worksheets", item: "match-the-words" }` |
+| Extras | `{ arts: "trace", item: "easy-05-rabbit" }` · `{ arts: "trace", item: "medium-04-lion" }` · `{ arts: "pixels", item: "rabbit" }` · `{ craft: "tube-rabbit" }` · `{ arts: "worksheets", item: "match-the-words" }` |

@@ -51,20 +51,46 @@ The order can bend to the topic, but songs keep cutting it up and every lesson e
 | `swap` | The swap's title and route. |
 | `print` | Any sheet to print before class (id from the inventory). |
 
-## Routes a step can open
+## Routes a step can open (the only shapes allowed; fixed 9 Dec after the coverage review)
 
-The engine already has a way into each place, so a route is small data, not new screens:
+One button opens one place. If a step needs a second place, the teacher text says how to get there, or the step is
+split in two.
 
-- `{ deck: "intro", slide: 0 }` — Media > Presentation at that deck and slide.
-- `{ video: "<id>" }` — Media > Videos at that video.
-- `{ words: "<group id>" }` — Meet the Words for one group.
-- `{ game: "<id>", scope: { lesson: "<lesson id>" } }` — a game, limited to that lesson's words (the Teacher scope that already exists).
-- `{ knowledge: "<group id>" }` — Knowledge and Safety for one group.
-- `{ phonics: "<section>", week: n }` — a Phonics and Sight Words section (and week).
-- `{ arts: "<section>", item: "<id>" }` — an Arts and Sheets sheet to print.
-- `{ song: "<id>" }` — Media > Songs.
+| Route | Opens |
+| --- | --- |
+| `{ song: "hello-1" }` | Media > Songs (until the song exists). Ids: hello-1..3, goodbye-1..3, theme-1..6. |
+| `{ deck: "intro", slide: 0 }` | Media > Presentation at that deck and slide (0-based). Decks: intro, full, lookalike, bat-bird. |
+| `{ video: "whiskers" }` | Media > Videos at that video (the file key from the inventory). |
+| `{ media: "videos" }` / `{ media: "flashcards", scope: "body" }` | A Media tab (flashcards with that scope). |
+| `{ words: "body" }` / `{ words: "mammals", family: "cats" }` | Meet the Words for a group, or one family. `family: "all"` skips the family picker. |
+| `{ knowledge: "body" }` | Knowledge & Safety for one group (`all` and `safety` too). |
+| `{ mode: "wheel", group: "mammals", family: "cats" }` | An activity: `mode` is identify, detective, sort, flip, wheel or spelling. Optional: `group`, `family`, `rule` (sort), `count` (10/20/30/"all"), `reveal` (detective), `scope`. |
+| `{ game: "checkup", level: "easy" }` | A Mammal Game at a level (easy, medium, hard). `level` is always given. |
+| `{ phonics: "sight", week: 1 }` | A Phonics & Sight Words section: alphabet, cvc, blends, families, words, reading, sight. Optional: `week`, `group`, `word`, `item` (a card), `line` (a reading line). |
+| `{ wordplay: 1 }` | Word Play at that week. |
+| `{ arts: "worksheets", item: "label-the-mammal" }` | Arts & Sheets: `worksheets`, `trace`, `colour` or `pixels`, with an `item` id from the inventory, or `level: "mine"` for Draw my own. |
+| `{ craft: "paper-plate-lion" }` | Arts & Sheets > Crafts at that craft. |
+| `{ menu: "games" }` | The Mammal Games chooser (for "the class chooses"). |
+
+**Scope (Teacher > Lesson):** a route's `scope` applies only while that step is open; the lesson player puts the
+class's own setting back afterwards. Plans never ask the teacher to set or clear Teacher > Lesson by hand: they say
+"the button shows only Lesson 4's words".
 
 A test opens every route in all 20 lessons and fails if any screen, clip or sheet is missing.
+
+## Decisions after the reviews (9 Dec)
+
+1. **Sitting:** never more than two seated screen steps in a row. The recall is played standing (stand tall for one
+   answer, crouch for the other, or point to a corner). If the teach step comes straight after the warm-up, the first
+   song break moves in front of it.
+2. **Eggs are a fair "not a mammal" clue (owner, 9 Dec):** mammal babies are born; birds, reptiles and fish lay
+   eggs. The platypus and echidna are rare exceptions: a fun fact if a child asks, never a caveat on the clue.
+3. **New words:** about ten to twelve per lesson. When a range is longer, the step names a good stopping word; the rest
+   carry over to the start of the next lesson's new-words step (the app keeps the place).
+4. **Knowledge recall shuffles the group:** questions about words not taught yet are a "sneak peek"; the app keeps only
+   one Knowledge place at a time, so a plan never relies on two groups being part-way at once.
+5. **No times, no age notes,** anywhere (not "two calm minutes" either).
+6. **Facts match the app:** if the plan says what children will see or hear, it must be what the app shows.
 
 ## The 20 lessons (outline to fill)
 

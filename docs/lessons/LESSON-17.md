@@ -1,10 +1,11 @@
 # Lesson 17 · Week 4, Day 2 · Lookalikes
 
-Draft (9 December 2026), written to the Lesson 1 model. Every step uses only what is in INVENTORY.md. The step table is
-what the app shows as buttons; the step details are the teacher PDF. No times: what is not reached carries over to the
-start of Lesson 18 (after the Hello song).
+Draft, revision 2 (9 December 2026), after the teacher and coverage reviews. Every step uses only what is in
+INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last
+lesson of topic 5, so it ends with a short Knowledge round on Other Animals.
 
-**Topic lesson:** 5. Mammal or not? (last day of the topic) · **New words:** Other Animals (second part: fish, minibeasts, sea animals) · **Sight words:** Week 4
+**Topic lesson:** 5. Mammal or not? · **New words:** Other Animals (second part: Hermann's tortoise to blacktip reef
+shark) · **Sight words:** Week 4
 
 ## Objectives
 
@@ -17,26 +18,24 @@ By the end of the lesson, children can:
 
 ## Preparation
 
-- Projector or big screen, sound on.
+- Projector or big screen, sound on. A little space to stand and move.
 - For the swap in step 2: **Other Animals** picture flashcards, 4 a page (Media > Flashcards).
-- Before step 7: set **Settings > Teacher > Lesson** to **5. Mammal or not?** Set it back to **All lessons** after the
-  lesson (or leave it, if Lesson 18 starts with the carry-over).
 - Optional: **Mammal or not?** worksheet, one per child, if it was not used in Lesson 16 (Arts & Sheets > Worksheets).
 
 ## Key words
 
-mammal, bird, fish, insect, feathers, beak, teeth, wing, fur, gills, milk, lookalike
+mammal, bird, reptile, amphibian, fish, feathers, beak, teeth, wing, fur, gills, eggs, milk, lookalike
 
 ## Steps
 
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Knowledge & Safety: Other Animals | Other Animals flashcards |
+| 2 | Recall: Knowledge & Safety: Other Animals | Other Animals flashcards |
 | 3 | Picture Pick: Bats | Storybook: Who's Awake at Night? |
 | 4 | Slides: Bat or bird? | Video: Bat or bird? |
 | 5 | Song break | — |
-| 6 | Meet the Words: Other Animals | Video: Mammal neighbours |
+| 6 | Meet the Words: Other Animals | Slides: Other Animals |
 | 7 | Sort It: Mammal or not? (10 words) | Game: Mammal Check-up (Hard) |
 | 8 | Song break | — |
 | 9 | Sight words: Week 4 and the -ot family | Sound families: short o |
@@ -53,27 +52,29 @@ Steps not reached today carry over to the start of Lesson 18 (after the Hello so
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class: "Yesterday we found
 out a dolphin is a mammal and a shark is a fish. Today: two animals with wings. Which one is the mammal?"
 
-## Step 2 · Knowledge & Safety: Other Animals
+## Step 2 · Recall: Knowledge & Safety: Other Animals
 
-**Purpose:** recall yesterday's birds, reptiles and amphibians.
+**Purpose:** recall yesterday's birds and reptiles.
 
-1. Open step 2. The card starts where the class stopped.
-2. Run it as a class vote. Read the question and the three answers aloud, pointing to each. Children show one, two or
-   three fingers. Count the biggest group; a child taps that answer. Read the explanation aloud.
+1. Open step 2. A fresh shuffled round of Other Animals starts (Lesson 16's round was Senses & Survival); step 10
+   carries on from it.
+2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children show their answer: stand
+   tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer. Read
+   the explanation aloud.
 3. Ask one child each time: "How do you know?"
 4. If the class is stuck, lead them:
    - "Does a penguin have fur, or feathers? So what kind of animal is it?"
    - "Is a snake's skin soft and furry, or dry and scaly?"
-   - "What does a tadpole grow legs and turn into?"
    - "Make owl eyes. When do owls hunt?"
-5. The questions come in a mixed order, so some may be about fish, spiders or an octopus. Treat those as a preview:
-   take the vote, read the answer, and say "We meet that animal today."
-6. Stop after six to eight questions. The app keeps the place for the topic close in step 10.
+5. Some questions are a sneak peek at animals we have not met yet (fish, spiders, an octopus). Take the vote, read the
+   answer, and say "We meet that animal soon."
+6. Stop after six to eight questions. Everyone does three of yesterday's actions (owl eyes, a penguin waddle, a snake
+   arm), then sits down.
 
-**Look for:** children using the group names (bird, reptile, amphibian) and the clue words (feathers, scales).
+**Look for:** children using the group names (bird, reptile) and the clue words (feathers, scales).
 
-**Swap:** hold up Other Animals flashcards one at a time. Children call out the name, then show thumbs down for "not a
-mammal" and say the clue.
+**Swap:** hold up the Other Animals flashcards from house sparrow to common lizard. Children call out the name, then
+show thumbs down for "not a mammal" and say the clue.
 
 ## Step 3 · Picture Pick: Bats
 
@@ -87,38 +88,39 @@ mammal" and say the clue.
    - **Wings:** "What are its wings made of? Feathers, or thin skin?"
    - **Ears and face:** "Are its ears big or small? Can you see its nose? Its teeth?"
    - **Babies:** "Does a baby bat drink milk from its mother?"
-4. Ask one comparing question between two spins: "What is different about these two bats?" (A large flying fox is big,
-   with big eyes; a common pipistrelle is tiny, one of the most common bats in Britain; a brown long-eared bat has
-   enormous ears; a greater horseshoe bat has a horseshoe-shaped nose and wraps its wings round itself; Daubenton's bat
-   flies low over water; a common vampire bat can walk and hop on the ground.)
-5. Spin three or four times, with a different child answering each time.
+4. Ask one comparing question between the two spins: "What is different about these two bats?" (A large flying fox is
+   big, with big eyes; a brown long-eared bat has enormous ears; a greater horseshoe bat has a horseshoe-shaped nose.)
+5. Spin twice, with a different child answering each time.
 6. Finish with the body: everyone stands, wraps their arms round themselves like a bat folding its wings, and is very
    still.
 
 **Look for:** children saying fur, wings, ears and milk.
 
 **Swap:** play the storybook **Who's Awake at Night?** Ask: "What did the bat use to find its way? Which other
-animals were awake?" (A fox, a hedgehog, a badger.)
+animals were awake?" (a fox, a hedgehog, a badger)
 
 ## Step 4 · Slides: Bat or bird?
 
 **Purpose:** teach the clues that tell a bat (a mammal) from a bird.
 
 1. Open step 4 and show the slides full screen.
-2. Slides 1–2: vote before any clues. Hands up for "the bat is the mammal", hands up for "the robin". Count and remember.
-3. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue with the body:
+2. Slides 1–2: vote before any clues. Hands up for "the bat is the mammal", hands up for "the robin". Count and
+   remember.
+3. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue with the
+   body:
    - Slide 3, fur or feathers: stroke your arm. "Soft fur, like a mouse. Only birds have feathers."
    - Slide 4, a hand for a wing: spread your fingers as wide as you can. "Imagine thin skin stretched between your
-     fingers. That is a bat's wing!" Count your finger bones together.
+     fingers. That is a bat's wing!"
    - Slide 5, teeth or a beak: show your teeth with a big smile. Then make a beak with two fingers.
-   - Slide 6, milk: rock a pretend baby. "A bat mum has one baby, called a pup. It holds on to her and drinks her milk."
+   - Slide 6, milk: rock a pretend baby. "A bat mum has one baby, called a pup. It holds on to her and drinks her
+     milk."
    - Slide 7, ears: cup your hands behind your ears. Make a tiny squeak and "listen" for the echo.
    - Slide 8, sleeping upside down: hang your head down and let your arms dangle, then stand up slowly. "A bird perches
      the right way up."
 4. Slide 9: go back to the first vote. "Who was right? Tell me two clues."
 5. Slides 10–11: thumbs up for mammal, thumbs down for bird, before you tap. Ask "Why?" each time. (The owl flies at
-   night like a bat, but it has feathers and a beak and lays eggs: a bird. The flying squirrel glides, has fur and its
-   babies drink milk: a mammal.)
+   night like a bat, but it has feathers and a beak and lays eggs: a bird. The flying squirrel
+   glides, has fur and its babies drink milk: a mammal.)
 6. If a child is unsure, lead them: "Fur or feathers?" "Teeth or a beak?" "Does its baby drink milk, or hatch from an egg?"
 
 **Look for:** children giving two clues, and knowing that flying does not make an animal a bird.
@@ -131,54 +133,47 @@ Everyone stands up. Play a mammal song and move to it. Flap like a bat, then gli
 
 ## Step 6 · Meet the Words: Other Animals
 
-**Purpose:** meet the rest of the animals that are not mammals: fish, minibeasts and sea animals. Lesson 18's warm-up
-checks them.
+**Purpose:** meet more animals that are not mammals: the rest of the reptiles, the amphibians and the first fish.
+Lesson 18's warm-up checks them.
 
-1. Open step 6. Choose **All Other Animals**. The cards carry on from fire salamander (or from where the class stopped
-   yesterday, if the amphibians are still to do).
+1. Open step 6 (Other Animals, all families). The cards carry on from where Lesson 16 stopped (Hermann's tortoise).
 2. For each card: show the picture, let the class say what they think it is, then tap **Listen**. Everyone says the
    name together.
-3. Today's words, in order: roach, goldfish, Atlantic salmon, blacktip reef shark, spiny seahorse (fish); red wood ant,
-   honey bee, red admiral, seven-spot ladybird, garden spider, garden snail, common earthworm (minibeasts); shore crab,
-   common octopus, moon jellyfish (other sea animals).
-4. Ask one question or do one action for some cards:
-   - **Goldfish:** "Who has a goldfish? How does a fish breathe under water?" (With gills.) Open and close your hands
-     at your neck like gills.
-   - **Atlantic salmon:** "It swims up rivers to lay its eggs. Does a mammal lay eggs?" Leap like a salmon.
-   - **Blacktip reef shark:** "We met a shark yesterday. Mammal or fish? What was the clue?"
-   - **Spiny seahorse:** "Why is it called a seahorse? Is it a horse?" (No: a small fish with a head like a horse.)
-   - **Honey bee:** "What does a bee visit? How many legs does an insect have?" (Six.) Buzz quietly.
-   - **Seven-spot ladybird:** count the spots together.
-   - **Garden spider:** "Count its legs. Is a spider an insect?" (No: eight legs.)
-   - **Common earthworm:** "How many legs?" (None.) Wriggle.
-   - **Shore crab:** walk sideways like a crab. "How many legs? The front two are big claws."
-   - **Common octopus:** wave your arms and wiggle your fingers like eight bendy arms. "Does it have any bones?"
-     (None at all.)
-   - **Moon jellyfish:** "It is soft and see-through, and it can sting. Should we touch one on the beach?" (No: leave it
-     and tell a grown-up.)
-5. After each family, ask: "Is it a mammal? How do you know?" (Gills; six or eight legs; a shell; no hair or fur, no milk.)
-6. Stop after moon jellyfish. That is the end of the Other Animals words.
+3. Today's twelve words, in order: Hermann's tortoise, green sea turtle, Nile crocodile (reptiles); common frog, common
+   toad, tadpole, smooth newt, fire salamander (amphibians); roach, goldfish, Atlantic salmon, blacktip reef shark
+   (fish).
+4. One question or action for some cards:
+   - **Hermann's tortoise:** "What does it do when it is scared?" Pull your head into your shoulders.
+   - **Green sea turtle:** "Tortoise or turtle: which one lives in the sea?"
+   - **Common frog:** jump like a frog. "Is its skin dry or damp?"
+   - **Tadpole:** "What will the tadpole grow into?"
+   - **Goldfish:** "Who has a goldfish? How does a fish breathe under water?" (with gills) Open and close your hands at
+     your neck like gills.
+   - **Atlantic salmon:** "It swims up rivers to lay its eggs. Does a mammal lay eggs? So is it a mammal?" Leap like
+     a salmon.
+   - **Blacktip reef shark:** "We met a shark in Lesson 16. Mammal or fish? What was the clue?"
+5. After each family, ask: "Is it a mammal? How do you know?" (Dry scales; damp skin and it starts life in water as a
+   tadpole; gills; they lay eggs. No fur, and no milk for the babies.)
+6. Stop after **blacktip reef shark**. The app remembers the place; Lesson 19 starts at spiny seahorse.
 
-**Look for:** children giving a "not a mammal" clue for each family, and knowing a spider is not an insect.
+**Look for:** children giving a "not a mammal" clue for each family.
 
-**Swap:** play the narrated video **Mammal neighbours** (if it was not the swap yesterday), then ask: "How many legs
-does a bee have? A spider?"
+**Swap:** the Whole topic deck from slide 117 (common lizard, Hermann's tortoise, green sea turtle and Nile crocodile)
+to slide 120, which starts with blacktip reef shark. Read each name; the class says the clue.
 
 ## Step 7 · Sort It: Mammal or not? (10 words)
 
-**Purpose:** use the clues to sort mammals and lookalikes, including whales, bats and the platypus.
+**Purpose:** use the clues to sort mammals and lookalikes.
 
-1. Check **Settings > Teacher > Lesson** is set to **5. Mammal or not?**
-2. Open step 7. Choose **10** words. Tap the "i" button on the card if you want the teacher note.
-3. For each word, the class shows thumbs up for "mammal" or thumbs down for "not". A child taps the answer.
-4. Ask: "What is the clue?" Help children use the clue words: fur, feathers, scales, gills, milk, breathes air.
-5. If a platypus comes up, stop and enjoy it: "It lays eggs! But it has fur and its babies drink milk. So it is a
-   mammal: one of the very few that lay eggs."
+1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows only Lesson 5's words (Mammal or
+   not?), so most cards will be "Not a mammal"; cheer when a whale, a dolphin or a bat comes up.
+2. For each word, the class shows thumbs up for "mammal" or thumbs down for "not". A child taps the answer.
+3. Ask: "What is the clue?" Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.
 
 **Look for:** children who are not fooled by where an animal lives or whether it flies.
 
-**Swap:** Mammal Check-up on **Hard**: six tricky visitors, including a mammal that lays eggs, one that flies and one
-that swims. Same actions for the checks as in Lesson 16.
+**Swap:** Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Same actions for the three checks as in
+Lesson 16 (stroke your arm, one big breath, rock a baby); a child stamps the answer and the class says the clue.
 
 ## Step 8 · Song break
 
@@ -205,14 +200,17 @@ A second mammal song, standing up.
 
 **Purpose:** a short Knowledge round to close topic 5, Mammal or not?
 
-1. Open step 10. The card carries on from where the warm-up stopped, so the questions are new to the class today.
-2. Play it as in step 2: read aloud, vote with fingers, a child taps, read the explanation.
+1. Open step 10. Tap **Continue**: the card carries on from where the warm-up stopped, so the questions are new to the
+   class today.
+2. Play it as in step 2: everyone stands, votes with their body, a child taps, read the explanation.
 3. Make it a little more of a challenge: after each answer, ask "Is that animal a mammal? How do you know?"
-4. Stop after about five questions, or at the end of the card.
+4. Stop after about five questions, or at the end of the card. The app keeps the place for Lesson 18's warm-up.
 
-**Look for:** children answering the questions on today's animals (fish breathe with gills; a spider has eight legs).
+**Look for:** children answering the questions on today's animals (fish breathe with gills; a tadpole grows into a
+frog).
 
-**Swap:** Whole topic deck, slides 123–124 (the two Other Animals quick checks): vote before you tap to reveal.
+**Swap:** the Whole topic deck, slides 123 and 124 (the two Other Animals quick checks): vote before you tap to
+reveal.
 
 ## Step 11 · Remember: how to spot a bat
 
@@ -222,8 +220,8 @@ A second mammal song, standing up.
 4. Exit question, one child at a time: "Is an owl a mammal? Tell me one clue." Vary it: "Is a bat a mammal?" "Is a
    goldfish a mammal?"
 
-**Swap:** Which One Is It?, 10 words (Teacher > Lesson **5. Mammal or not?**). The class hears a word and a child picks
-its picture.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word
+and a child picks its picture.
 
 ## Step 12 · Goodbye song
 
@@ -236,10 +234,10 @@ Sing the Goodbye song with the actions and wave goodbye.
 | Button | When |
 | --- | --- |
 | Worksheet: Mammal or not? | A calm table step. |
+| Video: Mammal neighbours | "Which animals are not mammals? What clue did you hear?" |
 | Trace: Bat (Draw & Trace, Easy) | Fine motor practice. |
 | Trace: Bats in the barn (Draw & Trace, Hard) | For children ready for a harder picture. |
-| Flip the Tiles: Other Animals (10 words) | A memory game on today's words. |
-| Game: Bat Night Hunt | Echo in the dark to find the moths; a lively finish. |
+| Game: Bat Night Hunt (Easy) | Echo in the dark to find the moths; a lively finish. |
 
 ## Checking understanding
 
@@ -247,19 +245,19 @@ The exit question in step 11, and the clues children give in step 7. A child who
 clues has met objective 1; a child who sorts and gives the clue has met objective 2. Note any child who still thinks
 "it flies, so it is a bird" and ask them first in Lesson 18's warm-up.
 
-**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals, about six to eight questions as a
-class vote, on the fish, minibeasts and sea animals taught in step 6. The card carries on from where step 10 stopped.
+**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (Continue from step 10), about six
+to eight questions as a standing class vote, on the reptiles, amphibians and fish taught in step 6.
 
 ## Support and extend
 
 - **Support:** show two pictures side by side (bat and robin) and ask one choice at a time: "Which has fur? Which has
   feathers?"
-- **Extend:** "A flying squirrel can glide and an owl can fly. Which one is a mammal, and how do you know?" Or: "A
-  platypus lays eggs. Why is it still a mammal?"
+- **Extend:** "A flying squirrel can glide and an owl can fly. Which one is a mammal, and how do you know?"
+- **Fun fact, only if a child asks:** the platypus and the echidna are mammals that lay eggs: rare exceptions.
 
 ## Home link
 
-"Look out for a bird or a minibeast. Tell your grown-up: is it a mammal or not? What is the clue?"
+"Look out for a bird or a frog. Tell your grown-up: is it a mammal or not? What is the clue?"
 
 ---
 
@@ -272,11 +270,11 @@ class vote, on the fish, minibeasts and sea animals taught in step 6. The card c
 | 3 | `{ mode: "wheel", group: "mammals", family: "bats" }` · swap: `{ video: "night" }` |
 | 4 | `{ deck: "bat-bird", slide: 0 }` · swap: `{ video: "bat-or-bird" }` |
 | 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "neighbours" }` · swap: `{ video: "mammal-neighbours" }` |
+| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 116 }` |
 | 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { lesson: "neighbours" } }` · swap: `{ game: "checkup", level: "hard" }` |
 | 8 | `{ song: "theme-4" }` |
-| 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families" }` (short o card) |
+| 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families", item: "short-o" }` |
 | 10 | `{ knowledge: "neighbours" }` · swap: `{ deck: "full", slide: 122 }` |
 | 11 | `{ deck: "bat-bird", slide: 11 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "neighbours" } }` |
 | 12 | `{ song: "goodbye-2" }` |
-| Extras | `{ arts: "worksheets", item: "mammal-or-not" }` · `{ arts: "trace", item: "easy-09-bat" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` · `{ mode: "flip", group: "neighbours" }` · `{ game: "bat" }` |
+| Extras | `{ arts: "worksheets", item: "mammal-or-not" }` · `{ video: "mammal-neighbours" }` · `{ arts: "trace", item: "easy-09-bat" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` · `{ game: "bat", level: "easy" }` |

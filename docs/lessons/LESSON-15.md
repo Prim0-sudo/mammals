@@ -1,10 +1,10 @@
 # Lesson 15 · Week 3, Day 5 · Senses and staying safe
 
-Draft, 9 December 2026. Follows the layout of LESSON-01.md and row 15 of OUTLINE.md. No times: steps not reached
-carry over. Every step uses only what is in INVENTORY.md. This is the last lesson of topic 4, so it ends with a short
-Knowledge round on On the Move and Senses & Survival.
+Draft, revision 2 (9 December 2026), after the teacher and coverage reviews. Every step uses only what is in
+INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last
+lesson of topic 4, so it ends with a short Knowledge round on Senses & Survival.
 
-**Topic lesson:** 4. Moving and staying safe · **New words:** Senses & Survival (all fifteen: sniff to hibernate) ·
+**Topic lesson:** 4. Moving and staying safe · **New words:** Senses & Survival (first part: sniff to howl) ·
 **Sight words:** Week 3
 
 ## Objectives
@@ -19,36 +19,35 @@ By the end of the lesson, children can:
 ## Preparation
 
 - Projector or big screen, sound on. A clear space.
-- Teacher > Lesson set to **All lessons** (step 3 needs the meerkat family).
 - Print **Week 3 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 3 > Print).
   It goes home at the end of the lesson.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the meerkat and hyena cards pulled out.
+- For the swap in step 6: **Senses & Survival** picture flashcards, 4 a page (Media > Flashcards).
 - Optional, for a longer session: the **Paper plate hedgehog** craft, prepared in advance (see More swaps).
 
 ## Key words
 
-sniff, listen, breathe, groom, hide, camouflage, curl up, lookout, herd, pack, roar, howl, sleep, nocturnal, hibernate
+sniff, listen, breathe, groom, hide, camouflage, curl up, lookout, herd, pack, roar, howl, nocturnal, hibernate
 
 ## Steps
 
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Knowledge & Safety: On the Move | Slides: On the Move quick checks |
+| 2 | Recall: Knowledge & Safety: On the Move | Slides: On the Move quick checks |
 | 3 | Picture Pick: Meerkats, mongooses & hyenas | Meet the Mammals flashcards |
-| 4 | Video: Staying safe | Storybook: Who's Awake at Night? |
-| 5 | Slides: Senses & Survival | Picture Pick: Senses & Survival |
-| 6 | Song break | — |
-| 7 | Meet the Words: Senses & Survival | Senses & Survival flashcards |
-| 8 | Game: Bat Night Hunt | Detective (10 words, Teacher > Lesson 4) |
-| 9 | Song break | — |
-| 10 | Sight words: Week 3 review and take-home sheet | Word Play: Week 3 |
-| 11 | Topic close: Knowledge & Safety: Senses & Survival | Which One Is It? (10 words, Teacher > Lesson 4) |
-| 12 | Remember: how mammals stay safe | Storybook: The Hedgehog's Long Sleep |
-| 13 | Goodbye song | — |
+| 4 | Video: Staying safe | Slides: Senses & Survival |
+| 5 | Song break | — |
+| 6 | Meet the Words: Senses & Survival | Senses & Survival flashcards |
+| 7 | Game: Bat Night Hunt | Detective (10 words) |
+| 8 | Song break | — |
+| 9 | Sight words: Week 3 review and take-home sheet | Word Play: Week 3 |
+| 10 | Topic close: Knowledge & Safety: Senses & Survival | Which One Is It? (10 words) |
+| 11 | Remember: how mammals stay safe | Storybook: The Hedgehog's Long Sleep |
+| 12 | Goodbye song | — |
 
-Steps not reached today carry over to the start of Lesson 16 (after the Hello song). If the topic close (step 11) is
-not reached, play it in Lesson 16's warm-up: that warm-up is Senses & Survival anyway.
+Steps not reached today carry over to the start of Lesson 16 (after the Hello song). If the topic close (step 10) is
+not reached, Lesson 16's warm-up covers it: that warm-up is Senses & Survival anyway.
 
 ---
 
@@ -57,22 +56,24 @@ not reached, play it in Lesson 16's warm-up: that warm-up is Senses & Survival a
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell them today's big question:
 "Mammals can run, swim and fly. But how do they stay safe from danger? Let's find out."
 
-## Step 2 · Knowledge & Safety: On the Move
+## Step 2 · Recall: Knowledge & Safety: On the Move
 
 **Purpose:** recall the movement words taught in Lesson 14 (stretch to fly) and finish the On the Move round.
 
 1. Open step 2. Tap **Continue** to finish the round from Lesson 14. If there is no Continue (the round was finished),
    a fresh shuffled round starts.
-2. Read the question and the three answers aloud, holding up one, two, three fingers.
-3. Class vote with fingers; everyone does the movement they voted for. A child taps the answer. Read the explanation.
-4. Ask a follow-up: "Which other mammal swims?" "What does a sugar glider use instead of wings?" (flaps of skin)
-5. If children are stuck, lead with the body: "Paddle your hands. Who swims like that?" "Arms still or flapping for a
+2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children show their answer: stand
+   tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer.
+3. Read the explanation. Ask a follow-up: "Which other mammal swims?" "What does a sugar glider use instead of wings?"
+   (flaps of skin)
+4. If children are stuck, lead with the body: "Paddle your hands. Who swims like that?" "Arms still or flapping for a
    glide?"
-6. Play to the end of the round, or about six to eight questions. This closes the On the Move half of the topic.
+5. Play to the end of the round, or about six to eight questions. Everyone does three of yesterday's movements (dive,
+   float, glide), then sits down.
 
 **Look for:** children telling glide from fly, and dive from float.
 
-**Swap:** open slides 96 and 97 (the On the Move quick checks) and vote with fingers.
+**Swap:** open slides 96 and 97 (the On the Move quick checks) and vote standing.
 
 ## Step 3 · Picture Pick: Meerkats, mongooses & hyenas
 
@@ -84,14 +85,11 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 4. If children get stuck, move to leading questions:
    - **Standing:** "Is it standing on four legs or two?" (The meerkat stands up tall on its back legs.) "Why might it
      stand up tall?"
-   - **Coat:** "What colour is its coat? Plain, striped, spotted or banded?" (The banded mongoose has dark bands; the
-     spotted hyena has spots; the striped hyena has stripes and a shaggy mane.)
-   - **Ears:** "Big or small? Round or pointed?" (The aardwolf and the striped hyena have big pointed ears.)
+   - **Coat:** "Plain, striped, spotted or banded?" (The banded mongoose has dark bands; the spotted hyena has spots.)
+   - **Ears:** "Big or small? Round or pointed?"
    - **Size:** "Is it smaller than a cat, or bigger than a dog?" (The dwarf mongoose is tiny; the hyenas are big.)
-5. Ask one comparing question: "What is the same about the meerkat and the hyena?" (Both are mammals with fur; both
-   live in warm, open lands.) "What does the aardwolf eat?" (Termites.)
-6. Everyone stands up tall like a meerkat and looks left and right.
-7. Tap **Next** and spin again. Aim for three or four animals.
+5. Everyone stands up tall like a meerkat and looks left and right.
+6. Tap **Next** and spin again. Aim for two animals.
 
 **Look for:** children describing patterns (spots, stripes, bands) and sizes.
 
@@ -104,80 +102,63 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 1. Open step 4. Say: "This video is about how mammals keep themselves safe from danger. Do what the animals do."
 2. Play the video. Children copy: sniff the air, cup their ears, hide behind their hands, curl up, stand tall like a
    lookout, huddle close like a herd.
-3. It asks "What does a hedgehog do when it is scared?" Pause and let the class answer (it curls up into a spiky ball).
-   It asks "What does a hedgehog do all winter?" Pause (it hibernates: a long, deep sleep until spring).
+3. The video does not stop by itself: pause it when you hear "Quick question!" and "Your turn!".
+   - "What does a hedgehog do when it is scared?" (It curls up into a spiky ball.)
+   - "What does a hedgehog do all winter?" (It hibernates: a long, deep sleep until spring.)
 4. Afterwards, ask: "What does camouflage mean?" (colours that blend in, like a white fox in the snow) "Why do zebras
-   stay together?" (There is safety in numbers.) "When do nocturnal mammals come out?" (At night.)
+   stay together?" (There is safety in numbers.) "When do nocturnal mammals come out?" (at night)
 5. Leading questions if stuck: "Which part of the body smells danger?" "Which part listens?" "Where might a mouse
    hide?"
 6. Finish with the video's last line: "Can you be a meerkat lookout? Stand tall and watch!"
 
 **Look for:** children naming a way to stay safe and an animal that uses it.
 
-**Swap:** Who's Awake at Night? Ask: "Who was awake? How did each one find food?" (The fox looks with big eyes, the bat
-listens with big ears, the hedgehog sniffs, the badger digs.)
+**Swap:** the Whole topic deck from slide 98, "Senses & Survival". Slide 99 (sniff, listen, breathe, groom): "Which
+body part does each one use?" Slide 100 (hide, camouflage, curl up, lookout): "Can you find the arctic fox? Why is it
+hard to see?" Slide 101 (herd, pack, roar, howl): "Which ones are groups? Which are sounds?" Slide 102 (sleep,
+nocturnal, hibernate): "Is it day or night? How do you know?"
 
-## Step 5 · Slides: Senses & Survival
-
-**Purpose:** see the survival words big and clear before meeting them one by one.
-
-1. Open step 5 (the Whole topic deck at slide 98, "Senses & Survival"). Show it full screen.
-2. Slide 99 (sniff, listen, breathe, groom): "Which body part does each one use?" (nose, ears, lungs, tongue)
-3. Slide 100 (hide, camouflage, curl up, lookout): "Can you find the arctic fox? Why is it hard to see?"
-4. Slide 101 (herd, pack, roar, howl): "Which ones are groups? Which ones are sounds?"
-5. Slide 102 (sleep, nocturnal, hibernate): "Look at the badger. Is it day or night? How do you know?" (the moon)
-6. Slides 103 and 104 are quick checks. Read the question and the three answers; everyone votes with fingers; click
-   to reveal. Ask: "Why?"
-   - 103, "What does a whale breathe?" (Air.)
-   - 104, "What is a dog very good at?" (Smelling.)
-
-**Look for:** children sorting the words into senses, ways to hide, groups and sounds.
-
-**Swap:** Picture Pick > Senses & Survival. Spin; the class does the action on the card.
-
-## Step 6 · Song break
+## Step 5 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 7 · Meet the Words: Senses & Survival
+## Step 6 · Meet the Words: Senses & Survival
 
-**Purpose:** teach all fifteen survival words. Lesson 16's warm-up checks them.
+**Purpose:** teach the first twelve survival words. Lesson 16's warm-up checks them.
 
-1. Open step 7. The cards start at the first word (sniff).
+1. Open step 6. The cards start at the first word (sniff).
 2. For each card: show the picture, let the class guess, then tap **Listen** for the word, its meaning and its
    sentence. Everyone says the word, then does the action.
-3. The words, with an action and a question for each:
+3. Today's words, with an action and a question for each:
    - **sniff:** sniff the air. "The dog can sniff. What is a dog's nose good at?"
-   - **listen:** cup your hands round your ears; everyone silent for a moment. "The deer stops to listen. What did you
-     hear?"
-   - **breathe:** one big breath in, and out. "The whale comes up to breathe. Does it breathe air or water?"
-   - **groom:** pretend to lick a paw like a cat and wipe your face. "The cat can groom its fur. Why keep fur clean?"
+   - **listen:** cup your hands round your ears; everyone silent for a moment. "What did you hear?"
+   - **breathe:** one big breath in, and out. "The whale comes up to breathe. Air or water?"
+   - **groom:** pretend to lick a paw like a cat and wipe your face. "Why keep fur clean?"
    - **hide:** hide behind your hands. "The mouse can hide. Who is it hiding from?"
    - **camouflage:** freeze very still. "Camouflage helps the fox hide. What colour is its coat in the snow?"
    - **curl up:** curl into a ball on the floor. "The hedgehog curls up. What sticks out when it does?" (spines)
    - **lookout:** stand tall on tiptoe and look around. "The meerkat is on lookout. What is it watching for?"
-   - **herd:** shuffle close together with your neighbours. "The zebras live in a herd. Is it safer alone or together?"
+   - **herd:** shuffle close together with your neighbours. "Is it safer alone or together?"
    - **pack:** walk in a line behind a leader. "The wolves run as a pack."
-   - **roar:** a big lion roar (then quiet again). "The lion gives a big roar. Loud or quiet?"
+   - **roar:** a big lion roar, then quiet again. "Loud or quiet?"
    - **howl:** a soft wolf howl, chin up. "The wolf howls at night. Who is it calling to?" (its pack)
-   - **sleep:** hands under your cheek, eyes shut. "The fox can sleep. Where does it curl its tail?"
-   - **nocturnal:** eyes wide open, as if in the dark. "Badgers are nocturnal. When are they awake?"
-   - **hibernate:** curl up and snore very softly. "The hedgehog hibernates in winter. How long does it sleep?"
-4. This is the whole group. If the class is tiring, stop after **pack** and finish the last five in Lesson 16; the app
-   remembers the place.
+4. Stop after **howl**. The app remembers the place; sleep, nocturnal and hibernate open Lesson 16, straight after
+   its warm-up. (The class has already heard nocturnal and hibernate in the video.)
 
 **Look for:** children doing the action and telling a sense (sniff, listen) from a way to hide (hide, camouflage, curl
 up).
 
-**Swap:** hold up the Senses & Survival flashcards one at a time; the class does the action and a child says the word.
+**Swap:** hold up the Senses & Survival flashcards from sniff to howl; the class does the action and a child says the
+word.
 
-## Step 8 · Game: Bat Night Hunt
+## Step 7 · Game: Bat Night Hunt
 
 **Purpose:** use the senses in play: a bat is nocturnal and listens to find moths in the dark.
 
-1. Open step 8. Choose **Easy** (slow moths, nothing to bump into, and free echoes). Read the How to
-   play panel aloud the first time.
-2. Ask before playing: "Is it day or night?" (night) "Can the bat see in the dark?" (Not well: it listens.)
+1. Open step 7 (Easy: slow moths, nothing to bump into, and free echoes). Read the How to play panel aloud the first
+   time.
+2. Ask before playing: "Is it day or night?" (night) "How does the bat find moths in the dark?" (Bats can see, but at
+   night they mostly listen for echoes.)
 3. A child flies the bat. Each time the echo rings go out, the class whispers "echo!" and cups their ears. When a moth
    lights up, everyone points to it.
 4. Swap players each night. At dawn, ask: "Where does the bat go now?" (home to its roost to sleep) "What word means
@@ -186,18 +167,18 @@ up).
 
 **Look for:** children saying the bat listens, and using the word nocturnal.
 
-**Swap:** Detective, 10 words, with Teacher > Lesson set to **4. Moving and staying safe** and **Silhouette** reveal.
-"Like camouflage, the animal is hard to see. Who can spot it first?" Set it back to **All lessons** afterwards.
+**Swap:** Detective, 10 words, **Silhouette** reveal. The button shows only Lesson 4's words (Moving and staying safe).
+"Like camouflage, the animal is hard to see. Who can spot it first?"
 
-## Step 9 · Song break
+## Step 8 · Song break
 
 A second mammal song, standing up.
 
-## Step 10 · Sight words: Week 3 review and take-home sheet
+## Step 9 · Sight words: Week 3 review and take-home sheet
 
 **Purpose:** a quick review of this week's words before the sheet goes home.
 
-1. Open step 10. Read each word together with its action: nod for **yes**, shake for **no**, point to yourself for
+1. Open step 9. Read each word together with its action: nod for **yes**, shake for **no**, point to yourself for
    **I**, point to the door for **to**.
 2. Quick fire: point to a word and the class reads it. Then a child chooses a word for the class to find.
 3. Yes or no with this week's mammals: "Can a bat fly?" (yes) "Is a hedgehog nocturnal?" (yes) "Can a camel swim in
@@ -210,24 +191,25 @@ A second mammal song, standing up.
 
 **Swap:** Word Play Week 3 (happy and sad, day and night, watch, jump and jumped) as a quick replay.
 
-## Step 11 · Topic close: Knowledge & Safety: Senses & Survival
+## Step 10 · Topic close: Knowledge & Safety: Senses & Survival
 
 **Purpose:** close topic 4 with a short round on the survival words.
 
-1. Open step 11 (Knowledge & Safety > Senses & Survival). A fresh shuffled round starts.
-2. Run it as a class vote, as in step 2. About six to eight questions; the app keeps the place, and Lesson 16's warm-up
-   finishes the round.
-3. One question is about a curled-up hedgehog in the garden. Stop on it: "Why do we leave it alone? Who do we tell?"
-   (A grown-up.)
+1. Open step 10. A fresh shuffled round of Senses & Survival starts.
+2. Run it as a standing class vote, as in step 2. About six to eight questions; the app keeps the place, and Lesson
+   16's warm-up finishes the round.
+3. A question about sleep, nocturnal or hibernate is a sneak peek at Lesson 16's word cards: the class may know it from
+   the video.
+4. One question is about a curled-up hedgehog in the garden. Stop on it: "Why do we leave it alone? Who do we tell?"
+   (a grown-up)
 
 **Look for:** children giving a reason with a survival word ("It is safer in a herd").
 
-**Swap:** Which One Is It?, 10 words, with Teacher > Lesson set to **4. Moving and staying safe**. Set it back to **All
-lessons** afterwards.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 4's words (Moving and staying safe).
 
-## Step 12 · Remember: how mammals stay safe
+## Step 11 · Remember: how mammals stay safe
 
-1. Open step 12 (slide 100: hide, camouflage, curl up and lookout).
+1. Open step 11 (slide 100: hide, camouflage, curl up and lookout).
 2. Say the video's line together, with actions: "Sniff, hide, blend in, keep a lookout, and stay together."
 3. Partner talk: "Tell your partner one way a mammal stays safe, and which mammal does it."
 4. Exit question, one child at a time: "How does a hedgehog stay safe?" or "What does nocturnal mean?"
@@ -235,7 +217,7 @@ lessons** afterwards.
 
 **Swap:** The Hedgehog's Long Sleep: "What did the hedgehog do in autumn? In winter? In spring?"
 
-## Step 13 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -246,18 +228,19 @@ Sing the Goodbye song with the actions and wave goodbye.
 | Button | When |
 | --- | --- |
 | Craft: Paper plate hedgehog | Prepared in advance, for a longer session: "A hedgehog rolls into a ball to stay safe." |
-| Trace: Hedgehog (Draw & Trace, Easy) | Fine motor practice. |
+| Storybook: Who's Awake at Night? | "Who was awake? How did each one find food?" |
 | Storybook: The Fox Who Changed Her Coat | Camouflage in every season. |
-| Colour by number: Hedgehog (on screen) | A quiet finish. |
+| Listen & Read: A hedgehog sleeps all winter | Say it together; a calm finish. |
+| Trace: Hedgehog (Draw & Trace, Easy) | Fine motor practice. |
 
 ## Checking understanding
 
-The exit question in step 12. A child who names a way to stay safe and a mammal that uses it has met objective 2; a
+The exit question in step 11. A child who names a way to stay safe and a mammal that uses it has met objective 2; a
 child who says what nocturnal or hibernate means has met objective 3. Note children who cannot yet, and ask them first
 in Lesson 16's warm-up.
 
 **Next lesson's recall:** Lesson 16 starts with Knowledge & Safety > Senses & Survival (Continue), about six to eight
-questions as a class vote, on the words taught in step 7.
+questions as a standing class vote, on the words taught in step 6 (sniff to howl).
 
 ## Support and extend
 
@@ -279,14 +262,13 @@ home today.
 | 1 | `{ song: "hello-3" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "movement" }` · swap: `{ deck: "full", slide: 95 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "mongooses" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "staying-safe" }` · swap: `{ video: "night" }` |
-| 5 | `{ deck: "full", slide: 97 }` · swap: `{ mode: "wheel", group: "survival" }` |
-| 6 | `{ song: "theme-5" }` |
-| 7 | `{ words: "survival" }` · swap: `{ media: "flashcards", scope: "survival" }` |
-| 8 | `{ game: "bat", level: "easy" }` · swap: `{ mode: "detective", count: 10, reveal: "silhouette", scope: { lesson: "moving" } }` |
-| 9 | `{ song: "theme-6" }` |
-| 10 | `{ phonics: "sight", week: 3 }` (print: the Week 3 sheet from this week page) · swap: `{ wordplay: 3 }` |
-| 11 | `{ knowledge: "survival" }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` |
-| 12 | `{ deck: "full", slide: 99 }` · swap: `{ video: "hedgehog-sleep" }` |
-| 13 | `{ song: "goodbye-3" }` |
-| Extras | `{ craft: "paper-plate-hedgehog" }` · `{ arts: "trace", item: "easy-06-hedgehog" }` · `{ video: "arctic-fox" }` · `{ arts: "pixels", item: "hedgehog" }` |
+| 4 | `{ video: "staying-safe" }` · swap: `{ deck: "full", slide: 97 }` |
+| 5 | `{ song: "theme-5" }` |
+| 6 | `{ words: "survival" }` · swap: `{ media: "flashcards", scope: "survival" }` |
+| 7 | `{ game: "bat", level: "easy" }` · swap: `{ mode: "detective", count: 10, reveal: "silhouette", scope: { lesson: "moving" } }` |
+| 8 | `{ song: "theme-6" }` |
+| 9 | `{ phonics: "sight", week: 3 }` (print: the Week 3 sheet from this week page) · swap: `{ wordplay: 3 }` |
+| 10 | `{ knowledge: "survival" }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` |
+| 11 | `{ deck: "full", slide: 99 }` · swap: `{ video: "hedgehog-sleep" }` |
+| 12 | `{ song: "goodbye-3" }` |
+| Extras | `{ craft: "paper-plate-hedgehog" }` · `{ video: "night" }` · `{ video: "arctic-fox" }` · `{ phonics: "reading", line: "read-16" }` · `{ arts: "trace", item: "easy-06-hedgehog" }` |

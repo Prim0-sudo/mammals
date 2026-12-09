@@ -1,8 +1,7 @@
 # Lesson 8 · Week 2, Day 3 · Plant-eaters and meat-eaters
 
-Draft, revision 1 (9 December 2026). Follows the layout of LESSON-01.md and row 8 of OUTLINE.md. No times: steps not
-reached today carry over to the start of Lesson 9. Every step uses only what is in INVENTORY.md. This is the last
-lesson of topic 2 (Mothers and young), so it ends with a short Knowledge round on mothers and babies.
+The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last lesson of
+topic 2 (Mothers and young), so it ends with a short Knowledge round on mothers and babies.
 
 **Topic lesson:** 2. Mothers and young · **New words:** Food & Feeding (last part: chew to prey) · **Sight words:** Week 2
 
@@ -20,7 +19,7 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the pig and
   hippopotamus cards.
-- Space to move: the fox-and-rabbit game in step 6 needs a clear patch of floor.
+- Space to move: the fox-and-rabbits game in step 6 needs a clear patch of floor.
 
 ## Key words
 
@@ -31,12 +30,12 @@ chew, graze, gnaw, drink, plant-eater, meat-eater, predator, prey, hunt, teeth
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Knowledge & Safety: Food & Feeding | Slides: Food & Feeding quick checks |
+| 2 | Recall: Knowledge & Safety: Food & Feeding | Slides: Food & Feeding quick checks |
 | 3 | Picture Pick: Pigs & hippos | Meet the Mammals flashcards |
 | 4 | Storybook: The Squirrel's Secret Nuts | Slides: Graze, gnaw, drink and plant-eater |
 | 5 | Song break | — |
 | 6 | Meet the Words: Food & Feeding | Slides: Meat-eater, predator and prey |
-| 7 | Sort It: Home or food? (10 words) | Burrow Dash (Easy) |
+| 7 | Game: Burrow Dash (Easy) | Sort It: Home or food? (10 words) |
 | 8 | Song break | — |
 | 9 | Word Play: Week 2 | Sight words: Week 2 |
 | 10 | Topic close: Knowledge & Safety: Mothers & Young | Game: Nursery Round-up (Easy) |
@@ -52,30 +51,31 @@ Steps not reached today carry over to the start of Lesson 9 (after the Hello son
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class today's big question:
 "Some mammals eat plants. Some eat other animals. Today we find out: who eats what?"
 
-## Step 2 · Knowledge & Safety: Food & Feeding
+## Step 2 · Recall: Knowledge & Safety: Food & Feeding
 
 **Purpose:** recall the food words from Lesson 7 (grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass,
 krill, water).
 
 1. Open step 2. The Food & Feeding card has 13 questions, in a shuffled order.
-2. Read the question and the three answers aloud, pointing to each answer as you read it.
-3. Class vote: children hold up one, two or three fingers for the answer they choose. Count, then a child taps the
-   answer most of the class chose. Read the explanation aloud.
-4. Ask one child: "How did you know?"
-5. If a child is stuck, give a leading question:
+2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms
+   out wide for the second, crouch down for the third. Children make the move for their answer; a child taps the
+   class choice. Read the explanation aloud, and ask one child: "How did you know?"
+3. If a child is stuck, give a leading question:
    - "Think of the video. What do cows munch all day long?"
    - "A giraffe has a very long neck. What does it reach with it?"
    - "Where does seagrass grow: in the sea, or on a mountain?"
-6. Some questions use today's new words (plant-eaters, meat-eater, predator, gnaw, graze). Let the class guess, then
-   say: "That is one of today's words. Listen out for it."
-7. The hedgehog question says never give a hedgehog milk. Stop on it: "Why not?" (It makes them ill.)
-8. Stop after about six to eight questions. (The topic close in step 10 opens a different Knowledge card, so the app
+4. Some questions are a sneak peek at today's new words (plant-eaters, meat-eater, predator, gnaw, graze). Let the
+   class guess, then say: "That is one of today's words. Listen out for it."
+5. The hedgehog question says never give a hedgehog milk. Stop on it: "Why not?" (it makes them ill)
+6. Stop after about six to eight questions. (The topic close in step 10 opens a different Knowledge card, so the app
    will not keep today's place in Food & Feeding. That is fine: Lesson 9 plays Food & Feeding again.)
+7. Before you open the next step, everyone does three of yesterday's actions (munch grass, stretch for a leaf, lap
+   water), then sits.
 
 **Look for:** children matching animals to foods without the pictures.
 
-**Swap:** full deck slides 80 and 81, the two Food & Feeding quick checks. Vote with fingers, then click once to show
-the answer.
+**Swap:** Whole topic slides 80 and 81, the two Food & Feeding quick checks. Choose with the moves, then tap once to
+show the answer.
 
 ## Step 3 · Picture Pick: Pigs & hippos
 
@@ -85,17 +85,13 @@ the answer.
 2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen**.
 3. Tap the **magnifier** to zoom in. Ask: "What can you see? Tell me about this animal."
 4. Let children describe it in their own words. If they get stuck, move to leading questions:
-   - **Snout:** "Look at its nose. What shape is it? What do you think a pig does with its snout?" (Sniffs and digs
-     in the soil, looking for food.)
-   - **Tusks:** "Can you see tusks? Are they straight or curly? How many?" (The warthog has big curved tusks; the
-     babirusa's top tusks grow up through its snout.)
-   - **Coat and colour:** "Is its coat bristly or smooth? What colour?" (The wild boar is bristly; the red river hog is
-     bright orange with white tufts on its ears.)
-   - **Size:** "Big or small? Long legs or short legs?" (This family has big heads, short legs and thick skin.)
-5. Ask one comparing question: "How is a wild boar different from a farm pig?" (A bristly coat and small tusks.) For a
-   hippopotamus: "Where does it spend much of the day?" (In water; it comes up for air.)
-6. Tap **Next** and spin again. Aim for three or four animals.
-7. Everyone snuffles their nose along the floor like a pig hunting for food.
+   - **Snout:** "What do you think a pig does with its snout?" (sniffs and digs in the soil, looking for food)
+   - **Tusks:** "Can you see tusks? Straight or curly?" (the warthog has big curved tusks)
+   - **Coat:** "Bristly or smooth? What colour?" (the red river hog is bright orange with white ear tufts)
+   - **Size:** "Big or small? Long legs or short legs?" (big heads, short legs and thick skin)
+   - **Hippopotamus:** "Where does it spend much of the day?" (in water; it comes up for air)
+5. Tap **Next** and spin again. Aim for two animals.
+6. Everyone snuffles their nose along the floor like a pig hunting for food.
 
 **Look for:** children using snout, tusk and short and long.
 
@@ -108,19 +104,19 @@ the answer.
 1. Before you play it, ask: "What do you think a squirrel eats? Where do you think it keeps its food?"
 2. Play the story. Then ask the open question first: "What happened in the story?"
 3. Leading questions:
-   - "Where does the red squirrel live?" (High in an oak tree.)
-   - "What is in the wood in autumn?" (Nuts and acorns.)
-   - "Did she eat all the nuts?" (No, she hid most of them.) "How did she hide them?" (Dug a hole, popped in a nut,
-     patted the soil down.)
-   - "How did she find a nut in the snow?" (She sniffed for it.)
-   - "What happened to the nut she forgot?" (It grew into a new oak tree.)
-4. Act it out together: dig, pop, pat; dig, pop, pat; then shiver (winter), sniff, dig up a nut and nibble it.
-5. Thinking question: "The squirrel eats nuts and seeds. Does it eat plants, or other animals?" (Plants.) "Today we
+   - "Where does the red squirrel live?" (high in an oak tree)
+   - "Did she eat all the nuts?" (no, she hid most of them) "How did she hide them?" (dug a hole, popped in a nut,
+     patted the soil down)
+   - "How did she find a nut in the snow?" (she sniffed for it)
+   - "What happened to the nut she forgot?" (it grew into a new oak tree)
+4. Act it out together, standing: dig, pop, pat; dig, pop, pat; then shiver (winter), sniff, dig up a nut and nibble
+   it.
+5. Thinking question: "The squirrel eats nuts and seeds. Does it eat plants, or other animals?" (plants) "Today we
    learn a word for that: plant-eater."
 
 **Look for:** children retelling in order: autumn, hide, winter, find, spring, tree.
 
-**Swap:** full deck slides 78 and 79 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
+**Swap:** Whole topic slides 78 and 79 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
 word with an action, then ask: "Is a squirrel a plant-eater or a meat-eater?"
 
 ## Step 5 · Song break
@@ -135,45 +131,38 @@ Everyone stands up. Play a mammal song and move to it.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Every word today is something to do or be. Do the action for each:
-   - **chew:** "This horse is chewing hay. What does it chew with?" (Its teeth.) Everyone chews slowly.
-   - **graze:** "The sheep has its head down. What is it doing?" (Eating grass.) Walk slowly, head down, nibbling.
-   - **gnaw:** "A beaver gnaws a tree trunk. What does it use?" (Its front teeth.) Gnaw a pretend log with your front
-     teeth.
-   - **drink:** "How does the cat drink?" (It laps water from a bowl.) Lap like a cat.
-   - **plant-eater:** "The rabbit is nibbling a leaf. A rabbit eats only plants. What other plant-eaters do you know?"
-     (A cow, a horse, a squirrel.) Thumbs up for plants.
-   - **meat-eater:** "What has the seal got in its mouth?" (A fish.) "A seal eats other animals. It is a meat-eater."
-   - **predator:** "The fox is creeping low through the grass. What is it doing?" (Hunting.) Creep low and slow.
-   - **prey:** "This rabbit is sitting up, ears raised. Why?" (It is watching out for the fox.) Sit up tall, hands up
-     like ears, and freeze.
+   - **chew:** "What does the horse chew with?" (its teeth) Everyone chews slowly.
+   - **graze:** "The sheep has its head down. What is it doing?" (eating grass) Head down, nibbling.
+   - **gnaw:** "What does the beaver use?" (its front teeth) Gnaw a pretend log.
+   - **drink:** "How does the cat drink?" (it laps water from a bowl) Lap like a cat.
+   - **plant-eater:** "A rabbit eats only plants. What other plant-eaters do you know?" (a cow, a horse, a squirrel)
+   - **meat-eater:** "What has the seal got in its mouth?" (a fish) "A seal eats other animals."
+   - **predator:** "The fox is creeping low through the grass. What is it doing?" (hunting) Creep low and slow.
+   - **prey:** "This rabbit is sitting up, ears raised. Why?" (it is watching out for the fox) Sit up tall and freeze.
 4. Prey is the last card: the Food & Feeding words are now finished.
 5. Fox and rabbits: the children are rabbits, grazing on the floor. You are the fox, creeping. When you say "Fox!",
    every rabbit freezes. Ask: "Who is the predator? Who is the prey?" Let a child be the fox for a second turn.
 
 **Look for:** children saying "the fox is the predator" and "the rabbit is the prey" the right way round.
 
-**Swap:** full deck slide 79 (Meat-eater, predator and prey), then the fox-and-rabbits game.
+**Swap:** Whole topic slide 79 (Meat-eater, predator and prey), then the fox-and-rabbits game.
 
-## Step 7 · Sort It: Home or food? (10 words)
+## Step 7 · Game: Burrow Dash (Easy)
 
-**Purpose:** sort words by what they name: something mammals eat, or a place they live. It also opens tomorrow's topic,
-homes.
+**Purpose:** practise today's words in a game: the rabbit is a plant-eater and prey, and hides from a predator.
 
-1. If Settings > Teacher > Lesson is still set from an earlier step, clear it first, so both home and food words come
-   up.
-2. Open step 7. Choose **Home or food?**, then **10** words. Tap the **i** button and read the teacher note: a place
-   where mammals rest and raise their young, or something they eat or drink.
-3. For each word, the class shows its answer first: hands make a roof over your head for **Home**, rub your tummy for
-   **Food**. Then a child taps the group.
-4. Ask: "How do you know?" ("Nuts are food: the squirrel eats them.")
-5. Many home words are new (burrow, sett, drey, holt). Say: "That is a home word. Look at the picture: who do you think
-   lives there? We learn the homes tomorrow."
-6. Milk comes up as a food. Ask: "Who drinks milk?" (Baby mammals.)
+1. Open step 7. It opens Mammal Games > Burrow Dash on **Easy**. Read the How to play panel aloud the first time.
+2. Before you start, ask: "The rabbit eats leaves. Is it a plant-eater or a meat-eater?" "Who hunts the rabbit?" On
+   Easy, only the eagle comes.
+3. A child plays: tap to hop over stones; when the eagle cries and its shadow comes, swipe down or tap **Hide** near a
+   burrow. The class helps by calling "Hop!" and "Hide!"
+4. After each round, ask: "Who was the predator? Who was the prey? Why did the rabbit hide?"
+5. Give two or three children a turn.
 
-**Look for:** children sorting the food words without help.
+**Look for:** children using predator, prey and plant-eater about the game.
 
-**Swap:** Burrow Dash, **Easy**. The rabbit eats leaves and hides in burrows from the eagle and the fox. Ask: "Is the
-rabbit a plant-eater or a meat-eater? Who are the predators?"
+**Swap:** Sort It > Home or food?, 10 words. The class shows its answer first (hands make a roof for **Home**, rub
+your tummy for **Food**), then a child taps. Home words such as burrow, sett and drey are a sneak peek at tomorrow.
 
 ## Step 8 · Song break
 
@@ -189,9 +178,9 @@ A second mammal song, standing up.
    - **small** and **little** mean nearly the same: show a little gap between finger and thumb. "A krill is small. A
      krill is little."
    - **ring** has two meanings: a bell can ring (ring a pretend bell), and you can wear a ring (point to your finger).
-   - **run** and **ran:** run on the spot. "Today I run. Yesterday I ...?" (Ran.)
+   - **run** and **ran:** run on the spot. "Today I run. Yesterday I ...?" (ran)
 2. Do the **Find the word** check, with children taking turns at the screen.
-3. Link to the week's sight words: "The dog ran up the hill." Who can find **the** and **dog** on the week page?
+3. Link to the week's sight words: "The dog ran up the hill." Who can find **the** and **dog**?
 
 **Look for:** children giving the opposite without help (up, down; open, shut).
 
@@ -202,25 +191,25 @@ A second mammal song, standing up.
 **Purpose:** close topic 2 with a short round on mothers and babies.
 
 1. Open step 10. The class finished the Mothers & Young card in Lesson 7, so it starts again with a fresh shuffle.
-2. Run it as a quick class vote, as in step 2: read, fingers up, a child taps, read the explanation.
+2. Everyone stands and chooses with the moves, as in step 2. Read the explanation aloud.
 3. Go faster this time. Play about five or six questions, then stop.
 4. Praise what the class now knows: "You know the names of ten baby animals. And every mammal baby drinks...?"
-   (Milk.)
+   (milk)
 
-**Look for:** quick, confident votes; any baby name still causing trouble.
+**Look for:** quick, confident choices; any baby name still causing trouble.
 
-**Swap:** Nursery Round-up, **Easy** (three babies and their mothers). A child taps; the class says the baby's name and
-its mother.
+**Swap:** Nursery Round-up on **Easy** (three babies and their mothers). A child taps; the class says the baby's name
+and its mother.
 
 ## Step 11 · Remember: who eats what
 
-1. Open step 11: full deck slide 79 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
+1. Open step 11: Whole topic slide 79 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
    one?"
 2. Children turn to a partner and each tell one plant-eater and one meat-eater.
 3. Exit question, one child at a time: "A fox hunts a rabbit. Which one is the predator?" Or: "Is a cow a plant-eater
    or a meat-eater? How do you know?"
 
-**Swap:** Which One Is It?, 10 words, with Settings > Teacher > Lesson set to **2. Mothers and young**.
+**Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words.
 
 ## Step 12 · Goodbye song
 
@@ -233,8 +222,8 @@ Sing the Goodbye song with the actions and wave goodbye.
 | Button | When |
 | --- | --- |
 | Trace: Squirrel with a nut (Draw & Trace, Medium) | Fine motor practice; links to the story. |
-| Colour by number: Pig (on screen) | A quiet finish; links to the animal of the day. |
-| Colour by number: Mouse (on screen) | "A mouse gnaws seeds. Is it a plant-eater?" |
+| Trace: Pig (Draw & Trace, Easy) | Links to the animal of the day. |
+| Colour by number: Pig (on screen) | A quiet finish. |
 | Trace: Rabbit (Draw & Trace, Easy) | Fine motor practice: "Predator or prey?" |
 
 ## Checking understanding
@@ -268,10 +257,10 @@ about today's words (plant-eater, meat-eater, predator, gnaw, graze).
 | 4 | `{ video: "squirrel" }` · swap: `{ deck: "full", slide: 77 }` |
 | 5 | `{ song: "theme-3" }` |
 | 6 | `{ words: "food" }` · swap: `{ deck: "full", slide: 78 }` |
-| 7 | `{ mode: "sort", rule: "home-or-food", count: 10 }` · swap: `{ game: "dash", level: "easy" }` |
+| 7 | `{ game: "dash", level: "easy" }` · swap: `{ mode: "sort", rule: "home-or-food", count: 10 }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ wordplay: 2 }` · swap: `{ phonics: "sight", week: 2 }` |
 | 10 | `{ knowledge: "life-cycle" }` · swap: `{ game: "nursery", level: "easy" }` |
 | 11 | `{ deck: "full", slide: 78 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 12 | `{ song: "goodbye-2" }` |
-| Extras | `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "pixels", item: "pig" }` · `{ arts: "pixels", item: "mouse" }` · `{ arts: "trace", item: "easy-05-rabbit" }` |
+| Extras | `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "trace", item: "easy-04-pig" }` · `{ arts: "pixels", item: "pig" }` · `{ arts: "trace", item: "easy-05-rabbit" }` |

@@ -34,7 +34,7 @@ mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm
 | --- | --- | --- |
 | 1 | Hello song | — |
 | 2 | Picture Pick: Cat family | Meet the Mammals flashcards |
-| 3 | Slides: Start here | Videos: What is a mammal? and Mammal bodies |
+| 3 | Slides: Start here | Video: What is a mammal? |
 | 4 | Song break | — |
 | 5 | Meet the Words: Bodies Up Close | Video: What is a mammal? |
 | 6 | Game: Mammal Check-up | Sort It: Mammal or not? (10 words) |
@@ -68,7 +68,7 @@ big question: "Today we are going to find out: what is a mammal?"
    - **Feet:** "Look at its feet. Big or small? Can you see claws?"
 5. Ask one comparing question: "What makes this cat different from a house cat?" (For a lynx: a short tail, tufts
    on its ears, big furry feet for walking on snow.)
-6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
+6. Tap **Next** and spin again. Aim for two animals, with a different child answering each time.
 
 **Look for:** children using the words fur, tail, ears, whiskers, eyes and feet.
 
@@ -93,8 +93,8 @@ big question: "Today we are going to find out: what is a mammal?"
 
 **Look for:** children giving a reason, not only a thumb.
 
-**Swap:** play the narrated videos "What is a mammal?" and "Mammal bodies" (3 minutes together), then go back to slides
-9 to 13 for the votes.
+**Swap:** play the narrated video "What is a mammal?", then open Start here (Media > Presentation) at slides 9 to 13
+for the votes.
 
 ## Step 4 · Song break
 
@@ -109,8 +109,8 @@ Everyone stands up. Play a mammal song and move to it.
    its meaning and its sentence. Everyone says the word together.
 3. Find it on a real body when you can: "Show me your ear. Your nose. Your tongue." "Who has a pet with whiskers?"
 4. Ask one question per card: "Which animals have spines?" "Do we have fur, or hair?" "What is a backbone for?"
-5. Stop after about ten or twelve words (fur up to whiskers is a good place). The app remembers the place; the next
-   lesson that teaches body words carries on from there.
+5. Stop after **whiskers** (fur to whiskers is fourteen words; if the class tires sooner, **nose** is a good place).
+   The app remembers the place; Lesson 2 carries on from there.
 
 **Look for:** children saying the word and pointing to the part.
 

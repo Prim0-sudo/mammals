@@ -1,7 +1,6 @@
 # Lesson 7 · Week 2, Day 2 · What mammals eat
 
-Draft, revision 1 (9 December 2026). Follows the layout of LESSON-01.md and row 7 of OUTLINE.md. No times: steps not
-reached today carry over to the start of Lesson 8. Every step uses only what is in INVENTORY.md.
+The step table is what the app shows as buttons; the step details are the teacher PDF.
 
 **Topic lesson:** 2. Mothers and young · **New words:** Food & Feeding (first part: grass to water) · **Sight words:** Week 2
 
@@ -31,12 +30,12 @@ food, grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass, krill, wat
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Knowledge & Safety: Mothers & Young | Mother-and-baby calling game |
+| 2 | Recall: Knowledge & Safety: Mothers & Young | Slides: Mothers & Young quick checks |
 | 3 | Picture Pick: Giraffes & okapi | Meet the Mammals flashcards |
-| 4 | Video: What mammals eat, then Slides: Food & Feeding | Slides only: Food & Feeding |
+| 4 | Video: What mammals eat | Slides: Food & Feeding |
 | 5 | Song break | — |
 | 6 | Meet the Words: Food & Feeding | Food & Feeding flashcards |
-| 7 | Picture Pick: Food & Feeding | Flip the Tiles: Food & Feeding (10 words) |
+| 7 | Flip the Tiles: Food & Feeding (10 words) | Picture Pick: Food & Feeding |
 | 8 | Song break | — |
 | 9 | Sight words: Week 2 | Word Play: Week 2 |
 | 10 | Remember the food | Which One Is It? (10 words) |
@@ -51,27 +50,29 @@ Steps not reached today carry over to the start of Lesson 8 (after the Hello son
 Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class today's big question:
 "What did you have for breakfast? Today we find out: what do mammals eat?"
 
-## Step 2 · Knowledge & Safety: Mothers & Young
+## Step 2 · Recall: Knowledge & Safety: Mothers & Young
 
 **Purpose:** recall the baby names from Lesson 6 (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey).
 
 1. Open step 2. The Mothers & Young card shows **Continue**: it carries on from where Lesson 6 stopped. About four to
    six questions are left.
-2. Read the question and the three answers aloud, pointing to each answer as you read it.
-3. Class vote: children hold up one, two or three fingers for the answer they choose. Count, then a child taps the
-   answer most of the class chose. Read the explanation aloud.
-4. Ask one child: "How did you know?"
-5. If a child is stuck, give a leading question:
+2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms
+   out wide for the second, crouch down for the third. Children make the move for their answer; a child taps the
+   class choice. Read the explanation aloud, and ask one child: "How did you know?"
+3. If a child is stuck, give a leading question:
    - "Think of the story. Where did the joey grow?"
    - "A fawn has white spots. Is it a baby deer or a baby sheep?"
    - "A baby horse stands up soon after it is born. What is it called?"
-6. When the card is finished, the app shows the score. If there is time, say a mother and let the class call out the
-   baby: "Pig!" (Piglet.) "Seal!" (Pup.) "Bear!" (Cub.)
+4. When the card is finished, the app shows the score. Then say a mother and let the class call out the baby: "Pig!"
+   (piglet) "Seal!" (pup) "Bear!" (cub)
+5. Before you open the next step, everyone does three of yesterday's actions (wobble like a foal, freeze like a fawn,
+   hop like a joey), then sits.
 
 **Look for:** children answering the baby names that were new yesterday.
 
-**Swap:** the mother-and-baby calling game on its own: you say a mother, the class calls out her baby. Then swap: you
-say a baby, a child says the mother.
+**Swap:** Whole topic slides 72 and 73, the two Mothers & Young quick checks ("What is a young cat called?" and "What
+is a young dog called?"). Choose with the moves, then tap once to show the answer. Then play the mother-and-baby
+calling game: you say a mother, the class calls out her baby.
 
 ## Step 3 · Picture Pick: Giraffes & okapi
 
@@ -82,46 +83,41 @@ food.
 2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen**.
 3. Tap the **magnifier** to zoom in. Ask: "What can you see? Tell me about this animal."
 4. Let children describe it in their own words. If they get stuck, move to leading questions:
-   - **Neck:** "Look at its neck. Long or short? Why do you think it is so long?"
-   - **Patches:** "What shape are its patches? Round, jagged, or neat squares?" (The Masai giraffe has jagged,
-     leaf-shaped patches; the southern giraffe has round, star-edged ones; the northern giraffe has neat, pale-edged
-     ones.)
+   - **Neck:** "Long or short? Why do you think it is so long?"
+   - **Patches:** "What shape are its patches? Round, jagged, or neat?" (the Masai giraffe has jagged, leaf-shaped
+     patches)
    - **Legs:** "Long or short? How many?" Count the legs together.
-   - **Head:** "Can you see the little horns on its head? What colour are its ears?"
-5. Ask one comparing question when the okapi comes up: "Is this a giraffe? How is it different?" (A shorter neck,
-   stripes on its legs; it lives in the forest.)
-6. Tap **Next** and spin again. Aim for three or four animals.
-7. Everyone stretches up as tall as a giraffe and reaches for leaves at the top of a tree. "What do you think a
+   - **Head:** "Can you see the little horns on its head?"
+   - **Okapi:** "Is this a giraffe? How is it different?" (a shorter neck, stripes on its legs; it lives in the
+     forest)
+5. Tap **Next** and spin again. Aim for two animals.
+6. Everyone stretches up as tall as a giraffe and reaches for leaves at the top of a tree. "What do you think a
    giraffe eats?"
 
 **Look for:** children describing patterns (patches, stripes) and size (tall, long).
 
 **Swap:** hold up the giraffe flashcards one at a time and ask the same questions.
 
-## Step 4 · Video: What mammals eat, then Slides: Food & Feeding
+## Step 4 · Video: What mammals eat
 
 **Purpose:** teach that mammals eat plants or other animals, and every mammal needs water.
 
 1. Open step 4. Play the narrated video "What mammals eat".
-2. Pause when the narrator says "Quick question!" (What does a cow eat?) and "Your turn!" (A lion hunts other animals.
-   What do we call it?). Let the class answer before you play on.
+2. Pause it yourself when you hear "Quick question!" (What does a cow eat?) and "Your turn!" (A lion hunts other
+   animals. What do we call it?). Let the class answer before you play on.
 3. After the video, ask the open question first: "What foods did you hear?" Then leading questions:
-   - "What do cows and sheep munch all day long?" (Grass.)
-   - "What do pandas eat lots and lots of?" (Bamboo.)
-   - "What do squirrels and mice gnaw on?" (Nuts and seeds.)
-   - "What do big whales eat by the mouthful?" (Krill, tiny sea animals.)
-   - "What does every mammal need?" (Water.)
-4. Open the full deck at slide 74 (Food & Feeding). The teacher note says: ask what the class already knows. Ask:
-   "What does your pet eat?"
-5. Slides 75, 76 and 77 show the food words four at a time. Read each word and point to its picture. Children do a
-   quick action for each: munch (grass), stretch up (leaf), crack and nibble (nuts), slurp (water).
-6. Skip slides 78 and 79 (graze, gnaw, drink, plant-eater, meat-eater, predator, prey): those words are tomorrow's.
-   Use the Jump to menu to go to slides 80 and 81, the two quick checks ("What does a cow eat?" and "Where does a
-   dugong find seagrass to eat?"). Vote with fingers, then click once to show the answer.
+   - "What do cows and sheep munch all day long?" (grass)
+   - "What do pandas eat lots and lots of?" (bamboo)
+   - "What do squirrels and mice gnaw on?" (nuts and seeds)
+   - "What do big whales eat by the mouthful?" (krill, tiny sea animals)
+   - "What does every mammal need?" (water)
 
 **Look for:** children linking an animal to its food ("Pandas eat bamboo").
 
-**Swap:** the slides alone (74 to 77, then 80 and 81), with your own talk instead of the video.
+**Swap:** Slides: Whole topic at slide 74 (Food & Feeding). Ask: "What does your pet eat?" Slides 75 to 77 show the
+food words four at a time: read each word and do a quick action (munch for grass, stretch up for leaf, nibble for
+nuts, slurp for water). On slide 77, leave chew for tomorrow. Skip slides 78 and 79 (tomorrow's words) and use **Jump
+to** for the quick checks on slides 80 and 81.
 
 ## Step 5 · Song break
 
@@ -135,19 +131,17 @@ Everyone stands up. Play a mammal song and move to it.
 2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
    its meaning and its sentence. Everyone says the word together.
 3. Ask one question or do one action per card:
-   - **grass:** "Who eats grass?" (The cow.) Everyone munches slowly like a cow.
-   - **hay:** "Hay is dried grass. Is it green or golden?" (Golden.) "Which animal eats hay?" (The horse.)
-   - **bamboo:** "Who eats bamboo?" (The giant panda.) "A panda eats bamboo for about half of every day!"
-   - **leaf:** "Who stretches up to eat leaves?" (Our giraffe.) Stretch up tall.
-   - **fruit:** "What fruit do you like? What is inside an apple?" (Seeds.) Show the cut apple if you brought one.
-   - **berries:** "What colour are these berries? Are they big or small? Soft or hard?" (Small, soft, shiny
-     blackberries.) "The bear eats berries."
-   - **seed:** "What can grow from a seed?" (A new plant.) "Who finds a seed?" (The mouse.)
-   - **nuts:** "Nuts have hard shells. Who hides nuts?" (The squirrel.) Pretend to crack a nut with your teeth.
-   - **seagrass:** "Where does seagrass grow?" (Under the water, in shallow seas.) "Who eats it?" (The dugong.)
-   - **krill:** "Krill are tiny sea animals. Who eats them?" (Whales.) "The biggest animal eats some of the
-     smallest!"
-   - **water:** "Which mammals need water?" (All of them.) Lap like a cat drinking from a bowl.
+   - **grass:** "Who eats grass?" (the cow) Everyone munches slowly like a cow.
+   - **hay:** "Hay is dried grass. Which animal eats hay?" (the horse)
+   - **bamboo:** "Who eats bamboo?" (the giant panda)
+   - **leaf:** "Who stretches up to eat leaves?" (our giraffe) Stretch up tall.
+   - **fruit:** "What is inside an apple?" (seeds) Show the cut apple if you brought one.
+   - **berries:** "Big or small? Soft or hard?" (small, soft, shiny blackberries) "The bear eats berries."
+   - **seed:** "What can grow from a seed?" (a new plant)
+   - **nuts:** "Nuts have hard shells. Who hides nuts?" (the squirrel) Pretend to crack a nut.
+   - **seagrass:** "Where does seagrass grow?" (under the water, in shallow seas) "Who eats it?" (the dugong)
+   - **krill:** "Krill are tiny sea animals. Who eats them?" (whales)
+   - **water:** "Which mammals need water?" (all of them) Lap like a cat drinking from a bowl.
 4. Stop after **water**, before chew. The app remembers the place; Lesson 8 carries on from **chew**.
 5. Use the sight word **like**: "The panda likes bamboo. What do you like?" Two or three children say "I like ...".
 
@@ -155,25 +149,22 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Swap:** the Food & Feeding picture flashcards. Hold up each card from grass to water: "What is it? Who eats it?"
 
-## Step 7 · Picture Pick: Food & Feeding
+## Step 7 · Flip the Tiles: Food & Feeding (10 words)
 
-**Purpose:** use the food words: read the word, then say who eats it.
+**Purpose:** use the food words in a memory game, then say who eats each one.
 
-1. Open step 7. Picture Pick opens on the Food & Feeding words. Choose **Picture Reel** (or **Field Basket** for a
-   change).
-2. A child taps **Spin**. When it stops, the class reads the word together. Point to the first letter: "What sound does
-   it start with?"
-3. Ask: "Who eats this?" Then the class acts the animal: munch like a cow for grass, stretch like a giraffe for a leaf,
-   nibble like a mouse for a seed, open wide like a whale for krill.
-4. Ask a thinking question now and then: "Would you eat this?" (Fruit, yes; hay, no!) "Is it a plant?"
-5. Some words from tomorrow may come up (chew, graze, plant-eater). Read them and say: "We will learn that one
+1. Open step 7. It opens Flip the Tiles on Food & Feeding, a board of **10 words**.
+2. A child turns two tiles. Before turning the second, ask the class: "Where do you think the match is?"
+3. When a pair matches, the class names the picture together, then acts the animal that eats it: munch like a cow for
+   grass, stretch like a giraffe for a leaf, nibble like a mouse for a seed, open wide like a whale for krill.
+4. Some of tomorrow's words may come up (chew, graze, plant-eater). Say them and add: "We will learn that one
    tomorrow."
-6. Give each child a turn to spin if you can.
+5. Ask a thinking question now and then: "Would you eat this?" (fruit, yes; hay, no!) "Is it a plant?"
 
-**Look for:** children reading the word with the picture and naming an animal for it.
+**Look for:** children naming the picture and an animal that eats it.
 
-**Swap:** Flip the Tiles, Food & Feeding, a board of 10 words. When a child finds a pair, the class says the word and
-who eats it.
+**Swap:** Picture Pick on the Food & Feeding words. A child taps **Spin**. When it stops, the class names the
+picture; point to the first letter and say its sound together. Then ask: "Who eats this?"
 
 ## Step 8 · Song break
 
@@ -186,9 +177,9 @@ A second mammal song, standing up.
 1. Open step 9. Tap each word to hear it: **has, the, like, dog, ball**. Say them together. Point and ask: "Which word
    is this?"
 2. Do the **Find the word** check, with children taking turns at the screen.
-3. Read the **-ed** family together: red, bed, fed, Ted. Ask: "What sound is the same at the end?" (-ed.)
+3. Read the **-ed** family together: red, bed, fed, Ted. Ask: "What sound is the same at the end?" (-ed)
 4. Listening game: children stand up each time they hear an -ed word, and sit down for any other word. Say: "red, bed,
-   cat, fed, dog, Ted, sun, bed." Then try it with a lie-down: "When you hear **bed**, lie down and snore!"
+   cat, fed, dog, Ted, sun, bed." Then: "When you hear **bed**, lie down and snore!"
 5. Make a silly sentence together: "Ted the dog is fed in bed."
 
 **Look for:** children standing for the -ed words only.
@@ -197,12 +188,12 @@ A second mammal song, standing up.
 
 ## Step 10 · Remember the food
 
-1. Open step 10: full deck slide 75 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
+1. Open step 10: Whole topic slide 75 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
 2. Children turn to a partner and each tell one animal and its food.
 3. Exit question, one child at a time: "What did you eat today? Did you eat a plant?" Then: "What does every mammal
-   need to drink?" (Water.)
+   need to drink?" (water)
 
-**Swap:** Which One Is It?, 10 words, with Settings > Teacher > Lesson set to **2. Mothers and young**.
+**Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words.
 
 ## Step 11 · Goodbye song
 
@@ -225,13 +216,14 @@ The exit questions in step 10. A child who names an animal and its food has met 
 has met objective 3. Note who could not yet, and ask them first in Lesson 8's warm-up.
 
 **Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding, about six to eight of its 13
-questions as a class vote. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts).
+questions as a class vote. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); a few are a
+sneak peek at tomorrow's words.
 
 ## Support and extend
 
 - **Support:** show two pictures and ask: "Does a cow eat grass or nuts?" The child repeats the whole sentence.
-- **Extend:** "A whale is the biggest animal. Why can it eat something as tiny as krill?" (It eats millions, by the
-  mouthful.)
+- **Extend:** "A whale is the biggest animal. Why can it eat something as tiny as krill?" (it eats millions, by the
+  mouthful)
 
 ## Home link
 
@@ -244,12 +236,12 @@ questions as a class vote. Most are about today's foods (grass, seagrass, leaves
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "life-cycle" }` · swap: none (a spoken game) |
+| 2 | `{ knowledge: "life-cycle" }` · swap: `{ deck: "full", slide: 71 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "giraffes" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "what-mammals-eat" }`, then `{ deck: "full", slide: 73 }` · swap: `{ deck: "full", slide: 73 }` |
+| 4 | `{ video: "what-mammals-eat" }` · swap: `{ deck: "full", slide: 73 }` |
 | 5 | `{ song: "theme-1" }` |
 | 6 | `{ words: "food" }` · swap: `{ media: "flashcards", scope: "food" }` |
-| 7 | `{ mode: "wheel", group: "food" }` · swap: `{ mode: "flip", group: "food", count: 10 }` |
+| 7 | `{ mode: "flip", group: "food", count: 10 }` · swap: `{ mode: "wheel", group: "food" }` |
 | 8 | `{ song: "theme-2" }` |
 | 9 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
 | 10 | `{ deck: "full", slide: 74 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
