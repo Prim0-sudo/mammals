@@ -8,10 +8,13 @@ import { wordOrder } from "./word-order.js";
 import { families } from "./families.js";
 
 const ids = (text) => text.split(" ");
-const water = ids("whale blue-whale dolphin orca porpoise narwhal sea-otter manatee dugong");
+// Water and both come from the families, so a whale, dolphin or seal added later sorts right without a list to
+// keep up (9 Dec 2026: fin whale, vaquita, grey seal and others had fallen into Land).
+const fam = (id) => families.find((f) => f.id === id)?.members || [];
+const water = [...fam("whales"), ...fam("dolphins"), ...fam("sea-cows"), "sea-otter"];
 // Mammals that live on land and in water, so they are left out of Land or water? Seals, sea lions and
 // walruses rest and have their pups on land, so they count as both (final check, 29 November 2026).
-const both = ids("hippopotamus polar-bear platypus otter beaver seal sea-lion walrus");
+const both = [...fam("seals"), ...ids("hippopotamus pygmy-hippopotamus polar-bear platypus otter beaver capybara water-vole water-shrew")];
 
 export const sortingRules = [
   {

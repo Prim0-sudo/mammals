@@ -317,7 +317,7 @@ Pickers: Meet the Words, Homeward Trail, Flip the Tiles and Picture Pick start w
 | Rule id | Card title | Groups | Words (all in scope) |
 | --- | --- | --- | --- |
 | `mammal-or-not` | Mammal or not? | Mammal / Not a mammal | 220 |
-| `land-or-water` | Land or water? | Land / Water (both-ways animals left out) | 180 |
+| `land-or-water` | Land or water? | Land / Water (both-ways animals left out) | 169 (146 land, 23 water; fixed 9 Dec) |
 | `home-or-food` | Home or food? | Home / Food | 27 |
 | `body-or-movement` | Body part or movement? | Body part / Movement | 46 |
 | `which-family` | Which family? | 31 families, 3 offered per turn | 220 |
