@@ -35,7 +35,12 @@
 #app .lesson-tile.is-last { border-color: #2f6f85; box-shadow: 0 0 0 3px #2f6f85, 0 5px 0 #2f6f85; }
 #app .lesson-tile__art { position: relative; display: block; min-height: 0; overflow: hidden; background: var(--tint, #e4edcf); }
 /* Each picture is fitted whole inside its card with a small margin, so wide ones never touch the edges. */
-#app .lesson-tile__art img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; box-sizing: border-box; }
+#app .lesson-tile__pics { position: absolute; inset: 44px 8px 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* Four pictures, each about 10% smaller than the one above; each fits whole in its share. */
+#app .lesson-tile__pics img { display: block; min-height: 0; width: 100%; object-fit: contain; flex: 1 1 0; }
+#app .lesson-tile__pics img:nth-child(2) { flex-grow: .9; width: 90%; }
+#app .lesson-tile__pics img:nth-child(3) { flex-grow: .81; width: 81%; }
+#app .lesson-tile__pics img:nth-child(4) { flex-grow: .73; width: 73%; }
 #app .lesson-tile__num { position: absolute; left: 8px; top: 8px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fffbed; color: #1e5631; font-weight: 900; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
 #app .lesson-tile__tick { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #247b41; color: #fff; font-weight: 900; box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
 #app .lesson-tile__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: rgba(255, 255, 255, .75); }

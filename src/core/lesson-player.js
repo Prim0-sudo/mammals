@@ -107,6 +107,18 @@ export class LessonPlayer {
     // The week to show: the one asked for, else the last lesson opened, else the first not finished.
     this.week = weekOf(focusN) || this.week || weekOf(this.saved.last) || guidedLessons.find((l) => !allDone(l))?.week || 1;
     const picture = (l) => game.topic.items.find((i) => i.id === lessonPictures[l.n])?.image || "";
+    // A lesson card stacks four pictures, each a little smaller (owner, 9 Dec 2026): the lesson's own picture,
+    // then the first of its key words that have a word picture.
+    const pictures = (l) => {
+      const ids = [lessonPictures[l.n], ...l.keyWords.replace(/[()]/g, ",").split(",").map((w) => w.trim().replace(/^and\s+/, "").toLowerCase().replace(/\s+/g, "-"))];
+      const srcs = [];
+      for (const id of ids) {
+        const src = game.topic.items.find((i) => i.id === id)?.image;
+        if (src && !srcs.includes(src)) srcs.push(src);
+        if (srcs.length === 4) break;
+      }
+      return srcs;
+    };
     const tints = game.topic.theme?.cardColors || [];
     const weeks = [1, 2, 3, 4].map((w) => {
       const ls = guidedLessons.filter((l) => l.week === w), n = ls.filter(allDone).length;
@@ -120,7 +132,7 @@ export class LessonPlayer {
       const done = this.doneSteps(l.n).size, total = l.steps.length;
       const mark = done >= total ? '<span class="lesson-tile__tick" aria-hidden="true">✓</span>' : done ? `<span class="lesson-tile__bar" aria-hidden="true"><b style="width:${Math.round((done / total) * 100)}%"></b></span>` : "";
       const state = done >= total ? "Done" : done ? `${done} of ${total} steps` : `${total} steps`;
-      return `<button class="lesson-tile${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}" style="--tint:${tints[(l.day - 1) % tints.length] || "#e4edcf"}" aria-label="${esc(`Lesson ${l.n}, Day ${l.day}: ${l.title}. ${state}`)}"><span class="lesson-tile__art"><img src="${esc(picture(l))}" alt="" draggable="false"><span class="lesson-tile__num" aria-hidden="true">${l.n}</span>${mark}</span><span class="lesson-tile__text" aria-hidden="true"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`;
+      return `<button class="lesson-tile${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}" style="--tint:${tints[(l.day - 1) % tints.length] || "#e4edcf"}" aria-label="${esc(`Lesson ${l.n}, Day ${l.day}: ${l.title}. ${state}`)}"><span class="lesson-tile__art"><span class="lesson-tile__pics">${pictures(l).map((src) => `<img src="${esc(src)}" alt="" draggable="false">`).join("")}</span><span class="lesson-tile__num" aria-hidden="true">${l.n}</span>${mark}</span><span class="lesson-tile__text" aria-hidden="true"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`;
     }).join("");
     game.shell("Lessons", "", `<div class="lesson-list"><div class="lesson-weektabs" role="group" aria-label="Weeks">${weeks}</div><div class="lesson-days" role="group" aria-label="Week ${this.week}">${days}</div></div>`, 0, 0, { setup: true, label: "20 lessons", listen: false });
     game.app.querySelector(".game-card").classList.add("lessons-card", "lesson-list-card");
