@@ -60,6 +60,9 @@ await test("Launch, v6.1 Home, Activities folder and Home button", () => {
   assert(q(".launch-tagline")?.textContent === topic.subject, "Tagline pill missing");
   assert(!q(".launch-badge") && !q(".field-note"), "Old launch card still shown");
   click('[data-action="launch"]');
+  // Guided lessons (9 Dec 2026): Explore opens two doors, Lessons and Library (the menu).
+  assert(qa("[data-door]").map((x) => x.dataset.door).join() === "lessons,library", "Explore doors");
+  click('[data-door="library"]');
   assert(qa(".home-grid .home-tile").length === 9, "Home needs nine tiles");
   assert(q(".featured-game"), "Featured banner missing");
   click('.home-grid [data-tile="activities"]');
@@ -661,6 +664,67 @@ await test("Teacher scope: a draft applies on Apply only and filters every activ
   assert(game.scope.level === "all" && !q(".scope-empty"), "Use all words did not clear the selection");
   game.applyScope({});
   game.menu();
+});
+await test("Guided lessons: the list, a lesson page, and every kind of step opens its screen", async () => {
+  game.setPaused(false); // an earlier check can leave a dialog pause behind
+  const { guidedLessons } = await import("../src/topics/lessons.js");
+  const { routeKind } = await import("../src/core/lesson-routes.js");
+  const { storyVideos, lessonVideos } = await import("../src/topics/story-videos.js");
+  game.launch();
+  click('[data-action="launch"]');
+  click('[data-door="lessons"]');
+  assert(qa("[data-lesson]").length === 20 && q("h1").textContent === "Lessons", "Lesson list");
+  click('[data-lesson="4"]');
+  assert(qa("[data-step]").length === guidedLessons[3].steps.length, "Lesson 4 steps");
+  assert(q(".back-button").textContent.trim() === "Lessons", "Lesson page Back");
+  // The bar: Next step moves on, Back to lesson returns to the step's row.
+  click('[data-step="2"]');
+  assert(q(".lesson-bar") && q(".lesson-bar__now").textContent.includes("Step 2 of"), `Step bar (paused: ${game.paused}, h1: ${q("h1")?.textContent})`);
+  q("[data-lesson-next]").click();
+  assert(q(".lesson-bar__now").textContent.includes("Step 3 of"), "Next step");
+  q("[data-lesson-back]").click();
+  assert(!q(".lesson-bar") && game.state.lesson === 4, "Back to lesson");
+  // Leaving a step's screen with its own Back goes to the lesson, not the Library menu.
+  click('[data-step="4"]');
+  click('[data-action="back"]');
+  assert(game.state.mode === "lessons" && !q(".lesson-bar"), "Back from a step");
+  // A step's selection lasts only for that step.
+  const before = JSON.stringify(game.scope);
+  game.lessons.begin({ lesson: 1, step: 1, which: "open", title: "t" }, { mode: "sort", rule: "mammal-or-not", count: 10, scope: { lesson: "neighbours" } });
+  assert(game.scope.lesson === "neighbours" && game.state.stage === "play", "Step scope applied");
+  game.lessons.endStep();
+  assert(JSON.stringify(game.scope) === before, "Step scope restored");
+  // One of each route shape, opened for real.
+  const videoTitle = (key) => [...storyVideos, ...lessonVideos].find((v) => v.src.includes(key))?.title;
+  const seen = new Set(), bad = [];
+  for (const l of guidedLessons) for (const r of [...l.steps.flatMap((x) => [x.open, x.swap]), ...l.extras]) {
+    if (!r) continue;
+    const shape = Object.keys(r).sort().join() + ":" + (r.phonics || r.arts || r.media || r.mode || "");
+    if (seen.has(shape)) continue;
+    seen.add(shape);
+    game.lessons.begin({ lesson: l.n, step: 1, which: "open", title: "t" }, r);
+    await wait(20);
+    const st = game.state, kind = routeKind(r);
+    const ok = {
+      song: () => st.mode === "media" && game.mediaState.section === "songs",
+      deck: () => q("[data-presentation-stage]")?.getAttribute("aria-label").startsWith(`Slide ${r.slide + 1} of`),
+      video: () => qa(".playlist-title").some((t) => t.textContent === videoTitle(r.video)),
+      media: () => st.mode === "media",
+      words: () => st.mode === "learn" && (st.stage === "families" || !!st.category),
+      knowledge: () => st.mode === "knowledge" && st.category === r.knowledge,
+      mode: () => (r.mode === "flip" ? !!q(".flip-board, .flip-grid, [data-flip-card], .flip-card") : st.stage === "play" || (r.count === undefined && st.stage === "count")),
+      game: () => st.game === r.game && !q("[data-level]"),
+      phonics: () => st.section === r.phonics && (!r.week || st.sightWeek === r.week),
+      wordplay: () => st.mode === "wordplay" && !q("[data-wp-week]"),
+      arts: () => st.mode === "arts" && (!r.item || r.arts === "worksheets" || [game.artsState.tracePicture, game.artsState.colourPicture, game.artsState.pixelPicture].some(Boolean)) && (!r.level || game.drawTracePrefs.level === r.level),
+      craft: () => game.artsState.craftItem === r.craft,
+      menu: () => st.screen === "topic-games",
+    }[kind];
+    if (!ok?.()) bad.push(`Lesson ${l.n}: ${JSON.stringify(r)} → ${st.mode}/${st.stage || st.screen}`);
+    game.lessons.endStep();
+  }
+  assert(!bad.length, bad.join("; "));
+  game.launch();
 });
 await test("Second pack changes categories, item count, scene and spelling adapter", async () => {
   const synthetic = structuredClone(topic);

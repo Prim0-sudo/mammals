@@ -43,6 +43,7 @@ import { installPictureZoom, zoomButton } from "./picture-zoom.js";
 import { ARTS_SECTIONS, ArtsSectionView } from "./arts-crafts-view.js";
 import { normaliseScope, isFiltered, inScope, questionInScope, scopeLabel } from "../topics/curriculum.js";
 import { mountLandingSavanna } from "./landing-savanna.js";
+import { LessonPlayer } from "./lesson-player.js";
 
 // The More Topics tile goes back to Ludimi's games list: the app list inside the installed app,
 // the website list on ludimi.org, and the public site anywhere else.
@@ -120,6 +121,8 @@ export class GameEngine {
     this.detectiveSettings = { kind: "mosaic", duration: 45 };
     // Teacher scope (level, lesson, collection) is kept on this device with the other saves.
     this.scope = normaliseScope(this.progress.data.prefs.scope);
+    // Guided lessons (9 Dec 2026): Explore opens Lessons or Library; a step's bar and scope live here.
+    this.lessons = new LessonPlayer(this);
   }
   // Every activity draws its words from here, so the Teacher selection filters them all.
   pool(mode) {
@@ -322,6 +325,7 @@ export class GameEngine {
     return !!this.progress.data.rounds[mode];
   }
   launch() {
+    this.lessons.endStep();
     this.returnUnplayed();
     this.clean();
     this.state = { screen: "launch" };
@@ -352,13 +356,15 @@ export class GameEngine {
       "</strong><span>" +
       esc(this.topic.text.launchHint || "Choose an activity") +
       "</span></button></section>";
-    this.bind("launch", () => this.menu());
+    this.bind("launch", () => this.lessons.doors());
     // Savanna waterhole: the animals idle and walk the track (landing only; they stand still under reduced motion).
     if (this.backdrop) this.peeks = mountLandingSavanna(this.backdrop, { reduced: this.reduced() });
     this.focus('[data-action="launch"]');
   }
   // Home: featured game banner, then the nine tiles (blueprint v6.1).
   menu(focusId) {
+    // Inside a lesson step, leaving the step's screen goes back to the lesson, not the Library menu.
+    if (this.lessons.inStep()) return this.lessons.backToLesson();
     this.returnUnplayed();
     this.clean();
     this.state = { screen: "menu" };
@@ -614,6 +620,7 @@ export class GameEngine {
   }
   backLabel() {
     const s = this.state;
+    if (s.mode === "lessons") return this.lessons.backLabel();
     if (s.mode === "phonics") return s.section ? "Phonics" : "Games";
     if (s.mode === "wordplay") return this.view?.backLabel?.() || "Games";
     if (s.mode === "media") return "Games";
@@ -633,6 +640,7 @@ export class GameEngine {
   }
   back() {
     const s = this.state;
+    if (s.mode === "lessons") return this.lessons.back();
     if (s.mode === "games") {
       if (this.view?.back?.()) return;
       this.games(null, s.game);

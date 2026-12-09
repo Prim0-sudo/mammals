@@ -1,0 +1,66 @@
+/* Guided lessons (9 Dec 2026): the Lessons and Library doors, the lesson list, a lesson's steps, and the
+   bar shown while a step is open. Colours follow look-c (deep green #1e5631 / #247b41, cream cards). */
+#app .doors-card .choice-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; width: 100%; margin-inline: auto; }
+
+/* Lesson list and lesson pages scroll inside the card. */
+#app .lessons-card #content { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 16px; }
+#app .lesson-list { display: grid; gap: 18px; }
+#app .lesson-week h2 { margin: 0 0 8px; font-size: 1.15rem; color: #1e5631; }
+#app .lesson-week__cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+#app .lesson-card {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 96px; padding: 12px; text-align: left; cursor: pointer;
+  background: #fffbed; border: 2px solid #c5d0ae; border-radius: 16px; box-shadow: 0 4px 0 #c5d0ae; color: var(--ink, #1f2a1c); font: inherit;
+}
+#app .lesson-card:hover { border-color: #1e5631; box-shadow: 0 4px 0 #1e5631; }
+#app .lesson-card.is-last { border-color: #247b41; }
+#app .lesson-card.is-done .lesson-card__num { background: #247b41; color: #fff; }
+#app .lesson-card__num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e4edcf; color: #1e5631; font-weight: 800; }
+#app .lesson-card__text { display: grid; gap: 2px; min-width: 0; }
+#app .lesson-card__text small { color: #5d6d55; font-size: .8rem; }
+#app .lesson-card__text strong { font-size: 1rem; line-height: 1.2; }
+#app .lesson-card__text span { color: #5d6d55; font-size: .85rem; }
+
+#app .lesson-page { display: grid; gap: 14px; text-align: left; }
+#app .lesson-plan, #app .lesson-step__notes { background: #fffbed; border: 1px solid #c5d0ae; border-radius: 14px; padding: 8px 14px; }
+#app .lesson-plan summary, #app .lesson-step__notes summary { cursor: pointer; font-weight: 700; color: #1e5631; padding: 4px 0; }
+#app .lesson-plan h3 { margin: 12px 0 4px; font-size: 1rem; }
+#app .lesson-plan p, #app .lesson-plan li, #app .lesson-step__notes p, #app .lesson-step__notes li { line-height: 1.45; font-size: .98rem; }
+#app .lesson-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+#app .lesson-step { background: #fff; border: 2px solid #d6dfc2; border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; }
+#app .lesson-step.is-done { border-color: #9fc49a; }
+#app .lesson-step__head { display: flex; align-items: center; gap: 12px; }
+#app .lesson-step__num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e4edcf; color: #1e5631; font-weight: 800; font-size: 1.1rem; }
+#app .lesson-step.is-done .lesson-step__num { background: #247b41; color: #fff; }
+#app .lesson-step__title { flex: 1; min-width: 0; display: grid; }
+#app .lesson-step__title strong { font-size: 1.08rem; line-height: 1.25; }
+#app .lesson-step__title small { color: #5d6d55; }
+#app .lesson-step__open, #app .lesson-step__swap { flex: none; min-height: 48px; padding: 6px 18px; font-size: 1rem; }
+#app .lesson-step__open { background: #247b41; color: #fff; border: 3px solid #16552e; border-radius: 14px; box-shadow: 0 4px 0 #12441f; font-weight: 700; cursor: pointer; }
+#app .lesson-step__notes { border-radius: 12px; }
+#app .lesson-step__notes ol, #app .lesson-step__notes ul, #app .lesson-plan ul, #app .lesson-plan ol { margin: 4px 0; padding-left: 1.4em; }
+#app .lesson-extras h2 { margin: 4px 0 8px; font-size: 1.05rem; color: #1e5631; }
+#app .lesson-extras__list { display: flex; flex-wrap: wrap; gap: 8px; }
+#app .lesson-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #5d6d55; }
+
+/* The step bar sits under the app while a lesson step is open. */
+.lesson-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 12px;
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: #1e5631; color: #fff; box-shadow: 0 -4px 14px rgba(0, 0, 0, .18); font-family: inherit;
+}
+.lesson-bar button { min-height: 48px; padding: 6px 16px; border-radius: 14px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.lesson-bar__back { background: #fff; color: #1e5631; border: 2px solid #fff; }
+.lesson-bar__next { margin-left: auto; background: #f4c542; color: #1f2a1c; border: 2px solid #d9a61c; max-width: 45vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-bar__now { min-width: 0; display: grid; font-size: .85rem; opacity: .95; }
+.lesson-bar__now b { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
+
+@media (max-width: 1000px) { #app .lesson-week__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #app .lesson-week__cards { grid-template-columns: 1fr; }
+  #app .doors-card .choice-cards { grid-template-columns: 1fr; }
+  #app .lesson-step__head { flex-wrap: wrap; }
+  #app .lesson-step__title { flex-basis: calc(100% - 52px); }
+  .lesson-bar__now { display: none; }
+  .lesson-bar__next { max-width: 60vw; }
+}

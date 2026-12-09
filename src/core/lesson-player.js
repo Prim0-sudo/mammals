@@ -1,0 +1,372 @@
+// Guided lessons (owner, 9 Dec 2026): Explore opens two doors, Lessons and Library (the menu as it was).
+// Lessons lists the 20 planned lessons (src/topics/lessons.js, built from docs/lessons). A lesson page shows
+// each step with a button that opens its screen, the teacher notes under it, and the swap. While a step is
+// open a bar at the bottom offers Back to lesson and Next step. A step's Teacher scope lasts only for that
+// step: the class's own selection and saved round come back when the step ends.
+import { guidedLessons } from "../topics/lessons.js";
+import { routeKind, videoKey } from "./lesson-routes.js";
+import { storyVideos, lessonVideos } from "../topics/story-videos.js";
+import { normaliseScope } from "../topics/curriculum.js";
+import { foundationsData } from "./literacy.js";
+import { drawIcons } from "./shell-controls.js";
+import { painted } from "../topics/painted-art.js";
+import { worksheets } from "../topics/worksheets.js";
+import { TOPIC_GAMES } from "../topics/topic-games.js";
+
+const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "$1");
+// The plans' text: numbered and bulleted lists, indented continuation lines, blank lines between paragraphs.
+export function prose(text) {
+  const blocks = [];
+  for (const line of String(text || "").split("\n")) {
+    const item = line.match(/^(\d+)\. (.*)$/) || line.match(/^(-) (.*)$/);
+    const last = blocks.at(-1);
+    if (item) {
+      const tag = item[1] === "-" ? "ul" : "ol";
+      if (last?.tag === tag) last.items.push(item[2]);
+      else blocks.push({ tag, items: [item[2]] });
+    } else if (!line.trim()) blocks.push({ tag: "gap" });
+    else if (/^\s/.test(line) && last?.items) last.items[last.items.length - 1] += " " + line.trim();
+    else if (last?.tag === "p") last.text += " " + line.trim();
+    else blocks.push({ tag: "p", text: line.trim() });
+  }
+  return blocks
+    .filter((b) => b.tag !== "gap")
+    .map((b) => (b.tag === "p" ? `<p>${inline(b.text)}</p>` : `<${b.tag}>${b.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${b.tag}>`))
+    .join("");
+}
+const KIND_LABEL = { song: "Song", deck: "Slides", video: "Video", media: "Media", words: "Meet the Words", knowledge: "Knowledge & Safety", mode: "Activity", game: "Mammal Games", phonics: "Phonics", wordplay: "Word Play", arts: "Arts & Sheets", craft: "Craft", menu: "Games" };
+// Activity and game names come from the app itself (the wheel is Picture Pick, spelling is Homeward Trail).
+const MODE_LABEL = {};
+const GAME_LABEL = Object.fromEntries(TOPIC_GAMES.map((g) => [g.id, g.title]));
+export const routeLabel = (r) => (r.mode ? MODE_LABEL[r.mode] || KIND_LABEL.mode : r.game ? GAME_LABEL[r.game] || KIND_LABEL.game : KIND_LABEL[routeKind(r)] || "Open");
+
+export class LessonPlayer {
+  constructor(game) {
+    this.game = game;
+    for (const m of game.topic.modes) MODE_LABEL[m.id] = m.label;
+    this.step = null; // { lesson, step, which, scope, rounds }
+  }
+  get saved() {
+    const prefs = this.game.progress.data.prefs;
+    return (prefs.guided ||= { done: {}, last: null });
+  }
+  save() { this.game.progress.write(); }
+  doneSteps(n) { return new Set(this.saved.done[n] || []); }
+  markDone(n, s) {
+    const done = this.doneSteps(n);
+    done.add(s);
+    this.saved.done[n] = [...done].sort((a, b) => a - b);
+    this.saved.last = n;
+    this.save();
+  }
+  inStep() { return !!this.step; }
+
+  // Explore: two doors.
+  doors() {
+    const game = this.game;
+    this.endStep();
+    game.returnUnplayed();
+    game.clean();
+    game.state = { screen: "doors" };
+    document.getElementById("home").hidden = false;
+    game.app.className = "game-screen chooser-screen doors-screen";
+    const doors = [
+      { id: "lessons", title: "Lessons", line: "20 planned lessons, one step at a time", art: painted("games/card-nursery") || "assets/painted/games/card-nursery.webp" },
+      { id: "library", title: "Library", line: "Every game, word and picture to explore", art: game.topic.menu.tiles.find((t) => t.id === "media")?.image || "" },
+    ];
+    game.app.innerHTML = `<div class="game-toolbar"><button class="back-button" data-action="back" data-icon="previous">Home</button><div class="toolbar-progress"><span class="round-pill"></span></div></div><section class="game-card chooser-card doors-card"><div class="card-heading"><h1>How shall we explore?</h1></div><div class="choice-cards">${doors.map((d) => `<button class="choice-card" type="button" data-door="${d.id}" aria-label="${esc(`${d.title}. ${d.line}`)}"><span class="choice-card__art"><img src="${esc(d.art)}" alt="" draggable="false"></span><strong>${esc(d.title)}</strong></button>`).join("")}</div></section>`;
+    drawIcons(game.app);
+    game.bind("back", () => game.launch());
+    game.app.querySelector('[data-door="lessons"]').onclick = () => this.list();
+    game.app.querySelector('[data-door="library"]').onclick = () => game.menu();
+    game.focus();
+  }
+
+  // The 20 lessons, four weeks of five days.
+  list(focusN) {
+    const game = this.game;
+    this.endStep();
+    game.returnUnplayed();
+    game.clean();
+    game.state = { screen: "game", mode: "lessons", stage: "list", score: 0 };
+    document.getElementById("home").hidden = false;
+    const weeks = [1, 2, 3, 4].map((w) => {
+      const cards = guidedLessons.filter((l) => l.week === w).map((l) => {
+        const done = this.doneSteps(l.n).size, total = l.steps.length;
+        const state = done >= total ? "Done" : done ? `${done} of ${total} steps` : `${total} steps`;
+        return `<button class="lesson-card${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}"><span class="lesson-card__num">${l.n}</span><span class="lesson-card__text"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong><span>${esc(state)}</span></span></button>`;
+      });
+      return `<section class="lesson-week" aria-label="Week ${w}"><h2>Week ${w}</h2><div class="lesson-week__cards">${cards.join("")}</div></section>`;
+    });
+    game.shell("Lessons", "", `<div class="lesson-list">${weeks.join("")}</div>`, 0, 0, { setup: true, label: "20 lessons", listen: false });
+    game.app.querySelector(".game-card").classList.add("lessons-card");
+    game.app.querySelectorAll("[data-lesson]").forEach((el) => (el.onclick = () => this.lesson(+el.dataset.lesson)));
+    game.focus(focusN ? `[data-lesson="${focusN}"]` : "h1");
+  }
+
+  // One lesson: its steps, each with a button, the swap, and the teacher notes.
+  lesson(n, focusStep) {
+    const game = this.game;
+    const l = guidedLessons.find((x) => x.n === n);
+    if (!l) return this.list();
+    this.endStep();
+    game.returnUnplayed();
+    game.clean();
+    game.state = { screen: "game", mode: "lessons", stage: "lesson", lesson: n, score: 0 };
+    document.getElementById("home").hidden = false;
+    const done = this.doneSteps(n);
+    const steps = l.steps.map((s) => `
+      <li class="lesson-step${done.has(s.n) ? " is-done" : ""}" data-step-row="${s.n}">
+       <div class="lesson-step__head">
+        <span class="lesson-step__num" aria-hidden="true">${done.has(s.n) ? "✓" : s.n}</span>
+        <div class="lesson-step__title"><strong>${esc(s.title)}</strong><small>${esc(routeLabel(s.open))}${done.has(s.n) ? " · done" : ""}</small></div>
+        <button class="primary-button lesson-step__open" type="button" data-step="${s.n}" aria-label="Open step ${s.n}: ${esc(s.title)}">Open</button>
+        ${s.swap ? `<button class="button button--secondary lesson-step__swap" type="button" data-swap="${s.n}" aria-label="Swap step ${s.n}: ${esc(s.swapTitle || routeLabel(s.swap))}">Swap</button>` : ""}
+       </div>
+       <details class="lesson-step__notes"><summary>Teacher notes</summary>
+        ${s.purpose ? `<p class="lesson-note__purpose"><b>Purpose:</b> ${inline(s.purpose)}</p>` : ""}
+        ${prose(s.teacher)}
+        ${s.look ? `<p class="lesson-note__look"><b>Look for:</b> ${inline(s.look)}</p>` : ""}
+        ${s.swapText ? `<p class="lesson-note__swap"><b>Swap${s.swapTitle ? ` (${esc(s.swapTitle)})` : ""}:</b> ${inline(s.swapText)}</p>` : ""}
+       </details>
+      </li>`).join("");
+    const extras = l.extras.length ? `<section class="lesson-extras"><h2>Extras</h2><div class="lesson-extras__list">${l.extras.map((r, i) => `<button class="button button--secondary" type="button" data-extra="${i}">${esc(extraLabel(r))}</button>`).join("")}</div></section>` : "";
+    const plan = `<details class="lesson-plan"><summary>Lesson plan</summary>
+      <p><b>Topic lesson:</b> ${inline(l.topicLesson)}${l.newWords ? ` · <b>New words:</b> ${inline(l.newWords)}` : ""}${l.sightWords ? ` · <b>Sight words:</b> ${inline(l.sightWords)}` : ""}</p>
+      ${l.objectives.length ? `<h3>Objectives</h3><ul>${l.objectives.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
+      ${l.preparation.length ? `<h3>Preparation</h3><ul>${l.preparation.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
+      ${l.checking ? `<h3>Checking understanding</h3>${prose(l.checking)}` : ""}
+      ${l.support.length ? `<h3>Support and extend</h3><ul>${l.support.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
+      ${l.home ? `<h3>Home link</h3>${prose(l.home)}` : ""}
+     </details>`;
+    const nav = `<nav class="lesson-nav" aria-label="Other lessons">${n > 1 ? `<button class="button button--secondary" type="button" data-goto="${n - 1}">‹ Lesson ${n - 1}</button>` : "<span></span>"}<span>Week ${l.week}, Day ${l.day}</span>${n < guidedLessons.length ? `<button class="button button--secondary" type="button" data-goto="${n + 1}">Lesson ${n + 1} ›</button>` : "<span></span>"}</nav>`;
+    game.shell(`Lesson ${n} · ${l.title}`, "", `<div class="lesson-page">${plan}<ol class="lesson-steps">${steps}</ol>${extras}${nav}</div>`, 0, 0, { setup: true, label: `Week ${l.week} · Day ${l.day}`, listen: false });
+    game.app.querySelector(".game-card").classList.add("lessons-card", "lesson-page-card");
+    const on = (sel, fn) => game.app.querySelectorAll(sel).forEach((el) => (el.onclick = () => { if (!game.paused) fn(el); }));
+    on("[data-step]", (el) => this.openStep(n, +el.dataset.step, "open"));
+    on("[data-swap]", (el) => this.openStep(n, +el.dataset.swap, "swap"));
+    on("[data-extra]", (el) => this.openExtra(n, +el.dataset.extra));
+    on("[data-goto]", (el) => this.lesson(+el.dataset.goto));
+    if (focusStep) {
+      const row = game.app.querySelector(`[data-step-row="${focusStep}"]`);
+      row?.scrollIntoView({ block: "center" });
+      game.focus(`[data-step="${focusStep}"]`);
+    } else game.focus();
+  }
+  backLabel() { return this.game.state.stage === "lesson" ? "Lessons" : "Explore"; }
+  back() {
+    const s = this.game.state;
+    if (s.stage === "lesson") this.list(s.lesson);
+    else this.doors();
+  }
+
+  // Open a step (or its swap): set the step's scope, open its screen, show the bar.
+  openStep(n, stepN, which = "open") {
+    const l = guidedLessons.find((x) => x.n === n), s = l?.steps.find((x) => x.n === stepN);
+    if (!s) return;
+    const route = which === "swap" && s.swap ? s.swap : s.open;
+    this.endStep();
+    this.markDone(n, stepN);
+    this.begin({ lesson: n, step: stepN, which, title: s.title }, route);
+  }
+  openExtra(n, i) {
+    const l = guidedLessons.find((x) => x.n === n), route = l?.extras[i];
+    if (!route) return;
+    this.endStep();
+    this.begin({ lesson: n, step: null, which: "extra", title: extraLabel(route) }, route);
+  }
+  begin(step, route) {
+    const game = this.game;
+    this.step = { ...step, route };
+    if (route.scope) {
+      // The step's own selection, without touching the class's saved selection or rounds.
+      this.step.scope = game.scope;
+      this.step.rounds = { ...game.progress.data.rounds };
+      if (route.mode) delete game.progress.data.rounds[route.mode];
+      game.scope = normaliseScope(route.scope);
+    }
+    try { openRoute(game, route); } catch (e) { console.error("Lesson step could not open", route, e); }
+    this.bar();
+  }
+  // Leave the step: the class's own selection and saved rounds come back.
+  endStep() {
+    const step = this.step;
+    if (!step) return;
+    this.step = null;
+    const game = this.game;
+    if (step.scope) {
+      game.returnUnplayed?.();
+      game.scope = step.scope;
+      game.progress.data.rounds = step.rounds;
+      game.progress.write();
+    }
+    document.querySelector(".lesson-bar")?.remove();
+    document.body.classList.remove("in-lesson-step");
+  }
+  backToLesson() {
+    const step = this.step;
+    if (!step) return this.list();
+    this.lesson(step.lesson, step.step);
+  }
+  nextStep() {
+    const step = this.step;
+    const l = guidedLessons.find((x) => x.n === step?.lesson);
+    if (!l || step.step === null) return this.backToLesson();
+    if (step.step >= l.steps.length) {
+      this.endStep();
+      return this.lesson(l.n);
+    }
+    this.openStep(l.n, step.step + 1, "open");
+  }
+  bar() {
+    const step = this.step, l = guidedLessons.find((x) => x.n === step.lesson);
+    document.querySelector(".lesson-bar")?.remove();
+    const last = step.step !== null && step.step >= l.steps.length;
+    const next = step.step === null ? null : l.steps.find((x) => x.n === step.step + 1);
+    const bar = document.createElement("nav");
+    bar.className = "lesson-bar";
+    bar.setAttribute("aria-label", "Lesson steps");
+    bar.innerHTML = `<button type="button" class="lesson-bar__back" data-lesson-back>‹ Lesson ${l.n}</button><span class="lesson-bar__now">${step.step === null ? "Extra" : `Step ${step.step} of ${l.steps.length}${step.which === "swap" ? " · swap" : ""}`}<b>${esc(step.title)}</b></span>${step.step === null ? "" : `<button type="button" class="lesson-bar__next" data-lesson-next>${last ? "Finish lesson" : `Next: ${esc(next.title)} ›`}</button>`}`;
+    document.body.append(bar);
+    document.body.classList.add("in-lesson-step");
+    bar.querySelector("[data-lesson-back]").onclick = () => { if (!this.game.paused) this.backToLesson(); };
+    const nx = bar.querySelector("[data-lesson-next]");
+    if (nx) nx.onclick = () => { if (!this.game.paused) this.nextStep(); };
+  }
+}
+
+const extraLabel = (r) => {
+  if (r.craft) return `Craft: ${titleCase(r.craft)}`;
+  if (r.arts === "trace") return r.level === "mine" ? "Draw your own" : `Trace: ${titleCase(r.item.replace(/^(easy|medium|hard)-\d+-/, ""))}`;
+  if (r.arts === "pixels") return `Pixel picture: ${titleCase(r.item)}`;
+  if (r.arts === "worksheets") return `Worksheet: ${titleCase(r.item)}`;
+  return routeLabel(r);
+};
+const titleCase = (id) => id.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+
+// Wait for an element a view draws later (the phonics packs load their data), then act on it.
+const when = (find, act, tries = 40) => {
+  const el = find();
+  if (el) return act(el);
+  if (tries > 0) setTimeout(() => when(find, act, tries - 1), 75);
+};
+
+// Open the screen a route names, the way a teacher would tap through to it.
+export function openRoute(game, r) {
+  const app = game.app;
+  const media = (section, extra = {}) => {
+    const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
+    Object.assign(m, { section }, extra);
+    game.media();
+  };
+  switch (routeKind(r)) {
+    case "song": return media("songs");
+    case "deck": {
+      const m = (game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} });
+      m.slides ??= {};
+      if (r.deck === "full") m.slide = r.slide; else m.slides[r.deck] = r.slide;
+      return media("presentation", { deck: r.deck });
+    }
+    case "video": {
+      const lesson = lessonVideos.findIndex((v) => videoKey(v.src) === r.video);
+      const story = storyVideos.findIndex((v) => videoKey(v.src) === r.video);
+      const key = story >= 0 ? "videos" : "lessons";
+      game.mediaState ??= { section: "printables", cards: 4, trace: "A4", mat: "A4", slide: 0, deck: "intro", slides: {} };
+      ((game.mediaState.playlists ??= {})[key] ??= { index: 0, all: true }).index = story >= 0 ? story : lesson;
+      game.mediaState.playlists[key].all = false;
+      media("videos");
+      app.querySelectorAll(".media-playlist")[key === "videos" ? 0 : 1]?.scrollIntoView({ block: "start" });
+      return;
+    }
+    case "media":
+      if (r.media === "videos") return media("videos");
+      media("printables");
+      return;
+    case "words": {
+      game.start("learn");
+      if (app.querySelector(".scope-empty")) return; // nothing in this selection: the note says so
+      if (r.family && r.family !== "all") return game.chooseCategory(r.family);
+      return game.familyList(r.words).length ? game.familyPicker(r.words) : game.chooseCategory(r.words);
+    }
+    case "knowledge":
+      game.start("knowledge");
+      if (app.querySelector(`[data-knowledge-group="${r.knowledge}"]`)) game.chooseKnowledgeGroup(r.knowledge);
+      return;
+    case "mode": return openMode(game, r);
+    case "game":
+      game.games(r.game);
+      app.querySelector(`[data-level="${r.level}"]`)?.click();
+      return;
+    case "phonics": {
+      const store = (game.phonicsWords ||= {});
+      if (["words", "cvc", "reading"].includes(r.phonics) && (r.word || r.item || r.line || r.group)) {
+        store[r.phonics] = { query: "", group: r.group || "all", id: r.word || r.item || r.line || null };
+      }
+      game.phonics(r.phonics);
+      if (r.week) app.querySelector(`[data-sight-week="${r.week}"]`)?.click();
+      if (r.phonics === "families" && r.item) {
+        const fam = foundationsData?.families?.find?.((f) => f.id === r.item);
+        const label = fam?.ipa || fam?.label; // the sound symbol finds just that card
+        if (label) when(() => app.querySelector(".foundation-mount .foundation-search"), (input) => { input.value = label; input.dispatchEvent(new Event("input")); });
+      }
+      return;
+    }
+    case "wordplay":
+      game.wordPlay();
+      app.querySelector(`[data-wp-week="${r.wordplay}"]`)?.click();
+      return;
+    case "arts": {
+      if (r.arts === "worksheets") {
+        game.arts("arts");
+        const title = worksheets.find((w) => w.id === r.item)?.title;
+        if (title) [...app.querySelectorAll(".ws-card h3")].find((h) => h.textContent === title)?.closest(".ws-card")?.scrollIntoView({ block: "center" });
+        return;
+      }
+      const tab = r.arts === "pixels" ? "pixel" : r.arts === "colour" ? "colour" : "trace";
+      // Draw, Trace & Colour builds its tab and level from these saved choices.
+      const level = r.level || r.item?.match(/^(easy|medium|hard)-/)?.[1];
+      // (It reads the Arts store first, then the engine's copy, so both get the step's choice.)
+      const prefs = { ...(game.drawTracePrefs || {}), tab, ...(level ? { level } : {}) };
+      game.drawTracePrefs = prefs;
+      if (game.artsState) game.artsState.drawTrace = prefs;
+      game.arts("trace");
+      if (r.item) {
+        app.querySelector(`[data-trace-picture="${r.item}"],[data-colour-picture="${r.item}"],[data-pixel-picture="${r.item}"]`)?.click();
+      }
+      return;
+    }
+    case "craft":
+      game.arts("crafts");
+      app.querySelector(`[data-craft-item="${r.craft}"]`)?.click();
+      return;
+    case "menu": return game.games();
+  }
+}
+
+function openMode(game, r) {
+  game.start(r.mode);
+  const s = game.state;
+  if (game.app.querySelector(".scope-empty")) return; // nothing in this selection: the note says so
+  const group = r.family && r.family !== "all" ? r.family : r.group;
+  switch (r.mode) {
+    case "sort":
+      game.chooseSortRule(r.rule);
+      break;
+    case "detective":
+      game.beginDetective(r.reveal || game.detectiveSettings.kind || "mosaic", game.detectiveSettings.duration);
+      break;
+    case "flip":
+      if (!group || group === "all") { game.clean(); s.category = "all"; s.flipMixed = true; game.flipCountSetup(); }
+      else game.chooseCategory(group);
+      if (r.count) return game.startFlip(r.count);
+      return;
+    case "identify":
+      if (group && group !== "all") { s.category = group; game.wordCount(); }
+      break;
+    default: // learn, wheel, spelling: the group (or its family) picked for them
+      if (group && group !== "all") game.chooseCategory(group);
+      else if (group === "all") game.chooseCategory("all");
+  }
+  if (r.count !== undefined && game.state.stage === "count") game.beginSession(r.count);
+}
