@@ -20,24 +20,48 @@
 #app .lesson-card__text strong { font-size: 1rem; line-height: 1.2; }
 #app .lesson-card__text span { color: #5d6d55; font-size: .85rem; }
 
+/* A lesson as a run sheet (owner picked mockup C, 9 Dec 2026). */
 #app .lesson-page { display: grid; gap: 14px; text-align: left; }
-#app .lesson-plan, #app .lesson-step__notes { background: #fffbed; border: 1px solid #c5d0ae; border-radius: 14px; padding: 8px 14px; }
-#app .lesson-plan summary, #app .lesson-step__notes summary { cursor: pointer; font-weight: 700; color: #1e5631; padding: 4px 0; }
-#app .lesson-plan h3 { margin: 12px 0 4px; font-size: 1rem; }
-#app .lesson-plan p, #app .lesson-plan li, #app .lesson-step__notes p, #app .lesson-step__notes li { line-height: 1.45; font-size: .98rem; }
-#app .lesson-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-#app .lesson-step { background: #fff; border: 2px solid #d6dfc2; border-radius: 16px; padding: 10px 12px; display: grid; gap: 8px; }
-#app .lesson-step.is-done { border-color: #9fc49a; }
-#app .lesson-step__head { display: flex; align-items: center; gap: 12px; }
-#app .lesson-step__num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e4edcf; color: #1e5631; font-weight: 800; font-size: 1.1rem; }
-#app .lesson-step.is-done .lesson-step__num { background: #247b41; color: #fff; }
-#app .lesson-step__title { flex: 1; min-width: 0; display: grid; }
-#app .lesson-step__title strong { font-size: 1.08rem; line-height: 1.25; }
-#app .lesson-step__title small { color: #5d6d55; }
-#app .lesson-step__open, #app .lesson-step__swap { flex: none; min-height: 48px; padding: 6px 18px; font-size: 1rem; }
-#app .lesson-step__open { background: #247b41; color: #fff; border: 3px solid #16552e; border-radius: 14px; box-shadow: 0 4px 0 #12441f; font-weight: 700; cursor: pointer; }
-#app .lesson-step__notes { border-radius: 12px; }
-#app .lesson-step__notes ol, #app .lesson-step__notes ul, #app .lesson-plan ul, #app .lesson-plan ol { margin: 4px 0; padding-left: 1.4em; }
+#app .lesson-facts { margin: 0; color: #4a5a44; font-size: .95rem; line-height: 1.5; }
+#app .lesson-top { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
+#app .lesson-card-box { background: #fff; border: 1px solid #c5d0ae; border-radius: 16px; padding: 12px 16px; }
+#app .lesson-card-box h2, #app .lesson-extras h2 { margin: 0 0 6px; font-family: inherit; font-size: 1rem; color: #1e5631; }
+#app .lesson-card-box h2 + ul { margin-top: 0; }
+#app .lesson-card-box * + h2 { margin-top: 12px; }
+#app .lesson-card-box ul, #app .lesson-row__body ul, #app .lesson-row__body ol, #app .lesson-more ul { margin: 2px 0; padding-left: 1.3em; }
+#app .lesson-card-box li, #app .lesson-row__body li, #app .lesson-row__body p, #app .lesson-more li, #app .lesson-more p { line-height: 1.45; font-size: .98rem; margin: 3px 0; }
+#app .lesson-words { display: flex; flex-wrap: wrap; gap: 6px; }
+#app .lesson-word { background: #e4edcf; color: #1f3d24; border-radius: 8px; padding: 3px 9px; font-weight: 700; font-size: .95rem; }
+#app .lesson-words__more { margin: 6px 0 0; color: #5d6d55; font-size: .9rem; }
+#app .lesson-say { quotes: "\201C" "\201D"; background: #fff4c7; border-radius: 6px; padding: 0 4px; font-style: italic; }
+
+#app .lesson-rows { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #c5d0ae; border-radius: 16px; overflow: hidden; }
+#app .lesson-row { border-top: 1px solid #e3e9d4; }
+#app .lesson-row:first-child { border-top: 0; }
+#app .lesson-row.is-open { background: #fbfdf6; }
+#app .lesson-row__head { display: flex; align-items: center; gap: 10px; padding: 6px 12px; }
+#app .lesson-row__toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 10px; }
+#app .lesson-row__toggle:focus-visible { outline: 3px solid #f4c542; }
+#app .lesson-row__chev { flex: none; width: 0; height: 0; border: 6px solid transparent; border-left: 8px solid #5d6d55; border-right-width: 0; transition: transform .15s; }
+#app .lesson-row.is-open .lesson-row__chev { transform: rotate(90deg); }
+#app .lesson-row__num { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #e4edcf; color: #1e5631; font-weight: 800; }
+#app .lesson-row.is-done .lesson-row__num { background: #247b41; color: #fff; }
+#app .lesson-row__tag { flex: none; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 3px 8px; border-radius: 6px; background: #eef2e4; color: #1e5631; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#app .lesson-row__tag--song { background: #fde9f1; color: #8a2b55; }
+#app .lesson-row__tag--show { background: #e7f1ff; color: #24508a; }
+#app .lesson-row__tag--recall { background: #f3ebff; color: #5b3a8f; }
+#app .lesson-row__name { min-width: 0; font-size: 1.05rem; line-height: 1.25; }
+#app .lesson-step__open, #app .lesson-step__swap, #app .lesson-extra { flex: none; min-height: 44px; padding: 6px 16px; border-radius: 12px; font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+#app .lesson-step__open { background: #247b41; color: #fff; border: 3px solid #16552e; box-shadow: 0 3px 0 #12441f; }
+#app .lesson-step__swap { background: #fff7d6; color: #1f2a1c; border: 2px solid #d9b84a; }
+#app .lesson-extra { background: #fff; color: #1e5631; border: 2px solid #9fb88a; box-shadow: 0 3px 0 #b9cba5; }
+#app .lesson-row__body { padding: 0 16px 14px 70px; }
+#app .lesson-row__sec { display: grid; grid-template-columns: 84px 1fr; gap: 10px; margin-top: 8px; }
+#app .lesson-row__sec > h4 { margin: 3px 0 0; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: #5d6d55; text-align: right; }
+#app .lesson-row__sec ol, #app .lesson-row__sec > div > p:first-child { margin-top: 0; }
+#app .lesson-more { background: #fffbed; border: 1px solid #c5d0ae; border-radius: 14px; padding: 8px 14px; }
+#app .lesson-more summary { cursor: pointer; font-weight: 700; color: #1e5631; padding: 4px 0; }
+#app .lesson-more h3 { margin: 10px 0 4px; font-size: 1rem; }
 #app .lesson-extras h2 { margin: 4px 0 8px; font-size: 1.05rem; color: #1e5631; }
 #app .lesson-extras__list { display: flex; flex-wrap: wrap; gap: 8px; }
 #app .lesson-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #5d6d55; }
@@ -59,8 +83,12 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 @media (max-width: 640px) {
   #app .lesson-week__cards { grid-template-columns: 1fr; }
   #app .doors-card .choice-cards { grid-template-columns: 1fr; }
-  #app .lesson-step__head { flex-wrap: wrap; }
-  #app .lesson-step__title { flex-basis: calc(100% - 52px); }
+  #app .lesson-top { grid-template-columns: 1fr; }
+  #app .lesson-row__head { flex-wrap: wrap; }
+  #app .lesson-row__toggle { flex-basis: 100%; }
+  #app .lesson-row__body { padding-left: 12px; }
+  #app .lesson-row__sec { grid-template-columns: 1fr; gap: 2px; }
+  #app .lesson-row__sec > h4 { text-align: left; }
   .lesson-bar__now { display: none; }
   .lesson-bar__next { max-width: 60vw; }
 }

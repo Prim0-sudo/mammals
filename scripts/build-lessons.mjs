@@ -85,7 +85,7 @@ export function parseLesson(md, file) {
     sightWords: field("Sight words"),
     objectives: bullets(section(md, "Objectives")),
     preparation: bullets(section(md, "Preparation")),
-    keyWords: section(md, "Key words").split("\n")[0] || "",
+    keyWords: (section(md, "Key words").split(/\n\s*\n/)[0] || "").replace(/\s*\n\s*/g, " "),
     steps,
     extras,
     checking: section(md, "Checking understanding"),

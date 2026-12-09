@@ -14,25 +14,33 @@ import { worksheets } from "../topics/worksheets.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
 
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "$1");
-// The plans' text: numbered and bulleted lists, indented continuation lines, blank lines between paragraphs.
+// Bold, and anything in double quotes is something to say to the class (highlighted).
+const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "$1").replace(/&quot;(.+?)&quot;/g, '<q class="lesson-say">$1</q>');
+// The plans' text: numbered and bulleted lists, indented "- " sub-bullets (the leading questions),
+// indented continuation lines, and paragraphs.
 export function prose(text) {
   const blocks = [];
   for (const line of String(text || "").split("\n")) {
     const item = line.match(/^(\d+)\. (.*)$/) || line.match(/^(-) (.*)$/);
+    const sub = line.match(/^\s+- (.*)$/);
     const last = blocks.at(-1);
+    const lastItem = last?.items?.at(-1);
     if (item) {
       const tag = item[1] === "-" ? "ul" : "ol";
-      if (last?.tag === tag) last.items.push(item[2]);
-      else blocks.push({ tag, items: [item[2]] });
-    } else if (!line.trim()) blocks.push({ tag: "gap" });
-    else if (/^\s/.test(line) && last?.items) last.items[last.items.length - 1] += " " + line.trim();
-    else if (last?.tag === "p") last.text += " " + line.trim();
+      if (last?.tag === tag) last.items.push({ text: item[2], subs: [] });
+      else blocks.push({ tag, items: [{ text: item[2], subs: [] }] });
+    } else if (sub && lastItem) lastItem.subs.push(sub[1]);
+    else if (!line.trim()) blocks.push({ tag: "gap" });
+    else if (/^\s/.test(line) && lastItem) {
+      if (lastItem.subs.length) lastItem.subs[lastItem.subs.length - 1] += " " + line.trim();
+      else lastItem.text += " " + line.trim();
+    } else if (last?.tag === "p") last.text += " " + line.trim();
     else blocks.push({ tag: "p", text: line.trim() });
   }
+  const li = (i) => `<li>${inline(i.text)}${i.subs.length ? `<ul>${i.subs.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>` : ""}</li>`;
   return blocks
     .filter((b) => b.tag !== "gap")
-    .map((b) => (b.tag === "p" ? `<p>${inline(b.text)}</p>` : `<${b.tag}>${b.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${b.tag}>`))
+    .map((b) => (b.tag === "p" ? `<p>${inline(b.text)}</p>` : `<${b.tag}>${b.items.map(li).join("")}</${b.tag}>`))
     .join("");
 }
 const KIND_LABEL = { song: "Song", deck: "Slides", video: "Video", media: "Media", words: "Meet the Words", knowledge: "Knowledge & Safety", mode: "Activity", game: "Mammal Games", phonics: "Phonics", wordplay: "Word Play", arts: "Arts & Sheets", craft: "Craft", menu: "Games" };
@@ -105,7 +113,9 @@ export class LessonPlayer {
     game.focus(focusN ? `[data-lesson="${focusN}"]` : "h1");
   }
 
-  // One lesson: its steps, each with a button, the swap, and the teacher notes.
+  // One lesson as a run sheet (owner picked mockup C, 9 Dec 2026): cards for the aims, key words and what to
+  // get ready, then one slim row per step with its type, Open and Swap. A row opens to Why, How, Look for and
+  // Swap. The step you come back to (or the first not done) is open.
   lesson(n, focusStep) {
     const game = this.game;
     const l = guidedLessons.find((x) => x.n === n);
@@ -116,41 +126,65 @@ export class LessonPlayer {
     game.state = { screen: "game", mode: "lessons", stage: "lesson", lesson: n, score: 0 };
     document.getElementById("home").hidden = false;
     const done = this.doneSteps(n);
-    const steps = l.steps.map((s) => `
-      <li class="lesson-step${done.has(s.n) ? " is-done" : ""}" data-step-row="${s.n}">
-       <div class="lesson-step__head">
-        <span class="lesson-step__num" aria-hidden="true">${done.has(s.n) ? "✓" : s.n}</span>
-        <div class="lesson-step__title"><strong>${esc(s.title)}</strong><small>${esc(routeLabel(s.open))}${done.has(s.n) ? " · done" : ""}</small></div>
-        <button class="primary-button lesson-step__open" type="button" data-step="${s.n}" aria-label="Open step ${s.n}: ${esc(s.title)}">Open</button>
-        ${s.swap ? `<button class="button button--secondary lesson-step__swap" type="button" data-swap="${s.n}" aria-label="Swap step ${s.n}: ${esc(s.swapTitle || routeLabel(s.swap))}">Swap</button>` : ""}
+    const openStep = focusStep || l.steps.find((s) => !done.has(s.n))?.n || null;
+    const list = (items) => `<ul>${items.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>`;
+    const [mainWords, moreWords] = (() => { const m = l.keyWords.match(/^(.*?)\s*\((.*)\)\s*$/); return m ? [m[1], m[2]] : [l.keyWords, ""]; })();
+    const chips = mainWords.split(",").map((w) => w.trim()).filter(Boolean).map((w) => `<span class="lesson-word">${esc(w)}</span>`).join("");
+    const steps = l.steps.map((s) => {
+      const parts = s.title.match(/^([^:]+):\s*(.+)$/);
+      const tag = parts ? parts[1] : /song/i.test(s.title) ? "Song" : routeLabel(s.open);
+      const name = parts ? parts[2] : s.title;
+      const kind = /song/i.test(s.title) ? "song" : routeKind(s.open) === "deck" || routeKind(s.open) === "video" ? "show" : /recall|remember/i.test(s.title) ? "recall" : "do";
+      const open = s.n === openStep;
+      const sec = (label, html) => (html ? `<div class="lesson-row__sec"><h4>${label}</h4><div>${html}</div></div>` : "");
+      return `<li class="lesson-row${done.has(s.n) ? " is-done" : ""}${open ? " is-open" : ""}" data-step-row="${s.n}">
+       <div class="lesson-row__head">
+        <button class="lesson-row__toggle" type="button" aria-expanded="${open}" aria-controls="lesson-row-${s.n}">
+         <span class="lesson-row__chev" aria-hidden="true"></span>
+         <span class="lesson-row__num" aria-hidden="true">${done.has(s.n) ? "✓" : s.n}</span>
+         <span class="lesson-row__tag lesson-row__tag--${kind}">${esc(tag)}</span>
+         <strong class="lesson-row__name">${esc(name)}</strong>${done.has(s.n) ? '<span class="sr-only"> (done)</span>' : ""}
+        </button>
+        <button class="lesson-step__open" type="button" data-step="${s.n}" aria-label="Open step ${s.n}: ${esc(s.title)}">Open</button>
+        ${s.swap ? `<button class="lesson-step__swap" type="button" data-swap="${s.n}" aria-label="Swap step ${s.n}: ${esc(s.swapTitle || routeLabel(s.swap))}">Swap</button>` : ""}
        </div>
-       <details class="lesson-step__notes"><summary>Teacher notes</summary>
-        ${s.purpose ? `<p class="lesson-note__purpose"><b>Purpose:</b> ${inline(s.purpose)}</p>` : ""}
-        ${prose(s.teacher)}
-        ${s.look ? `<p class="lesson-note__look"><b>Look for:</b> ${inline(s.look)}</p>` : ""}
-        ${s.swapText ? `<p class="lesson-note__swap"><b>Swap${s.swapTitle ? ` (${esc(s.swapTitle)})` : ""}:</b> ${inline(s.swapText)}</p>` : ""}
-       </details>
-      </li>`).join("");
-    const extras = l.extras.length ? `<section class="lesson-extras"><h2>Extras</h2><div class="lesson-extras__list">${l.extras.map((r, i) => `<button class="button button--secondary" type="button" data-extra="${i}">${esc(extraLabel(r))}</button>`).join("")}</div></section>` : "";
-    const plan = `<details class="lesson-plan"><summary>Lesson plan</summary>
-      <p><b>Topic lesson:</b> ${inline(l.topicLesson)}${l.newWords ? ` · <b>New words:</b> ${inline(l.newWords)}` : ""}${l.sightWords ? ` · <b>Sight words:</b> ${inline(l.sightWords)}` : ""}</p>
-      ${l.objectives.length ? `<h3>Objectives</h3><ul>${l.objectives.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
-      ${l.preparation.length ? `<h3>Preparation</h3><ul>${l.preparation.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
+       <div class="lesson-row__body" id="lesson-row-${s.n}"${open ? "" : " hidden"}>
+        ${sec("Why", s.purpose && inline(s.purpose))}
+        ${sec("How", prose(s.teacher))}
+        ${sec("Look for", s.look && inline(s.look))}
+        ${sec("Swap", s.swapText && `${s.swapTitle ? `<b>${esc(s.swapTitle)}:</b> ` : ""}${inline(s.swapText)}`)}
+       </div>
+      </li>`;
+    }).join("");
+    const extras = l.extras.length ? `<section class="lesson-extras"><h2>Extras</h2><div class="lesson-extras__list">${l.extras.map((r, i) => `<button class="lesson-extra" type="button" data-extra="${i}">${esc(extraLabel(r))}</button>`).join("")}</div></section>` : "";
+    const facts = [l.topicLesson && `<b>Topic:</b> ${inline(l.topicLesson)}`, l.newWords && `<b>New words:</b> ${inline(l.newWords)}`, l.sightWords && `<b>Sight words:</b> ${inline(l.sightWords)}`].filter(Boolean).join('<span aria-hidden="true"> · </span>');
+    const cards = `<p class="lesson-facts">${facts}</p>
+     <div class="lesson-top">
+      <section class="lesson-card-box"><h2>By the end, children can</h2>${list(l.objectives)}</section>
+      <section class="lesson-card-box"><h2>Key words</h2><div class="lesson-words">${chips}</div>${moreWords ? `<p class="lesson-words__more">${inline(moreWords.replace(/^and\s+/, "Also: "))}</p>` : ""}<h2>Get ready</h2>${list(l.preparation)}</section>
+     </div>`;
+    const after = `<details class="lesson-more"><summary>Checking understanding, support and home link</summary>
       ${l.checking ? `<h3>Checking understanding</h3>${prose(l.checking)}` : ""}
-      ${l.support.length ? `<h3>Support and extend</h3><ul>${l.support.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>` : ""}
+      ${l.support.length ? `<h3>Support and extend</h3>${list(l.support)}` : ""}
       ${l.home ? `<h3>Home link</h3>${prose(l.home)}` : ""}
      </details>`;
-    const nav = `<nav class="lesson-nav" aria-label="Other lessons">${n > 1 ? `<button class="button button--secondary" type="button" data-goto="${n - 1}">‹ Lesson ${n - 1}</button>` : "<span></span>"}<span>Week ${l.week}, Day ${l.day}</span>${n < guidedLessons.length ? `<button class="button button--secondary" type="button" data-goto="${n + 1}">Lesson ${n + 1} ›</button>` : "<span></span>"}</nav>`;
-    game.shell(`Lesson ${n} · ${l.title}`, "", `<div class="lesson-page">${plan}<ol class="lesson-steps">${steps}</ol>${extras}${nav}</div>`, 0, 0, { setup: true, label: `Week ${l.week} · Day ${l.day}`, listen: false });
+    const nav = `<nav class="lesson-nav" aria-label="Other lessons">${n > 1 ? `<button class="lesson-extra" type="button" data-goto="${n - 1}">‹ Lesson ${n - 1}</button>` : "<span></span>"}<span>Week ${l.week}, Day ${l.day}</span>${n < guidedLessons.length ? `<button class="lesson-extra" type="button" data-goto="${n + 1}">Lesson ${n + 1} ›</button>` : "<span></span>"}</nav>`;
+    game.shell(`Lesson ${n} · ${l.title}`, "", `<div class="lesson-page">${cards}<ol class="lesson-rows">${steps}</ol>${extras}${after}${nav}</div>`, 0, 0, { setup: true, label: `Week ${l.week} · Day ${l.day}`, listen: false });
     game.app.querySelector(".game-card").classList.add("lessons-card", "lesson-page-card");
     const on = (sel, fn) => game.app.querySelectorAll(sel).forEach((el) => (el.onclick = () => { if (!game.paused) fn(el); }));
     on("[data-step]", (el) => this.openStep(n, +el.dataset.step, "open"));
     on("[data-swap]", (el) => this.openStep(n, +el.dataset.swap, "swap"));
     on("[data-extra]", (el) => this.openExtra(n, +el.dataset.extra));
     on("[data-goto]", (el) => this.lesson(+el.dataset.goto));
+    on(".lesson-row__toggle", (el) => {
+      const row = el.closest(".lesson-row"), body = row.querySelector(".lesson-row__body"), open = body.hidden;
+      body.hidden = !open;
+      row.classList.toggle("is-open", open);
+      el.setAttribute("aria-expanded", String(open));
+    });
     if (focusStep) {
       const row = game.app.querySelector(`[data-step-row="${focusStep}"]`);
-      row?.scrollIntoView({ block: "center" });
+      row?.scrollIntoView({ block: "start" });
       game.focus(`[data-step="${focusStep}"]`);
     } else game.focus();
   }

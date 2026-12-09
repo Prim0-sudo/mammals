@@ -220,7 +220,7 @@ export const guidedLessons = [
    "For the swap in step 2: **Bodies Up Close** picture flashcards, 4 a page (Media > Flashcards > Bodies Up Close).",
    "Optional, for a calm table step: **Label the mammal** worksheet (Arts & Sheets > Worksheets), one per child."
   ],
-  "keyWords": "mouth, tooth, tongue, paw, claw, hoof, webbed feet, tail, mane, hump, horn, antlers (and from Lesson 1: fur, spines,",
+  "keyWords": "mouth, tooth, tongue, paw, claw, hoof, webbed feet, tail, mane, hump, horn, antlers (and from Lesson 1: fur, spines, whiskers, backbone, lungs)",
   "steps": [
    {
     "n": 1,
@@ -676,7 +676,7 @@ export const guidedLessons = [
    "For the swap in step 4: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards), cut up.",
    "For the swap in step 2: **Bodies Up Close** picture flashcards, 4 a page (from Lesson 2, if printed)."
   ],
-  "keyWords": "family, bear, polar bear, giant panda, sun bear, rabbit, hare, pika (and the family names: cat family, dog family,",
+  "keyWords": "family, bear, polar bear, giant panda, sun bear, rabbit, hare, pika (and the family names: cat family, dog family, weasel family)",
   "steps": [
    {
     "n": 1,

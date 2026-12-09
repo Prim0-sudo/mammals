@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson plan layout mockups</title>
+<style>
+  /* Mockups only (9 Dec 2026): three ways to lay out a lesson page, filled from the real Lesson 1 data. */
+  :root { --green:#1e5631; --green2:#247b41; --cream:#fffbed; --line:#c5d0ae; --ink:#1f2a1c; --muted:#5d6d55; --sun:#f4c542; --say:#fff4c7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Trebuchet MS","Segoe UI",sans-serif; color:var(--ink); background:#e9efd9; }
+  .picker { position:sticky; top:0; z-index:5; display:flex; gap:8px; padding:10px 16px; background:var(--green); }
+  .picker button { font:inherit; font-weight:700; border:0; border-radius:12px; padding:8px 16px; cursor:pointer; background:#fff; color:var(--green); }
+  .picker button[aria-pressed=true] { background:var(--sun); color:var(--ink); }
+  .stage { max-width:1040px; margin:16px auto; background:#f7f9ef; border-radius:24px; padding:20px 26px 30px; box-shadow:0 6px 24px rgba(0,0,0,.12); }
+  h1 { margin:0 0 4px; color:var(--green); font-size:1.7rem; }
+  .sub { color:var(--muted); margin:0 0 16px; }
+  b { font-weight:700; }
+  q { quotes:"\201C" "\201D"; }
+  .btn { font:inherit; font-weight:700; border-radius:12px; padding:8px 18px; cursor:pointer; }
+  .btn-open { background:var(--green2); color:#fff; border:3px solid #16552e; box-shadow:0 3px 0 #12441f; }
+  .btn-swap { background:#fff7d6; color:var(--ink); border:2px solid #d9b84a; }
+  .say { background:var(--say); border-radius:8px; padding:1px 6px; font-style:italic; }
+  ul, ol { margin:4px 0; padding-left:1.3em; } li { margin:3px 0; line-height:1.45; }
+  .num { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#e4edcf; color:var(--green); font-weight:800; }
+  .done .num { background:var(--green2); color:#fff; }
+
+  /* A · Teacher's script: one column, sayings stand out, labelled side notes */
+  .A .overview { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .A .ov { background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .A .ov h3 { margin:0 0 6px; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; color:var(--green); }
+  .A .step { background:#fff; border:2px solid #d6dfc2; border-radius:16px; margin:10px 0; overflow:hidden; }
+  .A .head { display:flex; align-items:center; gap:12px; padding:10px 14px; }
+  .A .head .t { flex:1; } .A .head strong { display:block; font-size:1.1rem; } .A .head small { color:var(--muted); }
+  .A .body { padding:4px 18px 14px 64px; border-top:1px dashed #d6dfc2; }
+  .A .purpose { margin:10px 0; padding:8px 12px; border-left:5px solid var(--green2); background:#eef5e4; border-radius:0 10px 10px 0; }
+  .A .notes { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .A .note { border-radius:12px; padding:8px 12px; }
+  .A .look { background:#e7f1ff; border:1px solid #b9d0f0; } .A .swapn { background:#fff7d6; border:1px solid #ecd892; }
+  .A .note h4 { margin:0 0 4px; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* B · Do and Ask: two columns per step */
+  .B .strip { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .B .chip { background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:.9rem; }
+  .B details.plan { background:var(--cream); border:1px solid var(--line); border-radius:14px; padding:8px 14px; margin-bottom:14px; }
+  .B details.plan summary { cursor:pointer; font-weight:700; color:var(--green); }
+  .B .plancols { display:grid; grid-template-columns:1fr 1fr; gap:4px 24px; }
+  .B .plancols h3 { font-size:.95rem; margin:10px 0 2px; color:var(--green); }
+  .B .step { background:#fff; border:2px solid #d6dfc2; border-radius:18px; margin:12px 0; }
+  .B .head { display:flex; align-items:center; gap:12px; padding:12px 16px; background:linear-gradient(#f4f8ea,#fff); border-radius:16px 16px 0 0; }
+  .B .head .t { flex:1; } .B .head strong { font-size:1.12rem; } .B .head em { display:block; font-style:normal; color:var(--muted); font-size:.92rem; }
+  .B .cols { display:grid; grid-template-columns:1.25fr 1fr; gap:0; }
+  .B .col { padding:10px 18px 14px; } .B .col + .col { border-left:1px solid #e3e9d4; background:#fffdf4; border-radius:0 0 16px 0; }
+  .B .col h4 { margin:2px 0 6px; font-size:.8rem; text-transform:uppercase; letter-spacing:.07em; color:var(--green); }
+  .B .ask li { list-style:none; margin:6px 0; padding:6px 10px; background:var(--say); border-radius:10px; }
+  .B .ask ul { padding:0; } .B .ask .lbl { font-weight:700; font-style:normal; margin-right:4px; }
+  .B .foot { display:flex; gap:18px; padding:10px 18px; border-top:1px solid #e3e9d4; font-size:.95rem; }
+  .B .foot div { flex:1; }
+
+  /* C · Run sheet: overview cards, slim step rows, open one at a time */
+  .C .top { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:14px; }
+  .C .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; }
+  .C .card h3 { margin:0 0 6px; color:var(--green); font-size:1rem; }
+  .C .words { display:flex; flex-wrap:wrap; gap:6px; } .C .word { background:#e4edcf; border-radius:8px; padding:3px 8px; font-weight:700; }
+  .C .rows { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .C .row { border-top:1px solid #e3e9d4; } .C .row:first-child { border-top:0; }
+  .C .rowhead { display:flex; align-items:center; gap:12px; padding:8px 14px; cursor:pointer; }
+  .C .rowhead .t { flex:1; } .C .rowhead strong { font-size:1.05rem; } .C .rowhead small { color:var(--muted); margin-left:8px; }
+  .C .kind { font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:3px 8px; border-radius:6px; background:#eef2e4; color:var(--green); }
+  .C .kind.song { background:#fde9f1; color:#8a2b55; } .C .kind.screen { background:#e7f1ff; color:#24508a; }
+  .C .row.open { background:#fbfdf6; } .C .rowbody { display:none; padding:0 18px 14px 64px; } .C .row.open .rowbody { display:block; }
+  .C .sec { display:grid; grid-template-columns:96px 1fr; gap:10px; margin-top:10px; }
+  .C .sec > h4 { margin:2px 0; font-size:.78rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); text-align:right; }
+  .C .chev { color:var(--muted); font-size:1.2rem; width:16px; }
+</style>
+</head>
+<body>
+<nav class="picker" aria-label="Mockups">
+  <button data-v="A" aria-pressed="true">A · Teacher's script</button>
+  <button data-v="B" aria-pressed="false">B · Do and Ask</button>
+  <button data-v="C" aria-pressed="false">C · Run sheet</button>
+</nav>
+<main class="stage" id="stage"></main>
+<script>
+// Lesson 1 is copied in, so this page opens straight from the file (no server needed).
+const L = {"n":1,"week":1,"day":1,"title":"What is a mammal?","topicLesson":"1. What is a mammal?","newWords":"Bodies Up Close (first part)","sightWords":"Week 1","objectives":["Describe an animal's body using the words fur, tail, ears, whiskers, eyes and feet.","Give two clues that an animal is a mammal: it has hair or fur, and its babies drink milk.","Say whether a familiar animal (cat, penguin, whale) is a mammal, and give a clue.","Recognise the sight words **a, and, in, here, is**, and hear the **-at** family (cat, hat, mat, bat)."],"preparation":["Projector or big screen, sound on.","Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print).","For the swap in step 2: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards)."],"keyWords":"mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm","steps":[{"n":1,"title":"Hello song","swapTitle":"","purpose":"","teacher":"Children stand in a circle. Play the Hello song and sing along with the actions. Greet the class and tell them today's\nbig question: \"Today we are going to find out: what is a mammal?\"","look":"","swapText":"","open":{"song":"hello-1"},"swap":null},{"n":2,"title":"Picture Pick: Cat family","swapTitle":"Meet the Mammals flashcards","purpose":"warm up by looking closely and describing; this builds the body words the clues need in step 3.","teacher":"1. Open step 2. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.\n2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name\n   and the description.\n3. Tap the **magnifier** on the picture to zoom in. Ask: \"What can you see? Tell me about this animal.\"\n4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:\n   - **Tail:** \"Look at its tail. Is it long or short? Fluffy or smooth?\"\n   - **Fur:** \"What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?\"\n   - **Ears:** \"Look at its ears. Are they big or small? Pointy or round? What is on the tips?\"\n   - **Face:** \"Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?\"\n   - **Feet:** \"Look at its feet. Big or small? Can you see claws?\"\n5. Ask one comparing question: \"What makes this cat different from a house cat?\" (For a lynx: a short tail, tufts\n   on its ears, big furry feet for walking on snow.)\n6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.","look":"children using the words fur, tail, ears, whiskers, eyes and feet.","swapText":"hold up Meet the Mammals flashcards one at a time and ask the same questions.","open":{"mode":"wheel","group":"mammals","family":"cats"},"swap":{"media":"flashcards","scope":"mammals"}},{"n":3,"title":"Slides: Start here","swapTitle":"Video: What is a mammal?","purpose":"teach the clues that make an animal a mammal.","teacher":"1. Open step 3. Show the slides full screen.\n2. Read each slide aloud. On the clue slides, do the action together so the clue is felt as well as heard:\n   - Slide 3, hair or fur: stroke your arm. \"Can you feel your hair? We have hair too!\"\n   - Slide 4, a backbone: feel the bumps down the middle of your back.\n   - Slide 5, lungs: one big breath in, and out. \"Mammals breathe air, even in the sea.\"\n   - Slide 6, milk: rock a pretend baby. \"Mammal babies drink milk from their mother.\"\n   - Slide 7, a warm body: rub your hands together and feel them get warm.\n3. Slides 9 to 13 ask \"Is it a mammal?\" (whale, bat, penguin, shark, person). Before tapping Next, everyone shows\n   thumbs up for \"mammal\" or thumbs down for \"not\". Ask one child: \"Why do you think so?\" Then tap Next to show the\n   answer.\n4. If a child is unsure, ask a leading question: \"Does a penguin have fur, or feathers?\" \"Does a baby whale drink\n   milk?\"","look":"children giving a reason, not only a thumb.","swapText":"play the narrated video \"What is a mammal?\", then open Start here (Media > Presentation) at slides 9 to 13 for the votes.","open":{"deck":"intro","slide":0},"swap":{"video":"what-is-a-mammal"}},{"n":4,"title":"Song break","swapTitle":"","purpose":"","teacher":"Everyone stands up. Play a mammal song and move to it.","look":"","swapText":"","open":{"song":"theme-1"},"swap":null},{"n":5,"title":"Meet the Words: Bodies Up Close","swapTitle":"Video: What is a mammal?","purpose":"teach the body words the class will need all week. Lesson 2's warm-up checks them.","teacher":"1. Open step 5. The cards start at the first word (fur) or where the class stopped last time.\n2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,\n   its meaning and its sentence. Everyone says the word together.\n3. Find it on a real body when you can: \"Show me your ear. Your nose. Your tongue.\" \"Who has a pet with whiskers?\"\n4. Ask one question per card: \"Which animals have spines?\" \"Do we have fur, or hair?\" \"What is a backbone for?\"\n5. Today's words end at **whiskers** (fur to whiskers is fourteen words). A keen class can carry on; Lesson 2\n   starts wherever you stop (the app keeps the place).","look":"children saying the word and pointing to the part.","swapText":"the narrated video \"What is a mammal?\", then ask: \"What clues did you hear?\"","open":{"words":"body"},"swap":{"video":"what-is-a-mammal"}},{"n":6,"title":"Game: Mammal Check-up","swapTitle":"Sort It: Mammal or not? (10 words)","purpose":"use the clues to decide whether an animal is a mammal.","teacher":"1. Open step 6. Choose **Easy**. Read the How to play panel aloud the first time.\n2. For each visitor, the class does the action for each check before a child taps the answer:\n   - Hair or fur? Stroke your arm.\n   - Breathes air? One big breath.\n   - Milk for babies? Rock a baby.\n3. A child stamps **Mammal** or **Not a mammal**. Ask: \"How do you know?\" Praise a clue, not just a right answer.\n4. When Easy is finished, play **Medium** if the class is keen.","look":"children naming the clue that decided it (\"It has feathers, so it is not a mammal\").","swapText":"Sort It > Mammal or not?, 10 words. A child taps the answer; the class says the clue.","open":{"game":"checkup","level":"easy"},"swap":{"mode":"sort","rule":"mammal-or-not","count":10}},{"n":7,"title":"Song break","swapTitle":"","purpose":"","teacher":"A second mammal song, standing up.","look":"","swapText":"","open":{"song":"theme-2"},"swap":null},{"n":8,"title":"Sight words: Week 1","swapTitle":"Word Play: Week 1","purpose":"learn this week's five sight words and hear the -at family.","teacher":"1. Open step 8. Tap each word to hear it. Say it together, then whisper it, then say it in a big voice.\n2. Point to a word on the screen and ask: \"Which word is this?\" Then say a word and ask a child to point to it.\n3. Do the **Find the word** check, with children taking turns at the screen.\n4. Read the **-at** family: cat, hat, mat, bat. Then play a listening game: children stand up each time they hear an\n   -at word (\"cat, hat, dog, mat, sun, bat\"). Ask: \"What sound is the same at the end?\"","look":"children finding the word when they hear it.","swapText":"Word Play Week 1 (big and small, hot and cold) for a class that already knows the words.","open":{"phonics":"sight","week":1},"swap":{"wordplay":1}},{"n":9,"title":"Remember the clues","swapTitle":"Which One Is It? (10 words)","purpose":"","teacher":"1. Open step 9. The last Start here slide lists the clues.\n2. Children turn to a partner and each tell one clue.\n3. Exit question, one child at a time: \"Is a cat a mammal? Tell me one clue.\"\n4. Hand out the take-home sheet as children line up.","look":"","swapText":"Which One Is It?, 10 words: the class hears a word and a child picks its picture.","open":{"deck":"intro","slide":13},"swap":{"mode":"identify","count":10,"scope":{"lesson":"mammals"}}},{"n":10,"title":"Goodbye song","swapTitle":"","purpose":"","teacher":"Sing the Goodbye song with the actions and wave goodbye.","look":"","swapText":"","open":{"song":"goodbye-1"},"swap":null}],"extras":[{"arts":"worksheets","item":"label-the-mammal"},{"arts":"trace","item":"easy-03-cat"},{"arts":"pixels","item":"fox"},{"craft":"paper-plate-lion"}],"checking":"The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child\nwho cannot yet, and ask them first in Lesson 2's warm-up.\n\n**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close as a class vote, as many questions\nas the class enjoys, on the words taught in step 5.","support":["**Support:** point at the fur in the picture and say the clue first; the child repeats it.","**Extend:** \"A whale has almost no hair. Why is it still a mammal?\" (It breathes air and feeds its baby milk.)"],"home":"\"Find one mammal at home or outside. Does it have fur or hair?\" The Week 1 take-home sheet goes home today."};
+const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+// Bold, and anything in double quotes is something to say aloud.
+const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/"([^"]+)"/g, '<span class="say">&ldquo;$1&rdquo;</span>');
+// Numbered steps with indented continuation lines and indented "- " sub-bullets.
+function parse(text) {
+  const items = [];
+  for (const line of text.split("\n")) {
+    const top = line.match(/^(\d+)\. (.*)$/), sub = line.match(/^\s+- (.*)$/);
+    if (top) items.push({ text: top[2], subs: [] });
+    else if (sub && items.length) items.at(-1).subs.push(sub[1]);
+    else if (/^\s+\S/.test(line) && items.length) { const it = items.at(-1); if (it.subs.length) it.subs[it.subs.length - 1] += " " + line.trim(); else it.text += " " + line.trim(); }
+    else if (line.trim()) items.push({ text: line.trim(), subs: [], plain: true });
+  }
+  return items;
+}
+const olHtml = (items) => `<ol>${items.map((i) => `<li>${inline(i.text)}${i.subs.length ? `<ul>${i.subs.map((s) => `<li>${inline(s)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>`;
+// Split a step into things to do and things to ask (quoted lines and the leading questions).
+function doAsk(text) {
+  const items = parse(text), ask = [];
+  const doItems = items.map((i) => {
+    const quotes = [...i.text.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    quotes.forEach((q) => ask.push({ q }));
+    i.subs.forEach((s) => { const m = s.match(/^\*\*(.+?):?\*\*:?\s*(.*)$/); ask.push(m ? { lbl: m[1].replace(/:$/, ""), q: m[2].replace(/^"|"$/g, "") } : { q: s.replace(/^"|"$/g, "") }); });
+    return { text: i.text.replace(/\s*Ask:\s*"[^"]+"/g, " Ask the question.").replace(/"[^"]+"/g, "(see Ask)"), subs: [] };
+  });
+  return { doItems, ask };
+}
+const routeKind = (s) => (/song/i.test(s.title) ? "song" : "screen");
+const kindLabel = (s) => (/song/i.test(s.title) ? "Song" : s.title.split(":")[0]);
+const shortTitle = (s) => s.title.includes(":") ? s.title.split(":").slice(1).join(":").trim() : s.title;
+
+const plan = {
+  objectives: `<ul>${L.objectives.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>`,
+  prep: `<ul>${L.preparation.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>`,
+  support: `<ul>${L.support.map((o) => `<li>${inline(o)}</li>`).join("")}</ul>`,
+  checking: inline(L.checking.replace(/\n/g, " ")),
+  home: inline(L.home.replace(/\n/g, " ")),
+};
+const btns = (s) => `<button class="btn btn-open">Open</button>${s.swap ? '<button class="btn btn-swap">Swap</button>' : ""}`;
+
+const views = {
+  A() {
+    const steps = L.steps.map((s, i) => `<section class="step${i < 2 ? " done" : ""}">
+      <div class="head"><span class="num">${i < 2 ? "✓" : s.n}</span><div class="t"><strong>${esc(s.title)}</strong><small>${esc(kindLabel(s))}</small></div>${btns(s)}</div>
+      ${i === 1 || i === 2 ? `<div class="body">
+        ${s.purpose ? `<p class="purpose"><b>Why:</b> ${inline(s.purpose)}</p>` : ""}
+        ${olHtml(parse(s.teacher))}
+        <div class="notes">${s.look ? `<div class="note look"><h4>Look for</h4>${inline(s.look)}</div>` : ""}${s.swapText ? `<div class="note swapn"><h4>Swap · ${esc(s.swapTitle)}</h4>${inline(s.swapText)}</div>` : ""}</div>
+      </div>` : ""}</section>`).join("");
+    return `<h1>Lesson 1 · ${esc(L.title)}</h1><p class="sub">Week ${L.week}, Day ${L.day} · ${esc(L.topicLesson)}</p>
+      <div class="overview"><div class="ov"><h3>Today children will</h3>${plan.objectives}</div><div class="ov"><h3>Get ready</h3>${plan.prep}</div><div class="ov"><h3>Check and follow up</h3><p>${plan.checking}</p></div></div>
+      ${steps}`;
+  },
+  B() {
+    const steps = L.steps.map((s, i) => {
+      const open = i === 1 || i === 2;
+      const { doItems, ask } = doAsk(s.teacher);
+      return `<section class="step">
+        <div class="head"><span class="num">${s.n}</span><div class="t"><strong>${esc(s.title)}</strong>${open && s.purpose ? `<em>${inline(s.purpose)}</em>` : ""}</div>${btns(s)}</div>
+        ${open ? `<div class="cols"><div class="col"><h4>Do</h4>${olHtml(doItems)}</div><div class="col ask"><h4>Ask</h4><ul>${ask.map((a) => `<li>${a.lbl ? `<span class="lbl">${esc(a.lbl)}:</span>` : ""}&ldquo;${esc(a.q)}&rdquo;</li>`).join("")}</ul></div></div>
+        <div class="foot">${s.look ? `<div><b>Look for:</b> ${inline(s.look)}</div>` : ""}${s.swapText ? `<div><b>Swap:</b> ${inline(s.swapText)}</div>` : ""}</div>` : ""}
+      </section>`;
+    }).join("");
+    return `<h1>Lesson 1 · ${esc(L.title)}</h1><p class="sub">Week ${L.week}, Day ${L.day}</p>
+      <div class="strip"><span class="chip"><b>Topic:</b> ${esc(L.topicLesson)}</span><span class="chip"><b>New words:</b> ${esc(L.newWords)}</span><span class="chip"><b>Sight words:</b> ${esc(L.sightWords)}</span><span class="chip"><b>${L.steps.length} steps</b></span></div>
+      <details class="plan"><summary>Lesson plan: objectives, preparation, checking, support, home link</summary><div class="plancols"><div><h3>Objectives</h3>${plan.objectives}<h3>Preparation</h3>${plan.prep}</div><div><h3>Checking understanding</h3><p>${plan.checking}</p><h3>Support and extend</h3>${plan.support}<h3>Home link</h3><p>${plan.home}</p></div></div></details>
+      ${steps}`;
+  },
+  C() {
+    const words = (L.keyWords || "").replace(/\*\*/g, "").split(/[,·]/).map((w) => w.trim()).filter(Boolean).slice(0, 14);
+    const rows = L.steps.map((s, i) => `<div class="row${i === 1 ? " open" : ""}">
+      <div class="rowhead"><span class="chev">${i === 1 ? "▾" : "▸"}</span><span class="num">${s.n}</span><span class="kind ${routeKind(s)}">${esc(kindLabel(s))}</span><div class="t"><strong>${esc(shortTitle(s))}</strong></div>${btns(s)}</div>
+      <div class="rowbody">
+        ${s.purpose ? `<div class="sec"><h4>Why</h4><div>${inline(s.purpose)}</div></div>` : ""}
+        <div class="sec"><h4>How</h4><div>${olHtml(parse(s.teacher))}</div></div>
+        ${s.look ? `<div class="sec"><h4>Look for</h4><div>${inline(s.look)}</div></div>` : ""}
+        ${s.swapText ? `<div class="sec"><h4>Swap</h4><div>${inline(s.swapText)}</div></div>` : ""}
+      </div></div>`).join("");
+    return `<h1>Lesson 1 · ${esc(L.title)}</h1><p class="sub">Week ${L.week}, Day ${L.day} · ${esc(L.topicLesson)}</p>
+      <div class="top"><div class="card"><h3>By the end, children can</h3>${plan.objectives}</div><div class="card"><h3>Key words</h3><div class="words">${words.map((w) => `<span class="word">${esc(w)}</span>`).join("")}</div><h3 style="margin-top:12px">Get ready</h3>${plan.prep}</div></div>
+      <div class="rows">${rows}</div>`;
+  },
+};
+const stage = document.getElementById("stage");
+const show = (v) => { stage.className = "stage " + v; stage.innerHTML = views[v](); document.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v))); scrollTo(0, 0);
+  if (v === "C") stage.querySelectorAll(".rowhead").forEach((h) => (h.onclick = (e) => { if (e.target.closest("button")) return; const r = h.parentElement; r.classList.toggle("open"); h.querySelector(".chev").textContent = r.classList.contains("open") ? "▾" : "▸"; })); };
+document.querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => show(b.dataset.v)));
+show(new URLSearchParams(location.search).get("v") || "A");
+</script>
+</body>
+</html>
