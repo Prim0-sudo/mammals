@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson page polish mockups</title>
+<style>
+/* Mockups only (9 Dec 2026, owner: keep every word, make spacing and formatting professional). Real lesson text. */
+:root{--g:#1e5631;--g2:#247b41;--line:#d9e2c6;--ink:#1f2a1c;--mut:#5d6d55;--say:#fff1b8;--cream:#fffbed}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);background:#e9efd9;font-size:17px;line-height:1.55}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 16px;background:var(--g)}
+.bar button,.bar select{font:inherit;font-weight:800;border:0;border-radius:10px;padding:6px 12px;background:#fff;color:var(--g);cursor:pointer}
+.bar button[aria-pressed=true]{background:#f4c542;color:var(--ink)}
+.page{max-width:1120px;margin:18px auto 40px;background:#f9fbf3;border-radius:26px;padding:28px 34px 36px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+h1{margin:0;font-size:2rem;color:#173f2c;line-height:1.15}
+.sub{margin:4px 0 22px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85rem}
+.top{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;margin-bottom:28px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.box h2{margin:0 0 10px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--g)}
+.box ul{margin:0;padding-left:1.15em}.box li{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#e4edcf;border-radius:999px;padding:3px 11px;font-weight:700;font-size:.92rem}
+q{quotes:"\201C" "\201D"}
+.say{display:inline;background:var(--say);border-radius:6px;padding:1px 5px;font-style:italic}
+ol.how,ul.how{margin:0;padding-left:1.4em}ol.how>li,ul.how>li{margin:0 0 8px;padding-left:4px}.how ul{margin:6px 0 0;padding-left:1.1em}.how ul li{margin:0 0 4px}
+.btn{font:inherit;font-weight:800;border-radius:12px;padding:8px 18px;cursor:pointer}
+.open{background:var(--g2);color:#fff;border:3px solid #16552e;box-shadow:0 3px 0 #12441f}
+.swap{background:#fff7d6;border:2px solid #d9b84a;color:var(--ink)}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#eef2e4;color:var(--g)}
+.tag.song{background:#fde9f1;color:#8a2b55}.tag.show{background:#e7f1ff;color:#24508a}
+p{margin:0 0 8px}
+
+/* A · Clean cards: each step its own card, label column on the left */
+.A .step{background:#fff;border:1px solid var(--line);border-radius:20px;margin:0 0 18px;overflow:hidden}
+.A .head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid #eef2e4;background:#fcfdf8}
+.A .num{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;font-size:1.1rem}
+.A .name{flex:1;font-size:1.2rem;font-weight:800}
+.A .body{padding:16px 22px 18px}
+.A .sec{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:10px 0;border-top:1px dashed #e3e9d4}
+.A .sec:first-child{border-top:0;padding-top:0}
+.A .sec h3{margin:2px 0 0;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);text-align:right}
+.A .song .body{padding:12px 22px}
+
+/* B · Script: big instructions, why and look-for as side callouts */
+.B .step{display:grid;grid-template-columns:1fr 290px;gap:0 26px;background:#fff;border:1px solid var(--line);border-left:8px solid var(--g2);border-radius:18px;margin:0 0 20px;padding:18px 22px}
+.B .head{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.B .num{font-size:1.9rem;font-weight:900;color:var(--g2);min-width:1.4em}
+.B .name{flex:1;font-size:1.25rem;font-weight:800}
+.B .main{font-size:1.02rem}
+.B aside{display:grid;gap:12px;align-content:start}
+.B .call{border-radius:14px;padding:12px 14px;font-size:.95rem}
+.B .call h3{margin:0 0 4px;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase}
+.B .why{background:#eef5e3}.B .why h3{color:var(--g)}
+.B .look{background:#e9f2fb}.B .look h3{color:#24508a}
+.B .sw{background:#fff7d6}.B .sw h3{color:#7a5a00}
+.B .song{border-left-color:#c9719a;grid-template-columns:1fr}
+
+/* C · Timeline: steps hang off a line, songs as slim markers */
+.C .steps{position:relative;padding-left:64px}
+.C .steps::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:4px;border-radius:2px;background:#cfdcb8}
+.C .step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;margin:0 0 16px;padding:16px 20px}
+.C .num{position:absolute;left:-64px;top:12px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;border:4px solid var(--g2);color:var(--g);font-weight:900;font-size:1.1rem}
+.C .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.C .name{flex:1;font-size:1.2rem;font-weight:800}
+.C .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-top:12px;padding-top:12px;border-top:1px solid #eef2e4;font-size:.95rem}
+.C .grid h3{margin:0 0 3px;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.C .song{background:#fdf3f7;border-color:#f1d3e0;padding:10px 18px}
+.C .song .num{border-color:#c9719a;color:#8a2b55;width:40px;height:40px;left:-61px;top:8px}
+.C .song .head{margin:0}
+</style></head><body>
+<div class="bar"><button data-o="A" aria-pressed="true">A · Clean cards</button><button data-o="B" aria-pressed="false">B · Script</button><button data-o="C" aria-pressed="false">C · Timeline</button><select id="ln"></select></div>
+<main class="page" id="page"></main>
+<script type="module">
+import { guidedLessons } from "../../src/topics/lessons.js";
+const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"$1").replace(/&quot;(.+?)&quot;/g,'<q class="say">$1</q>');
+// The plans' lists and paragraphs, as the app reads them.
+function prose(text){const out=[];let list=null;for(const line of String(text||"").split("\n")){const it=line.match(/^(\d+)\. (.*)$/)||line.match(/^(-) (.*)$/),sub=line.match(/^\s+- (.*)$/);
+ if(it){const tag=it[1]==="-"?"ul":"ol";if(!list||list.tag!==tag){list={tag,items:[]};out.push(list)}list.items.push({t:it[2],s:[]})}
+ else if(sub&&list)list.items.at(-1).s.push(sub[1]);else if(/^\s+\S/.test(line)&&list){const i=list.items.at(-1);if(i.s.length)i.s[i.s.length-1]+=" "+line.trim();else i.t+=" "+line.trim()}
+ else if(line.trim()){list=null;const last=out.at(-1);if(last?.p!==undefined)last.p+=" "+line.trim();else out.push({p:line.trim()})}else list=null}
+ return out.map(b=>b.p!==undefined?`<p>${inl(b.p)}</p>`:`<${b.tag} class="how">${b.items.map(i=>`<li>${inl(i.t)}${i.s.length?`<ul>${i.s.map(x=>`<li>${inl(x)}</li>`).join("")}</ul>`:""}</li>`).join("")}</${b.tag}>`).join("")}
+let opt="A",n=1;const sel=document.getElementById("ln");sel.innerHTML=guidedLessons.map(l=>`<option value="${l.n}">Lesson ${l.n}</option>`).join("");
+function draw(){const l=guidedLessons.find(x=>x.n===n),page=document.getElementById("page");page.className="page "+opt;
+ const [main,more]=(m=>m?[m[1],m[2]]:[l.keyWords,""])(l.keyWords.match(/^(.*?)\s*\((.*)\)\s*$/));
+ const top=`<h1>Lesson ${l.n} · ${esc(l.title)}</h1><p class="sub">Week ${l.week} · Day ${l.day} · Topic: ${esc(l.topicLesson.replace(/^\d+\.\s*/,""))}</p>
+ <div class="top"><section class="box"><h2>By the end, children can</h2><ul>${l.objectives.map(o=>`<li>${inl(o)}</li>`).join("")}</ul></section>
+ <section class="box"><h2>Key words</h2><div class="chips">${main.split(",").map(w=>`<span>${esc(w.trim())}</span>`).join("")}</div>${more?`<p style="margin:10px 0 0;color:var(--mut);font-size:.9rem">${inl(more.replace(/^and\s+/,"Also: "))}</p>`:""}</section>
+ <section class="box"><h2>Get ready</h2><ul>${l.preparation.map(o=>`<li>${inl(o)}</li>`).join("")}</ul></section></div>`;
+ const steps=l.steps.map(s=>{const p=s.title.match(/^([^:]+):\s*(.+)$/),song=/song/i.test(s.title),tag=p?p[1]:song?"Song":"Step",name=p?p[2]:s.title,
+  tc=song?"song":/^(Slides|Video)/.test(tag)?"show":"",btns=`<button class="btn open">Open</button>${s.swap?'<button class="btn swap">Swap</button>':""}`,
+  why=s.purpose&&inl(s.purpose.replace(/^./,c=>c.toUpperCase())),look=s.look&&inl(s.look),sw=s.swapText&&`${s.swapTitle?`<b>${esc(s.swapTitle)}:</b> `:""}${inl(s.swapText)}`,how=prose(s.teacher);
+  const head=`<div class="head">${opt==="C"?"":`<span class="num">${s.n}</span>`}<span class="tag ${tc}">${esc(tag)}</span><span class="name">${esc(name)}</span>${btns}</div>`;
+  if(opt==="A")return `<article class="step ${song?"song":""}">${head}<div class="body">${why?`<div class="sec"><h3>Why</h3><div>${why}</div></div>`:""}<div class="sec"><h3>How</h3><div>${how}</div></div>${look?`<div class="sec"><h3>Look for</h3><div>${look}</div></div>`:""}${sw?`<div class="sec"><h3>Swap</h3><div>${sw}</div></div>`:""}</div></article>`;
+  if(opt==="B")return `<article class="step ${song?"song":""}">${head}<div class="main">${how}</div>${song?"":`<aside>${why?`<div class="call why"><h3>Why</h3>${why}</div>`:""}${look?`<div class="call look"><h3>Look for</h3>${look}</div>`:""}${sw?`<div class="call sw"><h3>Swap</h3>${sw}</div>`:""}</aside>`}</article>`;
+  return `<article class="step ${song?"song":""}"><span class="num">${s.n}</span>${head}<div>${how}</div>${why||look||sw?`<div class="grid">${why?`<div><h3>Why</h3>${why}</div>`:""}${look?`<div><h3>Look for</h3>${look}</div>`:""}${sw?`<div style="grid-column:1/-1"><h3>Swap</h3>${sw}</div>`:""}</div>`:""}</article>`;}).join("");
+ page.innerHTML=top+(opt==="C"?`<div class="steps">${steps}</div>`:steps);}
+document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{opt=b.dataset.o;document.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));draw()});
+sel.onchange=()=>{n=+sel.value;draw()};draw();
+</script></body></html>
