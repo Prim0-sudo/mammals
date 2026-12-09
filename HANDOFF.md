@@ -1,5 +1,13 @@
 # Continue here — 9 December 2026
 
+## Lessons list on one page (9 Dec 2026, owner: "too much text… stay on one page at 1280x800… thumbnails")
+- **Mockups:** docs/mockups/lesson-list.html (open at localhost:4186/docs/mockups/lesson-list.html, 1280x800). Real titles, one realistic word picture per lesson (from its own key words; map in the file). All three fit with no scroll and no cut titles; a red outline and "over Npx" show if not.
+  - **A · Picture cards:** Week strip left, Day 1–5 across the top, picture over title.
+  - **B · Thumbnail rows:** same grid, small square picture beside the title.
+  - **C · Week tabs:** four week buttons (picture mosaic + progress) left, the chosen week's five lessons as big tinted cards.
+- Text dropped: "Day N" on every card (now one header row) and "N steps" (now a tick when done, a thin bar when part done).
+- **Owner to pick** A, B or C (and OK the pictures). Then build it into lesson-player.js list() and lessons.css; port to Insects and Plants.
+
 ## Guided lessons (9 Dec 2026, owner idea; owner: "Lets start")
 - **Idea:** Explore splits into Lessons and Library. Lessons = 20 one-hour lessons (4 weeks x 5 days); each step is a button that opens that screen, with a bottom bar (Back to lesson / Next step). Teacher PDFs come from the same data.
 - **Hour (owner):** Hello song 2 min, two song breaks of 3–4 min, Goodbye song 2 min; the rest is teaching blocks. Core and extra steps.

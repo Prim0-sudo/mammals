@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lessons list mockups</title>
+<style>
+  /* Mockups only (9 Dec 2026, owner: "too much text… stay on one page at 1280x800… thumbnails").
+     Three ways to lay out the 20-lesson list, filled from the real lessons. Open at 1280x800. */
+  :root { --green:#1e5631; --green2:#247b41; --cream:#fffbed; --line:#c5d0ae; --ink:#1f2a1c; --muted:#5d6d55; --sun:#f4c542; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; }
+  body { font-family:"Trebuchet MS","Segoe UI",sans-serif; color:var(--ink); background:linear-gradient(#b9d3a0, #e0d59a 60%, #c9b26a); }
+  /* App chrome, roughly where the app draws it */
+  .club { position:fixed; left:12px; top:10px; display:flex; align-items:center; gap:8px; background:#fffbed; border-radius:16px; padding:6px 14px 6px 6px; font-weight:800; color:var(--green); box-shadow:0 3px 0 rgba(0,0,0,.15); }
+  .club i { width:30px; height:30px; border-radius:50%; background:#e4edcf; }
+  .ctrl { position:fixed; right:12px; top:10px; display:flex; gap:8px; }
+  .ctrl span { background:#fffbed; border-radius:14px; padding:9px 14px; font-weight:700; color:var(--green); box-shadow:0 3px 0 rgba(0,0,0,.15); }
+  .toolbar { position:fixed; left:22px; top:52px; display:flex; gap:8px; }
+  .toolbar span { background:#fffbed; border-radius:14px; padding:5px 14px; font-weight:800; font-size:.85rem; color:var(--green); border:2px solid var(--green); }
+  .toolbar span + span { border:0; letter-spacing:.06em; }
+  .card { position:fixed; left:21px; right:21px; top:86px; bottom:10px; background:#f7f9ef; border-radius:26px; box-shadow:0 6px 24px rgba(0,0,0,.18); padding:16px 22px 18px; display:flex; flex-direction:column; overflow:hidden; }
+  .card.over { outline:6px solid #d33; }
+  h1 { margin:0 0 10px; font-size:2rem; color:#173f2c; line-height:1.1; }
+  /* Mockup picker sits in the empty middle of the header */
+  .picker { position:fixed; top:10px; left:50%; transform:translateX(-50%); z-index:9; display:flex; gap:6px; align-items:center; background:rgba(30,86,49,.92); padding:6px; border-radius:14px; }
+  .picker button { font:inherit; font-weight:800; border:0; border-radius:10px; padding:6px 12px; cursor:pointer; background:#fff; color:var(--green); }
+  .picker button[aria-pressed=true] { background:var(--sun); color:var(--ink); }
+  .picker output { color:#fff; font-weight:700; font-size:.85rem; padding:0 6px; min-width:90px; }
+  .picker label { color:#fff; font-size:.8rem; display:flex; gap:4px; align-items:center; padding-left:4px; }
+  .pic { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+  .C .pic { object-fit:contain; transform:scale(1.45); transform-origin:50% 55%; }
+  .C .lesson figure { background:var(--tint); }
+  .num { position:absolute; left:8px; top:8px; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:#fffbed; color:var(--green); font-weight:900; box-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .tick { position:absolute; right:8px; top:8px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--green2); color:#fff; font-weight:900; box-shadow:0 2px 0 rgba(0,0,0,.25); }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:6px; background:rgba(255,255,255,.7); }
+  .bar b { display:block; height:100%; background:var(--sun); }
+  button.lesson { font:inherit; color:inherit; cursor:pointer; text-align:left; }
+  button.lesson:focus-visible { outline:4px solid #1d4ed8; outline-offset:3px; }
+  .is-last { box-shadow:0 0 0 4px #2f6f85 !important; }
+
+  /* A · Picture cards: week strip on the left, Day 1–5 across the top, picture over title */
+  .A { flex:1; min-height:0; display:grid; grid-template-columns:34px repeat(5, minmax(0,1fr)); grid-template-rows:auto repeat(4, minmax(0,1fr) auto); gap:0 12px; }
+  .A > * { margin-bottom:10px; }
+  .A .wk, .A .lesson { grid-row:span 2; }
+  .A .day { text-align:center; font-weight:800; color:var(--muted); font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+  .A .wk { writing-mode:vertical-rl; transform:rotate(180deg); display:grid; place-items:center; background:var(--green); color:#fff; border-radius:12px; font-weight:800; letter-spacing:.1em; font-size:.85rem; }
+  .A .lesson { position:relative; display:grid; grid-template-rows:subgrid; padding:0; overflow:hidden; background:var(--cream); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 var(--line); }
+  .A .lesson figure { position:relative; margin:0; min-height:0; overflow:hidden; }
+  .A .lesson strong { display:flex; align-items:center; padding:5px 10px 7px; font-size:1.02rem; line-height:1.2; }
+
+  /* B · Thumbnail rows: same grid, square picture beside a big title */
+  .B { flex:1; min-height:0; display:grid; grid-template-columns:34px repeat(5, minmax(0,1fr)); grid-template-rows:auto repeat(4, minmax(0,1fr)); gap:10px 12px; }
+  .B .day, .B .wk { composes:A; }
+  .B .day { text-align:center; font-weight:800; color:var(--muted); font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; }
+  .B .wk { writing-mode:vertical-rl; transform:rotate(180deg); display:grid; place-items:center; background:var(--green); color:#fff; border-radius:12px; font-weight:800; letter-spacing:.1em; font-size:.85rem; }
+  .B .lesson { position:relative; display:flex; align-items:center; gap:10px; padding:8px 10px 8px 8px; background:var(--cream); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 var(--line); min-height:0; }
+  .B .lesson figure { position:relative; flex:none; margin:0; width:84px; height:84px; border-radius:12px; overflow:hidden; }
+  .B .lesson .num { left:4px; top:4px; width:28px; height:28px; font-size:.9rem; }
+  .B .lesson .tick { right:6px; top:6px; width:26px; height:26px; }
+  .B .lesson .bar { left:8px; right:8px; bottom:6px; border-radius:3px; overflow:hidden; background:#e4edcf; }
+  .B .lesson strong { min-width:0; font-size:1rem; line-height:1.2; }
+
+  /* C · Week tabs: four week buttons on the left, the chosen week's five lessons as big cards */
+  .C { flex:1; min-height:0; display:grid; grid-template-columns:250px 1fr; gap:18px; }
+  .C .weeks { display:grid; grid-template-rows:repeat(4, minmax(0,1fr)); gap:10px; }
+  .C .week { font:inherit; cursor:pointer; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:12px; padding:8px 12px 8px 8px; text-align:left; background:var(--cream); color:var(--ink); border:2px solid var(--line); border-radius:16px; box-shadow:0 4px 0 var(--line); min-height:0; }
+  .C .week[aria-pressed=true] { background:var(--green); color:#fff; border-color:#16552e; box-shadow:0 4px 0 #12441f; }
+  .C .mosaic { height:100%; aspect-ratio:1; max-height:110px; display:grid; grid-template-columns:1fr 1fr; gap:3px; border-radius:10px; overflow:hidden; }
+  .C .mosaic img { width:100%; height:100%; object-fit:cover; }
+  .C .week b { display:block; font-size:1.25rem; }
+  .C .week small { font-size:.92rem; opacity:.85; }
+  .C .days { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:14px; min-height:0; }
+  .C .lesson { position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto; padding:0; overflow:hidden; background:var(--cream); border:2px solid var(--line); border-radius:18px; box-shadow:0 5px 0 var(--line); min-height:0; }
+  .C .lesson figure { position:relative; margin:0; min-height:0; overflow:hidden; }
+  .C .lesson .meta { padding:10px 12px 14px; }
+  .C .lesson small { display:block; color:var(--muted); font-weight:800; font-size:.85rem; letter-spacing:.07em; text-transform:uppercase; }
+  .C .lesson strong { display:block; font-size:1.2rem; line-height:1.2; margin-top:2px; min-height:2.4em; }
+</style>
+</head>
+<body>
+<div class="club"><i></i>Mammal Discovery Club</div>
+<div class="ctrl"><span>Sound</span><span>Settings</span></div>
+<div class="toolbar"><span>‹ Explore</span><span>20 LESSONS</span></div>
+<div class="picker" role="toolbar" aria-label="Mockup">
+  <button type="button" data-opt="A" aria-pressed="true">A · Picture cards</button>
+  <button type="button" data-opt="B" aria-pressed="false">B · Thumbnail rows</button>
+  <button type="button" data-opt="C" aria-pressed="false">C · Week tabs</button>
+  <label><input type="checkbox" id="progress" checked> progress</label>
+  <output id="fit"></output>
+</div>
+<main class="card" id="card"><h1>Lessons</h1><div id="view"></div></main>
+
+<script type="module">
+  import { guidedLessons } from "../../src/topics/lessons.js";
+  // One realistic word picture per lesson, from that lesson's own key words where one has a picture.
+  const PIC = { 1:"tiger", 2:"paw", 3:"trunk", 4:"giant-panda", 5:"mother", 6:"joey", 7:"bamboo", 8:"predator", 9:"burrow", 10:"hutch",
+    11:"rainforest", 12:"sea-ice", 13:"gallop", 14:"swim", 15:"camouflage", 16:"bird", 17:"dolphin", 18:"binoculars", 19:"stay-back", 20:"lion" };
+  const src = (n) => `../../assets/topics/mammals/vocabulary/${PIC[n]}.webp`;
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+  // Pretend progress so the marks show: Week 1 taught, Lesson 6 half way, Lesson 6 is the last one opened.
+  const done = (n) => (n <= 5 ? 1 : n === 6 ? 0.45 : 0);
+  const last = 6;
+  let opt = "A", week = 2;
+  const view = document.getElementById("view"), card = document.getElementById("card"), showProgress = document.getElementById("progress");
+
+  const marks = (l) => {
+    if (!showProgress.checked) return "";
+    const d = done(l.n);
+    return d >= 1 ? '<span class="tick" aria-label="Done">✓</span>' : d > 0 ? `<span class="bar"><b style="width:${d * 100}%"></b></span>` : "";
+  };
+  const cls = (l) => `lesson${showProgress.checked && l.n === last ? " is-last" : ""}`;
+  const grid = (cell) => {
+    const head = `<span></span>${[1, 2, 3, 4, 5].map((d) => `<span class="day">Day ${d}</span>`).join("")}`;
+    const rows = [1, 2, 3, 4].map((w) => `<span class="wk">Week ${w}</span>${guidedLessons.filter((l) => l.week === w).map(cell).join("")}`).join("");
+    return head + rows;
+  };
+
+  function draw() {
+    view.className = opt;
+    view.style.cssText = "flex:1;min-height:0;";
+    if (opt === "A") view.innerHTML = grid((l) => `<button type="button" class="${cls(l)}" aria-label="Lesson ${l.n}: ${esc(l.title)}"><figure><img class="pic" src="${src(l.n)}" alt=""><span class="num">${l.n}</span>${marks(l)}</figure><strong title="${esc(l.title)}">${esc(l.title)}</strong></button>`);
+    if (opt === "B") view.innerHTML = grid((l) => `<button type="button" class="${cls(l)}" aria-label="Lesson ${l.n}: ${esc(l.title)}"><figure><img class="pic" src="${src(l.n)}" alt=""><span class="num">${l.n}</span></figure><strong>${esc(l.title)}</strong>${marks(l)}</button>`);
+    if (opt === "C") {
+      const weeks = [1, 2, 3, 4].map((w) => {
+        const ls = guidedLessons.filter((l) => l.week === w), n = ls.filter((l) => done(l.n) >= 1).length;
+        return `<button type="button" class="week" data-week="${w}" aria-pressed="${w === week}"><span class="mosaic">${ls.slice(0, 4).map((l) => `<img src="${src(l.n)}" alt="">`).join("")}</span><span><b>Week ${w}</b><small>${showProgress.checked ? (n === 5 ? "All done" : n ? `${n} of 5 done` : "Lessons " + ls[0].n + "–" + ls.at(-1).n) : "Lessons " + ls[0].n + "–" + ls.at(-1).n}</small></span></button>`;
+      }).join("");
+      const TINT = ["#f3d7a4", "#d4e2bd", "#dce4e5", "#edd2c2", "#d7d2e6"];
+      const days = guidedLessons.filter((l) => l.week === week).map((l) => `<button type="button" class="${cls(l)}" style="--tint:${TINT[l.day - 1]}" aria-label="Lesson ${l.n}: ${esc(l.title)}"><figure><img class="pic" src="${src(l.n)}" alt=""><span class="num">${l.n}</span>${marks(l)}</figure><span class="meta"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`).join("");
+      view.innerHTML = `<div class="weeks">${weeks}</div><div class="days">${days}</div>`;
+      view.querySelectorAll("[data-week]").forEach((b) => (b.onclick = () => { week = +b.dataset.week; draw(); }));
+    }
+    requestAnimationFrame(fit);
+  }
+  // Fit check: the card must not need to scroll at this window size, and no title may be cut.
+  function fit() {
+    const over = card.scrollHeight - card.clientHeight;
+    const cut = [...view.querySelectorAll("strong")].filter((s) => { const c = s.closest(".lesson").getBoundingClientRect(), g = document.createRange(); g.selectNodeContents(s); const r = g.getBoundingClientRect(); return r.right > c.right - 4 || r.bottom > c.bottom - 2; }).length;
+    card.classList.toggle("over", over > 0);
+    document.getElementById("fit").textContent = `${innerWidth}×${innerHeight} · ${over > 0 ? `over ${over}px` : "fits"}${cut ? ` · ${cut} cut` : ""}`;
+  }
+  document.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => { opt = b.dataset.opt; document.querySelectorAll("[data-opt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+  showProgress.onchange = draw;
+  addEventListener("resize", fit);
+  draw();
+</script>
+</body>
+</html>
