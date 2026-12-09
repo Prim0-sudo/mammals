@@ -89,7 +89,7 @@ kindly.
 4. Ask the safety question for each animal: "Is this a pet, or a wild animal?" For a pet (guinea pig, hamster): "How
    do we hold it?" (Gently, with a grown-up helping, then wash our hands.) For a wild one (wood mouse, squirrel): "How
    do we watch it?" (Quietly, from far back. We do not try to catch it or feed it.)
-5. Spin twice, with a different child answering each time.
+5. Spin three or four times, with a different child answering each time.
 
 **Look for:** children spotting the front teeth, and sorting pet from wild with the right "how".
 

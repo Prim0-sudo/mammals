@@ -82,7 +82,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    - **Face:** "Does it have a long snout like a beak, or a round head?" (The porpoise has a round head and no beak.)
    - **Colour:** "What colour is it?" (The orca is black and white.)
    - **Breathing:** "Where is its nose? How does it breathe?" (Through a blowhole on top of its head, at the surface.)
-5. Tap **Next** and spin again. Aim for two animals.
+5. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children naming the fin and blowhole and saying that dolphins breathe air.
 

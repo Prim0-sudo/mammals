@@ -93,7 +93,7 @@ yesterday's words.
      mammal from Lesson 1 had spines?" (the hedgehog)
 5. If the platypus or echidna comes up, keep it light: "This one is a funny mammal: it has fur, and its babies
    drink milk." Move on to the next spin.
-6. Tap **Next** and spin again. Aim for two animals.
+6. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children saying "pouch" and "joey" without help (they met pouch in Lesson 3).
 

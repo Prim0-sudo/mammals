@@ -94,7 +94,7 @@ animals.
    - **Tusks:** "Can you see any long teeth sticking out?"
 5. When the rock hyrax comes up: "The rock hyrax is a cousin of the elephant. What is the same? What is different?"
    (both mammals with fur or hair; one is huge, one small enough to sit on a rock)
-6. Tap **Next** and spin again. Aim for two animals.
+6. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children using big, small, long and short to compare.
 

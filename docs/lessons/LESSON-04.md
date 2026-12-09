@@ -93,7 +93,7 @@ grip.
    - **Hair:** "What colour? Long or short?" (the orangutan: long orange-red hair)
    - **Where it lives:** "In the trees or on the ground?" (the gibbon swings; the olive baboon walks on the ground)
 5. If **human** comes up: "Who is this? Is she a mammal?" (yes: people are mammals, and people are apes too)
-6. Tap **Next** and spin again. Aim for two animals.
+6. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children noticing what is the same across the family (hands that grip), not only what is different.
 

@@ -94,7 +94,7 @@ it (stroke your arm for fur, touch your nose for nose, cup your ear for ear).
    - **Tail:** "Bushy or thin? What colour is the tip?" (the red fox has a white tip)
    - **Legs:** "Long legs or short legs? Do you think it runs fast?"
 5. Ask one comparing question: "How is this fox different from a pet dog?"
-6. Tap **Next** and spin again. Aim for two animals, with a different child answering each time.
+6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
 
 **Look for:** children using Lesson 1's words (fur, ears, nose, whiskers, tail) without being told.
 

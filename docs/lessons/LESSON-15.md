@@ -89,7 +89,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
    - **Ears:** "Big or small? Round or pointed?"
    - **Size:** "Is it smaller than a cat, or bigger than a dog?" (The dwarf mongoose is tiny; the hyenas are big.)
 5. Everyone stands up tall like a meerkat and looks left and right.
-6. Tap **Next** and spin again. Aim for two animals.
+6. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children describing patterns (spots, stripes, bands) and sizes.
 

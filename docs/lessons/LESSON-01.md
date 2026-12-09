@@ -68,7 +68,7 @@ big question: "Today we are going to find out: what is a mammal?"
    - **Feet:** "Look at its feet. Big or small? Can you see claws?"
 5. Ask one comparing question: "What makes this cat different from a house cat?" (For a lynx: a short tail, tufts
    on its ears, big furry feet for walking on snow.)
-6. Tap **Next** and spin again. Aim for two animals, with a different child answering each time.
+6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
 
 **Look for:** children using the words fur, tail, ears, whiskers, eyes and feet.
 

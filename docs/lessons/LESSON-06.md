@@ -95,7 +95,7 @@ family.
    - **Marks:** "Can you see a stripe on its side?" (Thomson's gazelle has a black stripe)
 5. Ask one comparing question: "How is a goat different from a sheep?" (a goat climbs rocks; a sheep has a coat of
    wool)
-6. Tap **Next** and spin again. Aim for two animals, with a different child answering each time.
+6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
 7. End with: "A cow, a sheep and a goat all have babies. Do you know what they are called? We will find out."
 
 **Look for:** children using horn, hoof, wool and hump (words from Week 1).

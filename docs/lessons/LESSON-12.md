@@ -90,7 +90,7 @@ Lesson 11 and names a mammal that lives there.
    - **Where:** "Is it lying on a rock, on sand, or on ice?" This leads into today's words.
 5. For the walrus: "What are the two long white things?" (tusks) "Where does a walrus find its food?" (on the ocean
    floor)
-6. Tap **Next** and spin again. Aim for two animals.
+6. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children naming flippers, whiskers and tusks, and saying where the animal rests.
 

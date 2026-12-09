@@ -90,7 +90,7 @@ badger's sett, an otter's holt).
    - **Tail:** "What colour is the tip of its tail?" (the stoat has a black tip)
    - **Feet:** "What helps an otter swim?" (webbed feet)
    - **Sea otter:** "What is it doing?" (floating on its back)
-5. Tap **Next** and spin again. Aim for two animals.
+5. Tap **Next** and spin again. Aim for three or four animals.
 6. Finish with a wondering question: "A badger and an otter both have homes with special names. Do you know them? We
    will find out today."
 

@@ -88,9 +88,9 @@ show thumbs down for "not a mammal" and say the clue.
    - **Wings:** "What are its wings made of? Feathers, or thin skin?"
    - **Ears and face:** "Are its ears big or small? Can you see its nose? Its teeth?"
    - **Babies:** "Does a baby bat drink milk from its mother?"
-4. Ask one comparing question between the two spins: "What is different about these two bats?" (A large flying fox is
+4. Ask one comparing question between two spins: "What is different about these two bats?" (A large flying fox is
    big, with big eyes; a brown long-eared bat has enormous ears; a greater horseshoe bat has a horseshoe-shaped nose.)
-5. Spin twice, with a different child answering each time.
+5. Spin three or four times, with a different child answering each time.
 6. Finish with the body: everyone stands, wraps their arms round themselves like a bat folding its wings, and is very
    still.
 

@@ -88,7 +88,7 @@ Lesson 12, and a child names a mammal that lives there or what mammals do in tha
    - **Size:** "Is it big or small? Bigger than a dog?" (The muntjac is very small.)
 5. Ask one comparing question: "What is special about the reindeer?" (Males and females both grow antlers.)
 6. Ask: "How do you think a deer moves? Fast or slow?" Everyone shows, on the spot.
-7. Tap **Next** and spin again. Aim for two animals.
+7. Tap **Next** and spin again. Aim for three or four animals.
 
 **Look for:** children naming antlers and hooves, and comparing sizes.
 

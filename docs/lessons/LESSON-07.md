@@ -90,7 +90,7 @@ food.
    - **Head:** "Can you see the little horns on its head?"
    - **Okapi:** "Is this a giraffe? How is it different?" (a shorter neck, stripes on its legs; it lives in the
      forest)
-5. Tap **Next** and spin again. Aim for two animals.
+5. Tap **Next** and spin again. Aim for three or four animals.
 6. Everyone stretches up as tall as a giraffe and reaches for leaves at the top of a tree. "What do you think a
    giraffe eats?"
 

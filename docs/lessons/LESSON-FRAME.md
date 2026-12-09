@@ -80,9 +80,9 @@ A test opens every route in all 20 lessons and fails if any screen, clip or shee
 
 ## Decisions after the reviews (9 Dec)
 
-1. **Sitting:** never more than two seated screen steps in a row. The recall is played standing (stand tall for one
-   answer, crouch for the other, or point to a corner). If the teach step comes straight after the warm-up, the first
-   song break moves in front of it.
+1. **Movement, not cuts:** the recall is played standing (stand tall for one answer, crouch for the other). Steps
+   are never dropped or shortened to save sitting time (owner, 9 Dec: "I never said to cut sitting time"); Picture Pick
+   looks at three or four animals.
 2. **Eggs are a fair "not a mammal" clue (owner, 9 Dec):** mammal babies are born; birds, reptiles and fish lay
    eggs. The platypus and echidna are rare exceptions: a fun fact if a child asks, never a caveat on the clue.
 3. **New words:** about ten to twelve per lesson. When a range is longer, the step names a good stopping word; the rest

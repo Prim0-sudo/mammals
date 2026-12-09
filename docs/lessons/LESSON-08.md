@@ -90,7 +90,7 @@ show the answer.
    - **Coat:** "Bristly or smooth? What colour?" (the red river hog is bright orange with white ear tufts)
    - **Size:** "Big or small? Long legs or short legs?" (big heads, short legs and thick skin)
    - **Hippopotamus:** "Where does it spend much of the day?" (in water; it comes up for air)
-5. Tap **Next** and spin again. Aim for two animals.
+5. Tap **Next** and spin again. Aim for three or four animals.
 6. Everyone snuffles their nose along the floor like a pig hunting for food.
 
 **Look for:** children using snout, tusk and short and long.

@@ -90,7 +90,7 @@ rabbits live?"). Choose with the moves, then tap once to show the answer.
    - **Coat:** "Stripes, or one colour? Thick stripes or thin?" (Grevy's zebra has thin stripes)
    - **Hair:** "Can you see its mane? Its tail?" (words from Week 1)
    - **Feet:** "Paws or hooves?" (this family walks on one hoof on each foot)
-5. Tap **Next** and spin again. Aim for two animals.
+5. Tap **Next** and spin again. Aim for three or four animals.
 6. Recall: "What is a baby horse called?" (a foal) Then everyone trots on the spot, then gallops.
 7. Wondering question: "Where does a horse sleep on a farm? We will find out."
 

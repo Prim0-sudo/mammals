@@ -91,7 +91,7 @@ hutch, stable) before we widen out from a home to a whole habitat.
 5. Ask one comparing question: "What is different between a camel and a llama?" (A camel has humps; a llama is woolly
    with no hump.)
 6. Leave one question hanging for step 4: "What do you think a camel keeps in its hump?" Do not answer yet.
-7. Tap **Next** and spin again. Aim for two animals, a different child answering each time.
+7. Tap **Next** and spin again. Aim for three or four animals, a different child answering each time.
 
 **Look for:** children counting humps and using long, short, wide, woolly.
 

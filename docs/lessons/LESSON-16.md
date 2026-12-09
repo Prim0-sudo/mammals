@@ -23,7 +23,7 @@ By the end of the lesson, children can:
   Keep them for Lesson 20, when they go home.
 - For the swap in step 3: **Senses & Survival** picture flashcards, 4 a page (Media > Flashcards), the sleep,
   nocturnal and hibernate cards pulled out.
-- Optional, for step 7's swap: **Mammal or not?** worksheet, one per child (Arts & Sheets > Worksheets).
+- Optional, for step 8's swap: **Mammal or not?** worksheet, one per child (Arts & Sheets > Worksheets).
 
 ## Key words
 
@@ -36,14 +36,15 @@ mammal, fish, bird, reptile, feathers, scales, eggs, gills, blowhole, breathe, m
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Senses & Survival | Slides: Senses & Survival |
 | 3 | Meet the Words: Senses & Survival (the last three) | Senses & Survival flashcards |
-| 4 | Slides: Dolphin or shark? | Video: Dolphin or shark? |
-| 5 | Song break | — |
-| 6 | Meet the Words: Other Animals | Slides: Other Animals |
-| 7 | Game: Mammal Check-up (Medium) | Worksheet: Mammal or not? |
-| 8 | Song break | — |
-| 9 | Sight words: Week 4 | Word Play: Week 4 |
-| 10 | Remember: how to spot a dolphin | Which One Is It? (10 words) |
-| 11 | Goodbye song | — |
+| 4 | Picture Pick: Whales | Storybook: The Whale and Her Calf |
+| 5 | Slides: Dolphin or shark? | Video: Dolphin or shark? |
+| 6 | Song break | — |
+| 7 | Meet the Words: Other Animals | Slides: Other Animals |
+| 8 | Game: Mammal Check-up (Medium) | Worksheet: Mammal or not? |
+| 9 | Song break | — |
+| 10 | Sight words: Week 4 | Word Play: Week 4 |
+| 11 | Remember: how to spot a dolphin | Which One Is It? (10 words) |
+| 12 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 17 (after the Hello song).
 
@@ -94,11 +95,35 @@ each one stick with an action.
 **Swap:** hold up the sleep, nocturnal and hibernate flashcards one at a time. The class does the action and a child
 says the word.
 
-## Step 4 · Slides: Dolphin or shark?
+## Step 4 · Picture Pick: Whales
+
+**Purpose:** animal of the day; look closely at a whale and gather the clues today's slides will use.
+
+1. Open step 4. Tap **Spin**. When the reel stops, ask the class to name the animal. If nobody knows, tap **Listen**.
+2. Tap the **magnifier** to zoom in. Ask the open question first: "What can you see? Tell me about this whale."
+3. If children get stuck, move to leading questions:
+   - **Size:** "Is it big or small? Bigger than our classroom?" (A blue whale is the biggest animal that has ever lived.)
+   - **Body:** "Does it have fur, or smooth skin? Does it have legs?"
+   - **Flippers and tail:** "Can you find its flippers? Its tail? Does the tail lie flat, or stand up?"
+   - **Breathing:** "Can you find the blowhole on top? What comes out of it? Does a whale breathe air, or water?"
+   - **Babies:** "Does a baby whale drink milk from its mother?"
+4. Ask one comparing question between two spins: "What is different about these two whales?" (A beluga is white with a
+   round forehead; a grey whale has barnacles on its back; a narwhal has one long, spiral tusk; a sperm whale has a huge
+   square head.)
+5. Spin three or four times, with a different child answering each time.
+6. Finish with: "A whale lives in the sea like a fish. So is a whale a fish, or a mammal? Keep thinking. Our slides
+   will help."
+
+**Look for:** children using blowhole, flipper, tail and breathe.
+
+**Swap:** play the storybook **The Whale and Her Calf**. Ask: "Where did the whale breathe from? What did the calf
+drink?"
+
+## Step 5 · Slides: Dolphin or shark?
 
 **Purpose:** teach the clues that tell a mammal from a lookalike.
 
-1. Open step 4 and show the slides full screen.
+1. Open step 5 and show the slides full screen.
 2. Slides 1–2: take a vote before any clues. Hands up for "the dolphin is the mammal", hands up for "the shark". Count
    and remember the numbers: "We will check at the end."
 3. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue with the
@@ -122,16 +147,16 @@ says the word.
 **Swap:** play the narrated video **Dolphin or shark?** It does the tail actions with the class. Then go back to
 slides 10–11 for the votes.
 
-## Step 5 · Song break
+## Step 6 · Song break
 
 Everyone stands up. Play a mammal song and move to it. Try swimming like a dolphin (arms together, up and down).
 
-## Step 6 · Meet the Words: Other Animals
+## Step 7 · Meet the Words: Other Animals
 
 **Purpose:** meet the first animals that are not mammals: the birds and the first two reptiles. Lesson 17's warm-up
 checks them.
 
-1. Open step 6 (Other Animals, all families). The cards start at house sparrow.
+1. Open step 7 (Other Animals, all families). The cards start at house sparrow.
 2. For each card: show the picture, let the class say what they think it is, then tap **Listen** for the name, its
    meaning and its sentence. Everyone says the name together.
 3. Today's nine words, in order: house sparrow, robin, barn owl, golden eagle, mallard, chicken, king penguin (birds);
@@ -153,11 +178,11 @@ checks them.
 **Swap:** the Whole topic deck from slide 115 (house sparrow, robin, barn owl and golden eagle) to slide 117, which
 starts with common lizard. Read each name; the class says "fur or feathers?" or "fur or scales?" for each.
 
-## Step 7 · Game: Mammal Check-up (Medium)
+## Step 8 · Game: Mammal Check-up (Medium)
 
 **Purpose:** use the three checks on harder visitors, including some that live in the sea.
 
-1. Open step 7 (Medium: six visitors, some from the sea, no glowing hint).
+1. Open step 8 (Medium: six visitors, some from the sea, no glowing hint).
 2. For each visitor, the class does the action for each check before a child taps:
    - Hair or fur? Stroke your arm.
    - Breathes air? One big breath, in and out.
@@ -170,15 +195,15 @@ it might be a mammal").
 
 **Swap:** the **Mammal or not?** worksheet at tables. Go round and ask each child to tell you the clue for one picture.
 
-## Step 8 · Song break
+## Step 9 · Song break
 
 A second mammal song, standing up.
 
-## Step 9 · Sight words: Week 4
+## Step 10 · Sight words: Week 4
 
 **Purpose:** meet this week's six sight words.
 
-1. Open step 9. The words are: **some, they, are, for, this, can**.
+1. Open step 10. The words are: **some, they, are, for, this, can**.
 2. Tap each word to hear it. Say it together, then whisper it, then say it in a big voice.
 3. Put the words into today's lesson: "**This** is a dolphin." "**They are** mammals." "**Some** animals have
    feathers." "A whale **can** breathe air." Say each sentence slowly; children clap when they hear the sight word.
@@ -190,9 +215,9 @@ often.
 
 **Swap:** Word Play Week 4 (in and out, fast and slow), for a class that needs a change.
 
-## Step 10 · Remember: how to spot a dolphin
+## Step 11 · Remember: how to spot a dolphin
 
-1. Open step 10. The last Dolphin or shark? slide lists the clues.
+1. Open step 11. The last Dolphin or shark? slide lists the clues.
 2. Say the clues together with the actions: tail up and down, blowhole, smooth skin, finger bones, drinks milk, warm.
 3. Children turn to a partner and each tell one reason a dolphin is a mammal.
 4. Exit question, one child at a time: "Is a penguin a mammal? Tell me one clue." (No: it has feathers, not fur.) Vary
@@ -201,7 +226,7 @@ often.
 **Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word
 and a child picks its picture.
 
-## Step 11 · Goodbye song
+## Step 12 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -211,7 +236,6 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 | Button | When |
 | --- | --- |
-| Picture Pick: Whales | Look closely at whales: blowhole, flippers, a tail that lies flat. |
 | Video: Mammal neighbours | "Which animals did we meet that are not mammals? What clue did you hear?" |
 | Storybook: The Whale and Her Calf | A calm finish before home time. |
 | Trace: Whale (Draw & Trace, Easy) | Fine motor practice. |
@@ -220,12 +244,12 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10, and the "How do you know?" answers in step 7. A child who gives a clue (feathers, gills,
+The exit question in step 11, and the "How do you know?" answers in step 8. A child who gives a clue (feathers, gills,
 breathes air, milk) has met objectives 1 and 2. Note any child who answers only "because it lives in the sea" and ask
 them first in Lesson 17's warm-up.
 
 **Next lesson's recall:** Lesson 17 starts with Knowledge & Safety > Other Animals, about six to eight questions as a
-standing class vote, on the birds and reptiles taught in step 6.
+standing class vote, on the birds and reptiles taught in step 7.
 
 ## Support and extend
 
@@ -248,12 +272,13 @@ mammal and a shark is a fish.
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "survival" }` · swap: `{ deck: "full", slide: 98 }` |
 | 3 | `{ words: "survival" }` · swap: `{ media: "flashcards", scope: "survival" }` |
-| 4 | `{ deck: "lookalike", slide: 0 }` · swap: `{ video: "dolphin-or-shark" }` |
-| 5 | `{ song: "theme-1" }` |
-| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 114 }` |
-| 7 | `{ game: "checkup", level: "medium" }` · swap: `{ arts: "worksheets", item: "mammal-or-not" }` |
-| 8 | `{ song: "theme-2" }` |
-| 9 | `{ phonics: "sight", week: 4 }` · swap: `{ wordplay: 4 }` |
-| 10 | `{ deck: "lookalike", slide: 11 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "neighbours" } }` |
-| 11 | `{ song: "goodbye-1" }` |
+| 4 | `{ mode: "wheel", group: "mammals", family: "whales" }` · swap: `{ video: "whale" }` |
+| 5 | `{ deck: "lookalike", slide: 0 }` · swap: `{ video: "dolphin-or-shark" }` |
+| 6 | `{ song: "theme-1" }` |
+| 7 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 114 }` |
+| 8 | `{ game: "checkup", level: "medium" }` · swap: `{ arts: "worksheets", item: "mammal-or-not" }` |
+| 9 | `{ song: "theme-2" }` |
+| 10 | `{ phonics: "sight", week: 4 }` · swap: `{ wordplay: 4 }` |
+| 11 | `{ deck: "lookalike", slide: 11 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "neighbours" } }` |
+| 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ mode: "wheel", group: "mammals", family: "whales" }` · `{ video: "mammal-neighbours" }` · `{ video: "whale" }` · `{ arts: "trace", item: "easy-02-whale" }` · `{ arts: "trace", item: "medium-10-dolphin-jumping" }` · `{ craft: "paper-whale" }` |

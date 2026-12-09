@@ -91,7 +91,7 @@ watching them kindly.
    - **Size:** "Is it bigger or smaller than your hand?" (A common shrew is tiny.)
 4. Ask the watcher question: "If we find a hedgehog curled up in the garden, what should we do?" Take ideas, then
    agree: leave it alone and tell a grown-up. Its spines are sharp and it is scared.
-5. Spin twice, with a different child answering each time.
+5. Spin three or four times, with a different child answering each time.
 
 **Look for:** children describing spines, nose and paws, and saying "leave it alone" for the hedgehog.
 
