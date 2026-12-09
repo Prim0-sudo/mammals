@@ -1,36 +1,54 @@
 # Guided lessons: the frame (draft, 9 December 2026)
 
 Owner's idea (9 Dec): Explore splits into two doors, **Lessons** and **Library**. Library is today's menu. Lessons holds
-20 planned one-hour lessons (4 weeks x 5 days). Each lesson is a list of steps; every step has a button that opens that
+20 planned lessons of about an hour (4 weeks x 5 days). Each lesson is a list of steps; every step has a button that opens that
 exact screen. While a step is open, a bar at the bottom shows "Lesson 3 · Step 2 of 9" with **Back to lesson** and
 **Next step**. The same data builds the teacher PDF, so the app and the PDF never disagree.
 
-## The hour (owner, 9 Dec: our lessons really are 60 minutes, cut up by songs)
+## The lesson shape (owner, 9 Dec)
 
-| Min | Block | What happens |
+A lesson is a class session of about an hour, cut up by songs. **No times are written in the plans:** depending on the
+class, a teacher may finish ten steps or three. Whatever is not reached carries over to the start of the next lesson
+(after the Hello song), and a quicker day catches up. The app remembers the step a class reached.
+
+| Order | Block | What happens |
 | --- | --- | --- |
-| 0–2 | Hello song | Same three Hello songs rotate (to be written; see Songs below). |
-| 2–8 | Warm-up | Recap the last lesson: flashcards, picture talk or a quick Knowledge question. |
-| 8–20 | Teach | The new idea: a slide deck, a narrated lesson or a Meet the Words group. |
-| 20–24 | Song break 1 | A theme (mammal) song, standing up and moving. |
-| 24–38 | Explore and play | A game, sort or Knowledge and Safety round using this lesson's words. |
-| 38–42 | Song break 2 | A second theme song (ABC songs are too young for ages 3–6, owner 9 Dec). |
-| 42–54 | Phonics and sight words | That week's sight words or word family, then a worksheet. |
-| 54–58 | Wrap-up | Say-together sentence, "what did we learn?", praise. |
-| 58–60 | Goodbye song | Three Goodbye songs rotate. |
+| 1 | Hello song | Three Hello songs rotate (to be written; see Songs below). |
+| 2 | Warm-up and recall | Knowledge & Safety on the words the last lesson taught (see the rule below), or picture talk. |
+| 3 | Teach | The new idea: a slide deck or a narrated lesson. |
+| 4 | Song break | A theme (mammal) song, standing up and moving. |
+| 5 | New words | Meet the Words for this lesson's group, about ten to twelve words. |
+| 6 | Play | A game, sort or activity using the new idea. |
+| 7 | Song break | A second theme song (no ABC songs: too young for ages 3–6, owner 9 Dec). |
+| 8 | Phonics and sight words | That week's sight words and word family; take-home sheet. |
+| 9 | Wrap-up | Remember the big idea, partner talk, exit question. |
+| 10 | Goodbye song | Three Goodbye songs rotate. |
 
-Every step is marked **core** or **extra**. Core steps fill the hour; an extra is a swap or a spare if a class is quick.
+The order can bend to the topic, but songs keep cutting it up and every lesson ends with a wrap-up and the Goodbye song.
+
+## Rules for every lesson
+
+1. **Teach, then recall the next day (owner, 9 Dec).** Each lesson teaches about ten to twelve new words in Meet the
+   Words. The next lesson's warm-up is Knowledge & Safety on that same group, about six to eight questions as a class
+   vote. The last lesson of each topic ends with a short Knowledge round on that topic.
+2. **Big groups run over several lessons.** Meet the Words and Knowledge & Safety remember where a class stopped, so
+   a group of 32 words is taught across three lessons without repeats. Say in the step where to stop.
+3. **Every step has a swap** that does the same job in a different way.
+4. **Written like a teacher's plan:** purpose, numbered steps, the questions to ask, leading questions when children
+   get stuck, what to look for. No age notes.
+5. **Only use what is in INVENTORY.md.** Name screens exactly as the app does.
 
 ## A step
 
 | Field | Meaning |
 | --- | --- |
 | `n` | Step number in the lesson. |
-| `minutes` | Planned time. |
-| `type` | `core` or `extra`. |
-| `title` | What the teacher sees on the button, e.g. "Slides: What is a mammal?". |
-| `teacher` | One to three plain lines: what to do and say, and the question to ask. |
+| `title` | What the teacher sees on the button, e.g. "Slides: Start here". |
+| `purpose` | One line: why this step is here. |
+| `teacher` | The numbered instructions, questions and leading questions (the PDF text). |
+| `look` | What to look for. |
 | `open` | Where the button goes (a route the app understands; see below). Songs with no recording yet open the Songs tab. |
+| `swap` | The swap's title and route. |
 | `print` | Any sheet to print before class (id from the inventory). |
 
 ## Routes a step can open
@@ -66,7 +84,7 @@ Sight words follow the pack's weeks in order, one week of words per app week.
 
 ## The teacher PDF (one per lesson, A4)
 
-Title, week and day; objectives (2–3, plain); what to prepare and print; the step table (time, core/extra, what to do,
+Title, week and day; objectives (2–3, plain); what to prepare and print; the step table (step, what to do, swap,
 where in the app); words for today; a quick check (how you know they got it); help and stretch (one line each); a link
 home (one thing to say or do at home).
 

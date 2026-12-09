@@ -1,10 +1,12 @@
 # Lesson 1 · Week 1, Day 1 · What is a mammal?
 
-Draft model lesson, revision 3 (9 December 2026). Owner notes: write it like a real teacher's plan, step by step, with
-the questions to ask and the leading questions to fall back on; no age notes; keep the swaps. Every step uses only
+Draft model lesson, revision 4 (9 December 2026). Owner notes: write it like a real teacher's plan, step by step, with
+the questions to ask and the leading questions to fall back on; no age notes; keep the swaps; no times (a class may
+get through ten steps or three: what is left carries over to the next day); teach words in Meet the Words and check
+them in Knowledge & Safety the next day. Every step uses only
 what is in INVENTORY.md. The step table is what the app shows as buttons; the step details are the teacher PDF.
 
-**Topic lesson:** 1. What is a mammal? · **Sight words:** Week 1 · **Length:** 60 minutes
+**Topic lesson:** 1. What is a mammal? · **New words:** Bodies Up Close (first part) · **Sight words:** Week 1
 
 ## Objectives
 
@@ -28,29 +30,29 @@ mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm
 
 ## Steps
 
-| Step | Min | Button | Swap (same time) |
-| --- | --- | --- | --- |
-| 1 | 2 | Hello song | — |
-| 2 | 8 | Picture Pick: Cat family | Meet the Mammals flashcards |
-| 3 | 12 | Slides: Start here | Videos: What is a mammal? and Mammal bodies |
-| 4 | 4 | Song break | — |
-| 5 | 2 | Video: What is a mammal? | Storybook: Whiskers, Paws and Tails |
-| 6 | 12 | Game: Mammal Check-up | Sort It: Mammal or not? (10 words) |
-| 7 | 4 | Song break | — |
-| 8 | 10 | Sight words: Week 1 | Word Play: Week 1 |
-| 9 | 4 | Remember the clues | Which One Is It? (10 words) |
-| 10 | 2 | Goodbye song | — |
+| Step | Button | Swap |
+| --- | --- | --- |
+| 1 | Hello song | — |
+| 2 | Picture Pick: Cat family | Meet the Mammals flashcards |
+| 3 | Slides: Start here | Videos: What is a mammal? and Mammal bodies |
+| 4 | Song break | — |
+| 5 | Meet the Words: Bodies Up Close | Video: What is a mammal? |
+| 6 | Game: Mammal Check-up | Sort It: Mammal or not? (10 words) |
+| 7 | Song break | — |
+| 8 | Sight words: Week 1 | Word Play: Week 1 |
+| 9 | Remember the clues | Which One Is It? (10 words) |
+| 10 | Goodbye song | — |
 
-Total: 60 minutes.
+Steps not reached today carry over to the start of Lesson 2 (after the Hello song).
 
 ---
 
-## Step 1 · Hello song (2 min)
+## Step 1 · Hello song
 
 Children stand in a circle. Play the Hello song and sing along with the actions. Greet the class and tell them today's
 big question: "Today we are going to find out: what is a mammal?"
 
-## Step 2 · Picture Pick: Cat family (8 min)
+## Step 2 · Picture Pick: Cat family
 
 **Purpose:** warm up by looking closely and describing; this builds the body words the clues need in step 3.
 
@@ -72,7 +74,7 @@ big question: "Today we are going to find out: what is a mammal?"
 
 **Swap:** hold up Meet the Mammals flashcards one at a time and ask the same questions.
 
-## Step 3 · Slides: Start here (12 min)
+## Step 3 · Slides: Start here
 
 **Purpose:** teach the clues that make an animal a mammal.
 
@@ -94,19 +96,27 @@ big question: "Today we are going to find out: what is a mammal?"
 **Swap:** play the narrated videos "What is a mammal?" and "Mammal bodies" (3 minutes together), then go back to slides
 9 to 13 for the votes.
 
-## Step 4 · Song break (4 min)
+## Step 4 · Song break
 
 Everyone stands up. Play a mammal song and move to it.
 
-## Step 5 · Video: What is a mammal? (2 min)
+## Step 5 · Meet the Words: Bodies Up Close
 
-1. Open step 5 and play the video once.
-2. Ask: "What clues did you hear?" Take three answers, one clue each. Repeat each clue back in a full sentence:
-   "Yes, a mammal has fur or hair."
+**Purpose:** teach the body words the class will need all week. Lesson 2's warm-up checks them.
 
-**Swap:** the storybook video "Whiskers, Paws and Tails" (34 seconds), then ask: "Which body parts did you see?"
+1. Open step 5. The cards start at the first word (fur) or where the class stopped last time.
+2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
+   its meaning and its sentence. Everyone says the word together.
+3. Find it on a real body when you can: "Show me your ear. Your nose. Your tongue." "Who has a pet with whiskers?"
+4. Ask one question per card: "Which animals have spines?" "Do we have fur, or hair?" "What is a backbone for?"
+5. Stop after about ten or twelve words (fur up to whiskers is a good place). The app remembers the place; the next
+   lesson that teaches body words carries on from there.
 
-## Step 6 · Game: Mammal Check-up (12 min)
+**Look for:** children saying the word and pointing to the part.
+
+**Swap:** the narrated video "What is a mammal?", then ask: "What clues did you hear?"
+
+## Step 6 · Game: Mammal Check-up
 
 **Purpose:** use the clues to decide whether an animal is a mammal.
 
@@ -116,17 +126,17 @@ Everyone stands up. Play a mammal song and move to it.
    - Breathes air? One big breath.
    - Milk for babies? Rock a baby.
 3. A child stamps **Mammal** or **Not a mammal**. Ask: "How do you know?" Praise a clue, not just a right answer.
-4. When Easy is finished, play **Medium** if there is time.
+4. When Easy is finished, play **Medium** if the class is keen.
 
 **Look for:** children naming the clue that decided it ("It has feathers, so it is not a mammal").
 
 **Swap:** Sort It > Mammal or not?, 10 words. A child taps the answer; the class says the clue.
 
-## Step 7 · Song break (4 min)
+## Step 7 · Song break
 
 A second mammal song, standing up.
 
-## Step 8 · Sight words: Week 1 (10 min)
+## Step 8 · Sight words: Week 1
 
 **Purpose:** learn this week's five sight words and hear the -at family.
 
@@ -140,7 +150,7 @@ A second mammal song, standing up.
 
 **Swap:** Word Play Week 1 (big and small, hot and cold) for a class that already knows the words.
 
-## Step 9 · Remember the clues (4 min)
+## Step 9 · Remember the clues
 
 1. Open step 9. The last Start here slide lists the clues.
 2. Children turn to a partner and each tell one clue.
@@ -149,7 +159,7 @@ A second mammal song, standing up.
 
 **Swap:** Which One Is It?, 10 words: the class hears a word and a child picks its picture.
 
-## Step 10 · Goodbye song (2 min)
+## Step 10 · Goodbye song
 
 Sing the Goodbye song with the actions and wave goodbye.
 
@@ -157,17 +167,20 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## More swaps (use any time)
 
-| Min | Button | When |
-| --- | --- | --- |
-| 10 | Worksheet: Label the mammal | A calm table step. |
-| 8 | Trace: Cat (Draw & Trace, Easy) | Fine motor practice. |
-| 8 | Colour by number: Fox (on screen) | A quiet finish. |
-| 25 | Craft: Paper plate lion | Prepared in advance, for a longer session. |
+| Button | When |
+| --- | --- |
+| Worksheet: Label the mammal | A calm table step. |
+| Trace: Cat (Draw & Trace, Easy) | Fine motor practice. |
+| Colour by number: Fox (on screen) | A quiet finish. |
+| Craft: Paper plate lion | Prepared in advance, for a longer session. |
 
 ## Checking understanding
 
 The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child
 who cannot yet, and ask them first in Lesson 2's warm-up.
+
+**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close, about six to eight questions as a
+class vote, on the words taught in step 5.
 
 ## Support and extend
 
@@ -188,7 +201,7 @@ who cannot yet, and ask them first in Lesson 2's warm-up.
 | 2 | `{ mode: "wheel", group: "mammals", family: "cats" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 3 | `{ deck: "intro", slide: 0 }` · swap: `{ video: "what-is-a-mammal" }` |
 | 4 | `{ song: "theme-1" }` |
-| 5 | `{ video: "what-is-a-mammal" }` · swap: `{ video: "whiskers" }` |
+| 5 | `{ words: "body" }` · swap: `{ video: "what-is-a-mammal" }` |
 | 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |
 | 7 | `{ song: "theme-2" }` |
 | 8 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
