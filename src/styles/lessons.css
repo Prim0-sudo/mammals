@@ -168,7 +168,7 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 #app .lesson-row__sec--why { background: #eef5e3; } #app .lesson-row__sec--why > h4 { color: #1e5631; }
 #app .lesson-row__sec--look { background: #e9f2fb; } #app .lesson-row__sec--look > h4 { color: #24508a; }
 #app .lesson-row__sec--swap { background: #fff7d6; } #app .lesson-row__sec--swap > h4 { color: #7a5a00; }
-#app .lesson-say { background: #fff1b8; padding: 1px 5px; }
+#app .lesson-say { background: #fff1b8; padding: 1px 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; }
 @media (max-width: 900px) {
   #app .lesson-top { grid-template-columns: 1fr; }
   #app .lesson-row__body { grid-template-columns: 1fr; gap: 12px; padding: 4px 14px 16px; }
