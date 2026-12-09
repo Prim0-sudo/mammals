@@ -169,7 +169,8 @@ export class LessonPlayer {
       const name = parts ? parts[2] : s.title;
       const kind = /song/i.test(s.title) ? "song" : routeKind(s.open) === "deck" || routeKind(s.open) === "video" ? "show" : /recall|remember/i.test(s.title) ? "recall" : "do";
       const open = s.n === openStep;
-      const sec = (label, html) => (html ? `<div class="lesson-row__sec"><h4>${label}</h4><div>${html}</div></div>` : "");
+      // Script layout (owner picked mockup B, 9 Dec 2026): How runs large on the left, Why / Look for / Swap are callouts beside it.
+      const sec = (label, html, cls) => (html ? `<div class="lesson-row__sec lesson-row__sec--${cls}"><h4>${label}</h4><div>${html}</div></div>` : "");
       return `<li class="lesson-row${done.has(s.n) ? " is-done" : ""}${open ? " is-open" : ""}" data-step-row="${s.n}">
        <div class="lesson-row__head">
         <button class="lesson-row__toggle" type="button" aria-expanded="${open}" aria-controls="lesson-row-${s.n}">
@@ -182,10 +183,12 @@ export class LessonPlayer {
         ${s.swap ? `<button class="lesson-step__swap" type="button" data-swap="${s.n}" aria-label="Swap step ${s.n}: ${esc(s.swapTitle || routeLabel(s.swap))}">Swap</button>` : ""}
        </div>
        <div class="lesson-row__body" id="lesson-row-${s.n}"${open ? "" : " hidden"}>
-        ${sec("Why", s.purpose && inline(s.purpose))}
-        ${sec("How", prose(s.teacher))}
-        ${sec("Look for", s.look && inline(s.look))}
-        ${sec("Swap", s.swapText && `${s.swapTitle ? `<b>${esc(s.swapTitle)}:</b> ` : ""}${inline(s.swapText)}`)}
+        <div class="lesson-row__how">${prose(s.teacher)}</div>
+        ${s.purpose || s.look || s.swapText ? `<aside class="lesson-row__notes">
+         ${sec("Why", s.purpose && inline(s.purpose.replace(/^./, (c) => c.toUpperCase())), "why")}
+         ${sec("Look for", s.look && inline(s.look), "look")}
+         ${sec("Swap", s.swapText && `${s.swapTitle ? `<b>${esc(s.swapTitle)}:</b> ` : ""}${inline(s.swapText)}`, "swap")}
+        </aside>` : ""}
        </div>
       </li>`;
     }).join("");
@@ -194,7 +197,8 @@ export class LessonPlayer {
     const cards = `<p class="lesson-facts">${facts}</p>
      <div class="lesson-top">
       <section class="lesson-card-box"><h2>By the end, children can</h2>${list(l.objectives)}</section>
-      <section class="lesson-card-box"><h2>Key words</h2><div class="lesson-words">${chips}</div>${moreWords ? `<p class="lesson-words__more">${inline(moreWords.replace(/^and\s+/, "Also: "))}</p>` : ""}<h2>Get ready</h2>${list(l.preparation)}</section>
+      <section class="lesson-card-box"><h2>Key words</h2><div class="lesson-words">${chips}</div>${moreWords ? `<p class="lesson-words__more">${inline(moreWords.replace(/^and\s+/, "Also: "))}</p>` : ""}</section>
+      <section class="lesson-card-box"><h2>Get ready</h2>${list(l.preparation)}</section>
      </div>`;
     const after = `<details class="lesson-more"><summary>Checking understanding, support and home link</summary>
       ${l.checking ? `<h3>Checking understanding</h3>${prose(l.checking)}` : ""}

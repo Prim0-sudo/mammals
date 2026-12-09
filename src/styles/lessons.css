@@ -8,7 +8,7 @@
    picture cards. Fills the card on one page at 1280x800; narrow screens stack and scroll. */
 #app .lesson-list-card #content { display: flex; flex-direction: column; }
 /* No answers on the list, so its empty feedback row gives its height to the lessons. */
-#app .lesson-list-card .feedback:empty { display: none; }
+#app .lesson-list-card .feedback:empty, #app .lesson-page-card .feedback:empty { display: none; }
 #app .lesson-list { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(200px, 250px) 1fr; gap: 18px; text-align: left; }
 #app .lesson-weektabs { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 10px; min-height: 0; }
 #app .lesson-weektab {
@@ -135,4 +135,41 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
   #app .lesson-row__sec > h4 { text-align: left; }
   .lesson-bar__now { display: none; }
   .lesson-bar__next { max-width: 60vw; }
+}
+
+/* Lesson page, script layout (owner picked mockup B, 9 Dec 2026; docs/mockups/lesson-page-polish.html).
+   Every word of the plan stays; only spacing and formatting change. */
+#app .lesson-page { gap: 20px; }
+#app .lesson-top { grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; }
+#app .lesson-card-box { border-color: #d9e2c6; border-radius: 18px; padding: 16px 18px; }
+#app .lesson-card-box h2 { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; }
+#app .lesson-word { border-radius: 999px; padding: 3px 11px; }
+#app .lesson-rows { display: grid; gap: 16px; background: none; border: 0; border-radius: 0; overflow: visible; }
+#app .lesson-row { border: 1px solid #d9e2c6; border-left: 8px solid #247b41; border-radius: 18px; background: #fff; }
+#app .lesson-row:first-child { border-top: 1px solid #d9e2c6; }
+#app .lesson-row.is-open { background: #fff; }
+#app .lesson-row:has(.lesson-row__tag--song) { border-left-color: #c9719a; }
+#app .lesson-row__head { padding: 10px 16px; }
+#app .lesson-row__num { width: auto; height: auto; min-width: 1.4em; background: none; color: #247b41; font-size: 1.8rem; font-weight: 900; }
+#app .lesson-row.is-done .lesson-row__num { background: none; color: #247b41; }
+#app .lesson-row__tag { border-radius: 999px; padding: 3px 10px; }
+#app .lesson-row__name { font-size: 1.2rem; font-weight: 800; }
+#app .lesson-row__body { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 0 26px; padding: 4px 22px 20px 22px; }
+#app .lesson-row__body:not(:has(.lesson-row__notes)) { grid-template-columns: 1fr; }
+#app .lesson-row__how { font-size: 1.02rem; line-height: 1.55; }
+#app .lesson-row__how > :first-child { margin-top: 0; }
+#app .lesson-row__how ol, #app .lesson-row__how ul { padding-left: 1.4em; }
+#app .lesson-row__how li { margin: 0 0 8px; padding-left: 4px; line-height: 1.55; }
+#app .lesson-row__how li ul { margin-top: 6px; }
+#app .lesson-row__how li ul li { margin-bottom: 4px; }
+#app .lesson-row__notes { display: grid; gap: 12px; align-content: start; }
+#app .lesson-row__notes .lesson-row__sec { display: block; margin: 0; border-radius: 14px; padding: 12px 14px; font-size: .95rem; line-height: 1.5; }
+#app .lesson-row__notes .lesson-row__sec > h4 { margin: 0 0 4px; text-align: left; font-size: .74rem; letter-spacing: .09em; }
+#app .lesson-row__sec--why { background: #eef5e3; } #app .lesson-row__sec--why > h4 { color: #1e5631; }
+#app .lesson-row__sec--look { background: #e9f2fb; } #app .lesson-row__sec--look > h4 { color: #24508a; }
+#app .lesson-row__sec--swap { background: #fff7d6; } #app .lesson-row__sec--swap > h4 { color: #7a5a00; }
+#app .lesson-say { background: #fff1b8; padding: 1px 5px; }
+@media (max-width: 900px) {
+  #app .lesson-top { grid-template-columns: 1fr; }
+  #app .lesson-row__body { grid-template-columns: 1fr; gap: 12px; padding: 4px 14px 16px; }
 }
