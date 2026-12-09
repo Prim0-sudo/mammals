@@ -14,7 +14,7 @@ exact screen. While a step is open, a bar at the bottom shows "Lesson 3 · Step 
 | 8–20 | Teach | The new idea: a slide deck, a narrated lesson or a Meet the Words group. |
 | 20–24 | Song break 1 | A theme (mammal) song, standing up and moving. |
 | 24–38 | Explore and play | A game, sort or Knowledge and Safety round using this lesson's words. |
-| 38–42 | Song break 2 | A phonics or ABC song. |
+| 38–42 | Song break 2 | A second theme song (ABC songs are too young for ages 3–6, owner 9 Dec). |
 | 42–54 | Phonics and sight words | That week's sight words or word family, then a worksheet. |
 | 54–58 | Wrap-up | Say-together sentence, "what did we learn?", praise. |
 | 58–60 | Goodbye song | Three Goodbye songs rotate. |
