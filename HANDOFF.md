@@ -1,5 +1,10 @@
 # Continue here — 9 December 2026
 
+## Lesson review follow-up (11 Dec 2026)
+- Outside review distilled in docs/lessons/REVIEW-NOTES-2026-12-11.md (owner doesn't necessarily agree).
+- Cheap fixes done (f5d20d2e): L5 born/eggs rule matches step 3; L1 exit asks two clues (breathes air alone not enough); L18 exit asks three watcher rules; L20 worksheet step rings its sheet ("This lesson") and focuses Open. Lessons and PDFs rebuilt. Not pushed.
+- Pilot mockups for the rest: docs/mockups/lesson-review-ideas.html (Big question box A/B, "Got it if" line, balanced L17 sort, L10 homes choice, L4 cousin, small text changes). **Owner question:** which to build.
+
 ## Lessons list on one page (9 Dec 2026, owner: "too much text… stay on one page at 1280x800… thumbnails")
 - **Mockups:** docs/mockups/lesson-list.html (open at localhost:4186/docs/mockups/lesson-list.html, 1280x800). Real titles, one realistic word picture per lesson (from its own key words; map in the file). All three fit with no scroll and no cut titles; a red outline and "over Npx" show if not.
   - **A · Picture cards:** Week strip left, Day 1–5 across the top, picture over title.

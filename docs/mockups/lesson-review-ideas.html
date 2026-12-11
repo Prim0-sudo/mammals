@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson review ideas, pilot mockups</title>
+<style>
+/* Pilot mockups (11 Dec 2026): the ideas from the outside lesson review, not the fixes already made. Nothing here is in the app. */
+:root{--g:#1e5631;--g2:#247b41;--line:#d9e2c6;--ink:#1f2a1c;--mut:#5d6d55;--say:#fff1b8}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;color:var(--ink);background:#e9efd9;font-size:16px;line-height:1.5}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;background:var(--g)}
+.bar a{font-weight:800;text-decoration:none;border-radius:10px;padding:5px 11px;background:#fff;color:var(--g);font-size:.9rem}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+section{background:#f9fbf3;border-radius:24px;padding:22px 26px 26px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.1);scroll-margin-top:60px}
+section>h2{margin:0 0 4px;font-size:1.45rem;color:#173f2c}
+.why{margin:0 0 16px;color:var(--mut)}
+.pick{display:inline-block;margin-left:8px;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.pick.yes{background:#dff0d2;color:var(--g)}.pick.maybe{background:#fff1c9;color:#7a5a00}.pick.no{background:#f6e1e1;color:#8a2b2b}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols>div>h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+/* the app's step card, script layout */
+.step{background:#fff;border:1px solid var(--line);border-left:8px solid var(--g2);border-radius:18px;padding:12px 18px 16px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.num{font-size:1.7rem;font-weight:900;color:var(--g2);width:1.4em;text-align:center}
+.tag{flex:none;width:10.5em;text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#eef2e4;color:var(--g)}
+.name{flex:1;font-weight:800;font-size:1.1rem}
+.btn{font:inherit;font-weight:800;border-radius:11px;padding:6px 15px;border:3px solid #16552e;background:var(--g2);color:#fff}
+.body{display:grid;grid-template-columns:1fr 210px;gap:16px;font-size:.95rem}
+.body ol{margin:0;padding-left:1.3em}.body li{margin:0 0 6px}
+.say{display:inline-block;background:var(--say);border-radius:6px;padding:0 5px;font-style:italic}
+.call{border-radius:12px;padding:9px 11px;font-size:.88rem;margin-bottom:9px}.call b.h{display:block;font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.c-why{background:#eef5e3}.c-why b.h{color:var(--g)}.c-look{background:#e9f2fb}.c-look b.h{color:#24508a}
+.new{outline:3px dashed #e0a800;outline-offset:3px;border-radius:8px}
+/* Big question, two ways */
+.bigq-a{display:flex;align-items:center;gap:12px;background:#fff4c7;border:2px solid #f4c542;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.bigq-a .q{font-size:1.25rem;font-weight:900;color:#3d2f00}.bigq-a .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f4c542;font-size:1.4rem;font-weight:900}
+.bigq-a small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7a5a00}
+.c-big{background:#fff4c7;border:2px solid #f4c542}.c-big b.h{color:#7a5a00}.c-big .q{font-weight:900;font-size:1rem}
+/* got it if */
+.gotit{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:start;background:#eaf6e2;border:2px solid #9fd08a;border-radius:14px;padding:12px 14px;margin-top:10px}
+.gotit .tick{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g2);color:#fff;font-weight:900}
+.gotit b{color:var(--g)}
+/* sort decks */
+.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:.8rem;font-weight:700}
+.card img{width:100%;aspect-ratio:1;object-fit:contain}
+.card i{display:block;font-style:normal;font-size:.68rem;font-weight:800;border-radius:999px;margin-top:3px;padding:1px 0}
+.m i{background:#dff0d2;color:var(--g)}.n i{background:#f6e1e1;color:#8a2b2b}
+.count{margin:10px 0 0;font-weight:800}
+/* game setup */
+.setup{background:#173f2c;border-radius:18px;padding:16px;color:#fff}
+.setup h4{margin:10px 0 6px;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:#cfe5c0}.setup h4:first-child{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg span{background:#2c5a41;border-radius:10px;padding:6px 12px;font-weight:800;font-size:.9rem;display:flex;align-items:center;gap:6px}
+.seg span.on{background:#f4c542;color:#1f2a1c}.seg img{width:30px;height:30px;object-fit:contain}
+/* feedback with cousin */
+.fb{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fb figure{margin:0;text-align:center;font-size:.8rem;font-weight:800}.fb img{width:110px;height:90px;object-fit:contain}
+.fb .eq{font-size:1.6rem;font-weight:900;color:var(--mut)}
+.fb p{margin:0;font-size:.95rem}
+del{color:#9a4b4b}ins{text-decoration:none;background:#fff1b8;border-radius:4px;padding:0 3px}
+.txt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.95rem}.txt p{margin:0 0 6px}
+</style></head><body>
+<nav class="bar"><a href="#bigq">1 Big question</a><a href="#gotit">2 Got it if</a><a href="#sort">3 L17 sort</a><a href="#homes">4 L10 homes</a><a href="#cousin">5 L4 cousin</a><a href="#text">6 Small text changes</a></nav>
+<main>
+
+<section id="bigq"><h2>1 · Big question box <span class="pick yes">I'd do it</span></h2>
+<p class="why">The best question in a step often sits halfway down the teacher text. Give it a box on the step so a teacher who only skims still asks it. At most one per step. Shown on Lesson 8, Burrow Dash.</p>
+<div class="cols">
+<div><h3>A · Banner across the top</h3>
+<div class="step"><div class="head"><span class="num">6</span><span class="tag">Game</span><span class="name">Burrow Dash</span><button class="btn">Open</button></div>
+<div class="bigq-a"><span class="ico">?</span><div><small>Big question</small><span class="q">Can a predator also be prey?</span></div></div>
+<div class="body"><ol><li>Open step 6. Children watch the rabbit and the eagle's shadow.</li><li>Ask: <span class="say">"Who is hunting? Who is hiding?"</span></li><li>Play three rounds, a new child each time.</li></ol>
+<div><div class="call c-why"><b class="h">Why</b>Predator and prey, seen happening.</div><div class="call c-look"><b class="h">Look for</b>children naming who hunts and who hides.</div></div></div></div></div>
+<div><h3>B · A fourth box beside the steps</h3>
+<div class="step"><div class="head"><span class="num">6</span><span class="tag">Game</span><span class="name">Burrow Dash</span><button class="btn">Open</button></div>
+<div class="body"><ol><li>Open step 6. Children watch the rabbit and the eagle's shadow.</li><li>Ask: <span class="say">"Who is hunting? Who is hiding?"</span></li><li>Play three rounds, a new child each time.</li></ol>
+<div><div class="call c-big"><b class="h">Big question</b><span class="q">Can a predator also be prey?</span></div><div class="call c-why"><b class="h">Why</b>Predator and prey, seen happening.</div><div class="call c-look"><b class="h">Look for</b>children naming who hunts and who hides.</div></div></div></div></div>
+</div>
+<p class="why" style="margin-top:14px">Others the review picked: "Where would an otter go, and why is it tricky?" (L11), "A walrus and an elephant both have tusks: why?" (L3), "Who else has a calf?" (L6), "How will your sea mammal breathe and feed its baby?" (L20).</p>
+</section>
+
+<section id="gotit"><h2>2 · "Got it if…" line <span class="pick yes">I'd do it, light</span></h2>
+<p class="why">Instead of grading guides, one green line on the exit step: what a child says when they've got it. Shown on Lesson 1, step 9.</p>
+<div class="step" style="max-width:760px"><div class="head"><span class="num">9</span><span class="tag">Remember</span><span class="name">Remember the clues</span><button class="btn">Open</button></div>
+<div class="body" style="grid-template-columns:1fr"><ol><li>Children turn to a partner and each tell one clue.</li><li>Exit question, one child at a time: <span class="say">"Is a cat a mammal? Tell me two clues."</span></li></ol></div>
+<div class="gotit"><span class="tick">✓</span><div><b>Got it if they say:</b> "It has fur" and "Its babies drink milk". <span style="color:var(--mut)">Only "it breathes air"? Not yet: a penguin does too. Ask them first tomorrow.</span></div></div></div>
+</section>
+
+<section id="sort"><h2>3 · Lesson 17 sort, balanced <span class="pick yes">Worth fixing</span></h2>
+<p class="why">Right now the 10 cards come from Lesson 5's words, so nearly every card is "not a mammal" and children stop thinking. Pilot: a half-and-half deck of mammals and lookalikes.</p>
+<div class="cols">
+<div><h3>Now (about 8 of 10 the same)</h3><div class="deck">
+<div class="card n"><img src="../../assets/topics/mammals/vocabulary/robin.webp" alt="">robin<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/shark.webp" alt="">shark<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/frog.webp" alt="">frog<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/snake.webp" alt="">snake<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/whale.webp" alt="">whale<i>mammal</i></div>
+<div class="card n"><img src="../../assets/topics/mammals/vocabulary/penguin.webp" alt="">penguin<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/crocodile.webp" alt="">crocodile<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/turtle.webp" alt="">turtle<i>not</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/lizard.webp" alt="">lizard<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/bat.webp" alt="">bat<i>mammal</i></div>
+</div><p class="count">2 mammals · 8 not</p></div>
+<div><h3>Pilot: lookalike pairs, 5 and 5</h3><div class="deck">
+<div class="card m"><img src="../../assets/topics/mammals/vocabulary/dolphin.webp" alt="">dolphin<i>mammal</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/shark.webp" alt="">shark<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/bat.webp" alt="">bat<i>mammal</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/robin.webp" alt="">robin<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/platypus.webp" alt="">platypus<i>mammal</i></div>
+<div class="card n"><img src="../../assets/topics/mammals/vocabulary/penguin.webp" alt="">penguin<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/blue-whale.webp" alt="">blue whale<i>mammal</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/fish.webp" alt="">fish<i>not</i></div><div class="card m"><img src="../../assets/topics/mammals/vocabulary/otter.webp" alt="">otter<i>mammal</i></div><div class="card n"><img src="../../assets/topics/mammals/vocabulary/crocodile.webp" alt="">crocodile<i>not</i></div>
+</div><p class="count">5 mammals · 5 not, shuffled in the game</p></div>
+</div></section>
+
+<section id="homes"><h2>4 · Lesson 10, choose the homes <span class="pick maybe">Maybe</span></h2>
+<p class="why">Home Before Dark only brings the people-made homes (hutch, kennel, stable, barn) on Hard, which also adds two animals at once. Pilot: a separate "Homes" choice on the game's setup, so a class can practise farm homes at an easy speed. It adds one more choice for the teacher, so the lesson step would set it for them.</p>
+<div class="setup" style="max-width:640px">
+<h4>Speed</h4><div class="seg"><span>Easy</span><span class="on">Medium</span><span>Hard</span></div>
+<h4>Homes <span style="color:#f4c542">(new)</span></h4><div class="seg"><span><img src="../../assets/topics/mammals/vocabulary/sett.webp" alt="">Wild</span><span class="on"><img src="../../assets/topics/mammals/vocabulary/hutch.webp" alt="">People-made</span><span><img src="../../assets/topics/mammals/vocabulary/warren.webp" alt=""><img src="../../assets/topics/mammals/vocabulary/stable.webp" alt="">Both</span></div>
+</div></section>
+
+<section id="cousin"><h2>5 · Lesson 4, show a known cousin <span class="pick no">I'd skip</span></h2>
+<p class="why">When the sort shows an animal children don't know (pine marten), the answer could show a relative they do know. Nice, but it means relative data for every animal and a change to the sort game, for a small gain. Here so you can judge it.</p>
+<div class="fb" style="max-width:640px"><figure><img src="../../assets/topics/mammals/vocabulary/pine-marten.webp" alt="">pine marten</figure><span class="eq">≈</span><figure><img src="../../assets/topics/mammals/vocabulary/ferret.webp" alt="">ferret</figure>
+<p><b>Same family!</b> Look: long body, short legs, bushy tail. A pine marten is a wild cousin of the ferret.</p></div>
+</section>
+
+<section id="text"><h2>6 · Small text changes <span class="pick yes">Cheap</span></h2>
+<p class="why">Changes to the plan text only. New words are highlighted.</p>
+<div class="txt">
+<p><b>L7, krill:</b> "How can <del>a whale</del> <ins>a blue whale, the biggest animal ever,</ins> eat something as tiny as krill?"</p>
+<p><b>L19, vote:</b> <ins>"Sometimes, before everyone votes, ask one child: 'What would you do, and why?' Then let the class vote."</ins></p>
+<p><b>L12, extend:</b> <ins>"Our weather: is it hot or cold, wet or dry where we live now? What would a polar bear find hard here?"</ins> (for any school, not only Bangkok)</p>
+<p><b>L16, pairs:</b> <ins>"Name the pair as you give the clue: 'A dolphin breathes through a blowhole; a shark has gills.'"</ins></p>
+<p style="color:var(--mut)"><b>Left out on purpose:</b> L13's lucky guess versus real recall (too fine for five-year-olds), and full grading guides (section 2 replaces them).</p>
+</div></section>
+</main></body></html>
