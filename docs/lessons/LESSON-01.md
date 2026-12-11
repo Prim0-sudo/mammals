@@ -157,6 +157,8 @@ A second mammal song, standing up.
 3. Exit question, one child at a time: "Is a cat a mammal? Tell me two clues."
 4. Hand out the take-home sheet as children line up.
 
+**Got it if:** two clues, like "it has fur" and "its babies drink milk". Only "it breathes air"? Not yet: a penguin does too.
+
 **Swap:** Which One Is It?, 10 words: the class hears a word and a child picks its picture.
 
 ## Step 10 · Goodbye song

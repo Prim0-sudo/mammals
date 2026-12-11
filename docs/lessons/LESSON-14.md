@@ -202,6 +202,8 @@ A second mammal song, standing up.
 4. Exit question, one child at a time: "Why must an otter come up to the surface?" (to breathe air) or "Is a bat
    gliding or flying?"
 
+**Got it if:** "An otter (or a dolphin) comes up to breathe air."
+
 **Swap:** Sort It > Body part or movement?, 10 words. The class does the movement or points to the body part before a
 child taps.
 

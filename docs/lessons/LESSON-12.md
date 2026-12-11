@@ -254,6 +254,8 @@ word and a child picks its picture.
 3. Partner talk: one partner names a season; the other says one thing a mammal does then.
 4. Exit question, one child at a time: "What does a hedgehog do in winter?" or "Which mammal lives on the sea ice?"
 
+**Got it if:** they say the seasons in order and one thing mammals do in winter.
+
 **Swap:** hold up the four season flashcards in a muddle. Children put them in order and do each movement.
 
 ## Step 14 · Goodbye song
@@ -283,6 +285,7 @@ many questions as the class enjoys, on the words taught in step 7 (snow to winte
 
 - **Support:** use the movement first, then the word: the child shivers, and you say "winter" together.
 - **Extend:** "A polar bear lives on the sea ice. A camel lives in the desert. Could they swap homes? Why not?"
+  Then bring it home: "What is our weather like now: hot or cold, wet or dry? What would a polar bear find hard here?"
 
 ## Home link
 

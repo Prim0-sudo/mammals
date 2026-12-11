@@ -226,6 +226,8 @@ A second mammal song, standing up. Children choose an animal and move like it: h
 4. Exit question, one child at a time: "Show me a paw or a hoof with your hands. Which is it, and which animal has
    one?"
 
+**Got it if:** they show a paw or a hoof, name an animal that has it, and say what it does.
+
 **Swap:** Flip the Tiles on Bodies Up Close, a board of 10 words. When a pair matches, the class says the word and
 what the part is for.
 

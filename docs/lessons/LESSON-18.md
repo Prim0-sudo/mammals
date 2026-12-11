@@ -210,6 +210,8 @@ doing word.
 3. Exit question, one child at a time: "You see a squirrel in the park. How do you watch it? Tell me three things."
    Listen for: with a grown-up, quiet, stay back, just watch.
 
+**Got it if:** three watcher rules: with a grown-up, quiet, stay back. Two is nearly there.
+
 **Swap:** show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a
 rule; children do the action and freeze: "Quiet!" (finger to lips), "Stay back!" (two steps back), "Binoculars!"
 (hands to eyes), "Wash hands!" (rub hands). Then the exit question as above.

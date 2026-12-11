@@ -178,12 +178,14 @@ safe action for the bee and the jellyfish.
 
 **Purpose:** use the clues to sort mammals and lookalikes.
 
-1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows only Lesson 5's words (Mammal or
-   not?), so most cards will be "Not a mammal"; cheer when a whale, a dolphin or a bat comes up.
+1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows the Lookalikes: five mammals and
+   five animals that look like them (dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal and penguin).
 2. For each word, the class shows thumbs up for "mammal" or thumbs down for "not". A child taps the answer.
 3. Ask: "What is the clue?" Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.
 
 **Look for:** children who are not fooled by where an animal lives or whether it flies.
+
+**Big question:** "A bat flies at night like an owl. So why is a bat a mammal?"
 
 **Swap:** Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Same actions for the three checks as in
 Lesson 16 (stroke your arm, one big breath, rock a baby); a child stamps the answer and the class says the clue.
@@ -231,6 +233,8 @@ reveal.
 3. Children turn to a partner. One says an animal; the other says "mammal" or "not" and a clue. Then swap.
 4. Exit question, one child at a time: "Is an owl a mammal? Tell me one clue." Vary it: "Is a bat a mammal?" "Is a
    goldfish a mammal?"
+
+**Got it if:** two clues for why a bat is a mammal (fur, milk), not "it flies, so it is a bird".
 
 **Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word
 and a child picks its picture.
@@ -284,7 +288,7 @@ standing class vote, as many questions as the class enjoys, on the fish, minibea
 | 4 | `{ deck: "bat-bird", slide: 0 }` · swap: `{ video: "bat-or-bird" }` |
 | 5 | `{ song: "theme-3" }` |
 | 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 118 }` |
-| 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { lesson: "neighbours" } }` · swap: `{ game: "checkup", level: "hard" }` |
+| 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { collection: "lookalikes" } }` · swap: `{ game: "checkup", level: "hard" }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families", item: "short-o" }` |
 | 10 | `{ knowledge: "neighbours" }` · swap: `{ deck: "full", slide: 122 }` |

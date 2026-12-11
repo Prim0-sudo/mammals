@@ -202,6 +202,8 @@ the oldest.
    burrow or warren)
 4. Hand out the take-home sheet as children line up.
 
+**Got it if:** "A pet rabbit lives in a hutch; a wild rabbit lives in a warren."
+
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 3's words.
 
 ## Step 11 · Goodbye song

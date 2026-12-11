@@ -22,7 +22,7 @@ export const videoKey = (src) => src.replace(/^assets\/media\//, "").replace(/^s
 
 // data: { decks: {id: slideCount}, videos: Set, groups: Set, families: Set, knowledge: Set, modes: Set, sortRules: Set,
 //   games: Set, phonics: Set, sightWeeks, wordPlayWeeks, worksheets: Set, trace: Set, traceLevels: Set, pixels: Set,
-//   crafts: Set, flashcardScopes: Set, words: Set, reading: Set, lessons: Set }
+//   crafts: Set, flashcardScopes: Set, words: Set, reading: Set, lessons: Set, collections: Set }
 export function routeProblem(route, data) {
   const kind = routeKind(route);
   if (!kind) return `unknown route ${JSON.stringify(route)}`;
@@ -30,7 +30,8 @@ export function routeProblem(route, data) {
   if (extra.length) return `${kind} route has unknown keys: ${extra.join(", ")}`;
   const no = (what, id) => `no ${what} "${id}"`;
   const has = (set, id) => set.has(id);
-  const scopeProblem = (scope) => scope && Object.entries(scope).some(([k, v]) => k !== "lesson" || !data.lessons.has(v)) && `bad scope ${JSON.stringify(scope)}`;
+  // A step may narrow to a topic lesson or a collection (Lesson 17's Lookalikes, 11 Dec 2026).
+  const scopeProblem = (scope) => scope && Object.entries(scope).some(([k, v]) => !(k === "lesson" ? data.lessons : k === "collection" ? data.collections : null)?.has(v)) && `bad scope ${JSON.stringify(scope)}`;
   switch (kind) {
     case "song": return SONG_IDS.includes(route.song) ? "" : no("song", route.song);
     case "deck": {

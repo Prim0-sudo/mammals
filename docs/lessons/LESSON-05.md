@@ -223,6 +223,8 @@ kitten, a sheep with a lamb.
    milk.")
 4. Exit question, one child at a time: "What do mammal babies drink? Who gives it to them?"
 
+**Got it if:** "The babies drink milk from their mum."
+
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words (babies, mothers and food). The class
 hears a word and a child picks its picture.
 

@@ -17,7 +17,7 @@ import { drawTraceLevels } from "../src/topics/draw-trace-pictures.js";
 import { pixelPictures } from "../src/topics/pixel-pictures.js";
 import { crafts } from "../src/topics/crafts.js";
 import { topicFlashcards } from "../src/topics/flashcards.js";
-import { lessons as topicLessons } from "../src/topics/curriculum.js";
+import { lessons as topicLessons, collections as topicCollections } from "../src/topics/curriculum.js";
 import { SIGHT_WEEKS } from "../src/core/literacy.js";
 
 const data = {
@@ -41,6 +41,7 @@ const data = {
   words: new Set(topic.items.map((i) => i.id)),
   reading: new Set(topic.curriculum.readingPractice.map((r) => r.id)),
   lessons: new Set(topicLessons.map((l) => l.id)),
+  collections: new Set(topicCollections.map((c) => c.id)),
 };
 
 test("Lessons: src/topics/lessons.js is current with docs/lessons (run node scripts/build-lessons.mjs)", () => {

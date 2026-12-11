@@ -161,6 +161,8 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Look for:** children using predator, prey and plant-eater about the game.
 
+**Big question:** "Can a predator also be prey?"
+
 **Swap:** Sort It > Home or food?, 10 words. The class shows its answer first (hands make a roof for **Home**, rub
 your tummy for **Food**), then a child taps. Home words such as burrow, sett and drey are a sneak peek at tomorrow.
 
@@ -208,6 +210,8 @@ and its mother.
 2. Children turn to a partner and each tell one plant-eater and one meat-eater.
 3. Exit question, one child at a time: "A fox hunts a rabbit. Which one is the predator?" Or: "Is a cow a plant-eater
    or a meat-eater? How do you know?"
+
+**Got it if:** they name the predator and the prey the right way round, or say a cow eats plants and why.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words.
 

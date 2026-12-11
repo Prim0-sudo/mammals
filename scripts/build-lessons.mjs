@@ -59,8 +59,11 @@ export function parseLesson(md, file) {
     const purpose = (text.match(/^\*\*Purpose:\*\* (.+(?:\n(?!\n).+)*)/m) || [, ""])[1].replace(/\n\s*/g, " ");
     const look = (text.match(/^\*\*Look for:\*\* (.+(?:\n(?!\n).+)*)/m) || [, ""])[1].replace(/\n\s*/g, " ");
     const swapText = (text.match(/^\*\*Swap:\*\* (.+(?:\n(?!\n).+)*)/m) || [, ""])[1].replace(/\n\s*/g, " ");
+    // Big question (a banner on the step) and Got it if (a green line on the exit step), owner 11 Dec 2026.
+    const bigQuestion = (text.match(/^\*\*Big question:\*\* (.+(?:\n(?!\n).+)*)/m) || [, ""])[1].replace(/\n\s*/g, " ");
+    const gotIt = (text.match(/^\*\*Got it if:\*\* (.+(?:\n(?!\n).+)*)/m) || [, ""])[1].replace(/\n\s*/g, " ");
     const teacher = text
-      .replace(/^\*\*(Purpose|Look for|Swap):\*\* .+(?:\n(?!\n).+)*/gm, "")
+      .replace(/^\*\*(Purpose|Look for|Swap|Big question|Got it if):\*\* .+(?:\n(?!\n).+)*/gm, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim();
     return {
@@ -71,6 +74,8 @@ export function parseLesson(md, file) {
       teacher,
       look,
       swapText,
+      ...(bigQuestion && { bigQuestion }),
+      ...(gotIt && { gotIt }),
       open: routeRows[num].open,
       swap: routeRows[num].swap,
     };

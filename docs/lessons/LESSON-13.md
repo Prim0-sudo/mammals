@@ -214,6 +214,8 @@ A second mammal song, standing up.
 3. Partner talk: one partner does a movement; the other names it and says one mammal that moves that way.
 4. Exit question, one child at a time: "Show me how a squirrel moves. What helps it?" (It climbs with sharp claws.)
 
+**Got it if:** they show the movement and name the body part that helps.
+
 **Swap:** slides 96 and 97, the quick checks ("How does a kangaroo move fast?" "What is a monkey good at?"). The class
 votes standing, and a child gives the reason.
 

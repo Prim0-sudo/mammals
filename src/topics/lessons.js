@@ -151,6 +151,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 9. The last Start here slide lists the clues.\n2. Children turn to a partner and each tell one clue.\n3. Exit question, one child at a time: \"Is a cat a mammal? Tell me two clues.\"\n4. Hand out the take-home sheet as children line up.",
     "look": "",
     "swapText": "Which One Is It?, 10 words: the class hears a word and a child picks its picture.",
+    "gotIt": "two clues, like \"it has fur\" and \"its babies drink milk\". Only \"it breathes air\"? Not yet: a penguin does too.",
     "open": {
      "deck": "intro",
      "slide": 13
@@ -390,6 +391,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11. It opens Whole topic at slide 60 (tongue, paw, claw and hoof).\n2. Point to each picture: \"What is this part for?\" (tasting and eating; a soft foot; for gripping and digging; a\n   hard foot for walking)\n3. Partner talk: children turn to a partner and tell them one body part and its job. \"A hoof is a hard foot.\"\n4. Exit question, one child at a time: \"Show me a paw or a hoof with your hands. Which is it, and which animal has\n   one?\"",
     "look": "",
     "swapText": "Flip the Tiles on Bodies Up Close, a board of 10 words. When a pair matches, the class says the word and what the part is for.",
+    "gotIt": "they show a paw or a hoof, name an animal that has it, and say what it does.",
     "open": {
      "deck": "full",
      "slide": 59
@@ -542,6 +544,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 6. Meet the Words > Bodies Up Close starts where Lesson 2 stopped, usually at **tusk**. If Lesson 2\n   stopped earlier, teach those words first; if a keen class went further, start where the cards open.\n2. For each card: show the picture, let the class guess the word, tap **Listen**, and everyone says it together.\n3. Today's words, in order:\n   - **tusk** (a walrus with two long tusks): point two fingers down from your mouth. \"A tusk is a very long tooth.\n     Who else has tusks?\" (elephants)\n   - **trunk** (an elephant reaching for a twig): swing one arm from your nose. \"What can an elephant do with its\n     trunk?\" (smell, drink, pick things up)\n   - **pouch** (a kangaroo with a joey peeking out): make a pocket with your hands on your tummy. \"Who is in the\n     pouch?\"\n   - **flipper** (a seal on its belly): flap your arms by your sides. \"Where does a seal use its flippers?\" (in the\n     water, to swim)\n   - **fin** (a dolphin's back fin out of the water): one hand flat on your head like a fin. \"A fish has fins too. Is\n     a dolphin a fish?\" (no, it breathes air)\n   - **blowhole** (a dolphin's head from above): pat the top of your head. \"What does the dolphin do with its\n     blowhole?\" (breathes air) Everyone blows out hard, \"pfff!\", like a dolphin at the surface.\n4. **Blowhole is the last word in Bodies Up Close.** The group is finished. Play \"Big or small?\": name an animal and\n   children stand tall for big or crouch for small: elephant, mouse, whale, rock hyrax, walrus, shrew. Then \"Water or\n   land?\": swim with your arms for parts used in water (flipper, fin, blowhole) and walk on the spot for the others.",
     "look": "children matching the part to its animal (trunk, elephant; blowhole, dolphin).",
     "swapText": "Slides: Bodies Up Close, slides 62 and 63 (horn, antlers, tusk, trunk; pouch, flipper, fin, blowhole). Point at each, the class says the word and does the action.",
+    "bigQuestion": "\"A walrus and an elephant both have tusks. What is a tusk for?\"",
     "open": {
      "words": "body"
     },
@@ -606,6 +609,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10. It opens Whole topic at slide 28 (African forest elephant, Asian elephant, rock hyrax and aardvark).\n2. Ask: \"Which is the biggest? Which is the smallest? Are they all mammals? How do you know?\"\n3. Partner talk: children tell a partner one big mammal and one small mammal, and one clue they share.\n4. Exit question, one child at a time: \"Show me big or small with your hands for a whale. For a mouse. Is a mouse a\n   mammal? Tell me one clue.\"",
     "look": "",
     "swapText": "Whole topic slide 64, the quick check \"Which body part is a row of bones along the back?\" The class chooses, tap once to show the answer, then ask: \"Does a tiny mouse have one? Does a giant whale?\" Then the exit question.",
+    "gotIt": "\"A mouse is a mammal: it has fur\", or any other mammal clue.",
     "open": {
      "deck": "full",
      "slide": 27
@@ -832,6 +836,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10. It opens Knowledge & Safety > Meet the Mammals.\n2. Everyone stands and chooses with the moves, as in step 2. Read the explanation aloud.\n   Questions that fit today well: \"A giant panda is a kind of which animal?\" (a bear), \"Is a koala a kind of bear?\"\n   (no, it is a pouched mammal; Lesson 5's animal of the day).\n3. Play as many questions as the class enjoys; the app keeps the place, and Lesson 5's warm-up carries on from\n   there.\n4. Partner talk: \"Tell your partner one family, and one animal in it.\" (\"The bear family. A polar bear.\")\n5. Exit question, one child at a time: \"Is a giant panda in the bear family or the cat family? How do you know? Tell\n   me one clue that it is a mammal.\"",
     "look": "",
     "swapText": "Slides: Whole topic slides 53 and 54, the two Meet the Mammals quick checks (what mothers make to feed their babies; what all mammals have). Choose, then tap to show the answer. Then do the partner talk and exit question.",
+    "gotIt": "\"The panda is a bear\", with a reason and a mammal clue.",
     "open": {
      "knowledge": "mammals"
     },
@@ -1065,6 +1070,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11. It opens Whole topic at slide 68 (milk, feed, litter, kitten).\n2. Ask: \"What is the calf drinking? Who made the milk? Do all mammal babies drink milk?\" (yes)\n3. Partner talk: children tell a partner one mother and her baby, and what the baby drinks. (\"A cat feeds her kitten\n   milk.\")\n4. Exit question, one child at a time: \"What do mammal babies drink? Who gives it to them?\"",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 2's words (babies, mothers and food). The class hears a word and a child picks its picture.",
+    "gotIt": "\"The babies drink milk from their mum.\"",
     "open": {
      "deck": "full",
      "slide": 67
@@ -1225,6 +1231,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 6. The cards carry on from where Lesson 5 stopped, usually at **puppy**. Start wherever they open.\n2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,\n   its meaning and its sentence. Everyone says the word together.\n3. Ask one question or do one action per card:\n   - **puppy:** \"What does a puppy drink?\" (milk) Pant like a puppy.\n   - **calf:** \"A baby whale and a baby elephant are called calves too!\"\n   - **lamb:** \"Remember our lamb? What is her coat made of?\" (wool) Everyone says \"Baa!\"\n   - **kid:** \"A baby goat is called a kid. The kid can jump.\" Everyone jumps.\n   - **piglet:** \"What colour is the piglet?\" (pink) Snuffle like a piglet.\n   - **foal:** \"Look at its legs. Long or short?\" (long) Stand up slowly and wobbly, like a new foal.\n   - **fawn:** \"Why do its white spots help?\" (they help it hide in the grass) Freeze, still and quiet.\n   - **cub:** \"This is a bear cub. Which other animals have cubs?\" (lions, foxes, badgers)\n   - **pup:** \"This seal pup is fluffy. A young dog can be called a pup too.\"\n   - **joey:** \"Where does a joey grow?\" (in its mother's pouch) Hop!\n4. Joey is the last card: the Mothers & Young words are now finished.\n5. Quick game to finish: you say a mother, the class calls out her baby. \"Cow!\" (calf) \"Sheep!\" (lamb) \"Horse!\"\n   (foal) \"Goat!\" (kid) \"Kangaroo!\" (joey)",
     "look": "children naming the baby when they hear the mother.",
     "swapText": "Whole topic slides 69 to 71 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup and joey). Read each word, then play the mother-and-baby calling game.",
+    "bigQuestion": "\"A cow, a whale and an elephant all have a calf. Does the baby's name tell us its family?\"",
     "open": {
      "words": "life-cycle"
     },
@@ -1287,6 +1294,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10: Whole topic slide 69 (Puppy, calf, lamb and kid). Ask: \"Who remembers what a baby sheep is called?\"\n2. Children turn to a partner and each tell one baby and its mother: \"A calf is a baby cow.\"\n3. Exit question, one child at a time: \"What is a baby horse called? What does it drink?\" A child who answers can\n   line up hopping like a joey.",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 2's words. The class hears a word and a child picks its picture.",
+    "gotIt": "they name the baby and say it drinks milk.",
     "open": {
      "deck": "full",
      "slide": 68
@@ -1411,7 +1419,7 @@ export const guidedLessons = [
     "title": "Video: What mammals eat",
     "swapTitle": "Food & Feeding flashcards (on screen)",
     "purpose": "teach that mammals eat plants or other animals, and every mammal needs water.",
-    "teacher": "1. Open step 4. Play the narrated video \"What mammals eat\".\n2. Pause it yourself when you hear \"Quick question!\" (What does a cow eat?) and \"Your turn!\" (A lion hunts other\n   animals. What do we call it?). Let the class answer before you play on.\n3. After the video, ask the open question first: \"What foods did you hear?\" Then leading questions:\n   - \"What do cows and sheep munch all day long?\" (grass)\n   - \"What do pandas eat lots and lots of?\" (bamboo)\n   - \"What do squirrels and mice gnaw on?\" (nuts and seeds)\n   - \"What do big whales eat by the mouthful?\" (krill, tiny sea animals)\n   - \"What does every mammal need?\" (water)",
+    "teacher": "1. Open step 4. Play the narrated video \"What mammals eat\".\n2. Pause it yourself when you hear \"Quick question!\" (What does a cow eat?) and \"Your turn!\" (A lion hunts other\n   animals. What do we call it?). Let the class answer before you play on.\n3. After the video, ask the open question first: \"What foods did you hear?\" Then leading questions:\n   - \"What do cows and sheep munch all day long?\" (grass)\n   - \"What do pandas eat lots and lots of?\" (bamboo)\n   - \"What do squirrels and mice gnaw on?\" (nuts and seeds)\n   - \"What do big whales eat by the mouthful?\" (krill, tiny sea animals)\n   - \"The blue whale is the biggest animal that ever lived. How can it live on something as tiny as krill?\" (it eats\n     millions at a time)\n   - \"What does every mammal need?\" (water)",
     "look": "children linking an animal to its food (\"Pandas eat bamboo\").",
     "swapText": "Media > Flashcards on Food & Feeding, on screen. Show each card: \"What is it? Who eats it?\"",
     "open": {
@@ -1522,6 +1530,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11: Whole topic slide 75 (Grass, hay, bamboo and leaf). Ask: \"What does a cow eat? A giraffe? A panda?\"\n2. Children turn to a partner and each tell one animal and its food.\n3. Exit question, one child at a time: \"What did you eat today? Did you eat a plant?\" Then: \"What does every mammal\n   need to drink?\" (water)",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 2's words.",
+    "gotIt": "they name an animal and its food, and say every animal needs water.",
     "open": {
      "deck": "full",
      "slide": 74
@@ -1694,6 +1703,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 7. It opens Mammal Games > Burrow Dash on **Easy**. Read the How to play panel aloud the first time.\n2. Before you start, ask: \"The rabbit eats leaves. Is it a plant-eater or a meat-eater?\" \"Who hunts the rabbit?\" On\n   Easy, only the eagle comes.\n3. A child plays: tap to hop over stones; when the eagle cries and its shadow comes, swipe down or tap **Hide** near a\n   burrow. The class helps by calling \"Hop!\" and \"Hide!\"\n4. After each round, ask: \"Who was the predator? Who was the prey? Why did the rabbit hide?\"\n5. Give children turns for as long as the class is keen.",
     "look": "children using predator, prey and plant-eater about the game.",
     "swapText": "Sort It > Home or food?, 10 words. The class shows its answer first (hands make a roof for **Home**, rub your tummy for **Food**), then a child taps. Home words such as burrow, sett and drey are a sneak peek at tomorrow.",
+    "bigQuestion": "\"Can a predator also be prey?\"",
     "open": {
      "game": "dash",
      "level": "easy"
@@ -1757,6 +1767,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11: Whole topic slide 79 (Meat-eater, predator and prey). Ask: \"What does a meat-eater eat? Can you name\n   one?\"\n2. Children turn to a partner and each tell one plant-eater and one meat-eater.\n3. Exit question, one child at a time: \"A fox hunts a rabbit. Which one is the predator?\" Or: \"Is a cow a plant-eater\n   or a meat-eater? How do you know?\"",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 2's words.",
+    "gotIt": "they name the predator and the prey the right way round, or say a cow eats plants and why.",
     "open": {
      "deck": "full",
      "slide": 78
@@ -1994,6 +2005,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11: Whole topic slide 83 (Burrow, warren and sett). Ask: \"Why does a mammal need a home?\" (to rest, keep\n   safe and raise its babies)\n2. Children turn to a partner and each tell one animal and its home.\n3. Exit question, one child at a time: \"Who lives in a sett?\" or \"What is a squirrel's home called?\" A child who\n   answers can line up hopping like a rabbit going into its warren.",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 3's words.",
+    "gotIt": "they name the right home for an animal and say a home keeps it safe.",
     "open": {
      "deck": "full",
      "slide": 82
@@ -2214,6 +2226,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10: Whole topic slide 86 (Hutch, kennel, stable and barn). Ask: \"Who built these homes: the animals, or\n   people?\"\n2. Children turn to a partner and each tell one home an animal makes and one home people build.\n3. Exit question, one child at a time: \"Where does a pet rabbit sleep? Where does a wild rabbit live?\" (a hutch; a\n   burrow or warren)\n4. Hand out the take-home sheet as children line up.",
     "look": "",
     "swapText": "Which One Is It?, 10 words; the button shows only Lesson 3's words.",
+    "gotIt": "\"A pet rabbit lives in a hutch; a wild rabbit lives in a warren.\"",
     "open": {
      "deck": "full",
      "slide": 85
@@ -2409,6 +2422,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 8 (Activities > Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the\n   first time.\n2. For each animal, ask first: \"What is it? Where does it live?\" Then everyone shows the action: stamp feet for\n   **Land**, swimming arms for **Water**.\n3. A child taps the answer. Read the explanation. Ask: \"How do you know?\" Praise a reason (\"It has hooves, so it\n   walks on land.\" \"It has flippers and a blowhole, so it lives in water.\")\n4. At the end, count the Water cards together. Ask: \"Why were there so few water mammals?\" (Most mammals live on land.)\n   \"Which mammals live in water?\" (whales, dolphins, porpoises, manatees, sea otters)\n5. Mammals that live on land and in water (the otter, the hippopotamus, the polar bear, seals) are left out of this\n   sort on purpose. Ask the class: \"Where would an otter go? Why is that tricky?\"",
     "look": "children giving a body clue for the habitat (hooves, flippers, fins, a blowhole).",
     "swapText": "Flip the Tiles > Habitats & Seasons, 10 words. When a pair is found, the class says the word and does its action.",
+    "bigQuestion": "\"Where would an otter go in this sort? Why is that tricky?\"",
     "open": {
      "mode": "sort",
      "rule": "land-or-water",
@@ -2457,6 +2471,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11 (slide 106: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.\n2. Children turn to a partner. One says an animal; the partner says where it lives.\n3. Exit question, one child at a time: \"Where does a camel live? Why is it good at living there?\" (Or: \"Where does a\n   whale live?\" \"Where does a deer live?\")",
     "look": "",
     "swapText": "Listen & Read, \"Where does it live?\" (a Talk together line). Play it, then each child answers it for one mammal.",
+    "gotIt": "they name an animal's habitat and a body part that helps it live there (wide feet, thick fur, flippers).",
     "open": {
      "deck": "full",
      "slide": 105
@@ -2725,6 +2740,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 13 (slide 111: spring, summer, autumn and winter).\n2. Say the seasons in order together with the movements. Then say them again faster.\n3. Partner talk: one partner names a season; the other says one thing a mammal does then.\n4. Exit question, one child at a time: \"What does a hedgehog do in winter?\" or \"Which mammal lives on the sea ice?\"",
     "look": "",
     "swapText": "hold up the four season flashcards in a muddle. Children put them in order and do each movement.",
+    "gotIt": "they say the seasons in order and one thing mammals do in winter.",
     "open": {
      "deck": "full",
      "slide": 110
@@ -2961,6 +2977,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11 (slide 92: jump, pounce, climb and swing).\n2. Everyone stands. Say an animal; the class shows how it moves: \"a kangaroo\" (hop), \"a horse\" (gallop), \"a mouse\"\n   (scamper), \"a gibbon\" (swing), \"a bat\" (hang).\n3. Partner talk: one partner does a movement; the other names it and says one mammal that moves that way.\n4. Exit question, one child at a time: \"Show me how a squirrel moves. What helps it?\" (It climbs with sharp claws.)",
     "look": "",
     "swapText": "slides 96 and 97, the quick checks (\"How does a kangaroo move fast?\" \"What is a monkey good at?\"). The class votes standing, and a child gives the reason.",
+    "gotIt": "they show the movement and name the body part that helps.",
     "open": {
      "deck": "full",
      "slide": 91
@@ -3191,6 +3208,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11 (slide 94: swim, paddle, dive and float).\n2. Call out a word; the class does it: swim, dive, float, paddle. Then tap Next to slide 95: glide, fly.\n3. Partner talk: \"Tell your partner one mammal that swims and one that flies.\"\n4. Exit question, one child at a time: \"Why must an otter come up to the surface?\" (to breathe air) or \"Is a bat\n   gliding or flying?\"",
     "look": "",
     "swapText": "Sort It > Body part or movement?, 10 words. The class does the movement or points to the body part before a child taps.",
+    "gotIt": "\"An otter (or a dolphin) comes up to breathe air.\"",
     "open": {
      "deck": "full",
      "slide": 93
@@ -3444,6 +3462,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 12 (slide 100: hide, camouflage, curl up and lookout).\n2. Say the video's line together, with actions: \"Sniff, hide, blend in, keep a lookout, and stay together.\"\n3. Partner talk: \"Tell your partner one way a mammal stays safe, and which mammal does it.\"\n4. Exit question, one child at a time: \"How does a hedgehog stay safe?\" or \"What does nocturnal mean?\"\n5. Hand out any take-home sheets not yet given as children line up.",
     "look": "",
     "swapText": "The Hedgehog's Long Sleep: \"What did the hedgehog do in autumn? In winter? In spring?\"",
+    "gotIt": "they name a way to stay safe and a mammal that uses it.",
     "open": {
      "deck": "full",
      "slide": 99
@@ -3560,7 +3579,7 @@ export const guidedLessons = [
     "title": "Slides: Dolphin or shark?",
     "swapTitle": "Video: Dolphin or shark?",
     "purpose": "teach the clues that tell a mammal from a lookalike.",
-    "teacher": "1. Open step 4 and show the slides full screen.\n2. Slides 1–2: take a vote before any clues. Hands up for \"the dolphin is the mammal\", hands up for \"the shark\". Count\n   and remember the numbers: \"We will check at the end.\"\n3. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue with the\n   body:\n   - Slide 3, the tail: hands flat, wave up and down like a dolphin; hands standing up, wave side to side like a shark.\n   - Slide 4, breathing: crouch down \"under the water\", puff your cheeks, then stand up tall and blow \"Whoosh!\" out of\n     a pretend blowhole on top of your head. \"A shark never needs to come up. It has gills.\"\n   - Slide 5, skin: stroke the back of your hand. \"Smooth like a dolphin.\" Rub your palms. \"Rough like a shark.\"\n   - Slide 6, finger bones: spread your fingers and count them. \"A dolphin's flipper has bones like this.\" Then wiggle\n     the tip of your nose. \"A shark has no bones, only gristle like this.\"\n   - Slide 7, milk: rock a pretend baby. \"Only mammal babies drink milk.\"\n   - Slide 8, warm: hug yourself. \"A dolphin has blubber, like a cosy coat.\"\n4. Slide 9: go back to the first vote. \"Who was right? How do we know?\" Let two children each give a different clue.\n5. Slides 10–11: thumbs up for mammal, thumbs down for fish, before you tap. Ask one child \"Why?\" each time. (The orca\n   is a mammal: a very big dolphin with a blowhole. The tuna is a fish: it has gills and a tail fin that stands up.)\n6. If a child is unsure, lead them: \"Does it come up to breathe air, or breathe under the water?\" \"Does the baby drink\n   milk?\"",
+    "teacher": "1. Open step 4 and show the slides full screen.\n2. Slides 1–2: take a vote before any clues. Hands up for \"the dolphin is the mammal\", hands up for \"the shark\". Count\n   and remember the numbers: \"We will check at the end.\"\n3. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue with the\n   body:\n   - Slide 3, the tail: hands flat, wave up and down like a dolphin; hands standing up, wave side to side like a shark.\n   - Slide 4, breathing: crouch down \"under the water\", puff your cheeks, then stand up tall and blow \"Whoosh!\" out of\n     a pretend blowhole on top of your head. \"A shark never needs to come up. It has gills.\"\n     Children name the pair as they give the clue: \"A dolphin breathes through a blowhole; a shark has gills.\"\n   - Slide 5, skin: stroke the back of your hand. \"Smooth like a dolphin.\" Rub your palms. \"Rough like a shark.\"\n   - Slide 6, finger bones: spread your fingers and count them. \"A dolphin's flipper has bones like this.\" Then wiggle\n     the tip of your nose. \"A shark has no bones, only gristle like this.\"\n   - Slide 7, milk: rock a pretend baby. \"Only mammal babies drink milk.\"\n   - Slide 8, warm: hug yourself. \"A dolphin has blubber, like a cosy coat.\"\n4. Slide 9: go back to the first vote. \"Who was right? How do we know?\" Let two children each give a different clue.\n5. Slides 10–11: thumbs up for mammal, thumbs down for fish, before you tap. Ask one child \"Why?\" each time. (The orca\n   is a mammal: a very big dolphin with a blowhole. The tuna is a fish: it has gills and a tail fin that stands up.)\n6. If a child is unsure, lead them: \"Does it come up to breathe air, or breathe under the water?\" \"Does the baby drink\n   milk?\"",
     "look": "children giving a clue as their reason, not only \"because it is\".",
     "swapText": "play the narrated video **Dolphin or shark?** It does the tail actions with the class. Then go back to slides 10–11 for the votes.",
     "open": {
@@ -3655,6 +3674,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10. The last Dolphin or shark? slide lists the clues.\n2. Say the clues together with the actions: tail up and down, blowhole, smooth skin, finger bones, drinks milk, warm.\n3. Children turn to a partner and each tell one reason a dolphin is a mammal.\n4. Exit question, one child at a time: \"Is a penguin a mammal? Tell me one clue.\" (No: it has feathers, not fur.) Vary\n   it: \"Is a whale a mammal?\" \"Is a snake a mammal?\"",
     "look": "",
     "swapText": "Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word and a child picks its picture.",
+    "gotIt": "a real clue (feathers, scales, gills, milk), not only \"it lives in the sea\".",
     "open": {
      "deck": "lookalike",
      "slide": 11
@@ -3826,15 +3846,16 @@ export const guidedLessons = [
     "title": "Sort It: Mammal or not? (10 words)",
     "swapTitle": "Game: Mammal Check-up (Hard)",
     "purpose": "use the clues to sort mammals and lookalikes.",
-    "teacher": "1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows only Lesson 5's words (Mammal or\n   not?), so most cards will be \"Not a mammal\"; cheer when a whale, a dolphin or a bat comes up.\n2. For each word, the class shows thumbs up for \"mammal\" or thumbs down for \"not\". A child taps the answer.\n3. Ask: \"What is the clue?\" Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.",
+    "teacher": "1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows the Lookalikes: five mammals and\n   five animals that look like them (dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal and penguin).\n2. For each word, the class shows thumbs up for \"mammal\" or thumbs down for \"not\". A child taps the answer.\n3. Ask: \"What is the clue?\" Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.",
     "look": "children who are not fooled by where an animal lives or whether it flies.",
     "swapText": "Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Same actions for the three checks as in Lesson 16 (stroke your arm, one big breath, rock a baby); a child stamps the answer and the class says the clue.",
+    "bigQuestion": "\"A bat flies at night like an owl. So why is a bat a mammal?\"",
     "open": {
      "mode": "sort",
      "rule": "mammal-or-not",
      "count": 10,
      "scope": {
-      "lesson": "neighbours"
+      "collection": "lookalikes"
      }
     },
     "swap": {
@@ -3896,6 +3917,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11. The last Bat or bird? slide lists the clues.\n2. Say the clues together with the actions: fur, a hand for a wing, teeth, drinks milk, big ears, upside down.\n3. Children turn to a partner. One says an animal; the other says \"mammal\" or \"not\" and a clue. Then swap.\n4. Exit question, one child at a time: \"Is an owl a mammal? Tell me one clue.\" Vary it: \"Is a bat a mammal?\" \"Is a\n   goldfish a mammal?\"",
     "look": "",
     "swapText": "Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word and a child picks its picture.",
+    "gotIt": "two clues for why a bat is a mammal (fur, milk), not \"it flies, so it is a bird\".",
     "open": {
      "deck": "bat-bird",
      "slide": 11
@@ -4124,6 +4146,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: \"What do binoculars help us do?\"). Vote\n   standing before you tap to reveal. Then slide 130: \"What can footprints in the mud tell us?\"\n2. Children turn to a partner and each tell one thing a good watcher does.\n3. Exit question, one child at a time: \"You see a squirrel in the park. How do you watch it? Tell me three things.\"\n   Listen for: with a grown-up, quiet, stay back, just watch.",
     "look": "",
     "swapText": "show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a rule; children do the action and freeze: \"Quiet!\" (finger to lips), \"Stay back!\" (two steps back), \"Binoculars!\" (hands to eyes), \"Wash hands!\" (rub hands). Then the exit question as above.",
+    "gotIt": "three watcher rules: with a grown-up, quiet, stay back. Two is nearly there.",
     "open": {
      "deck": "full",
      "slide": 128
@@ -4314,7 +4337,7 @@ export const guidedLessons = [
     "title": "Topic close: Knowledge & Safety: Staying Safe",
     "swapTitle": "Slides: Staying safe quick checks",
     "purpose": "the Knowledge round that closes topic 6, on all thirteen Staying Safe questions.",
-    "teacher": "1. Open step 8. A fresh shuffled round of Staying Safe starts.\n2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children vote with their body:\n   stand tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer.\n3. Read the explanation aloud every time, and ask: \"What should we do, and why?\"\n4. Two questions are about animals from Lesson 17 (a bee, a jellyfish on the beach). Five are about animals from earlier\n   topics (a big wild deer, a deer and her fawn, a curled-up hedgehog, a seal pup alone, a field of cows). The rest use\n   yesterday's watching words (a pet dog, a baby animal on its own, feeding wild animals, washing hands, being quiet,\n   wild animals). Lead gently if the class is unsure:\n   - \"Whose dog is it? Who should we ask first?\"\n   - \"A bee only stings if it is scared. Do we swat it, or stay calm and still?\"\n   - \"A baby animal on its own: is its mother usually far away, or close by?\"\n   - \"Is our food good for wild animals?\"\n5. Play as many questions as the class enjoys; the card keeps the place for next time.",
+    "teacher": "1. Open step 8. A fresh shuffled round of Staying Safe starts.\n2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children vote with their body:\n   stand tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer.\n3. Read the explanation aloud every time, and ask: \"What should we do, and why?\" Now and then, before the class\n   votes, ask one child first: \"What would you do, and why?\" Then let everyone vote.\n4. Two questions are about animals from Lesson 17 (a bee, a jellyfish on the beach). Five are about animals from earlier\n   topics (a big wild deer, a deer and her fawn, a curled-up hedgehog, a seal pup alone, a field of cows). The rest use\n   yesterday's watching words (a pet dog, a baby animal on its own, feeding wild animals, washing hands, being quiet,\n   wild animals). Lead gently if the class is unsure:\n   - \"Whose dog is it? Who should we ask first?\"\n   - \"A bee only stings if it is scared. Do we swat it, or stay calm and still?\"\n   - \"A baby animal on its own: is its mother usually far away, or close by?\"\n   - \"Is our food good for wild animals?\"\n5. Play as many questions as the class enjoys; the card keeps the place for next time.",
     "look": "children choosing \"tell a grown-up\" and \"stay back\" quickly, and explaining why.",
     "swapText": "the Whole topic deck, slides 133 to 145 (the thirteen Staying safe quick checks). Vote standing before you tap to reveal.",
     "open": {
@@ -4362,6 +4385,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 11 (slide 132, **Wildlife watcher rules**).\n2. Say the rules together with the actions, in a whisper, like watchers: stay back, binoculars, hands behind your back,\n   leave the baby, walk calmly with a grown-up, be still, wash hands.\n3. Children turn to a partner and each tell one rule and why.\n4. Exit question, one child at a time, each with a different scene: \"We find a baby rabbit on its own. What do we do?\"\n   \"We want to stroke a dog in the park. What do we do first?\" \"We see a jellyfish on the beach. What do we do?\"",
     "look": "",
     "swapText": "play the narrated video **Be a mammal watcher** again, then say each watcher rule together with its action. Then the exit questions.",
+    "gotIt": "the safe action and a reason: \"Leave it, its mother is close by, tell a grown-up.\"",
     "open": {
      "deck": "full",
      "slide": 131
@@ -4587,6 +4611,7 @@ export const guidedLessons = [
     "teacher": "1. Hand out the **Draw your own mammal** worksheet. Say: \"Draw your favourite mammal, or invent a new one. Give it the\n   mammal clues: fur or hair, and a baby drinking milk.\"\n2. Go round and ask each child: \"How do we know it is a mammal?\" Lead if needed: \"Does it have fur or hair? Where is its\n   baby? Does the baby drink milk? Where does it live?\"\n3. For children who are writing: help them write or copy a sentence with this week's sight words: \"**This** is a …\"\n   \"**They can** …\"\n4. Ask each child to think how their mammal moves: they will show it in the parade.",
     "look": "at least one mammal clue in every picture (fur, a baby drinking milk).",
     "swapText": "Draw, Trace & Colour > Draw & Trace > **My pictures** (\"Draw my own\") on the screen, with children taking turns to add a part (ears, fur, tail, whiskers) to one class mammal.",
+    "bigQuestion": "\"How do we know your animal is a mammal? If it lives in the sea, how does it breathe and feed its baby?\"",
     "open": {
      "arts": "worksheets",
      "item": "draw-your-own-mammal"
@@ -4604,6 +4629,7 @@ export const guidedLessons = [
     "teacher": "1. Open step 12, the last slide of the Whole topic deck, **Keep exploring**: \"Look for footprints in the mud, nibbled\n   nuts and burrows. Be quiet, watch from far away, and leave every animal in peace.\"\n2. Read it together. Ask the slide's question: \"If we go on a wildlife walk, where will we look? What signs will we look\n   for? How will we keep the animals safe?\"\n3. **Mammal parade:** children hold up their drawings and, a few at a time, move round the space like their mammal\n   (hop, swim, stomp, swing). The class guesses how it moves and shouts one clue: \"Fur!\" \"Milk!\"\n4. Exit question, one child at a time: \"What is a mammal? Tell me one clue.\" Then a cheer: \"Well done, wildlife\n   watchers!\"\n5. If you have stickers or certificates of your own, hand them out now.",
     "look": "",
     "swapText": "Start here, slide 14, **Remember the clues**: say the clues together for the last time, then the parade and the exit question.",
+    "gotIt": "two mammal clues about their own animal.",
     "open": {
      "deck": "full",
      "slide": 146

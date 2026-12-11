@@ -198,3 +198,12 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 /* The worksheet a lesson step opened: a sun-yellow ring and a "This lesson" ribbon. */
 #app .ws-card--lesson { position: relative; outline: 4px solid #f4c542; outline-offset: 3px; box-shadow: 0 0 0 9px rgba(244, 197, 66, .25); }
 #app .ws-card--lesson::before { content: "This lesson"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 2; background: #f4c542; color: #1f2a1c; font-weight: 800; font-size: .78rem; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+/* Big question banner and Got it if line (owner picked from docs/mockups/lesson-review-ideas.html, 11 Dec 2026). */
+#app .lesson-bigq { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; background: #fff4c7; border: 2px solid #f4c542; border-radius: 14px; padding: 10px 14px; margin: 0 0 14px; }
+#app .lesson-bigq__mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #f4c542; color: #3d2f00; font-size: 1.4rem; font-weight: 900; }
+#app .lesson-bigq small { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #7a5a00; }
+#app .lesson-bigq__q { font-size: 1.2rem; font-weight: 900; color: #3d2f00; line-height: 1.3; }
+#app .lesson-bigq__q .lesson-say { display: inline; background: none; padding: 0; font-style: normal; }
+#app .lesson-gotit { display: flex; gap: 12px; align-items: flex-start; background: #eaf6e2; border: 2px solid #9fd08a; border-radius: 14px; padding: 10px 14px; margin-top: 12px; }
+#app .lesson-gotit__tick { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #247b41; color: #fff; font-weight: 900; }
+#app .lesson-gotit b { color: #1e5631; }

@@ -191,6 +191,8 @@ the word.
 
 **Look for:** children giving a body clue for the habitat (hooves, flippers, fins, a blowhole).
 
+**Big question:** "Where would an otter go in this sort? Why is that tricky?"
+
 **Swap:** Flip the Tiles > Habitats & Seasons, 10 words. When a pair is found, the class says the word and does its
 action.
 
@@ -224,6 +226,8 @@ A second mammal song, standing up.
 2. Children turn to a partner. One says an animal; the partner says where it lives.
 3. Exit question, one child at a time: "Where does a camel live? Why is it good at living there?" (Or: "Where does a
    whale live?" "Where does a deer live?")
+
+**Got it if:** they name an animal's habitat and a body part that helps it live there (wide feet, thick fur, flippers).
 
 **Swap:** Listen & Read, "Where does it live?" (a Talk together line). Play it, then each child answers it for one
 mammal.

@@ -183,7 +183,8 @@ export class LessonPlayer {
         ${s.swap ? `<button class="lesson-step__swap" type="button" data-swap="${s.n}" aria-label="Swap step ${s.n}: ${esc(s.swapTitle || routeLabel(s.swap))}">Swap</button>` : ""}
        </div>
        <div class="lesson-row__body" id="lesson-row-${s.n}"${open ? "" : " hidden"}>
-        <div class="lesson-row__how">${prose(s.teacher)}</div>
+        ${s.bigQuestion ? `<div class="lesson-bigq"><span class="lesson-bigq__mark" aria-hidden="true">?</span><div><small>Big question</small><span class="lesson-bigq__q">${inline(s.bigQuestion)}</span></div></div>` : ""}
+        <div class="lesson-row__how">${prose(s.teacher)}${s.gotIt ? `<div class="lesson-gotit"><span class="lesson-gotit__tick" aria-hidden="true">✓</span><div><b>Got it if:</b> ${inline(s.gotIt)}</div></div>` : ""}</div>
         ${s.purpose || s.look || s.swapText ? `<aside class="lesson-row__notes">
          ${sec("Why", s.purpose && inline(s.purpose.replace(/^./, (c) => c.toUpperCase())), "why")}
          ${sec("Look for", s.look && inline(s.look), "look")}

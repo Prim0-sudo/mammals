@@ -215,6 +215,8 @@ A second mammal song, standing up.
 3. Exit question, one child at a time: "Who lives in a sett?" or "What is a squirrel's home called?" A child who
    answers can line up hopping like a rabbit going into its warren.
 
+**Got it if:** they name the right home for an animal and say a home keeps it safe.
+
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 3's words.
 
 ## Step 12 · Goodbye song

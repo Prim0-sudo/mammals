@@ -110,6 +110,7 @@ drink?"
    - Slide 3, the tail: hands flat, wave up and down like a dolphin; hands standing up, wave side to side like a shark.
    - Slide 4, breathing: crouch down "under the water", puff your cheeks, then stand up tall and blow "Whoosh!" out of
      a pretend blowhole on top of your head. "A shark never needs to come up. It has gills."
+     Children name the pair as they give the clue: "A dolphin breathes through a blowhole; a shark has gills."
    - Slide 5, skin: stroke the back of your hand. "Smooth like a dolphin." Rub your palms. "Rough like a shark."
    - Slide 6, finger bones: spread your fingers and count them. "A dolphin's flipper has bones like this." Then wiggle
      the tip of your nose. "A shark has no bones, only gristle like this."
@@ -210,6 +211,8 @@ often.
 3. Children turn to a partner and each tell one reason a dolphin is a mammal.
 4. Exit question, one child at a time: "Is a penguin a mammal? Tell me one clue." (No: it has feathers, not fur.) Vary
    it: "Is a whale a mammal?" "Is a snake a mammal?"
+
+**Got it if:** a real clue (feathers, scales, gills, milk), not only "it lives in the sea".
 
 **Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word
 and a child picks its picture.

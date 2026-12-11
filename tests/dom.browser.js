@@ -628,7 +628,7 @@ await test("Teacher scope: a draft applies on Apply only and filters every activ
   assert(q("#teacherPanel").open, "Teacher dialog did not open");
   const level = q('[data-scope="level"]'), lesson = q('[data-scope="lesson"]'), collection = q('[data-scope="collection"]');
   assert(level && lesson && collection && !level.disabled, "Scope selects missing or disabled");
-  assert(level.options.length === 4 && lesson.options.length === 7 && collection.options.length === 6, "Wrong number of scope choices");
+  assert(level.options.length === 4 && lesson.options.length === 7 && collection.options.length === 7, "Wrong number of scope choices");
   assert(q("#teacherDone").textContent === "Got it", "Unchanged draft should say Got it");
   lesson.value = "neighbours";
   lesson.dispatchEvent(new Event("change"));

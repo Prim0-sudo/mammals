@@ -234,6 +234,8 @@ A second mammal song, standing up.
 4. Exit question, one child at a time: "How does a hedgehog stay safe?" or "What does nocturnal mean?"
 5. Hand out any take-home sheets not yet given as children line up.
 
+**Got it if:** they name a way to stay safe and a mammal that uses it.
+
 **Swap:** The Hedgehog's Long Sleep: "What did the hedgehog do in autumn? In winter? In spring?"
 
 ## Step 13 · Goodbye song

@@ -177,7 +177,8 @@ word and a child picks its picture.
 1. Open step 8. A fresh shuffled round of Staying Safe starts.
 2. Everyone stands. Read the question and the three answers aloud, pointing to each. Children vote with their body:
    stand tall for answer 1, crouch for answer 2, hands on heads for answer 3. A child taps the biggest group's answer.
-3. Read the explanation aloud every time, and ask: "What should we do, and why?"
+3. Read the explanation aloud every time, and ask: "What should we do, and why?" Now and then, before the class
+   votes, ask one child first: "What would you do, and why?" Then let everyone vote.
 4. Two questions are about animals from Lesson 17 (a bee, a jellyfish on the beach). Five are about animals from earlier
    topics (a big wild deer, a deer and her fawn, a curled-up hedgehog, a seal pup alone, a field of cows). The rest use
    yesterday's watching words (a pet dog, a baby animal on its own, feeding wild animals, washing hands, being quiet,
@@ -226,6 +227,8 @@ the p to t … hot! That is in our -ot family." "dog, change the g to t … dot!
 3. Children turn to a partner and each tell one rule and why.
 4. Exit question, one child at a time, each with a different scene: "We find a baby rabbit on its own. What do we do?"
    "We want to stroke a dog in the park. What do we do first?" "We see a jellyfish on the beach. What do we do?"
+
+**Got it if:** the safe action and a reason: "Leave it, its mother is close by, tell a grown-up."
 
 **Swap:** play the narrated video **Be a mammal watcher** again, then say each watcher rule together with its action.
 Then the exit questions.

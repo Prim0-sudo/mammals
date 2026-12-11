@@ -154,6 +154,8 @@ each time the music changes.
 
 **Look for:** children matching the part to its animal (trunk, elephant; blowhole, dolphin).
 
+**Big question:** "A walrus and an elephant both have tusks. What is a tusk for?"
+
 **Swap:** Slides: Bodies Up Close, slides 62 and 63 (horn, antlers, tusk, trunk; pouch, flipper, fin, blowhole).
 Point at each, the class says the word and does the action.
 
@@ -206,6 +208,8 @@ A second mammal song, standing up: children choose a big mammal or a small one a
 3. Partner talk: children tell a partner one big mammal and one small mammal, and one clue they share.
 4. Exit question, one child at a time: "Show me big or small with your hands for a whale. For a mouse. Is a mouse a
    mammal? Tell me one clue."
+
+**Got it if:** "A mouse is a mammal: it has fur", or any other mammal clue.
 
 **Swap:** Whole topic slide 64, the quick check "Which body part is a row of bones along the back?" The class chooses,
 tap once to show the answer, then ask: "Does a tiny mouse have one? Does a giant whale?" Then the exit question.

@@ -110,6 +110,8 @@ food.
    - "What do pandas eat lots and lots of?" (bamboo)
    - "What do squirrels and mice gnaw on?" (nuts and seeds)
    - "What do big whales eat by the mouthful?" (krill, tiny sea animals)
+   - "The blue whale is the biggest animal that ever lived. How can it live on something as tiny as krill?" (it eats
+     millions at a time)
    - "What does every mammal need?" (water)
 
 **Look for:** children linking an animal to its food ("Pandas eat bamboo").
@@ -207,6 +209,8 @@ A second mammal song, standing up.
 2. Children turn to a partner and each tell one animal and its food.
 3. Exit question, one child at a time: "What did you eat today? Did you eat a plant?" Then: "What does every mammal
    need to drink?" (water)
+
+**Got it if:** they name an animal and its food, and say every animal needs water.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words.
 

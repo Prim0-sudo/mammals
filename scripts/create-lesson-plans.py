@@ -122,7 +122,20 @@ def lesson_story(l):
         for k, v in (('Why', s.get('purpose') and s['purpose'][:1].upper() + s['purpose'][1:]), ('Look for', s.get('look')),
                      ('Swap', s.get('swapText') and (f"**{s['swapTitle']}:** " if s.get('swapTitle') else '') + s['swapText'])):
             if v: notes.append(box(k, [Paragraph(inline(v), small)], bg=TINT[k][0], head_color=TINT[k][1], width=None))
-        inner = [head] + prose(s['teacher'])
+        inner = [head]
+        if s.get('bigQuestion'):
+            bq = Paragraph(f"<font size='7.5' color='#7a5a00'><b>BIG QUESTION</b></font><br/><b>{inline(s['bigQuestion'])}</b>",
+                           S('bq', fontSize=12, leading=15, color=HexColor('#3d2f00')))
+            t = Table([[bq]], colWidths=[cw - 22])
+            t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), HexColor('#fff4c7')), ('BOX', (0, 0), (-1, -1), 1.2, HexColor('#f4c542')),
+                                   ('ROUNDEDCORNERS', [8, 8, 8, 8]), ('LEFTPADDING', (0, 0), (-1, -1), 10), ('TOPPADDING', (0, 0), (-1, -1), 6), ('BOTTOMPADDING', (0, 0), (-1, -1), 8)]))
+            inner += [t, Spacer(1, 6)]
+        inner += prose(s['teacher'])
+        if s.get('gotIt'):
+            g = Table([[Paragraph(f"<font color='#1e5631'><b>\u2713 Got it if:</b></font> {inline(s['gotIt'])}", small)]], colWidths=[cw - 22])
+            g.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), HexColor('#eaf6e2')), ('BOX', (0, 0), (-1, -1), 1, HexColor('#9fd08a')),
+                                   ('ROUNDEDCORNERS', [8, 8, 8, 8]), ('LEFTPADDING', (0, 0), (-1, -1), 10), ('TOPPADDING', (0, 0), (-1, -1), 6), ('BOTTOMPADDING', (0, 0), (-1, -1), 7)]))
+            inner += [Spacer(1, 4), g]
         if notes:
             n = len(notes); nw = (cw - 14 - 8 * (n - 1)) / n
             for t in notes: t._argW = [nw]

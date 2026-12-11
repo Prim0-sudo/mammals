@@ -224,6 +224,8 @@ that mammals come in families.
 5. Exit question, one child at a time: "Is a giant panda in the bear family or the cat family? How do you know? Tell
    me one clue that it is a mammal."
 
+**Got it if:** "The panda is a bear", with a reason and a mammal clue.
+
 **Swap:** Slides: Whole topic slides 53 and 54, the two Meet the Mammals quick checks (what mothers make to feed
 their babies; what all mammals have). Choose, then tap to show the answer. Then do the partner talk and exit question.
 

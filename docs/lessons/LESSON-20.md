@@ -212,6 +212,8 @@ A second mammal song, standing up.
 
 **Look for:** at least one mammal clue in every picture (fur, a baby drinking milk).
 
+**Big question:** "How do we know your animal is a mammal? If it lives in the sea, how does it breathe and feed its baby?"
+
 **Swap:** Draw, Trace & Colour > Draw & Trace > **My pictures** ("Draw my own") on the screen, with children taking
 turns to add a part (ears, fur, tail, whiskers) to one class mammal.
 
@@ -226,6 +228,8 @@ turns to add a part (ears, fur, tail, whiskers) to one class mammal.
 4. Exit question, one child at a time: "What is a mammal? Tell me one clue." Then a cheer: "Well done, wildlife
    watchers!"
 5. If you have stickers or certificates of your own, hand them out now.
+
+**Got it if:** two mammal clues about their own animal.
 
 **Swap:** Start here, slide 14, **Remember the clues**: say the clues together for the last time, then the parade and
 the exit question.

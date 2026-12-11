@@ -152,6 +152,8 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Look for:** children naming the baby when they hear the mother.
 
+**Big question:** "A cow, a whale and an elephant all have a calf. Does the baby's name tell us its family?"
+
 **Swap:** Whole topic slides 69 to 71 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup and joey). Read
 each word, then play the mother-and-baby calling game.
 
@@ -199,6 +201,8 @@ A second mammal song, standing up.
 2. Children turn to a partner and each tell one baby and its mother: "A calf is a baby cow."
 3. Exit question, one child at a time: "What is a baby horse called? What does it drink?" A child who answers can
    line up hopping like a joey.
+
+**Got it if:** they name the baby and say it drinks milk.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Lesson 2's words. The class hears a word and a child
 picks its picture.
