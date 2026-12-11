@@ -10,7 +10,7 @@ topic 2.
 By the end of the lesson, children can:
 
 1. Say that mammal mothers make milk and feed their babies.
-2. Say that mammal babies are born and drink milk, while birds, reptiles and fish lay eggs.
+2. Say that most mammal babies are born, not hatched (only the platypus and echidna lay eggs), and that every mammal baby drinks milk.
 3. Use the words mother, baby, born, milk, feed, litter and kitten, and match a baby animal to its mother.
 4. Read the Week 1 sight words **a, and, in, here, is** and say the **-at** family (cat, hat, mat, bat).
 
@@ -110,7 +110,7 @@ questions.
    - "What is a baby sheep called?" Children say "baa" softly, then answer. (a lamb)
    - "What is a baby fox called?" (a cub; baby badgers and baby bears are cubs too)
 3. After the video, ask: "What do all mammal babies drink?" (milk from their mum) "Which animals lay eggs?" (birds,
-   snakes, fish: not mammals)
+   snakes, fish, and two odd mammals: the platypus and echidna)
 4. Leading questions if the class is quiet: "What was the baby kangaroo called? Where does it grow?" "What do we call
    a baby cat?"
 
@@ -127,7 +127,7 @@ baby? How does the mother look after her calf?"
    born, fed and grow."
 2. **Slide 67** (mother, baby, born, egg): "Who is the mother? Who is the baby? Show me how the mother holds her baby."
    Everyone rocks a baby. "Look at the foal in the straw. It was just born." "Who lays eggs?" (birds, snakes, fish)
-   "Is a chick a mammal?" (no: mammal babies are born)
+   "Is a chick a mammal?" (no: it hatches, and its mum has no milk)
 3. **Slide 68** (milk, feed, litter, kitten): "What is the calf drinking?" "How many piglets can you count?" Count
    together. "All those piglets were born to one mother at the same time. That is a litter."
 4. **Slides 69 to 71** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). "We will
@@ -154,8 +154,8 @@ and the baby follows the mother around the room; swap roles when the music chang
 3. Today's words, in order:
    - **mother** (a mother orangutan hugging her baby): everyone gives themselves a big hug. "Who looks after you?"
    - **baby**: "Point to the baby. Why does it stay close to its mother?"
-   - **born** (a newborn foal in the straw): "This foal was born today. Do mammal babies hatch from eggs?" (no, they are born)
-   - **egg** (a small egg on a leaf): "Who lays eggs?" (birds, snakes, frogs, fish) "Is a chick a mammal?" (no)
+   - **born** (a newborn foal in the straw): "This foal was born today. Do mammal babies hatch from eggs?" (almost never: they are born. Only the platypus and echidna lay eggs)
+   - **egg** (a small egg on a leaf): "Who lays eggs?" (birds, snakes, frogs, fish) "Is a chick a mammal?" (no: no fur, no milk)
      Children curl up small inside a pretend egg, then hatch like a chick.
    - **milk** (a calf drinking from its mother cow): "Who makes the milk?" (the mother) Everyone rocks a baby: the
      milk clue from Lesson 1.
@@ -245,7 +245,7 @@ Sing the Goodbye song with the actions and wave goodbye. "Look out for mothers a
 ## Checking understanding
 
 The exit question in step 11. A child who says that babies drink milk from their mother has met objective 1. In step
-7, note who can say that mammal babies are born and birds hatch from eggs (objective 2). In step 8, listen for children naming the baby and its
+7, note who can say that most mammal babies are born, birds hatch from eggs, and all mammal babies drink milk (objective 2). In step 8, listen for children naming the baby and its
 mother together (objective 3).
 
 **Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young as a class vote, as many questions
@@ -255,8 +255,8 @@ foal) that Lesson 6 teaches; treat those as a sneak peek.
 ## Support and extend
 
 - **Support:** show the picture and give the sentence frame: "The mother feeds her baby ___." The child finishes it.
-- **Extend:** "A chick hatches from an egg. A kitten is born. Which one is the mammal?" Fun fact if a child asks:
-  the platypus is a rare mammal that lays eggs, but its babies still drink milk.
+- **Extend:** "A chick hatches from an egg. A kitten is born. Which one is the mammal?" If a child remembers
+  step 3: yes, the platypus and echidna lay eggs, but their babies still drink milk. Milk is the clue that never fails.
 
 ## Home link
 

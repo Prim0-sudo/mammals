@@ -393,7 +393,13 @@ export function openRoute(game, r) {
       if (r.arts === "worksheets") {
         game.arts("arts");
         const title = worksheets.find((w) => w.id === r.item)?.title;
-        if (title) [...app.querySelectorAll(".ws-card h3")].find((h) => h.textContent === title)?.closest(".ws-card")?.scrollIntoView({ block: "center" });
+        // The lesson's sheet stands out with its Open button ready, so the teacher doesn't hunt the gallery (11 Dec 2026).
+        const card = title && [...app.querySelectorAll(".ws-card h3")].find((h) => h.textContent === title)?.closest(".ws-card");
+        if (card) {
+          card.classList.add("ws-card--lesson");
+          card.scrollIntoView({ block: "center" });
+          card.querySelector(".primary-button")?.focus({ preventScroll: true });
+        }
         return;
       }
       const tab = r.arts === "pixels" ? "pixel" : r.arts === "colour" ? "colour" : "trace";

@@ -207,8 +207,8 @@ doing word.
 1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: "What do binoculars help us do?"). Vote
    standing before you tap to reveal. Then slide 130: "What can footprints in the mud tell us?"
 2. Children turn to a partner and each tell one thing a good watcher does.
-3. Exit question, one child at a time: "You see a squirrel in the park. How do you watch it?" Listen for: with a
-   grown-up, quiet, stay back, just watch.
+3. Exit question, one child at a time: "You see a squirrel in the park. How do you watch it? Tell me three things."
+   Listen for: with a grown-up, quiet, stay back, just watch.
 
 **Swap:** show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a
 rule; children do the action and freeze: "Quiet!" (finger to lips), "Stay back!" (two steps back), "Binoculars!"
@@ -232,8 +232,8 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who says two watcher rules (with a grown-up, quiet, stay back) has met objective
-1; a child who says "never touch droppings" and "wash hands" has met objective 3. Note any child who says they would go
+The exit question in step 10. A child who says three watcher rules (with a grown-up, quiet, stay back) has met objective
+1 (two is nearly there: ask them first next time); a child who says "never touch droppings" and "wash hands" has met objective 3. Note any child who says they would go
 closer or stroke a wild animal, and come back to it gently in Lesson 19.
 
 **Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides

@@ -195,3 +195,6 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
   #app .lesson-row__tag { width: auto; }
   #app .lesson-row__name { flex: 1 1 100%; min-width: 0; order: 5; }
 }
+/* The worksheet a lesson step opened: a sun-yellow ring and a "This lesson" ribbon. */
+#app .ws-card--lesson { position: relative; outline: 4px solid #f4c542; outline-offset: 3px; box-shadow: 0 0 0 9px rgba(244, 197, 66, .25); }
+#app .ws-card--lesson::before { content: "This lesson"; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); z-index: 2; background: #f4c542; color: #1f2a1c; font-weight: 800; font-size: .78rem; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }

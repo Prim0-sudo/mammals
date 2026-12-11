@@ -148,7 +148,7 @@ export const guidedLessons = [
     "title": "Remember the clues",
     "swapTitle": "Which One Is It? (10 words)",
     "purpose": "",
-    "teacher": "1. Open step 9. The last Start here slide lists the clues.\n2. Children turn to a partner and each tell one clue.\n3. Exit question, one child at a time: \"Is a cat a mammal? Tell me one clue.\"\n4. Hand out the take-home sheet as children line up.",
+    "teacher": "1. Open step 9. The last Start here slide lists the clues.\n2. Children turn to a partner and each tell one clue.\n3. Exit question, one child at a time: \"Is a cat a mammal? Tell me two clues.\"\n4. Hand out the take-home sheet as children line up.",
     "look": "",
     "swapText": "Which One Is It?, 10 words: the class hears a word and a child picks its picture.",
     "open": {
@@ -194,7 +194,7 @@ export const guidedLessons = [
     "craft": "paper-plate-lion"
    }
   ],
-  "checking": "The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child\nwho cannot yet, and ask them first in Lesson 2's warm-up.\n\n**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close as a class vote, as many questions\nas the class enjoys, on the words taught in step 5.",
+  "checking": "The exit question in step 9. A child who names two clues, at least one of them fur or hair, or milk, has met objective 2 (breathing air alone is not\nenough: a penguin breathes air too). Note any child\nwho cannot yet, and ask them first in Lesson 2's warm-up.\n\n**Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close as a class vote, as many questions\nas the class enjoys, on the words taught in step 5.",
   "support": [
    "**Support:** point at the fur in the picture and say the clue first; the child repeats it.",
    "**Extend:** \"A whale has almost no hair. Why is it still a mammal?\" (It breathes air and feeds its baby milk.)"
@@ -892,7 +892,7 @@ export const guidedLessons = [
   "sightWords": "Week 1 (day 5: review, sheet goes home)",
   "objectives": [
    "Say that mammal mothers make milk and feed their babies.",
-   "Say that mammal babies are born and drink milk, while birds, reptiles and fish lay eggs.",
+   "Say that most mammal babies are born, not hatched (only the platypus and echidna lay eggs), and that every mammal baby drinks milk.",
    "Use the words mother, baby, born, milk, feed, litter and kitten, and match a baby animal to its mother.",
    "Read the Week 1 sight words **a, and, in, here, is** and say the **-at** family (cat, hat, mat, bat)."
   ],
@@ -955,7 +955,7 @@ export const guidedLessons = [
     "title": "Video: Mammal babies",
     "swapTitle": "Storybook: The Whale and Her Calf",
     "purpose": "a short narrated overview: mammal mothers care for their babies and feed them milk.",
-    "teacher": "1. Open step 4. It opens Media > Videos at **Mammal babies**. Play it full screen.\n2. Pause it yourself when you hear \"Quick question!\" and \"Your turn!\", and let the class answer first:\n   - \"What is a baby sheep called?\" Children say \"baa\" softly, then answer. (a lamb)\n   - \"What is a baby fox called?\" (a cub; baby badgers and baby bears are cubs too)\n3. After the video, ask: \"What do all mammal babies drink?\" (milk from their mum) \"Which animals lay eggs?\" (birds,\n   snakes, fish: not mammals)\n4. Leading questions if the class is quiet: \"What was the baby kangaroo called? Where does it grow?\" \"What do we call\n   a baby cat?\"",
+    "teacher": "1. Open step 4. It opens Media > Videos at **Mammal babies**. Play it full screen.\n2. Pause it yourself when you hear \"Quick question!\" and \"Your turn!\", and let the class answer first:\n   - \"What is a baby sheep called?\" Children say \"baa\" softly, then answer. (a lamb)\n   - \"What is a baby fox called?\" (a cub; baby badgers and baby bears are cubs too)\n3. After the video, ask: \"What do all mammal babies drink?\" (milk from their mum) \"Which animals lay eggs?\" (birds,\n   snakes, fish, and two odd mammals: the platypus and echidna)\n4. Leading questions if the class is quiet: \"What was the baby kangaroo called? Where does it grow?\" \"What do we call\n   a baby cat?\"",
     "look": "children saying that every mammal baby drinks milk.",
     "swapText": "Storybook The Whale and Her Calf (Media > Videos, Storybook videos). Ask: \"Who is the mother? Who is the baby? How does the mother look after her calf?\"",
     "open": {
@@ -970,7 +970,7 @@ export const guidedLessons = [
     "title": "Slides: Mothers & Young",
     "swapTitle": "Mothers & Young flashcards (on screen)",
     "purpose": "see today's words with clear pictures, and preview the baby names coming in Lesson 6.",
-    "teacher": "1. Open step 5. It opens Media > Presentation > Whole topic at slide 66 (Mothers & Young): \"See how baby mammals are\n   born, fed and grow.\"\n2. **Slide 67** (mother, baby, born, egg): \"Who is the mother? Who is the baby? Show me how the mother holds her baby.\"\n   Everyone rocks a baby. \"Look at the foal in the straw. It was just born.\" \"Who lays eggs?\" (birds, snakes, fish)\n   \"Is a chick a mammal?\" (no: mammal babies are born)\n3. **Slide 68** (milk, feed, litter, kitten): \"What is the calf drinking?\" \"How many piglets can you count?\" Count\n   together. \"All those piglets were born to one mother at the same time. That is a litter.\"\n4. **Slides 69 to 71** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). \"We will\n   learn these next lesson. Which ones do you know already?\"\n5. **Slides 72 and 73** are quick checks: \"What is a young cat called?\" and \"What is a young dog called?\" Everyone\n   stands and chooses with the moves, as in step 2; tap once to show the answer.",
+    "teacher": "1. Open step 5. It opens Media > Presentation > Whole topic at slide 66 (Mothers & Young): \"See how baby mammals are\n   born, fed and grow.\"\n2. **Slide 67** (mother, baby, born, egg): \"Who is the mother? Who is the baby? Show me how the mother holds her baby.\"\n   Everyone rocks a baby. \"Look at the foal in the straw. It was just born.\" \"Who lays eggs?\" (birds, snakes, fish)\n   \"Is a chick a mammal?\" (no: it hatches, and its mum has no milk)\n3. **Slide 68** (milk, feed, litter, kitten): \"What is the calf drinking?\" \"How many piglets can you count?\" Count\n   together. \"All those piglets were born to one mother at the same time. That is a litter.\"\n4. **Slides 69 to 71** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). \"We will\n   learn these next lesson. Which ones do you know already?\"\n5. **Slides 72 and 73** are quick checks: \"What is a young cat called?\" and \"What is a young dog called?\" Everyone\n   stands and chooses with the moves, as in step 2; tap once to show the answer.",
     "look": "children counting the litter and naming the mother and the baby.",
     "swapText": "Media > Flashcards on Mothers & Young, on screen. Show each card: \"Who is the mother? Who is the baby?\"",
     "open": {
@@ -1000,7 +1000,7 @@ export const guidedLessons = [
     "title": "Meet the Words: Mothers & Young",
     "swapTitle": "Slides: Mothers & Young (slides 67 and 68)",
     "purpose": "teach today's eight words about mothers and babies. Lesson 6's warm-up checks them.",
-    "teacher": "1. Open step 7. It opens Meet the Words > Mothers & Young, starting at **mother**.\n2. For each card: show the picture, let the class say what they think the word is, tap **Listen**, everyone says it\n   together.\n3. Today's words, in order:\n   - **mother** (a mother orangutan hugging her baby): everyone gives themselves a big hug. \"Who looks after you?\"\n   - **baby**: \"Point to the baby. Why does it stay close to its mother?\"\n   - **born** (a newborn foal in the straw): \"This foal was born today. Do mammal babies hatch from eggs?\" (no, they are born)\n   - **egg** (a small egg on a leaf): \"Who lays eggs?\" (birds, snakes, frogs, fish) \"Is a chick a mammal?\" (no)\n     Children curl up small inside a pretend egg, then hatch like a chick.\n   - **milk** (a calf drinking from its mother cow): \"Who makes the milk?\" (the mother) Everyone rocks a baby: the\n     milk clue from Lesson 1.\n   - **feed** (a mother pig feeding her piglets): \"What does she feed them?\" (her milk)\n   - **litter** (a mother pig with a row of piglets): \"How many babies? Were they all born at the same time?\" \"Which\n     other mammals have a litter?\" (cats, dogs, rabbits)\n   - **kitten** (a small tabby kitten): \"A kitten is a young cat. Show me how a kitten plays.\" Children pat a pretend\n     ball of wool.\n4. Today's words end at **kitten**. A keen class can carry on into puppy and beyond; Lesson 6 starts wherever you\n   stop (the app keeps the place).",
+    "teacher": "1. Open step 7. It opens Meet the Words > Mothers & Young, starting at **mother**.\n2. For each card: show the picture, let the class say what they think the word is, tap **Listen**, everyone says it\n   together.\n3. Today's words, in order:\n   - **mother** (a mother orangutan hugging her baby): everyone gives themselves a big hug. \"Who looks after you?\"\n   - **baby**: \"Point to the baby. Why does it stay close to its mother?\"\n   - **born** (a newborn foal in the straw): \"This foal was born today. Do mammal babies hatch from eggs?\" (almost never: they are born. Only the platypus and echidna lay eggs)\n   - **egg** (a small egg on a leaf): \"Who lays eggs?\" (birds, snakes, frogs, fish) \"Is a chick a mammal?\" (no: no fur, no milk)\n     Children curl up small inside a pretend egg, then hatch like a chick.\n   - **milk** (a calf drinking from its mother cow): \"Who makes the milk?\" (the mother) Everyone rocks a baby: the\n     milk clue from Lesson 1.\n   - **feed** (a mother pig feeding her piglets): \"What does she feed them?\" (her milk)\n   - **litter** (a mother pig with a row of piglets): \"How many babies? Were they all born at the same time?\" \"Which\n     other mammals have a litter?\" (cats, dogs, rabbits)\n   - **kitten** (a small tabby kitten): \"A kitten is a young cat. Show me how a kitten plays.\" Children pat a pretend\n     ball of wool.\n4. Today's words end at **kitten**. A keen class can carry on into puppy and beyond; Lesson 6 starts wherever you\n   stop (the app keeps the place).",
     "look": "children using mother, baby, milk and feed in a sentence: \"The mother feeds her baby milk.\"",
     "swapText": "Slides: Whole topic slides 67 and 68 (mother to kitten). Point at each picture and ask the same questions.",
     "open": {
@@ -1111,10 +1111,10 @@ export const guidedLessons = [
     "video": "whale"
    }
   ],
-  "checking": "The exit question in step 11. A child who says that babies drink milk from their mother has met objective 1. In step\n7, note who can say that mammal babies are born and birds hatch from eggs (objective 2). In step 8, listen for children naming the baby and its\nmother together (objective 3).\n\n**Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young as a class vote, as many questions\nas the class enjoys, on the words taught in step 7. Many of that group's questions are about baby names (puppy, lamb,\nfoal) that Lesson 6 teaches; treat those as a sneak peek.",
+  "checking": "The exit question in step 11. A child who says that babies drink milk from their mother has met objective 1. In step\n7, note who can say that most mammal babies are born, birds hatch from eggs, and all mammal babies drink milk (objective 2). In step 8, listen for children naming the baby and its\nmother together (objective 3).\n\n**Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young as a class vote, as many questions\nas the class enjoys, on the words taught in step 7. Many of that group's questions are about baby names (puppy, lamb,\nfoal) that Lesson 6 teaches; treat those as a sneak peek.",
   "support": [
    "**Support:** show the picture and give the sentence frame: \"The mother feeds her baby ___.\" The child finishes it.",
-   "**Extend:** \"A chick hatches from an egg. A kitten is born. Which one is the mammal?\" Fun fact if a child asks:"
+   "**Extend:** \"A chick hatches from an egg. A kitten is born. Which one is the mammal?\" If a child remembers"
   ],
   "home": "\"Ask a grown-up what you drank when you were a baby, or look at a baby animal in a book. What does it drink?\" The\nWeek 1 take-home sheet goes home today."
  },
@@ -4121,7 +4121,7 @@ export const guidedLessons = [
     "title": "Remember: what a good watcher does",
     "swapTitle": "Slide: Grown-up, quiet, stay back and gentle (freeze game)",
     "purpose": "",
-    "teacher": "1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: \"What do binoculars help us do?\"). Vote\n   standing before you tap to reveal. Then slide 130: \"What can footprints in the mud tell us?\"\n2. Children turn to a partner and each tell one thing a good watcher does.\n3. Exit question, one child at a time: \"You see a squirrel in the park. How do you watch it?\" Listen for: with a\n   grown-up, quiet, stay back, just watch.",
+    "teacher": "1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: \"What do binoculars help us do?\"). Vote\n   standing before you tap to reveal. Then slide 130: \"What can footprints in the mud tell us?\"\n2. Children turn to a partner and each tell one thing a good watcher does.\n3. Exit question, one child at a time: \"You see a squirrel in the park. How do you watch it? Tell me three things.\"\n   Listen for: with a grown-up, quiet, stay back, just watch.",
     "look": "",
     "swapText": "show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a rule; children do the action and freeze: \"Quiet!\" (finger to lips), \"Stay back!\" (two steps back), \"Binoculars!\" (hands to eyes), \"Wash hands!\" (rub hands). Then the exit question as above.",
     "open": {
@@ -4168,7 +4168,7 @@ export const guidedLessons = [
     "item": "draw-your-own-mammal"
    }
   ],
-  "checking": "The exit question in step 10. A child who says two watcher rules (with a grown-up, quiet, stay back) has met objective\n1; a child who says \"never touch droppings\" and \"wash hands\" has met objective 3. Note any child who says they would go\ncloser or stroke a wild animal, and come back to it gently in Lesson 19.\n\n**Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides\n126 to 128, not a Knowledge round: Lesson 19's topic close is the Staying Safe card, which shares six questions with\nAnimal Watching.",
+  "checking": "The exit question in step 10. A child who says three watcher rules (with a grown-up, quiet, stay back) has met objective\n1 (two is nearly there: ask them first next time); a child who says \"never touch droppings\" and \"wash hands\" has met objective 3. Note any child who says they would go\ncloser or stroke a wild animal, and come back to it gently in Lesson 19.\n\n**Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides\n126 to 128, not a Knowledge round: Lesson 19's topic close is the Staying Safe card, which shares six questions with\nAnimal Watching.",
   "support": [
    "**Support:** give two choices with actions: \"Do we shout, or are we quiet?\" The child does the right action and",
    "**Extend:** \"Why might a wildlife hide have narrow windows?\" (So the animals cannot see us.) \"What could a trail"

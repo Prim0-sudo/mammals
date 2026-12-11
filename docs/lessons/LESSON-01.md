@@ -154,7 +154,7 @@ A second mammal song, standing up.
 
 1. Open step 9. The last Start here slide lists the clues.
 2. Children turn to a partner and each tell one clue.
-3. Exit question, one child at a time: "Is a cat a mammal? Tell me one clue."
+3. Exit question, one child at a time: "Is a cat a mammal? Tell me two clues."
 4. Hand out the take-home sheet as children line up.
 
 **Swap:** Which One Is It?, 10 words: the class hears a word and a child picks its picture.
@@ -176,7 +176,8 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 9. A child who names a clue (fur, milk, breathes air) has met objective 2. Note any child
+The exit question in step 9. A child who names two clues, at least one of them fur or hair, or milk, has met objective 2 (breathing air alone is not
+enough: a penguin breathes air too). Note any child
 who cannot yet, and ask them first in Lesson 2's warm-up.
 
 **Next lesson's recall:** Lesson 2 starts with Knowledge & Safety > Bodies Up Close as a class vote, as many questions
