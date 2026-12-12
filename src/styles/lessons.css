@@ -117,6 +117,10 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
   #app .lesson-weektab__dots { justify-content: center; }
   #app .lesson-days { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
   #app .lesson-tile__art { height: 150px; }
+  /* Short cards (tablet, phone): four stacked pictures get tiny, so show only the lesson's own picture, big (12 Dec 2026). */
+  #app .lesson-tile__pics { inset: 10px 12px 10px 52px; }
+  #app .lesson-tile__pics img:first-child { width: 100%; }
+  #app .lesson-tile__pics img:nth-child(n+2) { display: none; }
 }
 @media (max-width: 640px) {
   #app .lesson-days { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -207,3 +211,15 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 #app .lesson-gotit { display: flex; gap: 12px; align-items: flex-start; background: #eaf6e2; border: 2px solid #9fd08a; border-radius: 14px; padding: 10px 14px; margin-top: 12px; }
 #app .lesson-gotit__tick { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #247b41; color: #fff; font-weight: 900; }
 #app .lesson-gotit b { color: #1e5631; }
+
+/* Common viewports (owner, 12 Dec 2026). Narrow PC/landscape tablet (1001-1279px): five tiles in a row are thin, so
+   the title steps down and may break a long word rather than run off the card. */
+@media (min-width: 1001px) and (max-width: 1279px) {
+  #app .lesson-tile__text { padding: 8px 7px 12px; }
+  #app .lesson-tile__text small { font-size: .8rem; }
+  #app .lesson-tile__text strong { font-size: .95rem; overflow-wrap: anywhere; }
+}
+/* Phone: four week tabs do not fit in one row, so they go two by two. */
+@media (max-width: 640px) {
+  #app .lesson-weektabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
