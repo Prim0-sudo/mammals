@@ -16,7 +16,7 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print).",
+   "Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print). It goes home at the end of the lesson.",
    "For the swap in step 2: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards)."
   ],
   "keyWords": "mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm",
@@ -451,8 +451,8 @@ export const guidedLessons = [
   "sightWords": "Week 1 (day 3: Word Play)",
   "objectives": [
    "Name tusk, trunk, pouch, flipper, fin and blowhole, and say which animal has each.",
-   "Say that mammals come in all sizes, from tiny to huge, and that big and small mammals share the same clues (hair",
-   "Use the words **big** and **small** (and **large**) to compare two animals, and hear the sight words **a, and,"
+   "Say that mammals come in all sizes, from tiny to huge, and that big and small mammals share the same clues (hair or fur, a backbone, lungs, milk for their babies).",
+   "Use the words **big** and **small** (and **large**) to compare two animals, and hear the sight words **a, and, in, here, is** in use."
   ],
   "preparation": [
    "Projector or big screen, sound on.",
@@ -657,7 +657,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 10. A child who says a mouse is a mammal and gives a clue has met objective 2. In step 6,\nnote children who match each of the six new parts to its animal (objective 1). In step 9, listen for big, small or\nlarge in children's own sentences (objective 3).\n\n**Next lesson's recall:** Lesson 4 starts with Knowledge & Safety > Bodies Up Close, carrying on from where today\nstopped, as a class vote for as many questions as the class enjoys, on all the body words.",
   "support": [
    "**Support:** give a choice: \"Is a trunk on an elephant or on a seal?\"",
-   "**Extend:** \"A walrus and an elephant both have tusks. What are tusks?\" (very long teeth) \"Why might a big animal"
+   "**Extend:** \"A walrus and an elephant both have tusks. What are tusks?\" (very long teeth) \"Why might a big animal need long teeth?\""
   ],
   "home": "\"Find something big and something small at home. Can you find a big animal and a small animal in a book or outside?\""
  },
@@ -672,7 +672,7 @@ export const guidedLessons = [
   "objectives": [
    "Say that mammals belong in families of animals that are alike (the cat family, the bear family).",
    "Name at least three bears (brown bear, polar bear, giant panda) and tell a rabbit from a hare.",
-   "Put a mammal in its family and give a reason (\"It has long ears and strong back legs, so it goes with the",
+   "Put a mammal in its family and give a reason (\"It has long ears and strong back legs, so it goes with the rabbits.\").",
    "Hear and blend the short **a** sound in Mammals words (cat, rat, rabbit), linked to the **-at** family."
   ],
   "preparation": [
@@ -903,7 +903,7 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "Print the **Week 1 take-home Word Play sheet**, one per child (Word Play > Week 1 > Print). It goes home today. If",
+   "Print the **Week 1 take-home Word Play sheet**, one per child (Word Play > Week 1 > Print). It goes home today. If the Week 1 take-home sight words did not go home in Lesson 1, send those instead (Phonics & Sight Words > Weekly sight words > Week 1 > Print).",
    "For the swap in step 8: **Mothers and babies** worksheet (Arts & Sheets > Worksheets), one per child."
   ],
   "keyWords": "mother, baby, born, egg, milk, feed, litter, kitten (and pouch, joey from this week)",
@@ -1120,7 +1120,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 11. A child who says that babies drink milk from their mother has met objective 1. In step\n7, note who can say that most mammal babies are born, birds hatch from eggs, and all mammal babies drink milk (objective 2). In step 8, listen for children naming the baby and its\nmother together (objective 3).\n\n**Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young as a class vote, as many questions\nas the class enjoys, on the words taught in step 7. Many of that group's questions are about baby names (puppy, lamb,\nfoal) that Lesson 6 teaches; treat those as a sneak peek.",
   "support": [
    "**Support:** show the picture and give the sentence frame: \"The mother feeds her baby ___.\" The child finishes it.",
-   "**Extend:** \"A chick hatches from an egg. A kitten is born. Which one is the mammal?\" If a child remembers"
+   "**Extend:** \"A chick hatches from an egg. A kitten is born. Which one is the mammal?\" If a child remembers step 3: yes, the platypus and echidna lay eggs, but their babies still drink milk. Milk is the clue that never fails."
   ],
   "home": "\"Ask a grown-up what you drank when you were a baby, or look at a baby animal in a book. What does it drink?\" The\nWeek 1 take-home sheet goes home today."
  },
@@ -1140,10 +1140,10 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "Print **Mothers and babies** worksheet, one per child (Arts & Sheets > Worksheets), for step 7. Have pencils or",
+   "Print **Mothers and babies** worksheet, one per child (Arts & Sheets > Worksheets), for step 7. Have pencils or crayons on the tables.",
    "For the swap in step 2: **Mothers & Young** picture flashcards, 4 a page (Media > Flashcards > Mothers & Young).",
-   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the cow,",
-   "If you use Nursery Round-up (the swap in step 7), it may show babies not on our list: a hoglet (hedgehog), a kit",
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the cow, sheep and goat cards.",
+   "If you use Nursery Round-up (the swap in step 7), it may show babies not on our list: a hoglet (hedgehog), a kit (rabbit), a leveret (hare) or a cria (llama). The game says whose baby each one is.",
    "The Week 2 take-home sheet is not printed today; it goes home in Lesson 10."
   ],
   "keyWords": "puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey, mother, milk, pouch",
@@ -1341,7 +1341,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 10. A child who names the baby and says it drinks milk has met objectives 1 and 2. In step\n4, note who can retell the story in order (objective 3). Ask anyone who struggled first in Lesson 7's warm-up.\n\n**Next lesson's recall:** Lesson 7 starts with Knowledge & Safety > Mothers & Young, carrying on from where today\nstopped, as a class vote for as many questions as the class enjoys. These now include today's babies.",
   "support": [
    "**Support:** give two choices: \"Is a baby horse a foal or a lamb?\" The child says the whole sentence back.",
-   "**Extend:** \"Some babies share a name. A baby cow is a calf. Who else has a calf?\" (a whale, an elephant) \"Who else"
+   "**Extend:** \"Some babies share a name. A baby cow is a calf. Who else has a calf?\" (a whale, an elephant) \"Who else has a pup?\" (a dog)"
   ],
   "home": "\"Tell your grown-up the name of a baby animal and its mother. Can they guess what a baby goat is called?\""
  },
@@ -1361,7 +1361,7 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the giraffe",
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the giraffe cards.",
    "For the swap in step 7: **Food & Feeding** picture flashcards, 4 a page (Media > Flashcards).",
    "Optional: an apple cut in half, to show the seeds inside when you meet **fruit**. Do not bring nuts into class."
   ],
@@ -1578,7 +1578,7 @@ export const guidedLessons = [
   "checking": "The exit questions in step 11. A child who names an animal and its food has met objective 2; a child who says \"water\"\nhas met objective 3. Note who could not yet, and ask them first in Lesson 8's warm-up.\n\n**Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding as a class vote, as many of its 13\nquestions as the class enjoys. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); a few are a\nsneak peek at tomorrow's words.",
   "support": [
    "**Support:** show two pictures and ask: \"Does a cow eat grass or nuts?\" The child repeats the whole sentence.",
-   "**Extend:** \"A whale is the biggest animal. Why can it eat something as tiny as krill?\" (it eats millions, by the"
+   "**Extend:** \"A whale is the biggest animal. Why can it eat something as tiny as krill?\" (it eats millions, by the mouthful)"
   ],
   "home": "\"At dinner, find one food that comes from a plant. Tell your grown-up which mammal might eat it too.\""
  },
@@ -1598,7 +1598,7 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the pig and",
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the pig and hippopotamus cards.",
    "Space to move: the fox-and-rabbits game in step 6 needs a clear patch of floor."
   ],
   "keyWords": "chew, graze, gnaw, drink, plant-eater, meat-eater, predator, prey, hunt, teeth",
@@ -1815,7 +1815,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 11. A child who names the predator and the prey the right way round, or sorts a cow as a\nplant-eater with a reason, has met objectives 2 and 3. Watch the actions in step 6 for objective 1.\n\n**Next lesson's recall:** Lesson 9 starts with Knowledge & Safety > Food & Feeding again as a class vote, as many\nquestions as the class enjoys. It starts with a fresh shuffle (step 10 used the Knowledge place), so some questions\nrepeat; ask most about today's words (plant-eater, meat-eater, predator, gnaw, graze).",
   "support": [
    "**Support:** ask with two choices and an action: \"Does a rabbit eat plants (thumbs up) or animals (thumbs down)?\"",
-   "**Extend:** \"A fox is a predator. Can a predator also be prey?\" Let children reason; there is no one picture answer"
+   "**Extend:** \"A fox is a predator. Can a predator also be prey?\" Let children reason; there is no one picture answer in the app, so praise a good reason."
   ],
   "home": "\"Look at a pet or an animal in a book. Is it a plant-eater or a meat-eater? What does it eat?\""
  },
@@ -1829,13 +1829,13 @@ export const guidedLessons = [
   "sightWords": "Week 2",
   "objectives": [
    "Name wild mammal homes: burrow, warren, sett, den, holt, cave, roost, nest and drey.",
-   "Match an animal to its home (a rabbit to its warren, a badger to its sett, a squirrel to its drey, an otter to its",
+   "Match an animal to its home (a rabbit to its warren, a badger to its sett, a squirrel to its drey, an otter to its holt).",
    "Say why mammals need a home: to rest, keep safe and raise their young.",
    "Sound out and blend **den**, **nest** and **sett**, and hear the same middle sound as in red and bed."
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the badger,",
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the badger, otter and stoat cards.",
    "For the swap in step 7: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).",
    "For the swap in step 8: **Animal homes** worksheet, one per child (Arts & Sheets > Worksheets)."
   ],
@@ -2054,7 +2054,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 11. A child who names the home for an animal has met objective 2; a child who says a home\nkeeps an animal safe has met objective 3. In step 10, note who can blend **den** on their own (objective 4).\n\n**Next lesson's recall:** Lesson 10 starts with Knowledge & Safety > Homes & Shelters as a class vote, as many of its 11\nquestions as the class enjoys. Most are about today's homes (burrow, warren, sett, den, holt, drey, roost); a few are a\nsneak peek at tomorrow's.",
   "support": [
    "**Support:** give two choices: \"Does a badger live in a sett or a drey?\" The child says the whole sentence back.",
-   "**Extend:** \"A fox's den, a badger's sett and a rabbit's warren are all under the ground. Why is under the ground a"
+   "**Extend:** \"A fox's den, a badger's sett and a rabbit's warren are all under the ground. Why is under the ground a safe place?\""
   ],
   "home": "\"On the way home, look for a hole in a bank or a nest high in a tree. Look, but do not touch. Who might live there?\""
  },
@@ -2067,15 +2067,15 @@ export const guidedLessons = [
   "newWords": "Homes & Shelters (last part: tree hollow to barn)",
   "sightWords": "Week 2",
   "objectives": [
-   "Name the homes people build for animals: hutch, kennel, stable and barn; and two more wild homes, tree hollow and",
+   "Name the homes people build for animals: hutch, kennel, stable and barn; and two more wild homes, tree hollow and lodge.",
    "Say whether a home is made by the animal (a sett, a lodge) or by people (a kennel, a stable).",
    "Retell how a badger family lives in its sett through the year.",
    "Read the five Week 2 sight words (**has, the, like, dog, ball**) and the **-ed** family."
   ],
   "preparation": [
    "Projector or big screen, sound on.",
-   "Print **Week 2 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 2 > Print).",
-   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the horse,",
+   "Print **Week 2 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 2 > Print). It goes home at the end of the lesson.",
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the horse, pony, donkey and zebra cards.",
    "For the swap in step 6: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards)."
   ],
   "keyWords": "tree hollow, lodge, hutch, kennel, stable, barn, sett, pet, farm, wild",
@@ -2278,7 +2278,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 10. A child who names a hutch for a pet rabbit and a burrow or warren for a wild rabbit has\nmet objectives 1 and 2. In step 4, note who can retell one season of the badgers' year (objective 3).\n\n**Next lesson's recall:** Lesson 11 starts with Knowledge & Safety > Homes & Shelters, carrying on from where today\nstopped, as a class vote for as many questions as the class enjoys. These include today's hutch and stable questions.\nLesson 11's new words then start a new group, Habitats & Seasons, at **habitat**.",
   "support": [
    "**Support:** give two choices: \"Does a horse sleep in a stable or a kennel?\" The child says the whole sentence back.",
-   "**Extend:** \"A pet rabbit lives in a hutch. What else does a pet rabbit need?\" (space to run, as the Knowledge"
+   "**Extend:** \"A pet rabbit lives in a hutch. What else does a pet rabbit need?\" (space to run, as the Knowledge explanation says)"
   ],
   "home": "\"Does anyone at home have a pet? Where does it sleep? Is it a home people built?\" The Week 2 take-home sheet goes home\ntoday."
  },
@@ -2292,7 +2292,7 @@ export const guidedLessons = [
   "sightWords": "Week 3",
   "objectives": [
    "Say that a habitat is the place where an animal lives, and name three habitats (forest, desert, ocean or grassland).",
-   "Match a mammal to its habitat and give one reason it fits (a camel's wide feet for sand, a polar bear's thick fur",
+   "Match a mammal to its habitat and give one reason it fits (a camel's wide feet for sand, a polar bear's thick fur for the ice).",
    "Sort mammals into those that live on land and those that live in water.",
    "Recognise the sight words **yes, no, to, I**."
   ],
@@ -2518,8 +2518,8 @@ export const guidedLessons = [
   ],
   "checking": "The exit question in step 11. A child who names an animal's habitat and gives a reason (wide feet, thick fur, flippers)\nhas met objectives 1 and 2. Note any child who cannot yet, and ask them first in Lesson 12's warm-up.\n\n**Next lesson's recall:** Lesson 12 starts with Knowledge & Safety > Habitats & Seasons as a standing class vote, as\nmany questions as the class enjoys, on the words taught in step 7 (habitat to desert).",
   "support": [
-   "**Support:** give two choices: \"Does a camel live in the desert, or in the ocean?\" The child points to the picture",
-   "**Extend:** \"A camel's feet are wide. A polar bear has thick fur. Can you think of another mammal with something that"
+   "**Support:** give two choices: \"Does a camel live in the desert, or in the ocean?\" The child points to the picture and says the word.",
+   "**Extend:** \"A camel's feet are wide. A polar bear has thick fur. Can you think of another mammal with something that helps it live in its habitat?\""
   ],
   "home": "\"Which habitat is near your home: a garden, a park, a farm, a river? Look with a grown-up. Which mammals might live\nthere?\""
  },
@@ -2532,14 +2532,14 @@ export const guidedLessons = [
   "newWords": "Habitats & Seasons (second part: snow to winter)",
   "sightWords": "Week 3",
   "objectives": [
-   "Name the four seasons in order and say one thing mammals do in each (spring babies, summer play, autumn food,",
+   "Name the four seasons in order and say one thing mammals do in each (spring babies, summer play, autumn food, winter sleep).",
    "Tell water habitats apart: a river flows, a pond is small and still, a lake is big, the ocean is very big and salty.",
    "Explain how one mammal copes with cold (a polar bear's thick fur; a hedgehog's winter sleep).",
    "Read **yes, no, to, I** and hear the **-ip** family (lip, dip, tip, sip)."
   ],
   "preparation": [
    "Projector or big screen, sound on. A little space to stand and move.",
-   "For the swap in step 2: **Habitats & Seasons** picture flashcards, 4 a page (Media > Flashcards). Pull out the four",
+   "For the swap in step 2: **Habitats & Seasons** picture flashcards, 4 a page (Media > Flashcards). Pull out the four season cards for step 13's swap.",
    "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the seal and walrus cards pulled out."
   ],
   "keyWords": "snow, river, lake, pond, beach, ocean, ocean floor, sea ice, spring, summer, autumn, winter, hibernation",
@@ -2784,7 +2784,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 13. A child who names the seasons in order and says one thing mammals do in winter has met\nobjective 1. Note children who mix up pond, lake and ocean, and ask them first in Lesson 13's warm-up.\n\n**Next lesson's recall:** Lesson 13 starts with Knowledge & Safety > Habitats & Seasons as a standing class vote, as\nmany questions as the class enjoys, on the words taught in step 7 (snow to winter).",
   "support": [
    "**Support:** use the movement first, then the word: the child shivers, and you say \"winter\" together.",
-   "**Extend:** \"A polar bear lives on the sea ice. A camel lives in the desert. Could they swap homes? Why not?\""
+   "**Extend:** \"A polar bear lives on the sea ice. A camel lives in the desert. Could they swap homes? Why not?\" Then bring it home: \"What is our weather like now: hot or cold, wet or dry? What would a polar bear find hard here?\""
   ],
   "home": "\"What season is it now? Look outside with a grown-up. What are the trees doing? Which mammals might be asleep?\""
  },
@@ -2798,7 +2798,7 @@ export const guidedLessons = [
   "sightWords": "Week 3",
   "objectives": [
    "Show and name at least five ways mammals move (walk, run, hop, jump, climb, swing).",
-   "Match a mammal to the way it moves and say which body part helps (a kangaroo's strong back legs, a gibbon's long",
+   "Match a mammal to the way it moves and say which body part helps (a kangaroo's strong back legs, a gibbon's long arms, a squirrel's sharp claws).",
    "Tell apart words that mean \"move fast\" (run, gallop, scamper) and \"go up\" (jump, climb).",
    "Use the Week 3 Word Play words: happy and sad, day and night, happy and glad, watch, jump and jumped."
   ],
@@ -3250,7 +3250,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 11. A child who says an otter or a dolphin comes up to breathe air has met objective 2; a\nchild who shows still arms for glide and flapping for fly has met objective 3. Note who mixes up dive and float, and\nask them first in Lesson 15's warm-up.\n\n**Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Continue) as a standing class vote,\nas many questions as the class enjoys, on the words taught in step 7 (stretch to fly).",
   "support": [
    "**Support:** give a choice with actions: \"Is the seal diving (swoop down) or floating (lie still)?\"",
-   "**Extend:** \"A whale lives in the ocean and dives deep. Why does it still have to come up?\" (It breathes air with"
+   "**Extend:** \"A whale lives in the ocean and dives deep. Why does it still have to come up?\" (It breathes air with lungs: it is a mammal.)"
   ],
   "home": "\"At bath time or at the pool, only with a grown-up right beside you: can you float like a sea otter, or paddle like a\ndog?\""
  },
@@ -3270,7 +3270,7 @@ export const guidedLessons = [
   ],
   "preparation": [
    "Projector or big screen, sound on. A clear space.",
-   "Print **Week 3 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 3 > Print).",
+   "Print **Week 3 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 3 > Print). It goes home at the end of the lesson.",
    "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the meerkat and hyena cards pulled out.",
    "For the swap in step 7: **Senses & Survival** picture flashcards, 4 a page (Media > Flashcards).",
    "Optional, for a longer session: the **Paper plate hedgehog** craft, prepared in advance (see More swaps)."
@@ -3504,7 +3504,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 12. A child who names a way to stay safe and a mammal that uses it has met objective 2; a\nchild who says what nocturnal or hibernate means has met objective 3. Note children who cannot yet, and ask them first\nin Lesson 16's warm-up.\n\n**Next lesson's recall:** Lesson 16 starts with Knowledge & Safety > Senses & Survival (Continue) as a standing class\nvote, as many questions as the class enjoys, on the words taught in step 7 (sniff to hibernate).",
   "support": [
    "**Support:** do the action first and give two choices: \"Is the hedgehog hiding or curling up?\"",
-   "**Extend:** \"A zebra stays in a herd. A meerkat keeps a lookout. How are they the same?\" (Both use lots of eyes to"
+   "**Extend:** \"A zebra stays in a herd. A meerkat keeps a lookout. How are they the same?\" (Both use lots of eyes to spot danger sooner.)"
   ],
   "home": "\"Sit very still with your eyes shut, like a deer listening. What can you hear at home?\" The Week 3 take-home sheet goes\nhome today."
  },
@@ -3517,13 +3517,13 @@ export const guidedLessons = [
   "newWords": "Other Animals (first part: house sparrow to fire salamander)",
   "sightWords": "Week 4",
   "objectives": [
-   "Say why a dolphin is a mammal and a shark is a fish, giving at least one clue (it breathes air through a blowhole;",
-   "Name some animals that are not mammals (a bird, a reptile, an amphibian) and say one thing that shows it: feathers,",
+   "Say why a dolphin is a mammal and a shark is a fish, giving at least one clue (it breathes air through a blowhole; its baby drinks milk).",
+   "Name some animals that are not mammals (a bird, a reptile, an amphibian) and say one thing that shows it: feathers, dry scales, laying eggs, or starting life in water as a tadpole.",
    "Recognise the sight words **some, they, are, for, this, can**."
   ],
   "preparation": [
    "Projector or big screen, sound on. A little space to stand and move.",
-   "Print **Week 4 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 4 > Print).",
+   "Print **Week 4 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 4 > Print). Keep them for Lesson 20, when they go home.",
    "Optional, for step 7's swap: **Mammal or not?** worksheet, one per child (Arts & Sheets > Worksheets)."
   ],
   "keyWords": "mammal, fish, bird, reptile, amphibian, feathers, scales, eggs, tadpole, gills, blowhole, breathe, milk, warm",
@@ -3723,7 +3723,7 @@ export const guidedLessons = [
   "checking": "The exit question in step 10, and the \"How do you know?\" answers in step 7. A child who gives a clue (feathers, scales,\na tadpole, gills, breathes air, milk) has met objectives 1 and 2. Note any child who answers only \"because it lives in\nthe sea\" and ask them first in Lesson 17's warm-up.\n\n**Next lesson's recall:** Lesson 17 starts with Knowledge & Safety > Other Animals as a standing class vote, as many\nquestions as the class enjoys, on the birds, reptiles and amphibians taught in step 6 (house sparrow to fire\nsalamander).",
   "support": [
    "**Support:** give a choice of two: \"Fur or feathers?\" \"Gills or a blowhole?\" The child points, then says it.",
-   "**Extend:** \"A penguin swims in the sea and a dolphin swims in the sea. Why is only one a mammal?\" (The dolphin",
+   "**Extend:** \"A penguin swims in the sea and a dolphin swims in the sea. Why is only one a mammal?\" (The dolphin breathes air through a blowhole and feeds its calf milk; the penguin has feathers and lays eggs.)",
    "**Fun fact, only if a child asks:** the platypus and the echidna are mammals that lay eggs: rare exceptions."
   ],
   "home": "\"Next time you see a bird, ask: fur or feathers? Mammal or not?\" Tell grown-ups the class learnt why a dolphin is a\nmammal and a shark is a fish."
@@ -3737,9 +3737,9 @@ export const guidedLessons = [
   "newWords": "Other Animals (last part: roach to moon jellyfish)",
   "sightWords": "Week 4",
   "objectives": [
-   "Say why a bat is a mammal and a robin is a bird, giving at least two clues (fur, not feathers; teeth, not a beak; a",
+   "Say why a bat is a mammal and a robin is a bird, giving at least two clues (fur, not feathers; teeth, not a beak; a hand for a wing; its baby drinks milk).",
    "Sort animals into \"mammal\" and \"not a mammal\", and give the clue that decided it.",
-   "Name some fish, minibeasts and sea animals, say why they are not mammals, and say what to do near a bee or a",
+   "Name some fish, minibeasts and sea animals, say why they are not mammals, and say what to do near a bee or a jellyfish.",
    "Read the Week 4 sight words **some, they, are, for, this, can**, and hear the **-ot** family (cot, dot, pot, hot)."
   ],
   "preparation": [
@@ -3967,7 +3967,7 @@ export const guidedLessons = [
   ],
   "checking": "The exit question in step 11, and the clues children give in step 7. A child who says why a bat is a mammal with two\nclues has met objective 1; a child who sorts and gives the clue has met objective 2. Note any child who still thinks\n\"it flies, so it is a bird\" and ask them first in Lesson 18's warm-up.\n\n**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (Continue from step 10) as a\nstanding class vote, as many questions as the class enjoys, on the fish, minibeasts and sea animals taught in step 6\n(roach to moon jellyfish).",
   "support": [
-   "**Support:** show two pictures side by side (bat and robin) and ask one choice at a time: \"Which has fur? Which has",
+   "**Support:** show two pictures side by side (bat and robin) and ask one choice at a time: \"Which has fur? Which has feathers?\"",
    "**Extend:** \"A flying squirrel can glide and an owl can fly. Which one is a mammal, and how do you know?\"",
    "**Fun fact, only if a child asks:** the platypus and the echidna are mammals that lay eggs: rare exceptions."
   ],
@@ -4193,8 +4193,8 @@ export const guidedLessons = [
   ],
   "checking": "The exit question in step 10. A child who says three watcher rules (with a grown-up, quiet, stay back) has met objective\n1 (two is nearly there: ask them first next time); a child who says \"never touch droppings\" and \"wash hands\" has met objective 3. Note any child who says they would go\ncloser or stroke a wild animal, and come back to it gently in Lesson 19.\n\n**Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides\n126 to 128, not a Knowledge round: Lesson 19's topic close is the Staying Safe card, which shares six questions with\nAnimal Watching.",
   "support": [
-   "**Support:** give two choices with actions: \"Do we shout, or are we quiet?\" The child does the right action and",
-   "**Extend:** \"Why might a wildlife hide have narrow windows?\" (So the animals cannot see us.) \"What could a trail"
+   "**Support:** give two choices with actions: \"Do we shout, or are we quiet?\" The child does the right action and says the word.",
+   "**Extend:** \"Why might a wildlife hide have narrow windows?\" (So the animals cannot see us.) \"What could a trail camera see that we would miss?\" (Animals that come out at night.)"
   ],
   "home": "\"Go on a short watching walk with a grown-up. Be quiet, stay back, and look for a footprint or a bird. Wash your hands\nwhen you get home.\" The Week 4 Word Play sheet can go home today."
  },
@@ -4207,9 +4207,9 @@ export const guidedLessons = [
   "newWords": "none (review the Animal Watching words)",
   "sightWords": "Week 4 (Sound & Blend day)",
   "objectives": [
-   "Say what to do when they meet a wild animal, a baby animal on its own, or someone's dog: stay back, leave it alone,",
+   "Say what to do when they meet a wild animal, a baby animal on its own, or someone's dog: stay back, leave it alone, tell a grown-up, ask first.",
    "Say why we never feed wild animals and why we wash our hands after touching any animal.",
-   "Use the Animal Watching words (binoculars, footprint, droppings, wash hands) and say what to do near a bee or a",
+   "Use the Animal Watching words (binoculars, footprint, droppings, wash hands) and say what to do near a bee or a jellyfish.",
    "Hear the short **o** sound in Mammals words (fox, frog, pond) and find **-ot** hiding in **spots** and **otter**."
   ],
   "preparation": [
@@ -4424,8 +4424,8 @@ export const guidedLessons = [
   ],
   "checking": "The exit questions in step 11, and the answers in step 8. A child who says the safe action and a reason (\"leave it, its\nmother is close by, tell a grown-up\") has met objectives 1 and 2. If any child still says they would pick up a baby\nanimal or feed a wild one, revisit it calmly in Lesson 20 and send the Home link message.\n\n**Next lesson's recall:** Lesson 19 teaches no new words, so Lesson 20 starts with Knowledge & Safety > Other\nAnimals as a standing class vote, as many questions as the class enjoys: a last look at topic 5 before the\ncelebration quiz.",
   "support": [
-   "**Support:** give two choices with actions: \"Do we run up to it, or stay back?\" The child does the action, then says",
-   "**Extend:** \"Why might a mother deer or a cow be cross if we go near her baby?\" (Mothers protect their babies.) \"Why"
+   "**Support:** give two choices with actions: \"Do we run up to it, or stay back?\" The child does the action, then says \"stay back\".",
+   "**Extend:** \"Why might a mother deer or a cow be cross if we go near her baby?\" (Mothers protect their babies.) \"Why is a spider not an insect?\" (It has eight legs, not six.)"
   ],
   "home": "\"With your grown-up, make a family promise: stay back from wild animals, ask before stroking a dog, and wash hands after\ntouching any animal.\""
  },
@@ -4439,12 +4439,12 @@ export const guidedLessons = [
   "sightWords": "Week 4 (review day; take-home sheet goes home)",
   "objectives": [
    "Say what makes an animal a mammal, with two clues (hair or fur; babies drink milk; breathes air).",
-   "Tell one thing they learnt in each of the six topics: what a mammal is, mothers and young, homes and habitats,",
+   "Tell one thing they learnt in each of the six topics: what a mammal is, mothers and young, homes and habitats, moving and staying safe, mammal or not, and being an animal watcher.",
    "Read the Week 4 sight words **some, they, are, for, this, can**."
   ],
   "preparation": [
    "Projector or big screen, sound on. A clear space for the parade in step 12.",
-   "The **Week 4 take-home sight words** printed in Lesson 16, one per child (or print them now: Phonics & Sight Words >",
+   "The **Week 4 take-home sight words** printed in Lesson 16, one per child (or print them now: Phonics & Sight Words > Weekly sight words > Week 4 > Print).",
    "**Draw your own mammal** worksheet, one per child (Arts & Sheets > Worksheets), and crayons.",
    "Choose three favourite games for the class to vote on in step 8.",
    "Optional: your own stickers or certificates. The app does not make certificates."

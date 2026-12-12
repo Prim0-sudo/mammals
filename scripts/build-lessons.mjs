@@ -25,7 +25,13 @@ const section = (md, heading) => {
   const end = rest.search(/\n## |\n---/);
   return (end < 0 ? rest : rest.slice(0, end)).trim();
 };
-const bullets = (text) => text.split("\n").filter((l) => /^(\d+\.|-) /.test(l)).map((l) => l.replace(/^(\d+\.|-) /, "").trim());
+// A list item may wrap onto indented lines; they join the item (found by Insects, 12 Dec 2026: wrapped aims were cut off).
+const bullets = (text) =>
+  text.split("\n").reduce((out, l) => {
+    if (/^(\d+\.|-) /.test(l)) out.push(l.replace(/^(\d+\.|-) /, "").trim());
+    else if (/^\s+\S/.test(l) && out.length) out[out.length - 1] += " " + l.trim();
+    return out;
+  }, []);
 
 export function parseLesson(md, file) {
   md = md.replace(/\r\n/g, "\n");
