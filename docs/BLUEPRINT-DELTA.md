@@ -88,3 +88,6 @@ This is a running list of changes made in Mammals. When the vocabulary update is
 - Five checker agents run in parallel: layout, consistency, logic, media and text. They only flag; the main session confirms each flag before fixing. They share the browser pane, so don't test there while they run.
 - Expect false positives: shared-pack audio lives in vendor/literacy (not assets/), and sound cards share a picture by design.
 - Debloat before the blueprint: remove voice clips the manifest no longer uses (the builder never deletes replaced clips).
+
+**Slow scene changes run on the clock (12 Dec 2026)**
+- Anything that changes over minutes (the landing grass going gold to green and back) is set from `Date.now()` on a 1-second timer, never from a long GSAP tween. A background window draws no frames, so a tween stalls and loses that time. Every visit joins the cycle where the clock is, so a reload doesn't restart it. Hold it only while a dialog is open. Load each shade's picture a minute before it first shows.
