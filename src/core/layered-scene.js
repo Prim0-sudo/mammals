@@ -73,7 +73,13 @@ export function mountScene(host, key, { gsap = window.gsap, reduced = false, sou
       };
       shades.forEach((shade) => step(shade, 1));
       shades.slice().reverse().forEach((shade) => step(shade, 0));
-      if (shades.length) tweens.push(tl); else tl.kill();
+      // Follow the clock, not the visit (owner, 12 Dec 2026: "I only see yellow"): every visit and reload joins
+      // the cycle where it is now, so the grass is not always gold at the start. Shades already showing load now.
+      if (shades.length) {
+        tl.time((Date.now() / 1000) % tl.duration(), true);
+        for (const shade of shades) if (Number(gsap.getProperty(shade.s, "opacity")) > 0) shade.s.style.backgroundImage = `url("${shade.url}")`;
+        tweens.push(tl);
+      } else tl.kill();
     }
   });
   host.insertBefore(root, before || host.firstChild);
