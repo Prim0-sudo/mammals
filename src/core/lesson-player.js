@@ -12,7 +12,7 @@ import { drawIcons } from "./shell-controls.js";
 import { painted } from "../topics/painted-art.js";
 import { worksheets } from "../topics/worksheets.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
-import { lessonPictures, weekPictures, weekTitles } from "../topics/lesson-pictures.js";
+import { lessonPictures, weekPictures, weekTitles, samePicture } from "../topics/lesson-pictures.js";
 
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 // Bold, and anything in double quotes is something to say to the class (highlighted).
@@ -113,7 +113,7 @@ export class LessonPlayer {
       const ids = [lessonPictures[l.n], ...l.keyWords.replace(/[()]/g, ",").split(",").map((w) => w.trim().replace(/^and\s+/, "").toLowerCase().replace(/\s+/g, "-"))];
       const srcs = [];
       for (const id of ids) {
-        const src = game.topic.items.find((i) => i.id === id)?.image;
+        const src = game.topic.items.find((i) => i.id === (samePicture[id] || id))?.image;
         if (src && !srcs.includes(src)) srcs.push(src);
         if (srcs.length === 4) break;
       }

@@ -11,3 +11,7 @@ export const lessonPictures = {
 export const weekPictures = { 1: "mammals", 2: "life-cycle", 3: "homes", 4: "watching" };
 // Each week's title, small over "Week N" on its button (owner, 9 Dec 2026), from that week's lessons.
 export const weekTitles = { 1: "Mammals and their bodies", 2: "Babies, food and homes", 3: "Habitats and moving", 4: "Mammal or not? Watching" };
+
+// Words whose picture is the same photo saved under another name (baby.webp is mother.webp), so a lesson card
+// never shows one photo twice (owner spotted it on Lesson 5, 12 Dec 2026).
+export const samePicture = { baby: "mother" };
