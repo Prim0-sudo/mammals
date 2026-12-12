@@ -176,7 +176,7 @@ the word.
 
 ## Step 8 · Sort It: Land or water? (10 words)
 
-**Purpose:** use the big idea: every mammal lives on land or in water, and sea mammals still come up to breathe air.
+**Purpose:** use the big idea: most mammals live on land or in water, some live in both, and sea mammals still come up to breathe air.
 
 1. Open step 8 (Activities > Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the
    first time.

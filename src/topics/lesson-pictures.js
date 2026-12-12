@@ -14,4 +14,5 @@ export const weekTitles = { 1: "Mammals and their bodies", 2: "Babies, food and 
 
 // Words whose picture is the same photo saved under another name (baby.webp is mother.webp), so a lesson card
 // never shows one photo twice (owner spotted it on Lesson 5, 12 Dec 2026).
-export const samePicture = { baby: "mother" };
+// run.webp and gallop.webp are two near-identical galloping horses, so Lesson 13 shows only one.
+export const samePicture = { baby: "mother", run: "gallop" };

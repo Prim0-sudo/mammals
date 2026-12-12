@@ -14,7 +14,7 @@ const fam = (id) => families.find((f) => f.id === id)?.members || [];
 const water = [...fam("whales"), ...fam("dolphins"), ...fam("sea-cows"), "sea-otter"];
 // Mammals that live on land and in water, so they are left out of Land or water? Seals, sea lions and
 // walruses rest and have their pups on land, so they count as both (final check, 29 November 2026).
-const both = [...fam("seals"), ...ids("hippopotamus pygmy-hippopotamus polar-bear platypus otter beaver capybara water-vole water-shrew")];
+const both = [...fam("seals"), ...ids("hippopotamus pygmy-hippopotamus polar-bear platypus otter beaver capybara water-vole water-shrew moose malayan-tapir lowland-tapir")];
 
 export const sortingRules = [
   {

@@ -14,11 +14,11 @@ export const RULES = [
   { title: "Levels", items: [
     `Easy: ${n("easy")} visitors that are easy to tell apart. The next check glows.`,
     `Medium: ${n("medium")} visitors. Some live in the sea.`,
-    `Hard: ${n("hard")} tricky visitors, like an animal that lays eggs, one that flies and one that swims. No glow.`,
+    `Hard: ${n("hard")} tricky visitors, like an animal that lays eggs, one that flies, glides or has spines, and one that swims. No glow.`,
   ] },
   { title: "Stars", items: [
     "3 stars: every stamp right first time.",
-    `2 stars: ${STAR_SLIPS} wrong stamp.`,
+    `2 stars: ${STAR_SLIPS} wrong stamp${STAR_SLIPS === 1 ? "" : "s"}.`,
     `1 star: more than ${STAR_SLIPS} wrong stamp${STAR_SLIPS === 1 ? "" : "s"}.`,
   ] },
   { title: "Keys", items: ["1, 2 and 3 run the checks. M stamps Mammal, N stamps Not a mammal.", "Or use Tab and Enter."] },

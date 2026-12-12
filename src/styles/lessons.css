@@ -92,7 +92,7 @@
 #app .lesson-more summary { cursor: pointer; font-weight: 700; color: #1e5631; padding: 4px 0; }
 #app .lesson-more h3 { margin: 10px 0 4px; font-size: 1rem; }
 #app .lesson-extras h2 { margin: 4px 0 8px; font-size: 1.05rem; color: #1e5631; }
-#app .lesson-extras__list { display: flex; flex-wrap: wrap; gap: 8px; }
+#app .lesson-extras__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 #app .lesson-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #5d6d55; }
 
 /* The step bar sits under the app while a lesson step is open. */
@@ -222,4 +222,13 @@ body.in-lesson-step #app { padding-bottom: 68px; box-sizing: border-box; }
 /* Phone: four week tabs do not fit in one row, so they go two by two. */
 @media (max-width: 640px) {
   #app .lesson-weektabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* House rule: an unfinished last row of tiles is centred. Where the day tiles wrap (tablet, phone) they flow as
+   a centred row of fixed-width cards instead of a left-packed grid (layout check, 12 Dec 2026). */
+@media (max-width: 1000px), (max-height: 560px) {
+  #app .lesson-days { display: flex; flex-wrap: wrap; justify-content: center; }
+  #app .lesson-tile { flex: 0 1 calc((100% - 28px) / 3); min-width: 170px; }
+}
+@media (max-width: 640px) {
+  #app .lesson-tile { flex-basis: calc((100% - 10px) / 2); min-width: 0; }
 }

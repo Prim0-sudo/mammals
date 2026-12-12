@@ -20,8 +20,8 @@ export const RULES = [
     `Not hiding in time loses a life. You have ${word(LIVES)} lives. At dusk the rabbit runs home to the warren.`,
   ] },
   { title: "Controls", items: [
-    "Hop: Space or Arrow Up, the Hop button, or tap the meadow.",
-    "Hide: Arrow Down, the Hide button, or swipe down on the meadow.",
+    "Hop: Space, Arrow Up or W, the Hop button, or tap the meadow.",
+    "Hide: Arrow Down or S, the Hide button, or swipe down on the meadow.",
   ] },
   { title: "Levels", items: [level("easy", "Easy"), level("medium", "Medium"), level("hard", "Hard")] },
   { title: "Stars", items: [

@@ -62,3 +62,29 @@ This is a running list of changes made in Mammals. When the vocabulary update is
 - The lesson renderer (ludimi-video-production/06-automation/mammals-lessons) has a `compare` scene (two or more cards side by side with name tags; `animate: "tails"` rocks the pictures) and `pictureDir` (transparent PNGs from the app repo).
 - Art: about 14 studio-photo pictures per lesson from one Codex brief (docs/lookalikes/lesson-1-dolphin-shark/BRIEF-art.md is the model), reusing the app's word pictures where they fit.
 - Other themes: Insects could do insect or lookalike (spider, woodlouse); Plants could do plant or lookalike (mushroom, coral).
+
+## Added 9–12 Dec 2026: Guided lessons, full check round, final Mammals pass
+
+**Guided lessons (Explore > Lessons)**
+- Twenty teacher lessons, four weeks of five days. Source is `docs/lessons/LESSON-NN.md`; `scripts/build-lessons.mjs` builds `src/topics/lessons.js` (never edit it by hand). Each step ends in a route table row that says what it opens; `src/core/lesson-routes.js` checks every route, and a test fails on a bad one. A step may narrow the words to a topic lesson or to a collection (`scope: { collection: "lookalikes" }`).
+- Lesson pages keep **all** the teacher text. Only the formatting is polished (owner rule). The run sheet layout is "Script": numbered step cards, How on the left and Why / Look for / Swap callouts on the right, with quoted lines as yellow say-chips that wrap whole.
+- Step fields: `**Purpose:**`, `**Look for:**`, `**Swap:**`, plus `**Big question:**` (a yellow banner across the step, used sparingly at the turning point of a lesson) and `**Got it if:**` (a green line on every lesson's exit step, describing what a child says when they have it).
+- Each lesson has a downloadable A4 plan PDF, plus one PDF with all 20 (`scripts/create-lesson-plans.py`, reportlab). Regenerate after any lesson edit.
+- The Lessons list has week tabs and day tiles. Each tile shows up to four of the lesson's own key-word pictures. **On short tiles (tablet, phone) only the lesson's main picture shows, large.** `samePicture` in lesson-pictures.js stops one photo showing twice when two words share it (baby/mother, run/gallop).
+- A worksheet step opens Arts & Sheets with that sheet's card marked "This lesson" and focused.
+- Lookalike sorts must be balanced, roughly half in the group and half out (Lesson 17 uses a 5 + 5 Lookalikes collection), so children think on every card.
+
+**Layout rules confirmed this round**
+- Check every screen at 1280×800, 1024×768, 768×1024 and 375×812. The layout suite only catches overflow. Pictures that are too small, and text broken mid-word, need eyes at each size.
+- An unfinished last row is centred: tiles, Extras buttons and chips. Where a grid wraps on tablet or phone, use a centred flex row instead of a left-packed grid.
+- Phone: four week tabs go two by two. Narrow PC (1001–1279px): smaller tile titles, so no word breaks.
+
+**Content rules from the logic check**
+- Which family?: never offer a family a child could fairly pick as a "wrong" choice (`closeFamilies` in families.js: whales/dolphins, raccoons/bears, fish/sea animals, fish/amphibians, minibeasts/sea animals, and the sea otter by the sea families).
+- Avoid absolute claims a child can disprove: "most mammals live on land or in water, some live in both"; "every mammal needs water; most drink it".
+- Help text must name every way a game can be played (keys included) and match what a hard level really draws.
+
+**Check round method (12 Dec 2026)**
+- Five checker agents run in parallel: layout, consistency, logic, media and text. They only flag; the main session confirms each flag before fixing. They share the browser pane, so don't test there while they run.
+- Expect false positives: shared-pack audio lives in vendor/literacy (not assets/), and sound cards share a picture by design.
+- Debloat before the blueprint: remove voice clips the manifest no longer uses (the builder never deletes replaced clips).

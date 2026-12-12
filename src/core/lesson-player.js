@@ -312,7 +312,7 @@ export class LessonPlayer {
 
 const extraLabel = (r) => {
   if (r.craft) return `Craft: ${titleCase(r.craft)}`;
-  if (r.arts === "trace") return r.level === "mine" ? "Draw your own" : `Trace: ${titleCase(r.item.replace(/^(easy|medium|hard)-\d+-/, ""))}`;
+  if (r.arts === "trace") return r.level === "mine" ? "Draw my own" : `Trace: ${titleCase(r.item.replace(/^(easy|medium|hard)-\d+-/, ""))}`;
   if (r.arts === "pixels") return `Pixel picture: ${titleCase(r.item)}`;
   if (r.arts === "worksheets") return `Worksheet: ${titleCase(r.item)}`;
   return routeLabel(r);

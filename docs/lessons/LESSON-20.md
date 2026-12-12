@@ -35,12 +35,12 @@ mammal, fur, milk, breathe, baby, home, habitat, move, safe, lookalike, watcher,
 | --- | --- | --- |
 | 1 | Hello song | — |
 | 2 | Recall: Knowledge & Safety: Other Animals | Other Animals flashcards |
-| 3 | Picture Pick: our favourite family | Meet the Mammals flashcards (on screen) |
+| 3 | Picture Pick: Our favourite family | Meet the Mammals flashcards (on screen) |
 | 4 | Slides: What we learned | Slides: Start here, Remember the clues |
-| 5 | Video: our favourite | Storybook: Whiskers, Paws and Tails |
+| 5 | Video: Our favourite | Storybook: Whiskers, Paws and Tails |
 | 6 | Song break | — |
 | 7 | Show-what-you-know quiz: Knowledge & Safety: All Questions | Game: Mammal Check-up (Hard) |
-| 8 | Game: our favourite | Game: Nursery Round-up (Medium) |
+| 8 | Game: Our favourite | Game: Nursery Round-up (Medium) |
 | 9 | Song break | — |
 | 10 | Sight words: Week 4 review | Word Play: Week 4 |
 | 11 | Worksheet: Draw your own mammal | Draw & Trace: Draw my own |
@@ -73,7 +73,7 @@ celebration! We are going to show what we know, play our favourite game, and dra
 **Swap:** hold up the Other Animals flashcards, a few from each family; the class names each one and says the "not a
 mammal" clue.
 
-## Step 3 · Picture Pick: our favourite family
+## Step 3 · Picture Pick: Our favourite family
 
 **Purpose:** animal of the day, chosen by the class; one last close look, using all the words from the unit.
 
@@ -120,7 +120,7 @@ mammal" clue.
 **Swap:** Start here, slide 14, **Remember the clues**. Say the clues together, then ask one question from each topic
 as above.
 
-## Step 5 · Video: our favourite
+## Step 5 · Video: Our favourite
 
 **Purpose:** enjoy a favourite video together and say what it teaches.
 
@@ -159,7 +159,7 @@ Everyone stands up. Play a mammal song and move to it: each verse, the class pic
 **Swap:** Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Teams take turns to stamp each visitor,
 the whole class doing the three check actions together.
 
-## Step 8 · Game: our favourite
+## Step 8 · Game: Our favourite
 
 **Purpose:** a reward: the class plays the game it liked best.
 

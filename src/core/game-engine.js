@@ -21,7 +21,7 @@ import { renderScene } from "./theme.js";
 import { createProgress, fromIds } from "./progress.js";
 import { kindOf, kindOfLabel } from "../topics/kind-of.js";
 import { sortingRules, sortingRule, sortingGroup, sortingPool } from "../topics/sorting.js";
-import { familyById, familiesOf, familySections, inPick } from "../topics/families.js";
+import { familyById, familiesOf, familySections, inPick, closeFamilies } from "../topics/families.js";
 import { DetectiveView, REVEAL_KINDS, REVEAL_TIMES, canSilhouette, createReveal, detectiveChoices } from "./detective.js";
 import { drawIcons, setIcon, installHolds, installSettings, installTeacher } from "./shell-controls.js";
 import { PhonicsView, PHONICS_SECTIONS } from "./phonics-view.js";
@@ -1234,7 +1234,8 @@ export class GameEngine {
     if (rule.choices) {
       const pool = s.sessionPool || this.sessionPool();
       const alike = new Set(LOOK_ALIKES.flatMap(([a, b]) => (a === item.id ? [b] : b === item.id ? [a] : [])));
-      const others = rule.groups.filter((g) => g !== group && g.side === group.side && pool.some((w) => g.members.includes(w.id)) && !g.members.some((m) => alike.has(m)));
+      const close = closeFamilies(group.id, item.id);
+      const others = rule.groups.filter((g) => g !== group && g.side === group.side && !close.has(g.id) && pool.some((w) => g.members.includes(w.id)) && !g.members.some((m) => alike.has(m)));
       groups = shuffle([group, ...shuffle(others).slice(0, rule.choices - 1)]);
     }
     const choices = groups.map((g) => ({ id: g.id, label: g.label, icon: g.icon, image: g.icon ? null : this.lookup.get(g.imageId)?.image, imageAlt: "" }));

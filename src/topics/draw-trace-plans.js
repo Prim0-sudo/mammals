@@ -15,7 +15,7 @@ export const drawTracePlans = {
     { title: 'Add the eye, nose and whiskers', find: [['black', ...ALL]] }
   ],
   'easy-02-whale': [
-    { title: 'Draw the whale’s body and tail', find: [['blue', ...ALL]] },
+    { title: 'Draw the whale\'s body and tail', find: [['blue', ...ALL]] },
     { title: 'Add the flipper and the spout', find: [['blue', 590, 60, 810, 244],
       { c: 'blue', path: [[650, 490], [600, 480], [540, 500], [490, 560], [455, 640], [470, 660], [550, 640], [600, 580], [650, 500]], d: 18, closed: true }] },
     { title: 'Add the eye and smile', find: [['black', ...ALL]] }
@@ -75,7 +75,7 @@ export const drawTracePlans = {
     { title: 'Draw the burrow mound', find: [['brown', 40, 380, 470, 630]] },
     { title: 'Add the burrow hole', find: [{ c: 'brown', ring: [262, 522, 80, 80], d: 14 }, ['black', 230, 450, 350, 530]] },
     { title: 'Add the grass', find: [['green', ...ALL]] },
-    { title: 'Draw the rabbit’s head and ears', find: [['brown', 695, 95, 875, 385], ['brown', 630, 95, 695, 345]] },
+    { title: 'Draw the rabbit\'s head and ears', find: [['brown', 695, 95, 875, 385], ['brown', 630, 95, 695, 345]] },
     { title: 'Draw the body, tail and feet', find: [['brown', 475, 330, 860, 630]] },
     { title: 'Add the eye, nose and whiskers', find: [['black', 690, 280, 950, 380]] }
   ],
@@ -104,7 +104,7 @@ export const drawTracePlans = {
     { title: 'Add the eye, nose, hooves and tail tip', find: [['black', ...ALL]] }
   ],
   'medium-06-kangaroo-and-joey': [
-    { title: 'Draw the mother’s head and ears', find: [['orange', 490, 45, 705, 250]] },
+    { title: 'Draw the mother\'s head and ears', find: [['orange', 490, 45, 705, 250]] },
     { title: 'Draw her body and arms', find: [['orange', ...ALL]] },
     { title: 'Add the big tail', find: [['orange', 140, 560, 385, 665]] },
     { title: 'Add the legs and feet', find: [['orange', 385, 585, 705, 672]] },
@@ -128,15 +128,15 @@ export const drawTracePlans = {
     { title: 'Add the eye, nose, hooves and tail tip', find: [['black', ...ALL]] }
   ],
   'medium-09-cow-and-calf': [
-    { title: 'Draw the cow’s head and horns', find: [['brown', 385, 105, 645, 315]] },
-    { title: 'Draw the cow’s body, legs and tail', find: [['brown', 70, 200, 525, 580]] },
+    { title: 'Draw the cow\'s head and horns', find: [['brown', 385, 105, 645, 315]] },
+    { title: 'Draw the cow\'s body, legs and tail', find: [['brown', 70, 200, 525, 580]] },
     { title: 'Draw the calf', find: [['brown', 545, 305, 925, 580]] },
     { title: 'Add the patches', find: [['black', 155, 250, 405, 415], ['black', 610, 370, 780, 480]] },
     { title: 'Add the eyes, noses and hooves', find: [['black', ...ALL]] },
     { title: 'Add the ground and grass', find: [['brown', 60, 578, 935, 600], ['green', ...ALL]] }
   ],
   'medium-10-dolphin-jumping': [
-    { title: 'Draw the dolphin’s body', find: [['blue', ...ALL]] },
+    { title: 'Draw the dolphin\'s body', find: [['blue', ...ALL]] },
     { title: 'Add the fin on its back', find: [['blue', 405, 65, 470, 165], ['blue', 470, 65, 570, 130]] },
     { title: 'Add the flipper', find: [{ c: 'blue', path: [[525, 312], [560, 290], [610, 276], [605, 320], [575, 365], [530, 398], [495, 390], [505, 350]], d: 14, closed: true }] },
     { title: 'Add the tail', find: [['blue', 135, 395, 375, 535]] },
@@ -166,7 +166,7 @@ export const drawTracePlans = {
     { title: 'Draw the ground and grass', find: [['brown', 75, 520, 925, 548], ['brown', 70, 665, 925, 690], ['green', ...ALL]] },
     { title: 'Draw the cow', find: [['brown', 375, 270, 560, 405], ['brown', 560, 270, 600, 335], ['brown', 150, 300, 495, 535],
       { c: 'brown', path: [[446, 290], [442, 262], [450, 244]], d: 14 }, { c: 'brown', path: [[530, 290], [540, 262], [548, 245]], d: 14 }] },
-    { title: 'Add the cow’s patches', find: [['black', 195, 310, 330, 470]] },
+    { title: 'Add the cow\'s patches', find: [['black', 195, 310, 330, 470]] },
     { title: 'Draw the sheep', find: [['brown', 590, 315, 905, 530]] },
     { title: 'Draw the pig', find: [['pink', ...ALL]] },
     { title: 'Add the eyes, noses and hooves', find: [['black', ...ALL]] }
@@ -179,7 +179,7 @@ export const drawTracePlans = {
       { c: 'brown', path: [[55, 585], [104, 566], [160, 563], [270, 562], [400, 570], [455, 578], [700, 580], [810, 577], [935, 587]], d: 14 }] },
     { title: 'Dig the two holes', find: [['brown', 110, 430, 265, 580], ['brown', 280, 465, 400, 580], ['black', 140, 450, 370, 520]] },
     { title: 'Add the ferns', find: [['green', 70, 265, 215, 390], ['green', 380, 265, 550, 415]] },
-    { title: 'Draw the badger’s body', find: [['brown', 430, 355, 940, 625]] },
+    { title: 'Draw the badger\'s body', find: [['brown', 430, 355, 940, 625]] },
     { title: 'Draw its head and ears', find: [['brown', 705, 315, 915, 470], ['brown', 800, 470, 915, 515]] },
     { title: 'Add the face stripes', find: [['black', 715, 325, 915, 515]] },
     { title: 'Add the claws', find: [['black', ...ALL]] },
@@ -187,20 +187,20 @@ export const drawTracePlans = {
   ],
   'hard-04-beaver-lodge': [
     { title: 'Draw the river bank', find: [['brown', 70, 395, 560, 500]] },
-    { title: 'Draw the beaver’s head and ears', find: [['brown', 245, 60, 460, 250]] },
+    { title: 'Draw the beaver\'s head and ears', find: [['brown', 245, 60, 460, 250]] },
     { title: 'Draw its body', find: [['brown', 200, 252, 420, 400]] },
     { title: 'Add the flat tail', find: [['brown', 125, 335, 215, 400]] },
     { title: 'Add the paws and the stick', find: [['brown', 300, 250, 515, 320]] },
     { title: 'Add the eye, nose and teeth', find: [['black', ...ALL]] },
     { title: 'Build the lodge', find: [['brown', 550, 330, 900, 495]] },
     { title: 'Add the reeds and grass', find: [['green', ...ALL]] },
-    { title: 'Draw the water’s edge', find: [['blue', 70, 480, 930, 500]] },
+    { title: 'Draw the water\'s edge', find: [['blue', 70, 480, 930, 500]] },
     { title: 'Add the ripples', find: [['blue', ...ALL]] }
   ],
   'hard-05-stag-in-the-forest': [
     { title: 'Draw the tree on the left', find: [['green', 55, 300, 280, 500], ['brown', 125, 470, 210, 625]] },
     { title: 'Draw the tree on the right', find: [['green', 715, 300, 945, 500], ['brown', 780, 470, 865, 625]] },
-    { title: 'Draw the stag’s head and ear', find: [['brown', 230, 165, 470, 285]] },
+    { title: 'Draw the stag\'s head and ear', find: [['brown', 230, 165, 470, 285]] },
     { title: 'Add the antlers', find: [['brown', 315, 40, 600, 200]] },
     { title: 'Draw the neck and chest', find: [['brown', 270, 280, 440, 500]] },
     { title: 'Draw the body and tail', find: [['brown', 430, 330, 705, 500]] },
@@ -211,7 +211,7 @@ export const drawTracePlans = {
   ],
   'hard-06-hedgehog-in-leaves': [
     { title: 'Draw the bush', find: [['green', ...ALL]] },
-    { title: 'Draw the hedgehog’s spikes', find: [['brown', 300, 185, 700, 440]] },
+    { title: 'Draw the hedgehog\'s spikes', find: [['brown', 300, 185, 700, 440]] },
     { title: 'Draw its round tummy', find: [['brown', 380, 440, 700, 550]] },
     { title: 'Add the face and ear', find: [['brown', 372, 290, 530, 470]] },
     { title: 'Add the paws', find: [['brown', 355, 415, 485, 470]] },
@@ -230,16 +230,16 @@ export const drawTracePlans = {
     { title: 'Hang the first bat', find: [['brown', 110, 342, 215, 548]] },
     { title: 'Hang the second bat', find: [['brown', 235, 342, 335, 548]] },
     { title: 'Hang the third bat', find: [['brown', 358, 342, 460, 548]] },
-    { title: 'Draw the flying bat’s head and body', find: [['brown', 615, 380, 765, 610]] },
+    { title: 'Draw the flying bat\'s head and body', find: [['brown', 615, 380, 765, 610]] },
     { title: 'Add its wings', find: [['brown', 518, 425, 872, 575]] }
   ],
   'hard-08-elephant-family': [
     { title: 'Draw the tree', find: [['green', 95, 75, 490, 185], ['brown', 165, 155, 385, 320]] },
     { title: 'Draw the waterhole', find: [['blue', ...ALL]] },
     { title: 'Draw the baby elephant', find: [['brown', 62, 345, 262, 548]] },
-    { title: 'Draw the mother’s head and ear', find: [['brown', 350, 240, 590, 400], ['brown', 492, 380, 550, 485]] },
+    { title: 'Draw the mother\'s head and ear', find: [['brown', 350, 240, 590, 400], ['brown', 492, 380, 550, 485]] },
     { title: 'Draw her body and legs', find: [['brown', 275, 290, 520, 548]] },
-    { title: 'Draw the father’s head and ear', find: [['brown', 660, 232, 928, 415], ['brown', 806, 380, 880, 500]] },
+    { title: 'Draw the father\'s head and ear', find: [['brown', 660, 232, 928, 415], ['brown', 806, 380, 880, 500]] },
     { title: 'Draw his body and legs', find: [['brown', 585, 280, 830, 548]] },
     { title: 'Add the tusks', find: [['black', 455, 345, 590, 400], ['black', 750, 335, 915, 400]] },
     { title: 'Add the eyes and toenails', find: [['black', ...ALL]] },
@@ -247,14 +247,14 @@ export const drawTracePlans = {
   ],
   'hard-09-seal-and-pup': [
     { title: 'Draw the waves', find: [['blue', ...ALL]] },
-    { title: 'Draw the mother seal’s body', find: [['brown', 70, 150, 810, 415]] },
+    { title: 'Draw the mother seal\'s body', find: [['brown', 70, 150, 810, 415]] },
     { title: 'Add her tail flippers', find: [['brown', 70, 240, 210, 405]] },
     { title: 'Add her front flipper', find: [['brown', 455, 310, 600, 415], ['black', 465, 350, 540, 415]] },
     { title: 'Add her face', find: [['black', 600, 170, 815, 290]] },
-    { title: 'Draw the pup’s body', find: [['brown', 360, 390, 885, 590]] },
-    { title: 'Add the pup’s tail flippers', find: [['brown', 355, 455, 465, 580]] },
-    { title: 'Add the pup’s front flipper', find: [['brown', 640, 505, 750, 592], ['black', 645, 525, 705, 585]] },
-    { title: 'Add the pup’s face', find: [['black', ...ALL]] },
+    { title: 'Draw the pup\'s body', find: [['brown', 360, 390, 885, 590]] },
+    { title: 'Add the pup\'s tail flippers', find: [['brown', 355, 455, 465, 580]] },
+    { title: 'Add the pup\'s front flipper', find: [['brown', 640, 505, 750, 592], ['black', 645, 525, 705, 585]] },
+    { title: 'Add the pup\'s face', find: [['black', ...ALL]] },
     { title: 'Draw the rocks and the sand', find: [['brown', 60, 590, 940, 695]] }
   ],
   'hard-10-monkeys-in-the-trees': [
@@ -275,7 +275,7 @@ export const drawTracePlans = {
     { title: 'Draw the sitting monkey', find: [['brown', 240, 320, 505, 555]] },
     { title: 'Draw the swinging monkey', find: [['brown', 575, 95, 805, 445]] },
     { title: 'Add the banana', find: [['gold', ...ALL]] },
-    { title: 'Add the monkeys’ faces', find: [['black', ...ALL]] },
+    { title: 'Add the monkeys\' faces', find: [['black', ...ALL]] },
     { title: 'Add the leafy bush', find: [['green', ...ALL]] }
   ]
 };

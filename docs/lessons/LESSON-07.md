@@ -10,7 +10,7 @@ By the end of the lesson, children can:
 
 1. Name foods that mammals eat: grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass and krill.
 2. Match an animal to its food (a cow eats grass, a panda eats bamboo, a giraffe eats leaves, a whale eats krill).
-3. Say that every mammal needs water to drink.
+3. Say that every mammal needs water; most drink it, and sea mammals get it from their food.
 4. Read the sight words **has, the, like, dog, ball**, and hear the **-ed** sound at the end of red, bed, fed, Ted.
 
 ## Preparation

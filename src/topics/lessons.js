@@ -1021,7 +1021,7 @@ export const guidedLessons = [
     "title": "Game: Nursery Round-up (Easy)",
     "swapTitle": "Worksheet: Mothers and babies",
     "purpose": "match babies to their mothers and hear how each mother feeds her baby milk.",
-    "teacher": "1. Open step 8. It opens Mammal Games > Nursery Round-up on **Easy** (three babies and their mothers). Read the How to\n   play panel aloud the first time.\n2. A child taps a baby, then its mother (or drags the baby to her). Before they tap, the class says the baby's name\n   and points to the mother they think.\n3. When the right mother calls her baby home, the app says how she feeds it milk. Ask: \"What did the baby drink?\"\n4. A wrong mother says who she is. That is a slip; ask: \"Is that its mother? Who is its mother?\" and try again.\n5. Play as many rounds as the class enjoys, with a different child each time. Each round brings new pairs.\n6. Leading questions: \"This baby has hooves and a long neck. Which mother has hooves and a long neck too?\"",
+    "teacher": "1. Open step 8. It opens Mammal Games > Nursery Round-up on **Easy** (three babies and their mothers). Read the How to\n   play panel aloud the first time.\n2. A child taps a baby, then its mother (or drags the baby to her). Before they tap, the class says the baby's name\n   and points to the mother they think.\n3. When the right mother calls her baby home, the app says how she feeds it milk. Ask: \"What did the baby drink?\"\n4. A wrong mother says who she is. That is a slip; ask: \"Is that its mother? Who is its mother?\" and try again.\n5. Play as many rounds as the class enjoys, with a different child each time. Each round brings new pairs.\n6. Leading questions: \"This baby has hooves. Which mother has hooves too?\"",
     "look": "children naming the baby and the mother together (\"The lamb's mother is the sheep\").",
     "swapText": "Mothers and babies worksheet at the tables. Children match each baby to its mother and say the pair to a partner.",
     "open": {
@@ -1356,7 +1356,7 @@ export const guidedLessons = [
   "objectives": [
    "Name foods that mammals eat: grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass and krill.",
    "Match an animal to its food (a cow eats grass, a panda eats bamboo, a giraffe eats leaves, a whale eats krill).",
-   "Say that every mammal needs water to drink.",
+   "Say that every mammal needs water; most drink it, and sea mammals get it from their food.",
    "Read the sight words **has, the, like, dog, ball**, and hear the **-ed** sound at the end of red, bed, fed, Ted."
   ],
   "preparation": [
@@ -2418,7 +2418,7 @@ export const guidedLessons = [
     "n": 8,
     "title": "Sort It: Land or water? (10 words)",
     "swapTitle": "Flip the Tiles: Habitats & Seasons (10 words)",
-    "purpose": "use the big idea: every mammal lives on land or in water, and sea mammals still come up to breathe air.",
+    "purpose": "use the big idea: most mammals live on land or in water, some live in both, and sea mammals still come up to breathe air.",
     "teacher": "1. Open step 8 (Activities > Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the\n   first time.\n2. For each animal, ask first: \"What is it? Where does it live?\" Then everyone shows the action: stamp feet for\n   **Land**, swimming arms for **Water**.\n3. A child taps the answer. Read the explanation. Ask: \"How do you know?\" Praise a reason (\"It has hooves, so it\n   walks on land.\" \"It has flippers and a blowhole, so it lives in water.\")\n4. At the end, count the Water cards together. Ask: \"Why were there so few water mammals?\" (Most mammals live on land.)\n   \"Which mammals live in water?\" (whales, dolphins, porpoises, manatees, sea otters)\n5. Mammals that live on land and in water (the otter, the hippopotamus, the polar bear, seals) are left out of this\n   sort on purpose. Ask the class: \"Where would an otter go? Why is that tricky?\"",
     "look": "children giving a body clue for the habitat (hooves, flippers, fins, a blowhole).",
     "swapText": "Flip the Tiles > Habitats & Seasons, 10 words. When a pair is found, the class says the word and does its action.",
@@ -4482,7 +4482,7 @@ export const guidedLessons = [
    },
    {
     "n": 3,
-    "title": "Picture Pick: our favourite family",
+    "title": "Picture Pick: Our favourite family",
     "swapTitle": "Meet the Mammals flashcards (on screen)",
     "purpose": "animal of the day, chosen by the class; one last close look, using all the words from the unit.",
     "teacher": "1. Before opening, offer three families the class has loved (for example Cat family, Bats, Whales, Pouched & egg-laying\n   mammals, Rodents). Children vote with hands up.\n2. Open step 3 and choose the winning family. Tap **Spin**. Ask the class to name the animal; tap **Listen** if needed.\n3. Tap the **magnifier**. Ask the open question: \"Tell me everything you know about this animal.\" Let several\n   children add something.\n4. If children get stuck, use leading questions from the whole unit:\n   - **Mammal clues:** \"Fur or feathers? Does it breathe air? Does its baby drink milk?\"\n   - **Babies:** \"What is its baby called?\" (a cub, a pup, a calf, a joey, a kitten)\n   - **Home:** \"Where might it live? Does it have a special home?\" (a den, a burrow, a sett, a drey)\n   - **Moving:** \"How does it move? Show me!\" Children move like it.\n   - **Watching:** \"If we saw one, how would we watch it?\" (with a grown-up, quiet, from far back)\n5. Tap **Next** and spin again. Aim for three or four animals, a different child answering each time.",
@@ -4516,7 +4516,7 @@ export const guidedLessons = [
    },
    {
     "n": 5,
-    "title": "Video: our favourite",
+    "title": "Video: Our favourite",
     "swapTitle": "Storybook: Whiskers, Paws and Tails",
     "purpose": "enjoy a favourite video together and say what it teaches.",
     "teacher": "1. Before opening, offer three videos the class enjoyed (for example **The Otter's River Day**, **The Cheetah Cubs\n   Learn to Run**, **A Joey Grows Up**, or the narrated **Dolphin or shark?**). Children vote.\n2. Open step 5 (Media > Videos) and play the winner.\n3. Afterwards ask: \"Which topic did that video belong to? What did it teach us?\" Leading questions if needed: \"Did it\n   show a mammal mother and her baby? A home? A way of moving?\"",
@@ -4560,7 +4560,7 @@ export const guidedLessons = [
    },
    {
     "n": 8,
-    "title": "Game: our favourite",
+    "title": "Game: Our favourite",
     "swapTitle": "Game: Nursery Round-up (Medium)",
     "purpose": "a reward: the class plays the game it liked best.",
     "teacher": "1. Before opening, offer three games (for example **Otter Dive**, **Bat Night Hunt**, **Burrow Dash**, **Home Before\n   Dark**). Children vote.\n2. Open step 8 (the Mammal Games chooser) and choose the winner. Choose **Medium** or **Hard** if the class played it\n   before.\n3. Children take turns at the screen; the rest of the class cheers and calls advice.\n4. Between turns, ask what the game teaches: \"Why does the otter come up?\" (Mammals breathe air.) \"How does the bat find\n   the moths?\" (It listens for echoes.) \"Why does the rabbit hide in its burrow?\" (to stay safe from the eagle and the\n   fox)",

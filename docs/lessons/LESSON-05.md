@@ -182,7 +182,7 @@ and the baby follows the mother around the room; swap roles when the music chang
 3. When the right mother calls her baby home, the app says how she feeds it milk. Ask: "What did the baby drink?"
 4. A wrong mother says who she is. That is a slip; ask: "Is that its mother? Who is its mother?" and try again.
 5. Play as many rounds as the class enjoys, with a different child each time. Each round brings new pairs.
-6. Leading questions: "This baby has hooves and a long neck. Which mother has hooves and a long neck too?"
+6. Leading questions: "This baby has hooves. Which mother has hooves too?"
 
 **Look for:** children naming the baby and the mother together ("The lamb's mother is the sheep").
 
