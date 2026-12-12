@@ -66,20 +66,32 @@ export function mountScene(host, key, { gsap = window.gsap, reduced = false, sou
         return { s, url: source(sid) };
       });
       const hold = (spec.shadeMinutes ?? 10) * 60, fade = spec.shadeFade ?? Math.min(40, hold / 4);
-      const tl = gsap.timeline({ repeat: -1 });
-      const step = (shade, opacity) => {
-        tl.call(() => { if (!shade.s.style.backgroundImage) shade.s.style.backgroundImage = `url("${shade.url}")`; }, null, `+=${Math.max(0, hold - 60)}`);
-        tl.to(shade.s, { opacity, duration: fade, ease: "sine.inOut" }, `+=${Math.min(60, hold)}`);
+      // Driven by the clock, not by animation frames (owner, 12 Dec 2026: "I only see yellow"). A tween only moves
+      // while the browser draws, and a background window draws nothing, so the grass stalled. Each visit joins the
+      // cycle where the clock is: shade k fades in at step k and out again on the way back.
+      const step = hold + fade, n = shades.length, cycle = 2 * n * step;
+      const level = (t, k) => {
+        const into = (at) => Math.min(1, Math.max(0, (t - at - hold) / fade));
+        const ease = (x) => 0.5 - Math.cos(Math.PI * x) / 2;
+        return ease(into(k * step)) * (1 - ease(into((2 * n - 1 - k) * step)));
       };
-      shades.forEach((shade) => step(shade, 1));
-      shades.slice().reverse().forEach((shade) => step(shade, 0));
-      // Follow the clock, not the visit (owner, 12 Dec 2026: "I only see yellow"): every visit and reload joins
-      // the cycle where it is now, so the grass is not always gold at the start. Shades already showing load now.
-      if (shades.length) {
-        tl.time((Date.now() / 1000) % tl.duration(), true);
-        for (const shade of shades) if (Number(gsap.getProperty(shade.s, "opacity")) > 0) shade.s.style.backgroundImage = `url("${shade.url}")`;
-        tweens.push(tl);
-      } else tl.kill();
+      const paint = () => {
+        if (held) return;
+        const t = (Date.now() / 1000) % cycle;
+        shades.forEach((shade, k) => {
+          const o = level(t, k);
+          // A shade's picture loads a minute before it first shows, so nothing extra downloads at the start.
+          if (!shade.s.style.backgroundImage && (o > 0 || level(t + 60, k) > 0)) shade.s.style.backgroundImage = `url("${shade.url}")`;
+          shade.s.style.opacity = o.toFixed(3);
+        });
+      };
+      // Started once the scene is built (held and events are set up further down).
+      if (n) queueMicrotask(() => {
+        paint();
+        const timer = setInterval(paint, 1000);
+        events.signal.addEventListener("abort", () => clearInterval(timer));
+        document.addEventListener("visibilitychange", paint, { signal: events.signal });
+      });
     }
   });
   host.insertBefore(root, before || host.firstChild);
