@@ -12,7 +12,7 @@ import { drawIcons } from "./shell-controls.js";
 import { painted } from "../topics/painted-art.js";
 import { worksheets } from "../topics/worksheets.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
-import { lessonPictures, weekPictures, weekTitles, samePicture } from "../topics/lesson-pictures.js";
+import { lessonPictures, weekPictures, weekTitles, samePicture, lookAlike, cardSkip, lessonKeep } from "../topics/lesson-pictures.js";
 
 const esc = (v) => String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 // Bold, and anything in double quotes is something to say to the class (highlighted).
@@ -107,17 +107,34 @@ export class LessonPlayer {
     // The week to show: the one asked for, else the last lesson opened, else the first not finished.
     this.week = weekOf(focusN) || this.week || weekOf(this.saved.last) || guidedLessons.find((l) => !allDone(l))?.week || 1;
     const picture = (l) => game.topic.items.find((i) => i.id === lessonPictures[l.n])?.image || "";
-    // A lesson card stacks four pictures, each a little smaller (owner, 9 Dec 2026): the lesson's own picture,
-    // then the first of its key words that have a word picture.
-    const pictures = (l) => {
-      const ids = [lessonPictures[l.n], ...l.keyWords.replace(/[()]/g, ",").split(",").map((w) => w.trim().replace(/^and\s+/, "").toLowerCase().replace(/\s+/g, "-"))];
-      const srcs = [];
-      for (const id of ids) {
-        const src = game.topic.items.find((i) => i.id === (samePicture[id] || id))?.image;
-        if (src && !srcs.includes(src)) srcs.push(src);
-        if (srcs.length === 4) break;
+    // Lesson cards (owner, 9 and 13 Dec 2026): up to four pictures, from the lesson's own picture, its key words,
+    // then other words its title and aims name. A card never shows one picture twice, two look-alikes (lookAlike)
+    // or a picture on a white box (cardSkip), and never repeats a picture another card in the same week shows, unless the lesson needs it (lessonKeep).
+    const base = (src) => src.split("/").pop();
+    const look = (src) => lookAlike.find((g) => g.includes(base(src)))?.[0] || base(src);
+    const srcOf = (id) => game.topic.items.find((i) => i.id === (samePicture[id] || id))?.image;
+    const words = (l) => {
+      const said = ` ${[l.title, ...l.objectives].join(" ").toLowerCase().replace(/[^a-z]+/g, " ")} `;
+      const named = game.topic.items.filter((i) => i.image && said.includes(` ${i.id.replace(/-/g, " ")} `)).map((i) => i.id);
+      return [lessonPictures[l.n], ...l.keyWords.replace(/[()]/g, ",").split(",").map((w) => w.trim().replace(/^and\s+/, "").toLowerCase().replace(/\s+/g, "-")), ...named];
+    };
+    const weekCards = (ls) => {
+      const seen = new Set(), cards = new Map();
+      const own = new Set(ls.map((l) => srcOf(lessonPictures[l.n])).filter(Boolean).map(look));
+      for (const l of ls) {
+        const keep = lessonKeep[l.n] || [], mine = new Set(), srcs = [];
+        for (const [k, id] of words(l).entries()) {
+          const src = srcOf(id);
+          if (!src || cardSkip.includes(base(src)) || mine.has(look(src))) continue;
+          if (k > 0 && (seen.has(look(src)) || own.has(look(src))) && !keep.includes(base(src))) continue;
+          mine.add(look(src));
+          srcs.push(src);
+          if (srcs.length === 4) break;
+        }
+        mine.forEach((s) => seen.add(s));
+        cards.set(l.n, srcs);
       }
-      return srcs;
+      return cards;
     };
     const tints = game.topic.theme?.cardColors || [];
     const weeks = [1, 2, 3, 4].map((w) => {
@@ -128,11 +145,12 @@ export class LessonPlayer {
       const dots = ls.map((l) => { const d = this.doneSteps(l.n).size; return `<i class="${d >= l.steps.length ? "is-done" : d ? "is-part" : ""}"></i>`; }).join("");
       return `<button class="lesson-weektab" type="button" data-week="${w}" aria-pressed="${w === this.week}" aria-label="${esc(`Week ${w}: ${weekTitles[w] || ""}. ${note}`)}"><img class="lesson-weektab__art" src="${esc(art)}" alt="" draggable="false"><span class="lesson-weektab__text"><small>${esc(weekTitles[w] || "")}</small><b>Week ${w}</b><span class="lesson-weektab__dots" aria-hidden="true">${dots}</span></span></button>`;
     }).join("");
+    const cards = weekCards(guidedLessons.filter((l) => l.week === this.week));
     const days = guidedLessons.filter((l) => l.week === this.week).map((l) => {
       const done = this.doneSteps(l.n).size, total = l.steps.length;
       const mark = done >= total ? '<span class="lesson-tile__tick" aria-hidden="true">✓</span>' : done ? `<span class="lesson-tile__bar" aria-hidden="true"><b style="width:${Math.round((done / total) * 100)}%"></b></span>` : "";
       const state = done >= total ? "Done" : done ? `${done} of ${total} steps` : `${total} steps`;
-      return `<button class="lesson-tile${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}" style="--tint:${tints[(l.day - 1) % tints.length] || "#e4edcf"}" aria-label="${esc(`Lesson ${l.n}, Day ${l.day}: ${l.title}. ${state}`)}"><span class="lesson-tile__art"><span class="lesson-tile__pics">${pictures(l).map((src) => `<img src="${esc(src)}" alt="" draggable="false">`).join("")}</span><span class="lesson-tile__num" aria-hidden="true">${l.n}</span>${mark}</span><span class="lesson-tile__text" aria-hidden="true"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`;
+      return `<button class="lesson-tile${done >= total ? " is-done" : ""}${this.saved.last === l.n ? " is-last" : ""}" type="button" data-lesson="${l.n}" style="--tint:${tints[(l.day - 1) % tints.length] || "#e4edcf"}" aria-label="${esc(`Lesson ${l.n}, Day ${l.day}: ${l.title}. ${state}`)}"><span class="lesson-tile__art"><span class="lesson-tile__pics">${(cards.get(l.n) || []).map((src) => `<img src="${esc(src)}" alt="" draggable="false">`).join("")}</span><span class="lesson-tile__num" aria-hidden="true">${l.n}</span>${mark}</span><span class="lesson-tile__text" aria-hidden="true"><small>Day ${l.day}</small><strong>${esc(l.title)}</strong></span></button>`;
     }).join("");
     game.shell("Lessons", "", `<div class="lesson-list"><div class="lesson-weektabs" role="group" aria-label="Weeks">${weeks}</div><div class="lesson-days" role="group" aria-label="Week ${this.week}">${days}</div></div>`, 0, 0, { setup: true, label: "20 lessons", listen: false });
     game.app.querySelector(".game-card").classList.add("lessons-card", "lesson-list-card");

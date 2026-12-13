@@ -16,3 +16,14 @@ export const weekTitles = { 1: "Mammals and their bodies", 2: "Babies, food and 
 // never shows one photo twice (owner spotted it on Lesson 5, 12 Dec 2026).
 // run.webp and gallop.webp are two near-identical galloping horses, so Lesson 13 shows only one.
 export const samePicture = { baby: "mother", run: "gallop" };
+
+// Lesson cards (owner, 13 Dec 2026: "shouldnt have duplicate images ... and remove the ugly white background
+// images"). Pictures that look alike count as one (first file name stands for the group); pictures on a white
+// box never go on a card; a lesson may keep a picture another card in its week already shows.
+export const lookAlike = [
+  ["northern-giraffe.webp", "southern-giraffe.webp", "masai-giraffe.webp"],
+  ["rhinoceros.webp", "sumatran-rhinoceros.webp", "indian-rhinoceros.webp"],
+  ["camel.webp", "hump.webp"],
+];
+export const cardSkip = [];
+export const lessonKeep = {};

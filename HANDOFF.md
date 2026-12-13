@@ -620,3 +620,5 @@ Codex drew 30 outlines from `docs/line-art/` (originals, prompts and notes in `d
 - Done 7 Dec 2026: ludimi.org was hand-deployed at f35d9b3 with the new limit (owner lifted the hand-deploy rule until launch). The auto-release then shipped Plants 080e3ab, Insects db43d11 and Mammals 2b77dbc (26,473 files live). Node 24.23.0 for the website build is in %LOCALAPPDATA%\node24 (put it first on PATH with cygpath in Git Bash).
 - Done: Mammals pushed (c5c24f0, 16 commits); a release is running for it.
 - Done: removed the 8 retired videos (24 files, 72 MB) and the retiredVideos list. Six are replaced by storybooks, and two are taught by the lessons. Masters stay in ludimi-video-production. Not pushed yet.
+
+- 13 Dec 2026: Lesson cards no longer show a picture twice in a week (each lesson keeps its own picture; others skip it unless lessonKeep allows), look-alikes count as one (lookAlike), and white-box pictures are left off (cardSkip). Lists in src/topics/lesson-pictures.js. Owner: "shouldnt have duplicate images ... remove the ugly white background images". Not pushed.
