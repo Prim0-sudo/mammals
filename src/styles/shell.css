@@ -200,21 +200,25 @@ a { text-decoration: none; color: inherit; }
   justify-content: center; gap: clamp(8px, 1.4vmin, 16px); margin: 4px 0 0; padding-bottom: 8px;
 }
 #app .picker-extra { flex: none; }
-/* Meet the Mammals: 27 families under five section headings, so the picker scrolls (vocabulary plan v2) */
-#app .picker-layout.is-sectioned { overflow-y: auto; overscroll-behavior: contain; padding: 0 4px; }
+/* Meet the Mammals: families under five section headings (vocabulary plan v2). They must fit on one screen
+   (owner, 13 Dec 2026: never scroll unless there is no other choice), so each family is a short row with a small
+   picture, and the sections flow into three balanced columns. Only narrow phones scroll. */
+#app .picker-layout.is-sectioned { align-self: stretch; width: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 4px; }
 #app .picker-layout.is-sectioned .category-grid { flex: none; }
-/* Each section is a column with its family picture cards stacked under it (owner, 4 December 2026). */
-#app .family-picker { display: flex; flex-direction: column; gap: 6px; }
-#app .family-all { display: flex; justify-content: center; }
-#app .family-all .category-card { width: 170px; height: 200px; }
-#app .family-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: start; gap: 12px 16px; padding: 4px 4px 12px; }
-#app .family-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-#app .family-section { flex: none; min-height: 2.4em; margin: 8px 0 0; display: flex; align-items: flex-end; justify-content: center; font-size: 18px; font-weight: 800; line-height: 1.2; color: var(--ink); text-align: center; }
-#app .family-col .category-card { height: 200px; }
-@media (max-width: 500px) {
-  #app .family-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  #app .family-col .category-card, #app .family-all .category-card { height: 170px; }
+#app .family-picker { display: block; column-count: 3; column-gap: 16px; padding: 2px 2px 8px; }
+#app .family-columns { display: contents; }
+#app .family-all, #app .family-col { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; padding-bottom: 3px; }
+#app .family-all { break-inside: avoid; }
+#app .family-section { flex: none; margin: 0; break-after: avoid; font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--ink); text-align: left; }
+#app .family-picker .category-card, #app .family-picker .category-card:nth-child(n) {
+  height: auto; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 2px 8px 2px 2px; border-radius: 12px; box-shadow: 0 3px 0 #b9cba5; background: #fff; break-inside: avoid;
 }
+#app .family-picker .category-card .category-icon { flex: none; width: 44px; height: 34px; border-width: 2px; border-radius: 8px; }
+#app .family-picker .category-card strong { margin: 0; padding: 0; min-height: 0; background: none; color: #1e3a24; justify-content: flex-start; text-align: left; font-size: 15px; }
+#app .family-picker .category-card .count-pill { position: static; min-width: 30px; height: 30px; font-size: 14px; }
+@media (max-width: 700px) { #app .family-picker { column-count: 2; } }
+@media (max-width: 440px) { #app .family-picker { column-count: 1; } }
 #app .category-card {
   min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
   padding: 12px 8px 14px; border: 4px solid #fff; border-radius: 24px; color: var(--ink);
