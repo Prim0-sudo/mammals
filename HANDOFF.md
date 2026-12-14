@@ -1,5 +1,13 @@
 # Continue here — 9 December 2026
 
+## Family picker: big pictures, one section per page (14 Dec 2026, owner: "go back to the old big thumbnail style … left and right buttons") — PUSHED
+
+The 13 Dec list of small rows needed reading. Meet the Fish / Meet the Mammals (Meet the Words, Flip the Tiles, Picture
+Pick) now show big picture cards, one page at a time: All … alone first, then one page per section. Big ‹ › buttons with
+page dots, swipe, and the arrow keys turn the page (it wraps round). Coming back from a game opens the page you left.
+Flip picks stay ticked across pages. Checked at 1280x800 and 390x844: no page scrolls (largest page 9 cards).
+Same code in both apps.
+
 ## Six more missing ideas (14 Dec 2026, owner: "Add all six") — PUSHED
 
 An audit after warm/cold found six gaps. Mammals now teaches:

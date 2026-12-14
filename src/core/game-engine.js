@@ -774,7 +774,7 @@ export class GameEngine {
       .filter((f) => f.count > 0);
   }
   // Second layer: "All Mammals" first, then each family as a picture card.
-  familyPicker(groupId) {
+  familyPicker(groupId, focusId) {
     this.clean();
     const s = this.state;
     s.stage = "families";
@@ -790,24 +790,49 @@ export class GameEngine {
     // Meet the Mammals has 27 families, so they sit under section headings (vocabulary plan v2).
     const sectioned = list.some((f) => f.section !== undefined);
     const flip = s.mode === "flip", grid = `category-grid${flip ? " flip-pick" : ""}`;
-    // Sectioned (owner, 4 December 2026): each section is a column with its family picture cards stacked
-    // under it, All Mammals above them.
+    // Paged (owner, 14 Dec 2026: the small rows needed reading, so non-readers could not choose). Big picture cards
+    // again, one section per page: All … alone first, then each section, with left and right buttons and swipe.
+    const pages = sectioned
+      ? [[`All ${group.label.replace(/^Meet the /, "")}`, [all]], ...familySections.map((title, i) => [title, list.filter((f) => f.section === i).map(familyCard)]).filter(([, cards]) => cards.length)]
+      : null;
     const body = sectioned
-      ? `<div class="family-picker${flip ? " flip-pick" : ""}"><div class="family-all">${all}</div><div class="family-columns">` +
-        familySections
-          .map((title, i) => [title, list.filter((f) => f.section === i)])
-          .filter(([, fs]) => fs.length)
-          .map(([title, fs]) => `<section class="family-col"><h3 class="family-section">${esc(title)}</h3>${fs.map(familyCard).join("")}</section>`)
-          .join("") +
-        "</div></div>"
+      ? `<div class="family-pages">${pages.map(([title, cards], i) => `<section class="family-page" data-page="${i}" aria-label="${esc(title)}"${i ? " hidden" : ""}><h3 class="family-section">${esc(title)}</h3><div class="${grid}">${cards.join("")}</div></section>`).join("")}</div>` +
+        `<div class="family-nav"><button type="button" class="family-nav__btn" data-family-step="-1" aria-label="Previous page">‹</button><span class="family-dots" aria-hidden="true">${pages.map(() => "<span></span>").join("")}</span><button type="button" class="family-nav__btn" data-family-step="1" aria-label="Next page">›</button></div>`
       : `<div class="${grid}">${[all, ...list.map(familyCard)].join("")}</div>`;
     const allLabel = `All ${group.label.replace(/^Meet the /, "")}`;
     const bar = flip ? `<div class="flip-pick-bar"><p class="flip-pick-count" aria-live="polite"></p><button type="button" class="button button--secondary" data-flip-topup>Top up from ${esc(allLabel)}</button><button type="button" class="button" data-flip-play>Play</button></div>` : "";
-    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout${sectioned ? " is-sectioned" : ""}">${body}</div>${bar}`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
+    this.shell(FAMILY_TITLES[s.mode], "", `<div class="picker-layout${sectioned ? " is-paged" : ""}">${body}</div>${bar}`, 0, 0, { setup: true, label: `Families 0/${list.length}` });
+    if (sectioned) this.familyPages(groupId, focusId);
     this.centreLastRow();
     if (flip) this.flipFamilyPick(groupId);
     else this.app.querySelectorAll("[data-family]").forEach((el) => (el.onclick = () => this.chooseCategory(el.dataset.family)));
     this.focus();
+  }
+  // Family pages: show one page at a time. Opens on the page holding focusId (back from a game), else the page
+  // last shown for this group, else All …. The buttons wrap round; a sideways swipe turns the page too.
+  familyPages(groupId, focusId) {
+    const s = this.state, pages = [...this.app.querySelectorAll(".family-page")], dots = [...this.app.querySelectorAll(".family-dots span")];
+    const holding = focusId ? pages.findIndex((p) => p.querySelector(`[data-family="${CSS.escape(focusId)}"]`)) : -1;
+    let at = holding >= 0 ? holding : s.familyPage?.group === groupId ? Math.min(s.familyPage.index, pages.length - 1) : 0;
+    const show = (i) => {
+      at = (i + pages.length) % pages.length;
+      pages.forEach((p, j) => (p.hidden = j !== at));
+      dots.forEach((d, j) => d.classList.toggle("is-on", j === at));
+      s.familyPage = { group: groupId, index: at };
+      this.centreLastRow();
+    };
+    this.familyStep = (d) => show(at + d);
+    this.app.querySelectorAll("[data-family-step]").forEach((b) => (b.onclick = () => show(at + Number(b.dataset.familyStep))));
+    const box = this.app.querySelector(".family-pages");
+    let x0 = null, swiped = false;
+    box.addEventListener("pointerdown", (e) => { x0 = e.clientX; swiped = false; });
+    box.addEventListener("pointerup", (e) => {
+      if (x0 !== null && Math.abs(e.clientX - x0) > 60) { swiped = true; show(at + (e.clientX < x0 ? 1 : -1)); }
+      x0 = null;
+    });
+    // A swipe that starts on a card must not also choose it.
+    box.addEventListener("click", (e) => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
+    show(at);
   }
   // Flip the Tiles (owner, 2 Dec 2026, from Insects 66e955d): a board needs at least 10 different words,
   // so a tap toggles a family (honey ring and tick) until the counter reaches 10; Play stays grey until
@@ -844,7 +869,7 @@ export class GameEngine {
     const s = this.state;
     s.category = null;
     if (parent) {
-      this.familyPicker(parent);
+      this.familyPicker(parent, id);
       this.focus(`[data-family="${id}"]`);
     } else {
       this.categories();
@@ -978,7 +1003,8 @@ export class GameEngine {
   // Picker grids use two tracks per card, so an unfinished last row can start half a card in
   // and sit centred (house rule). Re-run when a breakpoint changes the column count.
   centreLastRow() {
-    const grids = [...this.app.querySelectorAll(".category-grid")];
+    // Only the grids on show: the family pages keep their other pages hidden.
+    const grids = [...this.app.querySelectorAll(".category-grid")].filter((g) => !g.closest("[hidden]"));
     if (!grids.length) return;
     const fit = () =>
       grids.forEach((grid) => {
@@ -1944,6 +1970,12 @@ export class GameEngine {
       else if (s.screen === "topic-games") this.menu("games");
       else if (s.screen === "arts-folder") this.menu("arts");
       else if (s.screen === "menu") this.launch();
+      return;
+    }
+    // Family pages: the arrow keys turn the page.
+    if (s.stage === "families" && (e.key === "ArrowLeft" || e.key === "ArrowRight") && this.app.querySelector(".family-pages")) {
+      e.preventDefault();
+      this.familyStep?.(e.key === "ArrowLeft" ? -1 : 1);
       return;
     }
     // Letter keys belong to spelling while its keyboard is active; utility buttons remain available.
