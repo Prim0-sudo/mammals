@@ -124,18 +124,18 @@ ask: "What is this place like? Hot or cold? Wet or dry? Which mammal could live 
 
 **Purpose:** see the habitat words big and clear, and vote on the quick checks.
 
-1. Open step 5 (the Whole topic deck at slide 106, "Habitats & Seasons"). Show it full screen.
-2. Slide 106 (habitat, land, forest, rainforest): read each word and its line. Act it together:
+1. Open step 5 (the Whole topic deck at slide 112, "Habitats & Seasons"). Show it full screen.
+2. Slide 113 (habitat, land, forest, rainforest): read each word and its line. Act it together:
    - Habitat: make a roof with your hands. "A habitat is an animal's natural home."
    - Land: stamp your feet. "Solid ground, not water."
    - Forest: stand tall with arms up like trees.
    - Rainforest: tall trees, then wiggle your fingers down like rain. "It rains nearly every day."
-3. Slide 107 (branch, hedge, garden, farm): ask "Which of these is near our school?" "Who has a garden?" "Who has seen
+3. Slide 114 (branch, hedge, garden, farm): ask "Which of these is near our school?" "Who has a garden?" "Who has seen
    a hedge? What animal is named after the hedge?" (a hedgehog)
-4. Slide 108 (grassland, mountain, desert, snow): point to each picture. "Which one is hot and dry? Which one is very
+4. Slide 115 (grassland, mountain, desert, snow): point to each picture. "Which one is hot and dry? Which one is very
    high? Which one is open and flat?"
-5. Slides 109 to 111 are the next lesson's words (water, sea ice and the seasons). Show them quickly as a sneak peek.
-6. Slides 112 and 113 are quick checks. Read the question and the three answers. Everyone stands and chooses with the
+5. Slides 116 to 118 are the next lesson's words (water, sea ice and the seasons). Show them quickly as a sneak peek.
+6. Slides 119 and 120 are quick checks. Read the question and the three answers. Everyone stands and chooses with the
    moves, as in step 2, then tap to reveal. Ask one child: "Why?"
    - 112, "Which animal spends its whole life in water but breathes air?" (a dolphin)
    - 113, "Where does a polar bear live?" (on the Arctic sea ice)
@@ -222,7 +222,7 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember: every mammal fits its habitat
 
-1. Open step 11 (slide 107: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
+1. Open step 11 (slide 113: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
 2. Children turn to a partner. One says an animal; the partner says where it lives.
 3. Exit question, one child at a time: "Where does a camel live? Why is it good at living there?" (Or: "Where does a
    whale live?" "Where does a deer live?")
@@ -277,12 +277,12 @@ there?"
 | 2 | `{ knowledge: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "camels" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "where-mammals-live" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
-| 5 | `{ deck: "full", slide: 105 }` · swap: `{ mode: "wheel", group: "habitats" }` |
+| 5 | `{ deck: "full", slide: 111 }` · swap: `{ mode: "wheel", group: "habitats" }` |
 | 6 | `{ song: "theme-3" }` |
 | 7 | `{ words: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 8 | `{ mode: "sort", rule: "land-or-water", count: 10 }` · swap: `{ mode: "flip", group: "habitats", count: 10 }` |
 | 9 | `{ song: "theme-4" }` |
 | 10 | `{ phonics: "sight", week: 3 }` · swap: `{ wordplay: 3 }` |
-| 11 | `{ deck: "full", slide: 106 }` · swap: `{ phonics: "reading", line: "read-19" }` |
+| 11 | `{ deck: "full", slide: 112 }` · swap: `{ phonics: "reading", line: "read-19" }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "animal-homes" }` · `{ arts: "trace", item: "hard-10-monkeys-in-the-trees" }` · `{ arts: "pixels", item: "whale" }` · `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |

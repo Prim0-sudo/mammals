@@ -3,7 +3,7 @@
 The step table is what the app shows as buttons; the step details are the teacher PDF. This is the last lesson of
 topic 2 (Mothers and young), so it ends with a short Knowledge round on mothers and babies.
 
-**Topic lesson:** 2. Mothers and young · **New words:** Food & Feeding (last part: chew to prey) · **Sight words:** Week 2
+**Topic lesson:** 2. Mothers and young · **New words:** Food & Feeding (last part: chew to food chain) · **Sight words:** Week 2
 
 ## Objectives
 
@@ -23,7 +23,7 @@ By the end of the lesson, children can:
 
 ## Key words
 
-chew, graze, gnaw, drink, plant-eater, meat-eater, predator, prey, hunt, teeth
+chew, graze, gnaw, drink, plant-eater, meat-eater, omnivore, predator, prey, food chain, hunt, teeth
 
 ## Steps
 
@@ -74,7 +74,7 @@ krill, water).
 
 **Look for:** children matching animals to foods without the pictures.
 
-**Swap:** Whole topic slides 81 and 82, the two Food & Feeding quick checks. Choose with the moves, then tap once to
+**Swap:** Whole topic slides 86 and 87, the two Food & Feeding quick checks. Choose with the moves, then tap once to
 show the answer.
 
 ## Step 3 · Picture Pick: Pigs & hippos
@@ -116,7 +116,7 @@ show the answer.
 
 **Look for:** children retelling in order: autumn, hide, winter, find, spring, tree.
 
-**Swap:** Whole topic slides 79 and 80 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
+**Swap:** Whole topic slides 81 and 82 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
 word with an action, then ask: "Is a squirrel a plant-eater or a meat-eater?"
 
 ## Step 5 · Song break
@@ -137,15 +137,19 @@ Everyone stands up. Play a mammal song and move to it.
    - **drink:** "How does the cat drink?" (it laps water from a bowl) Lap like a cat.
    - **plant-eater:** "A rabbit eats only plants. What other plant-eaters do you know?" (a cow, a horse, a squirrel)
    - **meat-eater:** "What has the seal got in its mouth?" (a fish) "A seal eats other animals."
+   - **omnivore:** "A bear eats berries AND fish. It eats both: an omnivore!" Nibble, then bite. "What do you eat?
+     Plants and meat? Then you are an omnivore too."
    - **predator:** "The fox is creeping low through the grass. What is it doing?" (hunting) Creep low and slow.
    - **prey:** "This rabbit is sitting up, ears raised. Why?" (it is watching out for the fox) Sit up tall and freeze.
-4. Prey is the last card: the Food & Feeding words are now finished.
+   - **food chain:** three children hold hands in a line: grass, rabbit, fox. Each says "I am eaten by…" the next one.
+4. Food chain is the last card: the Food & Feeding words are now finished. Show slides 84 and 85 (Plant-eater,
+   meat-eater or both? and A food chain) and read them together.
 5. Fox and rabbits: the children are rabbits, grazing on the floor. You are the fox, creeping. When you say "Fox!",
    every rabbit freezes. Ask: "Who is the predator? Who is the prey?" Let a child be the fox for a second turn.
 
 **Look for:** children saying "the fox is the predator" and "the rabbit is the prey" the right way round.
 
-**Swap:** Whole topic slide 80 (Meat-eater, predator and prey), then the fox-and-rabbits game.
+**Swap:** Whole topic slide 82 (Meat-eater, predator and prey), then the fox-and-rabbits game.
 
 ## Step 7 · Game: Burrow Dash (Easy)
 
@@ -205,7 +209,7 @@ and its mother.
 
 ## Step 11 · Remember: who eats what
 
-1. Open step 11: Whole topic slide 80 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
+1. Open step 11: Whole topic slide 82 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
    one?"
 2. Children turn to a partner and each tell one plant-eater and one meat-eater.
 3. Exit question, one child at a time: "A fox hunts a rabbit. Which one is the predator?" Or: "Is a cow a plant-eater
@@ -256,15 +260,15 @@ repeat; ask most about today's words (plant-eater, meat-eater, predator, gnaw, g
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-2" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 80 }` |
+| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 85 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "pigs" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "squirrel" }` · swap: `{ deck: "full", slide: 78 }` |
+| 4 | `{ video: "squirrel" }` · swap: `{ deck: "full", slide: 80 }` |
 | 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "food" }` · swap: `{ deck: "full", slide: 79 }` |
+| 6 | `{ words: "food" }` · swap: `{ deck: "full", slide: 81 }` |
 | 7 | `{ game: "dash", level: "easy" }` · swap: `{ mode: "sort", rule: "home-or-food", count: 10 }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ wordplay: 2 }` · swap: `{ phonics: "sight", week: 2 }` |
 | 10 | `{ knowledge: "life-cycle" }` · swap: `{ game: "nursery", level: "easy" }` |
-| 11 | `{ deck: "full", slide: 79 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 11 | `{ deck: "full", slide: 81 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "trace", item: "easy-04-pig" }` · `{ arts: "pixels", item: "pig" }` · `{ arts: "trace", item: "easy-05-rabbit" }` |

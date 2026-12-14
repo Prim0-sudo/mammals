@@ -1,5 +1,18 @@
 # Continue here — 9 December 2026
 
+## Six more missing ideas (14 Dec 2026, owner: "Add all six") — PUSHED
+
+An audit after warm/cold found six gaps. Mammals now teaches:
+- **grow**, **adult** and **life cycle** (end of Mothers & Young, Lesson 6) with slide "A mammal's life cycle".
+- **omnivore** and **food chain** (Food & Feeding, Lesson 8) with "Plant-eater, meat-eater or both?" and "A food chain"
+  (grass, rabbit, fox).
+- **migrate** (end of Senses & Survival, Lesson 15) with slide "Three ways through winter".
+- **endangered** (end of Animal Watching, Lesson 18) with slide "Mammals in danger"; an extinct question (mammoth).
+- Start here slide "What every mammal needs" (Lesson 1). 16 new quiz questions at the end of the bank.
+Also fixed: the warm-blooded renumbering had missed lesson lines starting "Slides" (capital S), so some pointed one
+slide early; all lesson numbers are now checked against slide ids, and quiz-slide mentions land on quiz slides.
+The robin quiz question moved to the end so the Other Animals quiz slides are as before.
+
 ## Warm-blooded added (14 Dec 2026, owner: "Yes, add all five") — PUSHED
 
 1. Word **warm-blooded**, last word in Bodies Up Close (375 words). Stand-in "picture coming" card until Codex art:

@@ -170,7 +170,7 @@ Lesson 18's warm-up checks them.
 
 **Look for:** children giving a "not a mammal" clue for each family, and knowing a spider is not an insect.
 
-**Swap:** the Whole topic deck from slide 120 (fire salamander, roach, goldfish and Atlantic salmon) to slide 123
+**Swap:** the Whole topic deck from slide 126 (fire salamander, roach, goldfish and Atlantic salmon) to slide 129
 (common earthworm, shore crab, common octopus and moon jellyfish). Read each name; the class says the clue, and the
 safe action for the bee and the jellyfish.
 
@@ -224,7 +224,7 @@ A second mammal song, standing up.
 
 **Look for:** children answering the questions on today's animals (fish breathe with gills; a spider has eight legs).
 
-**Swap:** the Whole topic deck, slides 124 and 125 (the two Other Animals quick checks): vote before you tap to
+**Swap:** the Whole topic deck, slides 130 and 131 (the two Other Animals quick checks): vote before you tap to
 reveal.
 
 ## Step 11 · Remember: how to spot a bat
@@ -288,11 +288,11 @@ standing class vote, as many questions as the class enjoys, on the fish, minibea
 | 3 | `{ mode: "wheel", group: "mammals", family: "bats" }` · swap: `{ video: "night" }` |
 | 4 | `{ deck: "bat-bird", slide: 0 }` · swap: `{ video: "bat-or-bird" }` |
 | 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 119 }` |
+| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 125 }` |
 | 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { collection: "lookalikes" } }` · swap: `{ game: "checkup", level: "hard" }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families", item: "short-o" }` |
-| 10 | `{ knowledge: "neighbours" }` · swap: `{ deck: "full", slide: 123 }` |
+| 10 | `{ knowledge: "neighbours" }` · swap: `{ deck: "full", slide: 129 }` |
 | 11 | `{ deck: "bat-bird", slide: 11 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "neighbours" } }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "mammal-or-not" }` · `{ video: "mammal-neighbours" }` · `{ arts: "trace", item: "easy-09-bat" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` · `{ game: "bat", level: "easy" }` |

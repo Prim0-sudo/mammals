@@ -120,7 +120,7 @@ Lesson 11 and names a mammal that lives there.
 
 **Look for:** children linking a season to a mammal (lambs in spring, nuts in autumn).
 
-**Swap:** open slide 112 (spring, summer, autumn and winter). Read each season, do its movement, and ask "What do
+**Swap:** open slide 118 (spring, summer, autumn and winter). Read each season, do its movement, and ask "What do
 mammals do now?"
 
 ## Step 5 · Storybook: The Polar Bear Cub's First Spring
@@ -171,7 +171,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Look for:** children comparing sizes (a pond is small, a lake is big, the ocean is very big).
 
-**Swap:** the Whole topic deck from slide 109 (snow is its last word) to slide 112. Read each word on slides 110 to 112
+**Swap:** the Whole topic deck from slide 115 (snow is its last word) to slide 118. Read each word on slides 116 to 118
 and do its action.
 
 ## Step 8 · Game: Burrow Dash
@@ -226,7 +226,7 @@ A second mammal song, standing up.
 
 **Look for:** children answering with a habitat word and giving a reason.
 
-**Swap:** the Whole topic deck, slides 113 and 114 (the two Habitats & Seasons quick checks): vote standing before you
+**Swap:** the Whole topic deck, slides 119 and 120 (the two Habitats & Seasons quick checks): vote standing before you
 tap to reveal.
 
 ## Step 12 · Topic close: Knowledge & Safety: Homes & Shelters
@@ -249,7 +249,7 @@ word and a child picks its picture.
 
 ## Step 13 · Remember the seasons
 
-1. Open step 13 (slide 112: spring, summer, autumn and winter).
+1. Open step 13 (slide 118: spring, summer, autumn and winter).
 2. Say the seasons in order together with the movements. Then say them again faster.
 3. Partner talk: one partner names a season; the other says one thing a mammal does then.
 4. Exit question, one child at a time: "What does a hedgehog do in winter?" or "Which mammal lives on the sea ice?"
@@ -300,15 +300,15 @@ many questions as the class enjoys, on the words taught in step 7 (snow to winte
 | 1 | `{ song: "hello-3" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "seals" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "mammals-through-the-year" }` · swap: `{ deck: "full", slide: 111 }` |
+| 4 | `{ video: "mammals-through-the-year" }` · swap: `{ deck: "full", slide: 117 }` |
 | 5 | `{ video: "polar-bear" }` · swap: `{ video: "arctic-fox" }` |
 | 6 | `{ song: "theme-5" }` |
-| 7 | `{ words: "habitats" }` · swap: `{ deck: "full", slide: 108 }` |
+| 7 | `{ words: "habitats" }` · swap: `{ deck: "full", slide: 114 }` |
 | 8 | `{ game: "dash", level: "easy" }` · swap: `{ game: "homes", level: "easy" }` |
 | 9 | `{ song: "theme-6" }` |
 | 10 | `{ phonics: "sight", week: 3 }` · swap: `{ phonics: "cvc" }` |
-| 11 | `{ knowledge: "habitats" }` · swap: `{ deck: "full", slide: 112 }` |
+| 11 | `{ knowledge: "habitats" }` · swap: `{ deck: "full", slide: 118 }` |
 | 12 | `{ knowledge: "homes" }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
-| 13 | `{ deck: "full", slide: 111 }` · swap: `{ media: "flashcards", scope: "habitats" }` |
+| 13 | `{ deck: "full", slide: 117 }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 14 | `{ song: "goodbye-3" }` |
 | Extras | `{ video: "hedgehog-sleep" }` · `{ arts: "trace", item: "easy-10-seal" }` · `{ arts: "trace", item: "hard-06-hedgehog-in-leaves" }` · `{ arts: "worksheets", item: "animal-homes" }` |

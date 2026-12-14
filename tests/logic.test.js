@@ -29,26 +29,26 @@ test("Complete topic passes the contract; menu order is enforced", () => {
   assert.throws(() => validateTopic(tiles), /Home tiles/);
 });
 test("The pictured words sit in the ten groups, in teaching order; empty groups show as Coming soon", () => {
-  assert.equal(topic.items.length, 375);
+  assert.equal(topic.items.length, 382);
   assert.equal(wordRows.length, new Set(wordRows.map((x) => x.id)).size);
   assert.ok(topic.items.every((x) => !Object.hasOwn(x, "tier")));
   assert.ok(topic.showEmptyGroups, "Groups with no words yet must still show");
   assert.deepEqual(topic.categories.map((c) => [c.id, topic.items.filter((x) => x.categoryId === c.id).length]), [
-    ["mammals", 188], ["body", 33], ["life-cycle", 18], ["food", 19], ["homes", 15],
-    ["movement", 20], ["survival", 15], ["habitats", 23], ["neighbours", 32], ["watching", 12],
+    ["mammals", 188], ["body", 33], ["life-cycle", 21], ["food", 21], ["homes", 15],
+    ["movement", 20], ["survival", 16], ["habitats", 23], ["neighbours", 32], ["watching", 13],
   ]);
   assert.ok(topic.categories.every((c) => c.image.startsWith("assets/topics/mammals/")), "Each group has a Mammals picture");
   const strict = structuredClone(topic);
   delete strict.showEmptyGroups;
   assert.doesNotThrow(() => validateTopic(strict), "Every group now has words, so the topic passes without showEmptyGroups");
 });
-test("The teaching-order file places all 375 planned words once, and the topic follows it", () => {
+test("The teaching-order file places all 382 planned words once, and the topic follows it", () => {
   assert.equal(groupRows.length, 10);
   const placed = Object.values(wordOrder).flat();
-  assert.equal(placed.length, 375);
-  assert.equal(new Set(placed).size, 375, "A word is placed twice");
+  assert.equal(placed.length, 382);
+  assert.equal(new Set(placed).size, 382, "A word is placed twice");
   assert.deepEqual(Object.keys(wordOrder), categoryOrder);
-  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [188, 33, 18, 19, 15, 20, 15, 23, 32, 12]);
+  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [188, 33, 21, 21, 15, 20, 16, 23, 32, 13]);
   for (const item of topic.items) assert.ok(groupOf[item.id], item.id + " is not in the teaching order");
   const rank = (id) => categoryOrder.indexOf(groupOf[id]) * 1000 + wordOrder[groupOf[id]].indexOf(id);
   const ranks = topic.items.map((x) => rank(x.id));

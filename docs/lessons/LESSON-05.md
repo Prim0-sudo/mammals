@@ -125,14 +125,14 @@ baby? How does the mother look after her calf?"
 
 1. Open step 5. It opens Media > Presentation > Whole topic at slide 67 (Mothers & Young): "See how baby mammals are
    born, fed and grow."
-2. **Slide 67** (mother, baby, born, egg): "Who is the mother? Who is the baby? Show me how the mother holds her baby."
+2. **Slide 68** (mother, baby, born, egg): "Who is the mother? Who is the baby? Show me how the mother holds her baby."
    Everyone rocks a baby. "Look at the foal in the straw. It was just born." "Who lays eggs?" (birds, snakes, fish)
    "Is a chick a mammal?" (no: it hatches, and its mum has no milk)
-3. **Slide 68** (milk, feed, litter, kitten): "What is the calf drinking?" "How many piglets can you count?" Count
+3. **Slide 69** (milk, feed, litter, kitten): "What is the calf drinking?" "How many piglets can you count?" Count
    together. "All those piglets were born to one mother at the same time. That is a litter."
-4. **Slides 69 to 71** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). "We will
+4. **Slides 70 to 72** show more baby names (puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey). "We will
    learn these next lesson. Which ones do you know already?"
-5. **Slides 72 and 73** are quick checks: "What is a young cat called?" and "What is a young dog called?" Everyone
+5. **Slides 75 and 76** are quick checks: "What is a young cat called?" and "What is a young dog called?" Everyone
    stands and chooses with the moves, as in step 2; tap once to show the answer.
 
 **Look for:** children counting the litter and naming the mother and the baby.

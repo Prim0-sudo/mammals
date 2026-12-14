@@ -63,11 +63,11 @@ export const wordOrder = {
     "horn", "antlers", "tusk", "trunk",
     "pouch", "flipper", "fin", "blowhole", "warm-blooded",
   ],
-  "life-cycle": ["mother", "baby", "born", "egg", "milk", "feed", "litter", "kitten", "puppy", "calf", "lamb", "kid", "piglet", "foal", "fawn", "cub", "pup", "joey"],
-  food: ["grass", "hay", "bamboo", "leaf", "fruit", "berries", "seed", "nuts", "seagrass", "krill", "water", "chew", "graze", "gnaw", "drink", "plant-eater", "meat-eater", "predator", "prey"],
+  "life-cycle": ["mother", "baby", "born", "egg", "milk", "feed", "litter", "kitten", "puppy", "calf", "lamb", "kid", "piglet", "foal", "fawn", "cub", "pup", "joey", "grow", "adult", "life-cycle"],
+  food: ["grass", "hay", "bamboo", "leaf", "fruit", "berries", "seed", "nuts", "seagrass", "krill", "water", "chew", "graze", "gnaw", "drink", "plant-eater", "meat-eater", "omnivore", "predator", "prey", "food-chain"],
   homes: ["burrow", "warren", "sett", "den", "holt", "cave", "roost", "nest", "drey", "tree-hollow", "lodge", "hutch", "kennel", "stable", "barn"],
   movement: ["walk", "wade", "run", "gallop", "scamper", "hop", "jump", "pounce", "climb", "swing", "hang", "stretch", "carry", "dig", "swim", "paddle", "dive", "float", "glide", "fly"],
-  survival: ["sniff", "listen", "breathe", "groom", "hide", "camouflage", "curl-up", "lookout", "herd", "pack", "roar", "howl", "sleep", "nocturnal", "hibernate"],
+  survival: ["sniff", "listen", "breathe", "groom", "hide", "camouflage", "curl-up", "lookout", "herd", "pack", "roar", "howl", "sleep", "nocturnal", "hibernate", "migrate"],
   habitats: ["habitat", "land", "forest", "rainforest", "branch", "hedge", "garden", "farm", "grassland", "mountain", "desert", "snow", "river", "lake", "pond", "beach", "ocean", "ocean-floor", "sea-ice", "spring", "summer", "autumn", "winter"],
   neighbours: [
     "bird", "robin", "owl", "eagle", "duck", "chicken", "penguin",
@@ -77,7 +77,7 @@ export const wordOrder = {
     "ant", "bee", "butterfly", "ladybird", "spider", "snail", "worm",
     "crab", "octopus", "jellyfish",
   ],
-  watching: ["grown-up", "quiet", "stay-back", "gentle", "binoculars", "wildlife-hide", "notebook", "field-guide", "footprint", "droppings", "trail-camera", "wash-hands"],
+  watching: ["grown-up", "quiet", "stay-back", "gentle", "binoculars", "wildlife-hide", "notebook", "field-guide", "footprint", "droppings", "trail-camera", "wash-hands", "endangered"],
 };
 
 // Which group a word belongs to, from the lists above.

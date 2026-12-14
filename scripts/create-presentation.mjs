@@ -79,6 +79,22 @@ function slideSets(list) {
   return sets;
 }
 
+// Six missing ideas (owner, 14 Dec 2026): concept slides placed after a group's word slides, before its quick checks.
+const chain = (items, after) => `<div style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:20px;flex:1">${items.map(([id, label]) => `<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:300px"><div style="background:${C.cream};border:2px solid ${C.line};border-radius:28px;padding:16px">${img(pic(id), byId.get(id)?.imageAlt || label, 230)}</div><p style="font-size:32px;font-weight:700;text-align:center">${esc(label)}</p></div>`).join(`<p style="font-size:72px;font-weight:700;color:${C.head}">→</p>`)}</div>${after ? `<p style="font-size:32px;font-weight:600;text-align:center;color:${C.head}">${esc(after)}</p>` : ""}`;
+const note = (text) => `<p style="font-size:32px;font-weight:600;text-align:center;color:${C.head}">${esc(text)}</p>`;
+const EXTRA = {
+  "life-cycle": [["life-cycle-circle", "A mammal's life cycle", "Point along the arrows: a lamb is born, grows into an adult sheep, then has lambs of its own. Ask: what happens to the new lambs? (they grow up, and it all starts again) Act it out: curl up small like a baby, grow up tall, then rock a pretend baby.",
+    page(C.mint, heading("Mothers & Young", "A mammal's life cycle") + chain([["lamb", "Baby lamb"], ["sheep", "Adult sheep"], ["lamb", "Her new lamb"]], "The babies grow up, and the cycle starts again ↻"))]],
+  food: [["eats-both", "Plant-eater, meat-eater or both?", "Some mammals eat plants, some eat other animals, and some eat both: they are omnivores. Ask: what do you eat? Most people eat both, so we are omnivores too.",
+    page(C.paper, heading("Food & Feeding", "Plant-eater, meat-eater or both?") + tiles([["cow", "Plant-eater: a cow eats grass"], ["lion", "Meat-eater: a lion eats meat"], ["bear", "Omnivore: a bear eats both"]].map(([id, label]) => [pic(id), label]), 440, 300))],
+    ["food-chain-row", "A food chain", "Read the chain from left to right: grass is eaten by a rabbit, and the rabbit is eaten by a fox. Make a human chain: three children hold hands, and each says what they eat.",
+    page(C.mint, heading("Food & Feeding", "A food chain") + chain([["grass", "Grass"], ["rabbit", "Rabbit"], ["fox", "Fox"]], "Each one is eaten by the next. Food chains start with a plant."))]],
+  survival: [["winter-ways", "Three ways through winter", "Winter is cold and food is hard to find. Some mammals hibernate, some migrate to warmer places, and some grow a thick winter coat. Act each one out: curl up asleep, walk a long way on the spot, hug yourself in a warm coat.",
+    page(C.paper, heading("Senses & Survival", "Three ways through winter") + tiles([["hibernate", "Hibernate: sleep all winter"], ["migrate", "Migrate: travel somewhere warmer"], ["arctic-fox", "Grow a thick winter coat"]].map(([id, label]) => [pic(id), label]), 440, 300))]],
+  watching: [["endangered-mammals", "Mammals in danger", "Endangered means so few are left that the animal could die out for ever. These mammals are endangered. Ask: how can we help? (protect their forests and seas, keep wild places clean) Extinct means none are left at all, like the woolly mammoth.",
+    page(C.paper, heading("Animal Watching", "Mammals in danger") + tiles([["tiger", "Tiger"], ["orangutan", "Orangutan"], ["blue-whale", "Blue whale"], ["elephant", "African elephant"]].map(([id, label]) => [pic(id), label]), 340, 240) + note("We help when we protect their wild homes and keep wild places clean."))]],
+};
+
 groups.forEach((g, gi) => {
   const short = g.id;
   add(`${short}-intro`, g.label, `${g.description} As we meet each word, ask the class what they already know about it.`,
@@ -90,6 +106,7 @@ groups.forEach((g, gi) => {
     add(`${short}-${i / 4 + 1}`, title[0].toUpperCase() + title.slice(1), set.map((w) => `${w.name[0].toUpperCase() + w.name.slice(1)}: ${w.definition}`).join("\n"),
       page(C.paper, heading(g.label, title[0].toUpperCase() + title.slice(1)) + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${cards}</div>`));
   });
+  (EXTRA[g.id] || []).forEach(([id, title, notes, html]) => add(id, title, notes, html));
   questions.filter((q) => q.groupId === g.id && !q.safe).slice(0, 2).forEach((q, qi) => quickCheck(`${short}-q${qi + 1}`, q));
 });
 
@@ -141,6 +158,9 @@ isIt("human", "a person", true, "We are mammals too! We have hair, breathe air, 
 const column = (title, rows, bg, ink) => `<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:${bg};border-radius:32px;padding:24px 36px"><p style="font-size:40px;font-weight:700;color:${ink}">${esc(title)}</p>${rows.map(([id, label]) => `<div style="display:flex;flex-direction:row;align-items:center;gap:20px">${img(pic(id), w(id).imageAlt, 76)}<p style="font-size:34px;font-weight:600;color:${ink}">${esc(label)}</p></div>`).join("")}</div>`;
 addIntro("every-most", "Every mammal, most mammals", "Every mammal has hair or fur, a backbone and lungs, feeds its babies milk and is warm-blooded: those are the clues that make it a mammal. Most mammals are also born, not hatched, have four legs and live on land, but not every one: a platypus lays eggs, a whale has flippers and no legs, and a bat flies. Ask: is every mammal born? (no, most are; the platypus hatches from an egg) Is a bird warm-blooded? (yes, but it is not a mammal: it has feathers)",
   page(C.mint, heading("Every and most", "Every mammal, most mammals") + `<div style="display:flex;flex-direction:row;gap:40px;flex:1">${column("Every mammal has…", [["fur", "Hair or fur"], ["backbone", "A backbone"], ["lungs", "Lungs to breathe air"], ["milk", "Milk for its babies"], ["warm-blooded", "A warm-blooded body"]], C.dark, C.cream)}${column("Most mammals…", [["baby", "are born, not hatched"], ["lion", "have four legs"], ["land", "live on land"]], C.cream, C.head)}</div>`, "72px 128px 72px"));
+// What every animal needs (owner, 14 Dec 2026).
+addIntro("needs", "What every mammal needs", "Every living thing needs things to stay alive. Point to each: food, water, air and a safe home. Ask: what do YOU need? The same things, because we are mammals too!",
+  page(C.paper, heading("Staying alive", "What every mammal needs") + tiles([["berries", "Food"], ["water", "Water to drink"], ["lungs", "Air to breathe"], ["burrow", "A safe home"]].map(([id, label]) => [pic(id), label]), 320, 220)));
 addIntro("remember", "Remember the clues", "Say the four clues together, then the bonus clue. Then open the whole topic to meet all the mammal words.",
   page(C.mint, heading("Looking back", "A mammal has…") + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">${[["fur", "Hair or fur"], ["backbone", "A backbone"], ["lungs", "Lungs to breathe air"], ["milk", "Babies that drink milk"], ["arctic-fox", "Bonus: warm-blooded"]].map(([id, label]) => `<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:${C.cream};border:2px solid ${C.line};border-radius:24px;padding:16px">${img(pic(id), w(id).imageAlt, 130)}<p style="font-size:40px;font-weight:600;color:${C.head}">${esc(label)}</p></div>`).join("")}<div style="display:flex;align-items:center;justify-content:center;background:${C.dark};border-radius:24px;padding:16px"><p style="font-size:36px;font-weight:700;color:${C.cream};text-align:center">Next: Mammals, the whole topic</p></div></div>`));
 

@@ -70,7 +70,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 **Look for:** children answering the baby names that were new yesterday.
 
-**Swap:** Whole topic slides 73 and 74, the two Mothers & Young quick checks ("What is a young cat called?" and "What
+**Swap:** Whole topic slides 75 and 76, the two Mothers & Young quick checks ("What is a young cat called?" and "What
 is a young dog called?"). Choose with the moves, then tap once to show the answer. Then play the mother-and-baby
 calling game: you say a mother, the class calls out her baby.
 
@@ -122,13 +122,13 @@ food.
 
 **Purpose:** see today's food words with clear pictures, straight after the video.
 
-1. Open step 5. It opens Media > Presentation > Whole topic at slide 75 (Food & Feeding). Ask what the class already
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 77 (Food & Feeding). Ask what the class already
    knows: "What does your pet eat?"
-2. Slides 75, 76 and 77 show the food words four at a time. Read each word and point to its picture. Children do a
+2. Slides 78, 79 and 80 show the food words four at a time. Read each word and point to its picture. Children do a
    quick action for each: munch (grass), stretch up (leaf), crack and nibble (nuts), slurp (water).
-3. Slides 78 and 79 (graze, gnaw, drink, plant-eater, meat-eater, predator, prey) are tomorrow's words. Show them as a
-   sneak peek, or use **Jump to** for slides 81 and 82.
-4. Slides 80 and 81 are quick checks ("What does a cow eat?" and "Where does a dugong find seagrass to eat?").
+3. Slides 81 and 82 (graze, gnaw, drink, plant-eater, meat-eater, predator, prey) are tomorrow's words. Show them as a
+   sneak peek, or use **Jump to** for slides 86 and 87.
+4. Slides 86 and 87 are quick checks ("What does a cow eat?" and "Where does a dugong find seagrass to eat?").
    Everyone stands and chooses with the moves, as in step 2; tap once to show the answer.
 
 **Look for:** children doing the action and naming an animal that eats the food.
@@ -205,7 +205,7 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember the food
 
-1. Open step 11: Whole topic slide 76 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
+1. Open step 11: Whole topic slide 78 (Grass, hay, bamboo and leaf). Ask: "What does a cow eat? A giraffe? A panda?"
 2. Children turn to a partner and each tell one animal and its food.
 3. Exit question, one child at a time: "What did you eat today? Did you eat a plant?" Then: "What does every mammal
    need to drink?" (water)
@@ -255,15 +255,15 @@ sneak peek at tomorrow's words.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "life-cycle" }` · swap: `{ deck: "full", slide: 72 }` |
+| 2 | `{ knowledge: "life-cycle" }` · swap: `{ deck: "full", slide: 74 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "giraffes" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "what-mammals-eat" }` · swap: `{ media: "flashcards", scope: "food" }` |
-| 5 | `{ deck: "full", slide: 74 }` · swap: `{ video: "what-mammals-eat" }` |
+| 5 | `{ deck: "full", slide: 76 }` · swap: `{ video: "what-mammals-eat" }` |
 | 6 | `{ song: "theme-1" }` |
 | 7 | `{ words: "food" }` · swap: `{ media: "flashcards", scope: "food" }` |
 | 8 | `{ mode: "flip", group: "food", count: 10 }` · swap: `{ mode: "wheel", group: "food" }` |
 | 9 | `{ song: "theme-2" }` |
 | 10 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
-| 11 | `{ deck: "full", slide: 75 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 11 | `{ deck: "full", slide: 77 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "trace", item: "medium-05-giraffe" }` · `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "pixels", item: "rabbit" }` · `{ arts: "worksheets", item: "match-the-words" }` |

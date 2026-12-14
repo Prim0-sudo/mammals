@@ -70,7 +70,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 **Look for:** children who choose quickly and can give the reason, and those who copy their neighbours. Ask the second
 group first next time.
 
-**Swap:** the Whole topic deck from slide 100 (sniff, listen, breathe, groom) to slide 103 (sleep, nocturnal,
+**Swap:** the Whole topic deck from slide 105 (sniff, listen, breathe, groom) to slide 108 (sleep, nocturnal,
 hibernate).
 Point to a picture; the class says the word and does its action.
 
@@ -163,7 +163,7 @@ warm-up checks them.
 **Look for:** children giving the "not a mammal" clue: feathers, lays eggs, dry scales, starts as a tadpole, no milk
 for the babies.
 
-**Swap:** the Whole topic deck from slide 116 (house sparrow, robin, barn owl and golden eagle) to slide 120, which
+**Swap:** the Whole topic deck from slide 122 (house sparrow, robin, barn owl and golden eagle) to slide 126, which
 starts with fire salamander. Read each name; the class says "fur or feathers?", "fur or scales?" or "dry or damp
 skin?" for each.
 
@@ -262,11 +262,11 @@ mammal and a shark is a fish.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "survival" }` · swap: `{ deck: "full", slide: 99 }` |
+| 2 | `{ knowledge: "survival" }` · swap: `{ deck: "full", slide: 104 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "whales" }` · swap: `{ video: "whale" }` |
 | 4 | `{ deck: "lookalike", slide: 0 }` · swap: `{ video: "dolphin-or-shark" }` |
 | 5 | `{ song: "theme-1" }` |
-| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 115 }` |
+| 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 121 }` |
 | 7 | `{ game: "checkup", level: "medium" }` · swap: `{ arts: "worksheets", item: "mammal-or-not" }` |
 | 8 | `{ song: "theme-2" }` |
 | 9 | `{ phonics: "sight", week: 4 }` · swap: `{ wordplay: 4 }` |

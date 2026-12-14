@@ -2,7 +2,7 @@
 
 The step table is what the app shows as buttons; the step details are the teacher PDF.
 
-**Topic lesson:** 2. Mothers and young · **New words:** Mothers & Young (last part: puppy to joey) · **Sight words:** Week 2
+**Topic lesson:** 2. Mothers and young · **New words:** Mothers & Young (last part: puppy to life cycle) · **Sight words:** Week 2
 
 ## Objectives
 
@@ -27,7 +27,7 @@ By the end of the lesson, children can:
 
 ## Key words
 
-puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey, mother, milk, pouch
+puppy, calf, lamb, kid, piglet, foal, fawn, cub, pup, joey, grow, adult, life cycle, mother, milk, pouch
 
 ## Steps
 
@@ -146,7 +146,12 @@ Everyone stands up. Play a mammal song and move to it.
    - **cub:** "This is a bear cub. Which other animals have cubs?" (lions, foxes, badgers)
    - **pup:** "This seal pup is fluffy. A young dog can be called a pup too."
    - **joey:** "Where does a joey grow?" (in its mother's pouch) Hop!
-4. Joey is the last card: the Mothers & Young words are now finished.
+   - **grow:** start crouched small and slowly grow up tall. "Every baby grows. What will a cub grow into?" (a lion)
+   - **adult:** stand tall and strong. "An adult is fully grown. Is a lamb an adult?" (no, a sheep is)
+   - **life cycle:** draw a big circle in the air. Show slide 74 (A mammal's life cycle): "A lamb is born, grows into a
+     sheep, then has lambs of its own, so it goes round and round." Act it out: curl up small, grow tall, rock a
+     pretend baby.
+4. Life cycle is the last card: the Mothers & Young words are now finished.
 5. Quick game to finish: you say a mother, the class calls out her baby. "Cow!" (calf) "Sheep!" (lamb) "Horse!"
    (foal) "Goat!" (kid) "Kangaroo!" (joey)
 
@@ -154,7 +159,8 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Big question:** "A cow, a whale and an elephant all have a calf. Does the baby's name tell us its family?"
 
-**Swap:** Whole topic slides 70 to 72 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup and joey). Read
+**Swap:** Whole topic slides 70 to 74 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup, joey, grow and
+adult · Life cycle · A mammal's life cycle). Read
 each word, then play the mother-and-baby calling game.
 
 ## Step 7 · Worksheet: Mothers and babies

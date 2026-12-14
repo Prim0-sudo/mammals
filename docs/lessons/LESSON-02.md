@@ -133,7 +133,7 @@ do? Its paws? Its tail?" (felt the way in the dark; crept quietly; helped it bal
    - Slide 61: "Which animal has a hump?" (camel) "Who has a mane?" (lion)
    - Slide 62: "A goat has horns. A deer has antlers. Which ones look like branches?"
    - Slide 63: "What does a kangaroo carry in her pouch?" (her joey)
-3. Slides 64 and 65 are quick checks (backbone, lungs). Everyone stands. Read the question and point to each answer
+3. Slides 65 and 66 are quick checks (backbone, lungs). Everyone stands. Read the question and point to each answer
    with its move, as in step 2; children make the move for their answer, then tap once to show the answer.
 4. Leading questions for a stuck class: "Feel your back. Is it soft all the way down, or can you feel bones?" "Do
    mammals breathe with gills, like fish, or with lungs?"

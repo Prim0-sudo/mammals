@@ -91,7 +91,9 @@ big question: "Today we are going to find out: what is a mammal?"
    answer.
 4. Slide 14, every mammal and most mammals: read the two lists together. Ask: "Is every mammal born?" (no, most are;
    a platypus hatches from an egg) "Does every mammal have four legs?" (no, a whale has flippers)
-5. If a child is unsure, ask a leading question: "Does a penguin have fur, or feathers?" "Does a baby whale drink
+5. Slide 15, what every mammal needs: point to food, water, air and a safe home. "What do YOU need?" (the same
+   things, because we are mammals too!) Pretend to eat, drink, take a big breath, then curl up safe at home.
+6. If a child is unsure, ask a leading question: "Does a penguin have fur, or feathers?" "Does a baby whale drink
    milk?"
 
 **Look for:** children giving a reason, not only a thumb.
@@ -211,6 +213,6 @@ as the class enjoys, on the words taught in step 5.
 | 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |
 | 7 | `{ song: "theme-2" }` |
 | 8 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
-| 9 | `{ deck: "intro", slide: 14 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
+| 9 | `{ deck: "intro", slide: 15 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
 | 10 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "worksheets", item: "label-the-mammal" }` · `{ arts: "trace", item: "easy-03-cat" }` · `{ arts: "pixels", item: "fox" }` · `{ craft: "paper-plate-lion" }` |

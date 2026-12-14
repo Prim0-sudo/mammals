@@ -63,10 +63,10 @@ be animal watchers. Today we find out how to keep the animals safe, and ourselve
 **Purpose:** recall yesterday's Animal Watching words. This is not a Knowledge round: the Staying Safe card in step 8
 already asks most of the Animal Watching questions.
 
-1. Open step 2 (Whole topic slide 127: grown-up, quiet, stay back and gentle). Everyone stands.
+1. Open step 2 (Whole topic slide 133: grown-up, quiet, stay back and gentle). Everyone stands.
 2. Point to each picture. The class says the word and does yesterday's action, then a child says why it matters:
    - grown-up (hold a partner's hand), quiet (finger to lips), stay back (two steps back), gentle (stroke your arm).
-3. Tap Next to slide 128 (binoculars, wildlife hide, notebook, field guide) and slide 129 (footprint, droppings,
+3. Tap Next to slide 134 (binoculars, wildlife hide, notebook, field guide) and slide 135 (footprint, droppings,
    trail camera, wash hands). Same again: word, action, why. "Why do we never touch droppings?" "When do we wash our
    hands?"
 4. If the class is stuck, lead with the action: "Show me binoculars. What do they help us do?"
@@ -121,9 +121,9 @@ we watch a squirrel in the park without scaring it?"
 
 **Purpose:** teach the wildlife watcher rules, and why each keeps animals and children safe.
 
-1. Open step 5 (Whole topic deck, slide 132). Read the title: "How to watch mammals kindly, from a safe distance."
+1. Open step 5 (Whole topic deck, slide 140). Read the title: "How to watch mammals kindly, from a safe distance."
    Say: "Most mammals we meet are gentle. But wild animals are not pets, and farm animals are big and strong."
-2. Tap Next to slide 133, **Wildlife watcher rules**. Take one rule at a time, with an action and a "why":
+2. Tap Next to slide 141, **Wildlife watcher rules**. Take one rule at a time, with an action and a "why":
    - **Watch from a distance. Use binoculars to look closer.** Step back, then make binoculars. "Why?" (The animal
      feels safe, and so do we.)
    - **Never touch or feed wild animals.** Hands behind your back. "Why not feed them?" (They find their own food, and
@@ -141,7 +141,7 @@ we watch a squirrel in the park without scaring it?"
    - "We run up to a deer to stroke it." (Not safe: stay back and watch.)
    - "We see a dog in the park and ask the owner and our grown-up before we stroke it." (safe)
    - "We give our sandwich to a fox." (Not safe: wild animals need their own food.)
-4. Leave slides 134 to 146 for now: they ask the same questions as the Staying Safe card in step 8.
+4. Leave slides 142 to 154 for now: they ask the same questions as the Staying Safe card in step 8.
 
 **Look for:** children giving the "instead" (stay back, tell a grown-up, ask first), not only "no".
 
@@ -191,7 +191,7 @@ word and a child picks its picture.
 
 **Look for:** children choosing "tell a grown-up" and "stay back" quickly, and explaining why.
 
-**Swap:** the Whole topic deck, slides 134 to 146 (the thirteen Staying safe quick checks). Vote standing before you
+**Swap:** the Whole topic deck, slides 142 to 154 (the thirteen Staying safe quick checks). Vote standing before you
 tap to reveal.
 
 ## Step 9 · Song break
@@ -221,7 +221,7 @@ the p to t … hot! That is in our -ot family." "dog, change the g to t … dot!
 
 ## Step 11 · Remember: wildlife watcher rules
 
-1. Open step 11 (slide 133, **Wildlife watcher rules**).
+1. Open step 11 (slide 141, **Wildlife watcher rules**).
 2. Say the rules together with the actions, in a whisper, like watchers: stay back, binoculars, hands behind your back,
    leave the baby, walk calmly with a grown-up, be still, wash hands.
 3. Children turn to a partner and each tell one rule and why.
@@ -276,15 +276,15 @@ touching any animal."
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ deck: "full", slide: 126 }` · swap: `{ media: "flashcards", scope: "watching" }` |
+| 2 | `{ deck: "full", slide: 132 }` · swap: `{ media: "flashcards", scope: "watching" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "rodents" }` · swap: `{ video: "squirrel" }` |
 | 4 | `{ video: "watcher" }` · swap: `{ arts: "trace", item: "hard-03-badger-at-its-sett" }` |
-| 5 | `{ deck: "full", slide: 131 }` · swap: `{ video: "be-a-mammal-watcher" }` |
+| 5 | `{ deck: "full", slide: 139 }` · swap: `{ video: "be-a-mammal-watcher" }` |
 | 6 | `{ song: "theme-1" }` |
 | 7 | `{ mode: "flip", group: "watching", count: 10 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "watching" } }` |
-| 8 | `{ knowledge: "safety" }` · swap: `{ deck: "full", slide: 133 }` |
+| 8 | `{ knowledge: "safety" }` · swap: `{ deck: "full", slide: 141 }` |
 | 9 | `{ song: "theme-2" }` |
 | 10 | `{ phonics: "words", word: "spots" }` · swap: `{ phonics: "cvc" }` |
-| 11 | `{ deck: "full", slide: 132 }` · swap: `{ video: "be-a-mammal-watcher" }` |
+| 11 | `{ deck: "full", slide: 140 }` · swap: `{ video: "be-a-mammal-watcher" }` |
 | 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "trace", item: "easy-01-mouse" }` · `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "pixels", item: "mouse" }` |

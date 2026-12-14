@@ -126,7 +126,10 @@ lamb|A young sheep.|A white lamb standing on a patch of grass.|The lamb has wool
 kid|A young goat.|A brown and white young goat standing on a patch of grass.|The kid can jump.
 foal|A young horse or another young member of the horse family.|A long-legged chestnut foal standing on a patch of grass.|The foal has long legs.
 cub|A young bear, lion or some other wild mammals.|A brown bear cub standing on a patch of grass.|The bear cub has thick fur.
-joey|A young kangaroo or another young marsupial.|A young kangaroo sitting up on a patch of grass, out of the pouch.|The joey can hop.`,
+joey|A young kangaroo or another young marsupial.|A young kangaroo sitting up on a patch of grass, out of the pouch.|The joey can hop.
+grow|To get bigger and older.|A lion cub standing beside its big mother, showing how much it will grow.|A cub grows into a lion.
+adult|An animal that is fully grown.|A grown-up red deer stag standing tall in a meadow.|The adult deer is big and strong.
+life cycle|The circle of a mammal's life: it is born as a baby, grows into an adult, then has babies of its own, so it all starts again.|A simple circle of arrows joining a newborn lamb, a young lamb, an adult sheep and a ewe with her new lamb.|A lamb grows into a sheep and has lambs: that is a life cycle.`,
  neighbours: `house sparrow|A small brown and grey bird that lives near people's homes.|A house sparrow perched side-on on a short twig, its wings folded.|A house sparrow has feathers.
 robin|A small brown bird with an orange-red chest.|A robin with its orange-red chest, perched on a small mossy stump.|The robin sings in the garden.
 barn owl|A bird with big eyes and soft feathers that hunts mostly at night.|A barn owl with its pale heart-shaped face, perched on a branch.|The barn owl has big eyes.
@@ -170,7 +173,8 @@ field guide|A book that helps you name the animals you see.|An open field guide 
 footprint|A mark a foot or paw leaves in mud or snow; also called a track.|A large paw print pressed into soft brown mud.|We found a footprint in the mud.
 droppings|An animal's poo.|A small pile of round brown animal droppings on the grass.|Do not touch droppings.
 trail camera|A camera fixed to a tree that takes pictures when an animal walks past.|A camouflage-coloured trail camera strapped to a tree trunk.|The trail camera saw a fox.
-wash hands|Clean our hands with soap and water.|Two soapy hands being washed under a running tap.|Wash your hands after the farm.`,
+wash hands|Clean our hands with soap and water.|Two soapy hands being washed under a running tap.|Wash your hands after the farm.
+endangered|So few are left that the animal could die out for ever. Endangered animals need people to protect them.|A tiger walking through tall grass in a forest.|The tiger is endangered.`,
  homes: `warren|Lots of rabbit burrows joined together under the ground.|A cut-away view of a rabbit warren, with two rabbits resting in tunnels under the grass.|Rabbits live in a warren.
 sett|A badger's home of tunnels and rooms under the ground.|A badger looking out of its sett, a large hole in an earth bank under tree roots.|The badger sleeps in its sett.
 holt|An otter's den in a riverbank.|An otter resting in its holt, a hollow among tree roots beside the water.|The otter rests in its holt.
@@ -191,7 +195,8 @@ herd|A big group of animals, such as zebras or cows, that live together.|A herd 
 roar|A loud, deep sound, like a lion's.|A lion standing with its mouth wide open in a big roar.|The lion gives a big roar.
 howl|A long, loud cry, like a wolf's.|A grey wolf sitting with its muzzle pointed up to the sky as it howls.|The wolf howls at night.
 nocturnal|Awake at night and asleep in the day.|A badger walking on the grass at night, with a full moon above.|Badgers are nocturnal.
-hibernate|Sleep very deeply all through the winter.|A hedgehog curled up asleep in a nest of frosty leaves.|The hedgehog hibernates in winter.`,
+hibernate|Sleep very deeply all through the winter.|A hedgehog curled up asleep in a nest of frosty leaves.|The hedgehog hibernates in winter.
+migrate|To travel a long way at the same time each year, to find food or warmth or to have babies.|A long line of wildebeest crossing a wide grassy plain.|Wildebeest migrate across the plains.`,
  homes2: `roost|A place where bats rest and sleep.|Five bats hanging upside down under a wooden roof, their roost.|The bats sleep in the roost.`,
  mammals2: `arctic fox|A fox of the far north whose thick coat turns white in winter.|A white arctic fox standing side-on, with thick fur and a bushy tail.|The arctic fox has thick fur.
 olive baboon|A big monkey that lives in groups and spends a lot of time on the ground.|An olive-brown baboon walking on all fours, its tail curved up behind.|The olive baboon sits on a rock.
@@ -251,8 +256,10 @@ krill|Tiny sea animals like shrimps that many whales eat.|Three pink, see-throug
 nuts|Seeds with hard shells, such as hazelnuts and acorns.|A small pile of hazelnuts and acorns.|The squirrel hides nuts.
 plant-eater|An animal that eats only plants.|A brown rabbit sitting in the grass, nibbling a dandelion leaf.|A rabbit is a plant-eater.
 meat-eater|An animal that eats other animals.|A grey seal in the water with a fish in its mouth.|A seal is a meat-eater.
+omnivore|An animal that eats both plants and meat.|A brown bear standing in a river holding a salmon, with berry bushes on the bank.|A bear is an omnivore.
 predator|An animal that hunts other animals for food.|A red fox creeping low through the grass, eyes fixed ahead.|The fox is a predator.
-prey|An animal that is hunted by another animal.|A brown rabbit sitting up, alert, with its ears raised.|The rabbit is prey for the fox.`,
+prey|An animal that is hunted by another animal.|A brown rabbit sitting up, alert, with its ears raised.|The rabbit is prey for the fox.
+food chain|A line that shows who eats what: grass is eaten by a rabbit, and the rabbit is eaten by a fox.|Grass, a rabbit and a fox in a row with arrows between them.|Grass, a rabbit and a fox make a food chain.`,
  batch9: `wade|Walk through shallow water.|A moose standing knee-deep in a pond.|The moose wades into the lake.
 gallop|Run very fast, like a horse.|A chestnut horse galloping, all four hooves off the ground.|The horse gallops in the field.
 scamper|Run with quick, small steps.|A small brown mouse running along a mossy log.|The mouse scampers away.

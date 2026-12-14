@@ -75,7 +75,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 **Look for:** children naming the home from the animal, and the animal from the home.
 
-**Swap:** Whole topic slides 88 and 89, the two Homes & Shelters quick checks ("What is a burrow?" and "Where do wild
+**Swap:** Whole topic slides 93 and 94, the two Homes & Shelters quick checks ("What is a burrow?" and "Where do wild
 rabbits live?"). Choose with the moves, then tap once to show the answer.
 
 ## Step 3 · Picture Pick: Horse family
@@ -195,7 +195,7 @@ the oldest.
 
 ## Step 10 · Remember: wild homes and homes people build
 
-1. Open step 10: Whole topic slide 87 (Hutch, kennel, stable and barn). Ask: "Who built these homes: the animals, or
+1. Open step 10: Whole topic slide 92 (Hutch, kennel, stable and barn). Ask: "Who built these homes: the animals, or
    people?"
 2. Children turn to a partner and each tell one home an animal makes and one home people build.
 3. Exit question, one child at a time: "Where does a pet rabbit sleep? Where does a wild rabbit live?" (a hutch; a
@@ -249,7 +249,7 @@ today.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "homes" }` · swap: `{ deck: "full", slide: 87 }` |
+| 2 | `{ knowledge: "homes" }` · swap: `{ deck: "full", slide: 92 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "horses" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "badger-year" }` · swap: `{ video: "hedgehog-sleep" }` |
 | 5 | `{ song: "theme-1" }` |
@@ -257,6 +257,6 @@ today.
 | 7 | `{ game: "homes", level: "medium" }` · swap: `{ mode: "flip", group: "homes", count: 10 }` |
 | 8 | `{ song: "theme-2" }` |
 | 9 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
-| 10 | `{ deck: "full", slide: 86 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
+| 10 | `{ deck: "full", slide: 91 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
 | 11 | `{ song: "goodbye-1" }` |
 | Extras | `{ game: "homes", level: "hard" }` · `{ arts: "trace", item: "hard-02-farm-friends" }` · `{ arts: "trace", item: "hard-04-beaver-lodge" }` · `{ arts: "trace", item: "medium-08-zebra" }` · `{ arts: "worksheets", item: "animal-homes" }` |
