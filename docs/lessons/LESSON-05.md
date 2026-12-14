@@ -36,7 +36,7 @@ mother, baby, born, egg, milk, feed, litter, kitten (and pouch, joey from this w
 | 4 | Video: Mammal babies | Storybook: The Whale and Her Calf |
 | 5 | Slides: Mothers & Young | Mothers & Young flashcards (on screen) |
 | 6 | Song break | — |
-| 7 | Meet the Words: Mothers & Young | Slides: Mothers & Young (slides 67 and 68) |
+| 7 | Meet the Words: Mothers & Young | Slides: Mothers & Young (slides 68 and 69) |
 | 8 | Game: Nursery Round-up (Easy) | Worksheet: Mothers and babies |
 | 9 | Song break | — |
 | 10 | Sight words: Week 1 | Word Play: Week 1 |
@@ -123,7 +123,7 @@ baby? How does the mother look after her calf?"
 
 **Purpose:** see today's words with clear pictures, and preview the baby names coming in Lesson 6.
 
-1. Open step 5. It opens Media > Presentation > Whole topic at slide 66 (Mothers & Young): "See how baby mammals are
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 67 (Mothers & Young): "See how baby mammals are
    born, fed and grow."
 2. **Slide 67** (mother, baby, born, egg): "Who is the mother? Who is the baby? Show me how the mother holds her baby."
    Everyone rocks a baby. "Look at the foal in the straw. It was just born." "Who lays eggs?" (birds, snakes, fish)
@@ -169,7 +169,7 @@ and the baby follows the mother around the room; swap roles when the music chang
 
 **Look for:** children using mother, baby, milk and feed in a sentence: "The mother feeds her baby milk."
 
-**Swap:** Slides: Whole topic slides 67 and 68 (mother to kitten). Point at each picture and ask the same questions.
+**Swap:** Slides: Whole topic slides 68 and 69 (mother to kitten). Point at each picture and ask the same questions.
 
 ## Step 8 · Game: Nursery Round-up (Easy)
 
@@ -217,7 +217,7 @@ kitten, a sheep with a lamb.
 
 **Purpose:** remember today's big idea: mammal mothers feed their babies milk.
 
-1. Open step 11. It opens Whole topic at slide 68 (milk, feed, litter, kitten).
+1. Open step 11. It opens Whole topic at slide 69 (milk, feed, litter, kitten).
 2. Ask: "What is the calf drinking? Who made the milk? Do all mammal babies drink milk?" (yes)
 3. Partner talk: children tell a partner one mother and her baby, and what the baby drinks. ("A cat feeds her kitten
    milk.")
@@ -275,12 +275,12 @@ Week 1 take-home sheet goes home today.
 | 2 | `{ knowledge: "mammals" }` · swap: `{ deck: "full", slide: 8 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "pouched" }` · swap: `{ words: "mammals", family: "pouched" }` |
 | 4 | `{ video: "mammal-babies" }` · swap: `{ video: "whale" }` |
-| 5 | `{ deck: "full", slide: 65 }` · swap: `{ media: "flashcards", scope: "life-cycle" }` |
+| 5 | `{ deck: "full", slide: 66 }` · swap: `{ media: "flashcards", scope: "life-cycle" }` |
 | 6 | `{ song: "theme-3" }` |
-| 7 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 66 }` |
+| 7 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 67 }` |
 | 8 | `{ game: "nursery", level: "easy" }` · swap: `{ arts: "worksheets", item: "mothers-and-babies" }` |
 | 9 | `{ song: "theme-4" }` |
 | 10 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
-| 11 | `{ deck: "full", slide: 67 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 11 | `{ deck: "full", slide: 68 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "mothers-and-babies" }` · `{ arts: "trace", item: "medium-06-kangaroo-and-joey" }` · `{ arts: "trace", item: "medium-09-cow-and-calf" }` · `{ craft: "kangaroo-pouch" }` · `{ video: "whale" }` |

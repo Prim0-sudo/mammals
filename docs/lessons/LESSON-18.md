@@ -156,7 +156,7 @@ Everyone stands up. Play a mammal song and move to it. When the music stops, eve
 
 **Look for:** children doing the action for a word they hear, and saying "never touch" for droppings.
 
-**Swap:** the Whole topic deck from slide 125 (Animal Watching), then slides 126 to 128 (the twelve words, four to a
+**Swap:** the Whole topic deck from slide 126 (Animal Watching), then slides 127 to 129 (the twelve words, four to a
 slide). Read each word and its meaning; the class does its action. Or hold up the Animal Watching flashcards one at a
 time.
 
@@ -204,15 +204,15 @@ doing word.
 
 ## Step 10 · Remember: what a good watcher does
 
-1. Open step 10 (Whole topic slide 129, the first Animal Watching quick check: "What do binoculars help us do?"). Vote
-   standing before you tap to reveal. Then slide 130: "What can footprints in the mud tell us?"
+1. Open step 10 (Whole topic slide 130, the first Animal Watching quick check: "What do binoculars help us do?"). Vote
+   standing before you tap to reveal. Then slide 131: "What can footprints in the mud tell us?"
 2. Children turn to a partner and each tell one thing a good watcher does.
 3. Exit question, one child at a time: "You see a squirrel in the park. How do you watch it? Tell me three things."
    Listen for: with a grown-up, quiet, stay back, just watch.
 
 **Got it if:** three watcher rules: with a grown-up, quiet, stay back. Two is nearly there.
 
-**Swap:** show Whole topic slide 126 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a
+**Swap:** show Whole topic slide 127 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out a
 rule; children do the action and freeze: "Quiet!" (finger to lips), "Stay back!" (two steps back), "Binoculars!"
 (hands to eyes), "Wash hands!" (rub hands). Then the exit question as above.
 
@@ -265,10 +265,10 @@ when you get home." The Week 4 Word Play sheet can go home today.
 | 3 | `{ mode: "wheel", group: "mammals", family: "insect-eaters" }` · swap: `{ video: "hedgehog-sleep" }` |
 | 4 | `{ video: "be-a-mammal-watcher" }` · swap: `{ video: "watcher" }` |
 | 5 | `{ song: "theme-5" }` |
-| 6 | `{ words: "watching" }` · swap: `{ deck: "full", slide: 124 }` |
+| 6 | `{ words: "watching" }` · swap: `{ deck: "full", slide: 125 }` |
 | 7 | `{ mode: "detective", count: 10, scope: { lesson: "watching" } }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "watching" } }` |
 | 8 | `{ song: "theme-6" }` |
 | 9 | `{ wordplay: 4 }` · swap: `{ phonics: "sight", week: 4 }` |
-| 10 | `{ deck: "full", slide: 128 }` · swap: `{ deck: "full", slide: 125 }` |
+| 10 | `{ deck: "full", slide: 129 }` · swap: `{ deck: "full", slide: 126 }` |
 | 11 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "easy-06-hedgehog" }` · `{ arts: "trace", item: "hard-06-hedgehog-in-leaves" }` · `{ arts: "pixels", item: "hedgehog" }` · `{ craft: "paper-plate-hedgehog" }` · `{ arts: "worksheets", item: "draw-your-own-mammal" }` |

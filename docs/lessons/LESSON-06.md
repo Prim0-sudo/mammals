@@ -154,7 +154,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Big question:** "A cow, a whale and an elephant all have a calf. Does the baby's name tell us its family?"
 
-**Swap:** Whole topic slides 69 to 71 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup and joey). Read
+**Swap:** Whole topic slides 70 to 72 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup and joey). Read
 each word, then play the mother-and-baby calling game.
 
 ## Step 7 · Worksheet: Mothers and babies
@@ -197,7 +197,7 @@ A second mammal song, standing up.
 
 ## Step 10 · Remember the babies
 
-1. Open step 10: Whole topic slide 69 (Puppy, calf, lamb and kid). Ask: "Who remembers what a baby sheep is called?"
+1. Open step 10: Whole topic slide 70 (Puppy, calf, lamb and kid). Ask: "Who remembers what a baby sheep is called?"
 2. Children turn to a partner and each tell one baby and its mother: "A calf is a baby cow."
 3. Exit question, one child at a time: "What is a baby horse called? What does it drink?" A child who answers can
    line up hopping like a joey.
@@ -251,10 +251,10 @@ stopped, as a class vote for as many questions as the class enjoys. These now in
 | 3 | `{ mode: "wheel", group: "mammals", family: "cattle" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "lamb" }` · swap: `{ video: "joey" }` |
 | 5 | `{ song: "theme-5" }` |
-| 6 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 68 }` |
+| 6 | `{ words: "life-cycle" }` · swap: `{ deck: "full", slide: 69 }` |
 | 7 | `{ arts: "worksheets", item: "mothers-and-babies" }` · swap: `{ game: "nursery", level: "medium" }` |
 | 8 | `{ song: "theme-6" }` |
 | 9 | `{ phonics: "sight", week: 2 }` · swap: `{ wordplay: 2 }` |
-| 10 | `{ deck: "full", slide: 68 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 10 | `{ deck: "full", slide: 69 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 11 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "medium-06-kangaroo-and-joey" }` · `{ arts: "trace", item: "easy-08-sheep" }` · `{ arts: "trace", item: "hard-09-seal-and-pup" }` · `{ craft: "kangaroo-pouch" }` |

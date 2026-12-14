@@ -124,7 +124,7 @@ ask: "What is this place like? Hot or cold? Wet or dry? Which mammal could live 
 
 **Purpose:** see the habitat words big and clear, and vote on the quick checks.
 
-1. Open step 5 (the Whole topic deck at slide 105, "Habitats & Seasons"). Show it full screen.
+1. Open step 5 (the Whole topic deck at slide 106, "Habitats & Seasons"). Show it full screen.
 2. Slide 106 (habitat, land, forest, rainforest): read each word and its line. Act it together:
    - Habitat: make a roof with your hands. "A habitat is an animal's natural home."
    - Land: stamp your feet. "Solid ground, not water."
@@ -222,7 +222,7 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember: every mammal fits its habitat
 
-1. Open step 11 (slide 106: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
+1. Open step 11 (slide 107: habitat, land, forest and rainforest). Point to the word **habitat** and read it together.
 2. Children turn to a partner. One says an animal; the partner says where it lives.
 3. Exit question, one child at a time: "Where does a camel live? Why is it good at living there?" (Or: "Where does a
    whale live?" "Where does a deer live?")
@@ -277,12 +277,12 @@ there?"
 | 2 | `{ knowledge: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "camels" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "where-mammals-live" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
-| 5 | `{ deck: "full", slide: 104 }` · swap: `{ mode: "wheel", group: "habitats" }` |
+| 5 | `{ deck: "full", slide: 105 }` · swap: `{ mode: "wheel", group: "habitats" }` |
 | 6 | `{ song: "theme-3" }` |
 | 7 | `{ words: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 8 | `{ mode: "sort", rule: "land-or-water", count: 10 }` · swap: `{ mode: "flip", group: "habitats", count: 10 }` |
 | 9 | `{ song: "theme-4" }` |
 | 10 | `{ phonics: "sight", week: 3 }` · swap: `{ wordplay: 3 }` |
-| 11 | `{ deck: "full", slide: 105 }` · swap: `{ phonics: "reading", line: "read-19" }` |
+| 11 | `{ deck: "full", slide: 106 }` · swap: `{ phonics: "reading", line: "read-19" }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "worksheets", item: "animal-homes" }` · `{ arts: "trace", item: "hard-10-monkeys-in-the-trees" }` · `{ arts: "pixels", item: "whale" }` · `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |

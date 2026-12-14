@@ -49,8 +49,20 @@ export const sortingRules = [
     question: "Body part or movement?",
     note: "Sort by what the word names: a part of the body you can point to, or a way of moving.",
     groups: [
-      { id: "body-part", icon: "body", label: "Body part", imageId: "paw", members: wordOrder.body.filter((id) => !["lungs", "stripes", "spots"].includes(id)), explanation: "This word names a part of a mammal's body." },
+      { id: "body-part", icon: "body", label: "Body part", imageId: "paw", members: wordOrder.body.filter((id) => !["lungs", "stripes", "spots", "warm-blooded"].includes(id)), explanation: "This word names a part of a mammal's body." },
       { id: "movement", icon: "move", label: "Movement", imageId: "hop", members: wordOrder.movement.filter((id) => !["carry", "hang", "stretch"].includes(id)), explanation: "This word names a way mammals move." },
+    ],
+  },
+  {
+    // Warm-blooded or cold-blooded? (owner, 14 Dec 2026). Every mammal and every bird makes its own heat; reptiles,
+    // amphibians and fish do not. Birds sit on the warm side on purpose: warm-blooded does not mean mammal. It draws at
+    // random, so the warm side is a short list of familiar mammals plus the birds, to keep the two sides even.
+    id: "warm-or-cold",
+    question: "Warm-blooded or cold-blooded?",
+    note: "Warm-blooded animals, like every mammal and every bird, make their own body heat. Cold-blooded animals, like lizards, frogs and most fish, are as warm or as cold as the air or water around them.",
+    groups: [
+      { id: "warm", icon: "warm", label: "Warm-blooded", imageId: "fox", members: ids("fox dog cat cow horse rabbit mouse bear").concat(fam("birds")), explanation: "It is warm-blooded. Mammals and birds make their own body heat." },
+      { id: "cold", icon: "cold", label: "Cold-blooded", imageId: "lizard", members: [...fam("reptiles"), ...fam("amphibians"), ...fam("fish")], explanation: "It is cold-blooded. Its body is as warm or as cold as the air or water around it." },
     ],
   },
   {

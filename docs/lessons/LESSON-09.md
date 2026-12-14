@@ -74,7 +74,7 @@ the foods from Lesson 7.
 
 **Look for:** children answering the predator and plant-eater questions confidently.
 
-**Swap:** Whole topic slides 80 and 81, the two Food & Feeding quick checks, then ask your own: "Is a lion a
+**Swap:** Whole topic slides 81 and 82, the two Food & Feeding quick checks, then ask your own: "Is a lion a
 plant-eater or a meat-eater?"
 
 ## Step 3 · Picture Pick: Weasel family
@@ -121,12 +121,12 @@ badger's sett, an otter's holt).
 
 **Purpose:** see the wild homes with clear pictures, straight after the video.
 
-1. Open step 5. It opens Media > Presentation > Whole topic at slide 82 (Homes & Shelters). Ask what the class already
+1. Open step 5. It opens Media > Presentation > Whole topic at slide 83 (Homes & Shelters). Ask what the class already
    knows: "Have you ever seen a hole in the ground, or a nest in a tree?"
 2. Slides 83 and 84 show burrow, warren and sett, then den, holt, cave and roost. Point to each picture: "Is this home
    under the ground, in a tree, or by the water?"
-3. On slide 85, talk about nest and drey; tree hollow and lodge come next. Slide 86 (hutch, kennel, stable and barn)
-   is tomorrow's: show it as a sneak peek, or use **Jump to** for slides 87 and 88.
+3. On slide 86, talk about nest and drey; tree hollow and lodge come next. Slide 86 (hutch, kennel, stable and barn)
+   is tomorrow's: show it as a sneak peek, or use **Jump to** for slides 88 and 89.
 4. Slides 87 and 88 are quick checks ("What is a burrow?" and "Where do wild rabbits live?"). Everyone stands and
    chooses with the moves, as in step 2; tap once to show the answer.
 
@@ -209,7 +209,7 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember the homes
 
-1. Open step 11: Whole topic slide 83 (Burrow, warren and sett). Ask: "Why does a mammal need a home?" (to rest, keep
+1. Open step 11: Whole topic slide 84 (Burrow, warren and sett). Ask: "Why does a mammal need a home?" (to rest, keep
    safe and raise its babies)
 2. Children turn to a partner and each tell one animal and its home.
 3. Exit question, one child at a time: "Who lives in a sett?" or "What is a squirrel's home called?" A child who
@@ -260,15 +260,15 @@ sneak peek at tomorrow's.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-3" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 79 }` |
+| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 80 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "weasels" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "mammal-homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
-| 5 | `{ deck: "full", slide: 81 }` · swap: `{ video: "mammal-homes" }` |
+| 5 | `{ deck: "full", slide: 82 }` · swap: `{ video: "mammal-homes" }` |
 | 6 | `{ song: "theme-5" }` |
 | 7 | `{ words: "homes" }` · swap: `{ media: "flashcards", scope: "homes" }` |
 | 8 | `{ game: "homes", level: "easy" }` · swap: `{ arts: "worksheets", item: "animal-homes" }` |
 | 9 | `{ song: "theme-6" }` |
 | 10 | `{ phonics: "words", group: "homes", word: "den" }` · swap: `{ phonics: "cvc", item: "den" }` |
-| 11 | `{ deck: "full", slide: 82 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
+| 11 | `{ deck: "full", slide: 83 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
 | 12 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "medium-02-rabbit-by-its-burrow" }` · `{ arts: "trace", item: "hard-01-rabbit-warren" }` · `{ arts: "trace", item: "hard-03-badger-at-its-sett" }` · `{ mode: "spelling", group: "homes", count: 10 }` |

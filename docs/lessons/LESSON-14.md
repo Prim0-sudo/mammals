@@ -125,7 +125,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 **Look for:** children linking practising to getting better ("They tried again").
 
-**Swap:** open slide 91 (run, gallop, scamper and hop). Ask: "Which one is the cheetah's way to move?" (run) Act each
+**Swap:** open slide 92 (run, gallop, scamper and hop). Ask: "Which one is the cheetah's way to move?" (run) Act each
 word on the spot.
 
 ## Step 6 · Song break
@@ -155,7 +155,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Look for:** children showing the difference between glide and fly, and between swim, dive and float.
 
-**Swap:** the Whole topic deck from slide 93 (hang, stretch, carry and dig) to slide 95 (glide and fly). Read each
+**Swap:** the Whole topic deck from slide 94 (hang, stretch, carry and dig) to slide 96 (glide and fly). Read each
 word and act it.
 
 ## Step 8 · Game: Otter Dive
@@ -196,8 +196,8 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember: in the water and in the air
 
-1. Open step 11 (slide 94: swim, paddle, dive and float).
-2. Call out a word; the class does it: swim, dive, float, paddle. Then tap Next to slide 95: glide, fly.
+1. Open step 11 (slide 95: swim, paddle, dive and float).
+2. Call out a word; the class does it: swim, dive, float, paddle. Then tap Next to slide 96: glide, fly.
 3. Partner talk: "Tell your partner one mammal that swims and one that flies."
 4. Exit question, one child at a time: "Why must an otter come up to the surface?" (to breathe air) or "Is a bat
    gliding or flying?"
@@ -251,12 +251,12 @@ dog?"
 | 2 | `{ knowledge: "movement" }` · swap: `{ media: "flashcards", scope: "movement" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "dolphins" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "otter" }` · swap: `{ video: "how-mammals-move" }` |
-| 5 | `{ video: "cheetah" }` · swap: `{ deck: "full", slide: 90 }` |
+| 5 | `{ video: "cheetah" }` · swap: `{ deck: "full", slide: 91 }` |
 | 6 | `{ song: "theme-3" }` |
-| 7 | `{ words: "movement" }` · swap: `{ deck: "full", slide: 92 }` |
+| 7 | `{ words: "movement" }` · swap: `{ deck: "full", slide: 93 }` |
 | 8 | `{ game: "otter", level: "easy" }` · swap: `{ mode: "flip", group: "movement", count: 10 }` |
 | 9 | `{ song: "theme-4" }` |
 | 10 | `{ phonics: "words", word: "pig" }` · swap: `{ phonics: "cvc" }` |
-| 11 | `{ deck: "full", slide: 93 }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
+| 11 | `{ deck: "full", slide: 94 }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "trace", item: "medium-07-otter-floating" }` · `{ arts: "trace", item: "medium-10-dolphin-jumping" }` · `{ arts: "trace", item: "hard-07-bats-in-the-barn" }` |

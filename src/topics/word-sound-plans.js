@@ -3,6 +3,8 @@
 // grapheme:sound, + for two sounds on one written group, _ joins a split grapheme (i_e),
 // - marks a silent group. Parts shared with Insects keep the Insects plans. Teacher review pending.
 export const AUTHORED_SOUND_PLANS = {
+  // warm-blooded (14 Dec 2026); cold is for the Warm-blooded or cold-blooded? sort wording
+  warm: 'w:w ar:or m:m', blooded: 'b:b l:l oo:short-u d:d e:short-i d:d', cold: 'c:k o:oh l:l d:d',
   // Meet the Mammals
   cat: 'c:k a:short-a t:t', dog: 'd:d o:short-o g:g', rabbit: 'r:r a:short-a bb:b i:short-i t:t',
   hamster: 'h:h a:short-a m:m s:s t:t er:schwa', guinea: 'gu:g i:short-i n:n ea:ee', pig: 'p:p i:short-i g:g',

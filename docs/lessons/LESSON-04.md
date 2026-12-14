@@ -54,7 +54,7 @@ Children stand in a circle. Play the Hello song and sing along with the actions.
 
 ## Step 2 · Recall: Knowledge & Safety: Bodies Up Close
 
-**Purpose:** finish the Bodies Up Close questions, including yesterday's words (tusk to blowhole).
+**Purpose:** finish the Bodies Up Close questions, including yesterday's words (tusk to warm-blooded).
 
 1. Open step 2. Knowledge & Safety > Bodies Up Close shows **Continue**: tap it.
 2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms

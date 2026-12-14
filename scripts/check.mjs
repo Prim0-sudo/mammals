@@ -20,9 +20,13 @@ const waiting = placed.filter((id) => !topic.items.some((x) => x.id === id));
 
 // Word pictures: each WebP the app shows comes from the supplied, checksummed RGBA PNG (docs/supplied-artwork.json).
 const supplied = new Map((await json("docs/supplied-artwork.json")).entries.map((e) => [e.id, e]));
+// A new word waiting for its Codex picture shows a stand-in card meanwhile (as in Fish, 14 Dec 2026): it is listed in
+// docs/word-art-status.json and passes here until its supplied picture joins the record.
+const interim = new Set((await json("docs/word-art-status.json")).placeholder);
 const twin = (path) => path.replace(/\.png$/, ".webp");
 for (const item of topic.items) {
   const record = supplied.get(item.id);
+  if (!record && interim.has(item.id)) continue;
   if (!record || twin(record.path) !== item.image) throw Error("Word picture not in the supplied artwork record: " + item.id);
   const data = await readFile(new URL("../" + record.path, import.meta.url));
   if (sha(data) !== record.sha256) throw Error("Artwork checksum mismatch: " + record.path);

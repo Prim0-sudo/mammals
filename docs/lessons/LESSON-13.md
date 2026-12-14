@@ -119,7 +119,7 @@ then a child says the word.
 
 **Purpose:** see the movement words big and clear before meeting them one by one.
 
-1. Open step 5 (the Whole topic deck at slide 89, "On the Move"). Show it full screen.
+1. Open step 5 (the Whole topic deck at slide 90, "On the Move"). Show it full screen.
 2. Slide 90 (walk and wade): "Look at the moose. Its legs are in the water. Is it swimming or wading?"
 3. Slide 91 (run, gallop, scamper, hop): "Which animals here are fast? Which one takes quick, small steps?" (the mouse)
 4. Slide 92 (jump, pounce, climb, swing): "Look at the fox. What is it doing in the snow?" (pouncing) "Who is
@@ -208,7 +208,7 @@ A second mammal song, standing up.
 
 ## Step 11 · Remember: mammals move in lots of ways
 
-1. Open step 11 (slide 92: jump, pounce, climb and swing).
+1. Open step 11 (slide 93: jump, pounce, climb and swing).
 2. Everyone stands. Say an animal; the class shows how it moves: "a kangaroo" (hop), "a horse" (gallop), "a mouse"
    (scamper), "a gibbon" (swing), "a bat" (hang).
 3. Partner talk: one partner does a movement; the other names it and says one mammal that moves that way.
@@ -216,7 +216,7 @@ A second mammal song, standing up.
 
 **Got it if:** they show the movement and name the body part that helps.
 
-**Swap:** slides 96 and 97, the quick checks ("How does a kangaroo move fast?" "What is a monkey good at?"). The class
+**Swap:** slides 97 and 98, the quick checks ("How does a kangaroo move fast?" "What is a monkey good at?"). The class
 votes standing, and a child gives the reason.
 
 ## Step 12 · Goodbye song
@@ -261,12 +261,12 @@ questions as the class enjoys, on the words taught in step 7 (walk to hang).
 | 2 | `{ knowledge: "habitats" }` · swap: `{ media: "flashcards", scope: "habitats" }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "deer" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ video: "how-mammals-move" }` · swap: `{ media: "flashcards", scope: "movement" }` |
-| 5 | `{ deck: "full", slide: 88 }` · swap: `{ mode: "wheel", group: "movement" }` |
+| 5 | `{ deck: "full", slide: 89 }` · swap: `{ mode: "wheel", group: "movement" }` |
 | 6 | `{ song: "theme-1" }` |
 | 7 | `{ words: "movement" }` · swap: `{ media: "flashcards", scope: "movement" }` |
 | 8 | `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
 | 9 | `{ song: "theme-2" }` |
 | 10 | `{ wordplay: 3 }` · swap: `{ phonics: "sight", week: 3 }` |
-| 11 | `{ deck: "full", slide: 91 }` · swap: `{ deck: "full", slide: 95 }` |
+| 11 | `{ deck: "full", slide: 92 }` · swap: `{ deck: "full", slide: 96 }` |
 | 12 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "trace", item: "medium-06-kangaroo-and-joey" }` · `{ arts: "trace", item: "hard-05-stag-in-the-forest" }` · `{ arts: "pixels", item: "rabbit" }` · `{ video: "cheetah" }` |

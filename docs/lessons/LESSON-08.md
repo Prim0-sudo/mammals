@@ -74,7 +74,7 @@ krill, water).
 
 **Look for:** children matching animals to foods without the pictures.
 
-**Swap:** Whole topic slides 80 and 81, the two Food & Feeding quick checks. Choose with the moves, then tap once to
+**Swap:** Whole topic slides 81 and 82, the two Food & Feeding quick checks. Choose with the moves, then tap once to
 show the answer.
 
 ## Step 3 · Picture Pick: Pigs & hippos
@@ -116,7 +116,7 @@ show the answer.
 
 **Look for:** children retelling in order: autumn, hide, winter, find, spring, tree.
 
-**Swap:** Whole topic slides 78 and 79 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
+**Swap:** Whole topic slides 79 and 80 (Graze, gnaw, drink and plant-eater · Meat-eater, predator and prey). Read each
 word with an action, then ask: "Is a squirrel a plant-eater or a meat-eater?"
 
 ## Step 5 · Song break
@@ -145,7 +145,7 @@ Everyone stands up. Play a mammal song and move to it.
 
 **Look for:** children saying "the fox is the predator" and "the rabbit is the prey" the right way round.
 
-**Swap:** Whole topic slide 79 (Meat-eater, predator and prey), then the fox-and-rabbits game.
+**Swap:** Whole topic slide 80 (Meat-eater, predator and prey), then the fox-and-rabbits game.
 
 ## Step 7 · Game: Burrow Dash (Easy)
 
@@ -205,7 +205,7 @@ and its mother.
 
 ## Step 11 · Remember: who eats what
 
-1. Open step 11: Whole topic slide 79 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
+1. Open step 11: Whole topic slide 80 (Meat-eater, predator and prey). Ask: "What does a meat-eater eat? Can you name
    one?"
 2. Children turn to a partner and each tell one plant-eater and one meat-eater.
 3. Exit question, one child at a time: "A fox hunts a rabbit. Which one is the predator?" Or: "Is a cow a plant-eater
@@ -256,15 +256,15 @@ repeat; ask most about today's words (plant-eater, meat-eater, predator, gnaw, g
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-2" }` (Songs tab until the song exists) |
-| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 79 }` |
+| 2 | `{ knowledge: "food" }` · swap: `{ deck: "full", slide: 80 }` |
 | 3 | `{ mode: "wheel", group: "mammals", family: "pigs" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ video: "squirrel" }` · swap: `{ deck: "full", slide: 77 }` |
+| 4 | `{ video: "squirrel" }` · swap: `{ deck: "full", slide: 78 }` |
 | 5 | `{ song: "theme-3" }` |
-| 6 | `{ words: "food" }` · swap: `{ deck: "full", slide: 78 }` |
+| 6 | `{ words: "food" }` · swap: `{ deck: "full", slide: 79 }` |
 | 7 | `{ game: "dash", level: "easy" }` · swap: `{ mode: "sort", rule: "home-or-food", count: 10 }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ wordplay: 2 }` · swap: `{ phonics: "sight", week: 2 }` |
 | 10 | `{ knowledge: "life-cycle" }` · swap: `{ game: "nursery", level: "easy" }` |
-| 11 | `{ deck: "full", slide: 78 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
+| 11 | `{ deck: "full", slide: 79 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "young" } }` |
 | 12 | `{ song: "goodbye-2" }` |
 | Extras | `{ arts: "trace", item: "medium-01-squirrel-with-a-nut" }` · `{ arts: "trace", item: "easy-04-pig" }` · `{ arts: "pixels", item: "pig" }` · `{ arts: "trace", item: "easy-05-rabbit" }` |

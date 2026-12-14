@@ -84,11 +84,14 @@ big question: "Today we are going to find out: what is a mammal?"
    - Slide 4, a backbone: feel the bumps down the middle of your back.
    - Slide 5, lungs: one big breath in, and out. "Mammals breathe air, even in the sea."
    - Slide 6, milk: rock a pretend baby. "Mammal babies drink milk from their mother."
-   - Slide 7, a warm body: rub your hands together and feel them get warm.
+   - Slide 7, warm-blooded: rub your hands together and feel them get warm. "A mammal's body makes its own heat." Then
+     hug yourself and shiver: "A lizard or a frog is cold-blooded: it is as warm or as cold as the air around it."
 3. Slides 9 to 13 ask "Is it a mammal?" (whale, bat, penguin, shark, person). Before tapping Next, everyone shows
    thumbs up for "mammal" or thumbs down for "not". Ask one child: "Why do you think so?" Then tap Next to show the
    answer.
-4. If a child is unsure, ask a leading question: "Does a penguin have fur, or feathers?" "Does a baby whale drink
+4. Slide 14, every mammal and most mammals: read the two lists together. Ask: "Is every mammal born?" (no, most are;
+   a platypus hatches from an egg) "Does every mammal have four legs?" (no, a whale has flippers)
+5. If a child is unsure, ask a leading question: "Does a penguin have fur, or feathers?" "Does a baby whale drink
    milk?"
 
 **Look for:** children giving a reason, not only a thumb.
@@ -208,6 +211,6 @@ as the class enjoys, on the words taught in step 5.
 | 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |
 | 7 | `{ song: "theme-2" }` |
 | 8 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
-| 9 | `{ deck: "intro", slide: 13 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
+| 9 | `{ deck: "intro", slide: 14 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |
 | 10 | `{ song: "goodbye-1" }` |
 | Extras | `{ arts: "worksheets", item: "label-the-mammal" }` · `{ arts: "trace", item: "easy-03-cat" }` · `{ arts: "pixels", item: "fox" }` · `{ craft: "paper-plate-lion" }` |

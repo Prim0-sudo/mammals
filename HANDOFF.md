@@ -1,5 +1,20 @@
 # Continue here — 9 December 2026
 
+## Warm-blooded added (14 Dec 2026, owner: "Yes, add all five") — PUSHED
+
+1. Word **warm-blooded**, last word in Bodies Up Close (375 words). Stand-in "picture coming" card until Codex art:
+   new docs/word-art-status.json lists it; the check and the flashcard-count test let listed words through until the
+   real picture lands (then rebuild the printable flashcards and drop it from the list).
+2. Three new quiz questions (which animal is cold-blooded, how a polar bear keeps heat in, birds are warm-blooded but
+   not mammals) on top of the old "What does warm-blooded mean?" (137 questions).
+3. Start here: bonus clue renamed **Warm-blooded**; new slide "Every mammal, most mammals" before Remember the clues
+   (now slide 15). Whole topic gains the warm-blooded word slide at 64, so every later lesson link moved up one;
+   all 63 links checked to open the same slides as before.
+4. Lesson 1: shiver / rub-hands moment on slide 7 and a talk on slide 14. Lesson 3 teaches warm-blooded last.
+5. Sort It: **Warm-blooded or cold-blooded?** (familiar mammals plus birds vs reptiles, amphibians and fish, 15 each).
+   Drawn sun and snowflake icons for now.
+Not redone (no Python on this PC): lesson PDFs, presentation images, printable flashcards.
+
 ## Check-up levels made harder (14 Dec 2026, owner: "too easy, the level doesnt really change") — PUSHED
 - Easy is unchanged: tap a check and it shows the answer, and the next check glows.
 - Medium ("You decide"): each check has Yes and No buttons. A wrong answer is a slip, so 2 slips still earn 2 stars (SETTINGS.medium.slips). The Y and N keys answer the next check.

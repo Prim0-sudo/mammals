@@ -98,7 +98,7 @@ mammal" clue.
 
 **Purpose:** look back at the whole unit, one topic at a time, with an action for each.
 
-1. Open step 4 (Whole topic deck, slide 146, **What we learned**). The slide lists the ten word groups. Say: "We
+1. Open step 4 (Whole topic deck, slide 147, **What we learned**). The slide lists the ten word groups. Say: "We
    learnt so much! Let's go round our six topics."
 2. For each topic, everyone does the action, then a child answers one question. Point to the matching groups on the
    slide.
@@ -117,7 +117,7 @@ mammal" clue.
 
 **Look for:** a child from each table answering at least one question.
 
-**Swap:** Start here, slide 14, **Remember the clues**. Say the clues together, then ask one question from each topic
+**Swap:** Start here, slide 15, **Remember the clues**. Say the clues together, then ask one question from each topic
 as above.
 
 ## Step 5 · Video: Our favourite
@@ -231,7 +231,7 @@ turns to add a part (ears, fur, tail, whiskers) to one class mammal.
 
 **Got it if:** two mammal clues about their own animal.
 
-**Swap:** Start here, slide 14, **Remember the clues**: say the clues together for the last time, then the parade and
+**Swap:** Start here, slide 15, **Remember the clues**: say the clues together for the last time, then the parade and
 the exit question.
 
 ## Step 13 · Goodbye song
@@ -276,7 +276,7 @@ words go home today.
 | 1 | `{ song: "hello-2" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "neighbours" }` · swap: `{ media: "flashcards", scope: "neighbours" }` |
 | 3 | `{ mode: "wheel", group: "mammals" }` (family picker; the class picks) · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 4 | `{ deck: "full", slide: 145 }` · swap: `{ deck: "intro", slide: 13 }` |
+| 4 | `{ deck: "full", slide: 146 }` · swap: `{ deck: "intro", slide: 14 }` |
 | 5 | `{ media: "videos" }` (the class picks) · swap: `{ video: "whiskers" }` |
 | 6 | `{ song: "theme-3" }` |
 | 7 | `{ knowledge: "all" }` · swap: `{ game: "checkup", level: "hard" }` |
@@ -284,6 +284,6 @@ words go home today.
 | 9 | `{ song: "theme-4" }` |
 | 10 | `{ phonics: "sight", week: 4 }` · swap: `{ wordplay: 4 }` |
 | 11 | `{ arts: "worksheets", item: "draw-your-own-mammal" }` · swap: `{ arts: "trace", level: "mine" }` |
-| 12 | `{ deck: "full", slide: 146 }` · swap: `{ deck: "intro", slide: 13 }` |
+| 12 | `{ deck: "full", slide: 147 }` · swap: `{ deck: "intro", slide: 14 }` |
 | 13 | `{ song: "goodbye-2" }` |
 | Extras | `{ mode: "flip", group: "all", count: 10 }` · `{ arts: "pixels", item: "fox" }` · `{ craft: "sock-elephant" }` |

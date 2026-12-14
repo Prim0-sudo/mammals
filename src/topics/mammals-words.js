@@ -75,7 +75,8 @@ pouch|A fold of skin in which some mammals carry their young.|A kangaroo standin
 flipper|A broad, flat limb used for moving in water.|A seal lying on its belly, one front flipper spread to show its claws.|The seal moves a flipper.
 blowhole|A breathing opening on top of a whale's or dolphin's head.|A dolphin's head from above, with the blowhole on top of its head.|The dolphin breathes through its blowhole.
 lungs|Body organs that take oxygen from air.|A model of a pair of lungs with the windpipe branching into them.|Mammals breathe air into their lungs.
-backbone|The row of bones along the back that helps support the body.|A museum skeleton of a dog in side view, its backbone running from skull to tail.|The dog has a backbone.`,
+backbone|The row of bones along the back that helps support the body.|A museum skeleton of a dog in side view, its backbone running from skull to tail.|The dog has a backbone.
+warm-blooded|An animal whose body makes its own heat, so it stays warm even when the air or water is cold. Every mammal is warm-blooded.|A red fox curled up in the snow, warm and fluffy, its breath misting in the cold air.|A fox is warm-blooded.`,
  places: `land|The solid ground, rather than water.|A patch of grassy land with a tree, rocks and a little water at the edge.|The lion walks on land.
 ocean|A very large area of salty water.|A patch of deep blue ocean waves with a whale's tail.|The whale lives in the ocean.
 ocean floor|The ground at the bottom of the ocean.|A sandy ocean floor with seagrass, rocks and a starfish under clear water.|The walrus finds food on the ocean floor.

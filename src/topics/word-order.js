@@ -61,7 +61,7 @@ export const wordOrder = {
     "eye", "ear", "nose", "snout", "bill", "whiskers", "mouth", "tooth", "tongue",
     "paw", "claw", "hoof", "webbed-feet", "tail", "mane", "hump",
     "horn", "antlers", "tusk", "trunk",
-    "pouch", "flipper", "fin", "blowhole",
+    "pouch", "flipper", "fin", "blowhole", "warm-blooded",
   ],
   "life-cycle": ["mother", "baby", "born", "egg", "milk", "feed", "litter", "kitten", "puppy", "calf", "lamb", "kid", "piglet", "foal", "fawn", "cub", "pup", "joey"],
   food: ["grass", "hay", "bamboo", "leaf", "fruit", "berries", "seed", "nuts", "seagrass", "krill", "water", "chew", "graze", "gnaw", "drink", "plant-eater", "meat-eater", "predator", "prey"],

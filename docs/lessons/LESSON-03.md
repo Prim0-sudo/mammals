@@ -2,7 +2,7 @@
 
 The step table is what the app shows as buttons; the step details are the teacher PDF.
 
-**Topic lesson:** 1. What is a mammal? · **New words:** Bodies Up Close (last part: tusk to blowhole) · **Sight words:** Week 1 (day 3: Word Play)
+**Topic lesson:** 1. What is a mammal? · **New words:** Bodies Up Close (last part: tusk to warm-blooded) · **Sight words:** Week 1 (day 3: Word Play)
 
 ## Objectives
 
@@ -36,7 +36,7 @@ tusk, trunk, pouch, flipper, fin, blowhole, big, small, large (and the clues: ha
 | 7 | Flip the Tiles: Bodies Up Close (10 words) | Sort It: Body part or movement? (10 words) |
 | 8 | Song break | — |
 | 9 | Word Play: Week 1 | Sight words: Week 1 |
-| 10 | Big and small, all mammals | Slides: quick check, backbone (slide 64) |
+| 10 | Big and small, all mammals | Slides: quick check, backbone (slide 65) |
 | 11 | Goodbye song | — |
 
 Steps not reached today carry over to the start of Lesson 4 (after the Hello song).
@@ -148,7 +148,10 @@ each time the music changes.
      a dolphin a fish?" (no, it breathes air)
    - **blowhole** (a dolphin's head from above): pat the top of your head. "What does the dolphin do with its
      blowhole?" (breathes air) Everyone blows out hard, "pfff!", like a dolphin at the surface.
-4. **Blowhole is the last word in Bodies Up Close.** The group is finished. Play "Big or small?": name an animal and
+   - **warm-blooded:** rub your hands together and feel them get warm. "Your body makes its own heat. Every mammal is
+     warm-blooded." Then hug yourself and shiver: "A lizard or a frog is cold-blooded: it is as warm or as cold as the
+     air around it." Ask: "Is a bird warm-blooded?" (yes, but it is not a mammal: it has feathers)
+4. **Warm-blooded is the last word in Bodies Up Close.** The group is finished. Play "Big or small?": name an animal and
    children stand tall for big or crouch for small: elephant, mouse, whale, rock hyrax, walrus, shrew. Then "Water or
    land?": swim with your arms for parts used in water (flipper, fin, blowhole) and walk on the spot for the others.
 
@@ -156,7 +159,8 @@ each time the music changes.
 
 **Big question:** "A walrus and an elephant both have tusks. What is a tusk for?"
 
-**Swap:** Slides: Bodies Up Close, slides 62 and 63 (horn, antlers, tusk, trunk; pouch, flipper, fin, blowhole).
+**Swap:** Slides: Bodies Up Close, slides 62 to 64 (horn, antlers, tusk, trunk; pouch, flipper, fin, blowhole;
+warm-blooded).
 Point at each, the class says the word and does the action.
 
 ## Step 7 · Flip the Tiles: Bodies Up Close (10 words)
@@ -211,7 +215,7 @@ A second mammal song, standing up: children choose a big mammal or a small one a
 
 **Got it if:** "A mouse is a mammal: it has fur", or any other mammal clue.
 
-**Swap:** Whole topic slide 64, the quick check "Which body part is a row of bones along the back?" The class chooses,
+**Swap:** Whole topic slide 65, the quick check "Which body part is a row of bones along the back?" The class chooses,
 tap once to show the answer, then ask: "Does a tiny mouse have one? Does a giant whale?" Then the exit question.
 
 ## Step 11 · Goodbye song
@@ -264,6 +268,6 @@ stopped, as a class vote for as many questions as the class enjoys, on all the b
 | 7 | `{ mode: "flip", group: "body", count: 10 }` · swap: `{ mode: "sort", rule: "body-or-movement", count: 10 }` |
 | 8 | `{ song: "theme-6" }` |
 | 9 | `{ wordplay: 1 }` · swap: `{ phonics: "sight", week: 1 }` |
-| 10 | `{ deck: "full", slide: 27 }` · swap: `{ deck: "full", slide: 63 }` |
+| 10 | `{ deck: "full", slide: 27 }` · swap: `{ deck: "full", slide: 64 }` |
 | 11 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "medium-03-elephant" }` · `{ arts: "trace", item: "hard-08-elephant-family" }` · `{ arts: "pixels", item: "whale" }` · `{ craft: "sock-elephant" }` · `{ arts: "worksheets", item: "label-the-mammal" }` |

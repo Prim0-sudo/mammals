@@ -29,12 +29,12 @@ test("Complete topic passes the contract; menu order is enforced", () => {
   assert.throws(() => validateTopic(tiles), /Home tiles/);
 });
 test("The pictured words sit in the ten groups, in teaching order; empty groups show as Coming soon", () => {
-  assert.equal(topic.items.length, 374);
+  assert.equal(topic.items.length, 375);
   assert.equal(wordRows.length, new Set(wordRows.map((x) => x.id)).size);
   assert.ok(topic.items.every((x) => !Object.hasOwn(x, "tier")));
   assert.ok(topic.showEmptyGroups, "Groups with no words yet must still show");
   assert.deepEqual(topic.categories.map((c) => [c.id, topic.items.filter((x) => x.categoryId === c.id).length]), [
-    ["mammals", 188], ["body", 32], ["life-cycle", 18], ["food", 19], ["homes", 15],
+    ["mammals", 188], ["body", 33], ["life-cycle", 18], ["food", 19], ["homes", 15],
     ["movement", 20], ["survival", 15], ["habitats", 23], ["neighbours", 32], ["watching", 12],
   ]);
   assert.ok(topic.categories.every((c) => c.image.startsWith("assets/topics/mammals/")), "Each group has a Mammals picture");
@@ -42,13 +42,13 @@ test("The pictured words sit in the ten groups, in teaching order; empty groups 
   delete strict.showEmptyGroups;
   assert.doesNotThrow(() => validateTopic(strict), "Every group now has words, so the topic passes without showEmptyGroups");
 });
-test("The teaching-order file places all 374 planned words once, and the topic follows it", () => {
+test("The teaching-order file places all 375 planned words once, and the topic follows it", () => {
   assert.equal(groupRows.length, 10);
   const placed = Object.values(wordOrder).flat();
-  assert.equal(placed.length, 374);
-  assert.equal(new Set(placed).size, 374, "A word is placed twice");
+  assert.equal(placed.length, 375);
+  assert.equal(new Set(placed).size, 375, "A word is placed twice");
   assert.deepEqual(Object.keys(wordOrder), categoryOrder);
-  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [188, 32, 18, 19, 15, 20, 15, 23, 32, 12]);
+  assert.deepEqual(groupRows.map(([id]) => wordOrder[id].length), [188, 33, 18, 19, 15, 20, 15, 23, 32, 12]);
   for (const item of topic.items) assert.ok(groupOf[item.id], item.id + " is not in the teaching order");
   const rank = (id) => categoryOrder.indexOf(groupOf[id]) * 1000 + wordOrder[groupOf[id]].indexOf(id);
   const ranks = topic.items.map((x) => rank(x.id));
@@ -144,8 +144,8 @@ test("Stars reflect first-attempt accuracy, with a gentle minimum", () => {
   assert.equal(stars(7, 12), 2);
   assert.equal(stars(11, 12), 3);
 });
-test("Sort It: five authored sorts, placed words, no word in two groups, every sort playable", () => {
-  assert.equal(sortingRules.length, 5, "Four paired sorts and Which family?");
+test("Sort It: six authored sorts, placed words, no word in two groups, every sort playable", () => {
+  assert.equal(sortingRules.length, 6, "Five paired sorts (Warm-blooded or cold-blooded? added 14 Dec 2026) and Which family?");
   const placed = new Set(Object.values(wordOrder).flat()), ids = new Set(topic.items.map((x) => x.id));
   for (const rule of sortingRules) {
     if (rule.choices) {
@@ -242,12 +242,15 @@ test("Phonics: every picture card names a real word and file, every shared recor
 });
 
 test("Media: every listed printable exists at its listed size, and the deck's pictures exist", async () => {
-  const { existsSync, statSync } = await import("node:fs");
+  const { existsSync, statSync, readFileSync } = await import("node:fs");
   const { topicFlashcards } = await import("../src/topics/flashcards.js");
   const { soundMats } = await import("../src/topics/sound-mats.js");
   const { topicPresentation: deck } = await import("../src/topics/presentation.js");
   const root = new URL("../", import.meta.url);
-  const words = topic.items.filter((w) => w.kind === "word");
+  // A word still waiting for its picture (docs/word-art-status.json) joins the printed flashcards when they are rebuilt
+  // with its real picture (14 Dec 2026), so it is not counted against them yet.
+  const waiting = new Set(JSON.parse(readFileSync(new URL("docs/word-art-status.json", root), "utf8")).placeholder);
+  const words = topic.items.filter((w) => w.kind === "word" && !waiting.has(w.id));
   // Mammals flashcards, sound mats and slides are not made yet: the shelves show "coming soon".
   for (const p of topicFlashcards) {
     assert.equal(statSync(new URL(p.path, root)).size, p.bytes, `${p.path}: size`);
