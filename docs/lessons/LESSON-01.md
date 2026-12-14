@@ -22,7 +22,7 @@ By the end of the lesson, children can:
 - Projector or big screen, sound on.
 - Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print).
   It goes home at the end of the lesson.
-- For the swap in step 2: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards).
+- For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards).
 
 ## Key words
 
@@ -33,8 +33,8 @@ mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm
 | Step | Button | Swap |
 | --- | --- | --- |
 | 1 | Hello song | — |
-| 2 | Picture Pick: Cat family | Meet the Mammals flashcards |
-| 3 | Slides: Start here | Video: What is a mammal? |
+| 2 | Slides: Start here | Video: What is a mammal? |
+| 3 | Picture Pick: Cat family | Meet the Mammals flashcards |
 | 4 | Song break | — |
 | 5 | Meet the Words: Bodies Up Close | Video: What is a mammal? |
 | 6 | Game: Mammal Check-up | Sort It: Mammal or not? (10 words) |
@@ -52,33 +52,11 @@ Steps not reached today carry over to the start of Lesson 2 (after the Hello son
 Children stand in a circle. Play the Hello song and sing along with the actions. Greet the class and tell them today's
 big question: "Today we are going to find out: what is a mammal?"
 
-## Step 2 · Picture Pick: Cat family
-
-**Purpose:** warm up by looking closely and describing; this builds the body words the clues need in step 3.
-
-1. Open step 2. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.
-2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name
-   and the description.
-3. Tap the **magnifier** on the picture to zoom in. Ask: "What can you see? Tell me about this animal."
-4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:
-   - **Tail:** "Look at its tail. Is it long or short? Fluffy or smooth?"
-   - **Fur:** "What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?"
-   - **Ears:** "Look at its ears. Are they big or small? Pointy or round? What is on the tips?"
-   - **Face:** "Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?"
-   - **Feet:** "Look at its feet. Big or small? Can you see claws?"
-5. Ask one comparing question: "What makes this cat different from a house cat?" (For a lynx: a short tail, tufts
-   on its ears, big furry feet for walking on snow.)
-6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
-
-**Look for:** children using the words fur, tail, ears, whiskers, eyes and feet.
-
-**Swap:** hold up Meet the Mammals flashcards one at a time and ask the same questions.
-
-## Step 3 · Slides: Start here
+## Step 2 · Slides: Start here
 
 **Purpose:** teach the clues that make an animal a mammal.
 
-1. Open step 3. Show the slides full screen.
+1. Open step 2. Show the slides full screen.
 2. Read each slide aloud. On the clue slides, do the action together so the clue is felt as well as heard:
    - Slide 3, hair or fur: stroke your arm. "Can you feel your hair? We have hair too!"
    - Slide 4, a backbone: feel the bumps down the middle of your back.
@@ -100,6 +78,30 @@ big question: "Today we are going to find out: what is a mammal?"
 
 **Swap:** play the narrated video "What is a mammal?", then open Start here (Media > Presentation) at slides 9 to 13
 for the votes.
+
+## Step 3 · Picture Pick: Cat family
+
+**Purpose:** use the clues from the slides on real animals: look closely, describe, and say which clues show it is a mammal.
+
+1. Open step 3. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.
+2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name
+   and the description.
+3. Tap the **magnifier** on the picture to zoom in. Ask: "What can you see? Tell me about this animal."
+4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:
+   - **Tail:** "Look at its tail. Is it long or short? Fluffy or smooth?"
+   - **Fur:** "What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?"
+   - **Ears:** "Look at its ears. Are they big or small? Pointy or round? What is on the tips?"
+   - **Face:** "Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?"
+   - **Feet:** "Look at its feet. Big or small? Can you see claws?"
+5. Ask one comparing question: "What makes this cat different from a house cat?" (For a lynx: a short tail, tufts
+   on its ears, big furry feet for walking on snow.)
+6. Ask the clue question: "Is it a mammal? Which clue can you see?" (fur or hair, whiskers) "Do its babies drink milk?"
+   Do the clue actions from the slides together.
+7. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.
+
+**Look for:** children using the words fur, tail, ears, whiskers, eyes and feet, and naming a mammal clue.
+
+**Swap:** hold up Meet the Mammals flashcards one at a time and ask the same questions.
 
 ## Step 4 · Song break
 
@@ -206,8 +208,8 @@ as the class enjoys, on the words taught in step 5.
 | Step | Opens |
 | --- | --- |
 | 1 | `{ song: "hello-1" }` (Songs tab until the song exists) |
-| 2 | `{ mode: "wheel", group: "mammals", family: "cats" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
-| 3 | `{ deck: "intro", slide: 0 }` · swap: `{ video: "what-is-a-mammal" }` |
+| 2 | `{ deck: "intro", slide: 0 }` · swap: `{ video: "what-is-a-mammal" }` |
+| 3 | `{ mode: "wheel", group: "mammals", family: "cats" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ song: "theme-1" }` |
 | 5 | `{ words: "body" }` · swap: `{ video: "what-is-a-mammal" }` |
 | 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |

@@ -17,7 +17,7 @@ export const guidedLessons = [
   "preparation": [
    "Projector or big screen, sound on.",
    "Print **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words > Week 1 > Print). It goes home at the end of the lesson.",
-   "For the swap in step 2: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards)."
+   "For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards)."
   ],
   "keyWords": "mammal, fur, hair, tail, ears, whiskers, milk, backbone, lungs, breathe, warm",
   "steps": [
@@ -36,11 +36,27 @@ export const guidedLessons = [
    },
    {
     "n": 2,
+    "title": "Slides: Start here",
+    "swapTitle": "Video: What is a mammal?",
+    "purpose": "teach the clues that make an animal a mammal.",
+    "teacher": "1. Open step 2. Show the slides full screen.\n2. Read each slide aloud. On the clue slides, do the action together so the clue is felt as well as heard:\n   - Slide 3, hair or fur: stroke your arm. \"Can you feel your hair? We have hair too!\"\n   - Slide 4, a backbone: feel the bumps down the middle of your back.\n   - Slide 5, lungs: one big breath in, and out. \"Mammals breathe air, even in the sea.\"\n   - Slide 6, milk: rock a pretend baby. \"Mammal babies drink milk from their mother.\"\n   - Slide 7, warm-blooded: rub your hands together and feel them get warm. \"A mammal's body makes its own heat.\" Then\n     hug yourself and shiver: \"A lizard or a frog is cold-blooded: it is as warm or as cold as the air around it.\"\n3. Slides 9 to 13 ask \"Is it a mammal?\" (whale, bat, penguin, shark, person). Before tapping Next, everyone shows\n   thumbs up for \"mammal\" or thumbs down for \"not\". Ask one child: \"Why do you think so?\" Then tap Next to show the\n   answer.\n4. Slide 14, every mammal and most mammals: read the two lists together. Ask: \"Is every mammal born?\" (no, most are;\n   a platypus hatches from an egg) \"Does every mammal have four legs?\" (no, a whale has flippers)\n5. Slide 15, what every mammal needs: point to food, water, air and a safe home. \"What do YOU need?\" (the same\n   things, because we are mammals too!) Pretend to eat, drink, take a big breath, then curl up safe at home.\n6. If a child is unsure, ask a leading question: \"Does a penguin have fur, or feathers?\" \"Does a baby whale drink\n   milk?\"",
+    "look": "children giving a reason, not only a thumb.",
+    "swapText": "play the narrated video \"What is a mammal?\", then open Start here (Media > Presentation) at slides 9 to 13 for the votes.",
+    "open": {
+     "deck": "intro",
+     "slide": 0
+    },
+    "swap": {
+     "video": "what-is-a-mammal"
+    }
+   },
+   {
+    "n": 3,
     "title": "Picture Pick: Cat family",
     "swapTitle": "Meet the Mammals flashcards",
-    "purpose": "warm up by looking closely and describing; this builds the body words the clues need in step 3.",
-    "teacher": "1. Open step 2. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.\n2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name\n   and the description.\n3. Tap the **magnifier** on the picture to zoom in. Ask: \"What can you see? Tell me about this animal.\"\n4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:\n   - **Tail:** \"Look at its tail. Is it long or short? Fluffy or smooth?\"\n   - **Fur:** \"What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?\"\n   - **Ears:** \"Look at its ears. Are they big or small? Pointy or round? What is on the tips?\"\n   - **Face:** \"Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?\"\n   - **Feet:** \"Look at its feet. Big or small? Can you see claws?\"\n5. Ask one comparing question: \"What makes this cat different from a house cat?\" (For a lynx: a short tail, tufts\n   on its ears, big furry feet for walking on snow.)\n6. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.",
-    "look": "children using the words fur, tail, ears, whiskers, eyes and feet.",
+    "purpose": "use the clues from the slides on real animals: look closely, describe, and say which clues show it is a mammal.",
+    "teacher": "1. Open step 3. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.\n2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen** to hear the name\n   and the description.\n3. Tap the **magnifier** on the picture to zoom in. Ask: \"What can you see? Tell me about this animal.\"\n4. Let children describe it in their own words. If they get stuck, move from open questions to leading ones:\n   - **Tail:** \"Look at its tail. Is it long or short? Fluffy or smooth?\"\n   - **Fur:** \"What colour is its fur? Does it have spots or stripes? Do you think it is soft or rough?\"\n   - **Ears:** \"Look at its ears. Are they big or small? Pointy or round? What is on the tips?\"\n   - **Face:** \"Can you find its whiskers? What do you think whiskers are for? Look at its eyes: what colour?\"\n   - **Feet:** \"Look at its feet. Big or small? Can you see claws?\"\n5. Ask one comparing question: \"What makes this cat different from a house cat?\" (For a lynx: a short tail, tufts\n   on its ears, big furry feet for walking on snow.)\n6. Ask the clue question: \"Is it a mammal? Which clue can you see?\" (fur or hair, whiskers) \"Do its babies drink milk?\"\n   Do the clue actions from the slides together.\n7. Tap **Next** and spin again. Aim for three or four animals, with a different child answering each time.",
+    "look": "children using the words fur, tail, ears, whiskers, eyes and feet, and naming a mammal clue.",
     "swapText": "hold up Meet the Mammals flashcards one at a time and ask the same questions.",
     "open": {
      "mode": "wheel",
@@ -50,22 +66,6 @@ export const guidedLessons = [
     "swap": {
      "media": "flashcards",
      "scope": "mammals"
-    }
-   },
-   {
-    "n": 3,
-    "title": "Slides: Start here",
-    "swapTitle": "Video: What is a mammal?",
-    "purpose": "teach the clues that make an animal a mammal.",
-    "teacher": "1. Open step 3. Show the slides full screen.\n2. Read each slide aloud. On the clue slides, do the action together so the clue is felt as well as heard:\n   - Slide 3, hair or fur: stroke your arm. \"Can you feel your hair? We have hair too!\"\n   - Slide 4, a backbone: feel the bumps down the middle of your back.\n   - Slide 5, lungs: one big breath in, and out. \"Mammals breathe air, even in the sea.\"\n   - Slide 6, milk: rock a pretend baby. \"Mammal babies drink milk from their mother.\"\n   - Slide 7, warm-blooded: rub your hands together and feel them get warm. \"A mammal's body makes its own heat.\" Then\n     hug yourself and shiver: \"A lizard or a frog is cold-blooded: it is as warm or as cold as the air around it.\"\n3. Slides 9 to 13 ask \"Is it a mammal?\" (whale, bat, penguin, shark, person). Before tapping Next, everyone shows\n   thumbs up for \"mammal\" or thumbs down for \"not\". Ask one child: \"Why do you think so?\" Then tap Next to show the\n   answer.\n4. Slide 14, every mammal and most mammals: read the two lists together. Ask: \"Is every mammal born?\" (no, most are;\n   a platypus hatches from an egg) \"Does every mammal have four legs?\" (no, a whale has flippers)\n5. Slide 15, what every mammal needs: point to food, water, air and a safe home. \"What do YOU need?\" (the same\n   things, because we are mammals too!) Pretend to eat, drink, take a big breath, then curl up safe at home.\n6. If a child is unsure, ask a leading question: \"Does a penguin have fur, or feathers?\" \"Does a baby whale drink\n   milk?\"",
-    "look": "children giving a reason, not only a thumb.",
-    "swapText": "play the narrated video \"What is a mammal?\", then open Start here (Media > Presentation) at slides 9 to 13 for the votes.",
-    "open": {
-     "deck": "intro",
-     "slide": 0
-    },
-    "swap": {
-     "video": "what-is-a-mammal"
     }
    },
    {
