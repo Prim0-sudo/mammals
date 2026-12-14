@@ -11,7 +11,8 @@ const LANDING = ["ground", "ground-soft", "ground-olive", "ground-green", "emble
 const GAME_CARDS = ["checkup", "homes", "nursery", "otter", "dash", "bat"];
 // 4 December 2026: the owner approved the education game scenes (docs/game-art/originals/scenery/education/).
 const GAME_SCENES = ["checkup", "homes", "nursery"].flatMap((g) => [`games/scene-${g}-back`, `games/scene-${g}-front`]);
-export const READY = new Set([...LANDING.map((n) => `landing/${n}`), ...GAME_CARDS.map((g) => `games/card-${g}`), ...GAME_SCENES]);
+// 14 Dec 2026: the check-up rug was cut out of scene-checkup-front into its own piece, drawn under each visitor.
+export const READY = new Set([...LANDING.map((n) => `landing/${n}`), ...GAME_CARDS.map((g) => `games/card-${g}`), ...GAME_SCENES, "games/checkup-rug"]);
 
 let where = (id) => `assets/painted/${id}.webp`;
 export const painted = (id) => (READY.has(id) ? where(id) : null);

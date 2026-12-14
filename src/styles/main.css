@@ -1497,8 +1497,8 @@ img {
 .layered-scene__plane { background: center / cover no-repeat; }
 /* A shade of the plane's picture (the backdrop's greener grass), drawn the same way and faded in over it */
 .layered-scene__shade { position: absolute; inset: 0; opacity: 0; background-repeat: no-repeat; background-size: inherit; background-position: inherit; }
-/* Check-up: the visitor's feet stand at 78% of the stage and the mat is painted at 78% of the picture, so crop
-   around that line: on any wide stage the mat stays under the feet (4 Dec 2026). */
+/* Check-up: crop the room around the floor line at 78%. The rug is no longer painted here: since 14 Dec 2026 it is
+   drawn under each visitor (checkup.css, .cu-rug), so it always sits under the feet. */
 .layered-scene--checkup .layered-scene__plane { background-position: 50% 78%; }
 .layered-scene__cloud { position: absolute; left: 0; height: auto; max-width: none; opacity: .92; will-change: transform; }
 .background.is-layered { background-image: none; }

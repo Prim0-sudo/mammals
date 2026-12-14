@@ -4,6 +4,25 @@
 import { CHECKS, SETTINGS, FIRST_LINES, RIGHT_GUESS, WRONG_GUESS, ONE_ONLY, arriveLine, buildRound, checksNeeded, isMammal, stampLine, why, withA } from "../../topics/games/checkup.js";
 import { roundStars } from "../../topics/topic-games.js";
 import { TopicGameView, esc } from "../topic-games-kit.js";
+import { painted } from "../../topics/painted-art.js";
+
+// Where each picture's feet are (owner, 14 Dec 2026: the animals floated above the rug). Every picture has its own
+// empty margin under the animal, so find the lowest painted row once per picture, on a small copy for speed.
+const FEET = new Map();
+function feetOf(img) {
+  const w = 128, h = Math.max(1, Math.round((w * img.naturalHeight) / img.naturalWidth));
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(img, 0, 0, w, h);
+  let d;
+  try { d = g.getImageData(0, 0, w, h).data; } catch { return { below: 0, width: img.naturalWidth * 0.8 }; }
+  let bottom = -1, x0 = w, x1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { bottom = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
+  if (bottom < 0) return { below: 0, width: img.naturalWidth * 0.8 };
+  const k = img.naturalWidth / w;
+  return { below: (h - 1 - bottom) * k, width: (x1 - x0 + 1) * k };
+}
 
 const LEVEL_NOTES = {
   easy: `${SETTINGS.easy.visitors} visitors that are easy to tell apart. The checks give the answers, and the next one glows.`,
@@ -43,12 +62,13 @@ export class View extends TopicGameView {
     this.slips = 0;
     this.wrongStamps = 0;
     this.wrongGuesses = 0;
+    const rug = painted("games/checkup-rug");
     const inner = (c) => `<span class="cu-check__art"><img src="${esc(this.art(c.art))}" alt="" draggable="false"></span><span class="cu-check__text"><strong>${esc(c.label)}</strong><span class="cu-check__answer" aria-live="polite"></span></span>`;
     // Medium: a check is a row with its own Yes and No buttons; the other levels tap the whole check.
     const checks = CHECKS.map((c) => (this.mode === "decide"
       ? `<div class="cu-check cu-check--ask" role="group" aria-label="${esc(c.label)}" data-check="${c.id}">${inner(c)}<span class="cu-guess"><button class="cu-guess__btn cu-guess__btn--yes" type="button" data-guess="yes">Yes</button><button class="cu-guess__btn cu-guess__btn--no" type="button" data-guess="no">No</button></span></div>`
       : `<button class="cu-check" type="button" data-check="${c.id}">${inner(c)}<kbd aria-hidden="true">${c.key}</kbd></button>`)).join("");
-    this.root.innerHTML = `<div class="ig-play cu-play"><div class="ig-stage cu-room"><div class="cu-visitor"><button class="cu-pic" type="button"><img alt="" draggable="false"></button><span class="cu-name"></span><span class="cu-stamp" aria-hidden="true"></span></div><div class="cu-panel"><div class="cu-checks cu-checks--${this.mode}" role="group" aria-label="Checks">${checks}</div><div class="cu-stamps" role="group" aria-label="Stamp the card"><button class="cu-stamp-btn cu-stamp-btn--yes" type="button" data-stamp="yes">${YES}<kbd aria-hidden="true">${YES_KEY.toUpperCase()}</kbd></button><button class="cu-stamp-btn cu-stamp-btn--no" type="button" data-stamp="no">${NO}<kbd aria-hidden="true">N</kbd></button></div></div></div><div class="ig-dock cu-dock"><p class="cu-status" role="status" aria-live="polite"></p><span class="cu-count"></span></div></div>`;
+    this.root.innerHTML = `<div class="ig-play cu-play"><div class="ig-stage cu-room"><div class="cu-visitor"><button class="cu-pic" type="button">${rug ? `<span class="cu-rug" aria-hidden="true" style="background-image:url('${esc(rug)}')"></span>` : ""}<img alt="" draggable="false"></button><span class="cu-name"></span><span class="cu-stamp" aria-hidden="true"></span></div><div class="cu-panel"><div class="cu-checks cu-checks--${this.mode}" role="group" aria-label="Checks">${checks}</div><div class="cu-stamps" role="group" aria-label="Stamp the card"><button class="cu-stamp-btn cu-stamp-btn--yes" type="button" data-stamp="yes">${YES}<kbd aria-hidden="true">${YES_KEY.toUpperCase()}</kbd></button><button class="cu-stamp-btn cu-stamp-btn--no" type="button" data-stamp="no">${NO}<kbd aria-hidden="true">N</kbd></button></div></div></div><div class="ig-dock cu-dock"><p class="cu-status" role="status" aria-live="polite"></p><span class="cu-count"></span></div></div>`;
     const room = this.root.querySelector(".cu-room");
     if (this.layered(room, "checkup")) room.classList.add("is-layered");
     this.status = this.root.querySelector(".cu-status");
@@ -64,6 +84,28 @@ export class View extends TopicGameView {
     this.root.querySelector(".cu-name").onclick = sayName;
     this.nextVisitor();
   }
+  // Seat the visitor on the rug: slide the picture down until its feet touch the bottom of the box, where the
+  // rug's middle sits, and size the rug to the animal. Runs again whenever the box changes size.
+  seat(img) {
+    const pic = img.parentElement, rug = pic.querySelector(".cu-rug");
+    const place = () => {
+      const f = FEET.get(img.src);
+      if (!f || !img.naturalWidth) return;
+      const bw = pic.clientWidth, bh = pic.clientHeight, s = Math.min(bw / img.naturalWidth, bh / img.naturalHeight);
+      img.style.translate = `0 ${Math.round(f.below * s)}px`;
+      if (rug) rug.style.width = `${Math.round(Math.min(bw * 0.95, Math.max(bw * 0.45, f.width * s * 1.15)))}px`;
+    };
+    const measure = () => { if (!FEET.has(img.src)) FEET.set(img.src, feetOf(img)); place(); };
+    if (img.complete && img.naturalWidth) measure(); else img.addEventListener("load", measure, { once: true });
+    this.reseat = place;
+    if (this.seatPic !== pic) {
+      this.seatObserver?.disconnect();
+      this.seatObserver = new ResizeObserver(() => this.reseat?.());
+      this.seatObserver.observe(pic);
+      this.seatPic = pic;
+    }
+  }
+
   say(text) {
     this.status.textContent = text;
   }
@@ -86,6 +128,7 @@ export class View extends TopicGameView {
     box.querySelector(".cu-name").textContent = this.name(v.id);
     const img = box.querySelector(".cu-pic img");
     img.src = this.art(v.id);
+    this.seat(img);
     img.alt = "";
     box.querySelector(".cu-pic").setAttribute("aria-label", `${this.name(v.id)}: hear the name`);
     box.querySelector(".cu-stamp").className = "cu-stamp";
