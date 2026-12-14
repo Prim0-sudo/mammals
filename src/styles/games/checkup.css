@@ -42,12 +42,13 @@
 .ig-card--checkup .cu-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ig-card--checkup .cu-stamp-btn {
   position: relative; min-height: 64px; padding: 8px 10px; border: 0; border-radius: 99px; font-size: 19px; font-weight: 900; color: #fff; cursor: pointer;
-  opacity: .45; transition: opacity .2s, transform .15s;
+  background: #eef3f1; color: #6b817b; box-shadow: 0 4px 0 #cdd9d5; cursor: default;
+  transition: background-color .2s, color .2s, box-shadow .2s, transform .15s;
 }
-.ig-card--checkup .cu-stamp-btn kbd { display: block; font: 700 12px/1 inherit; opacity: .75; }
-.ig-card--checkup .cu-stamp-btn--yes { background: #2f7d4f; box-shadow: 0 5px 0 #1d5634; }
-.ig-card--checkup .cu-stamp-btn--no { background: #a34a3a; box-shadow: 0 5px 0 #6e2d22; }
-.ig-card--checkup .cu-stamp-btn.is-ready { opacity: 1; }
+/* F and N still stamp from the keyboard (see Keys in the rules); the letters stay off the button face. */
+.ig-card--checkup .cu-stamp-btn kbd { display: none; }
+.ig-card--checkup .cu-stamp-btn--yes.is-ready { background: #2f7d4f; color: #fff; box-shadow: 0 5px 0 #1d5634; cursor: pointer; }
+.ig-card--checkup .cu-stamp-btn--no.is-ready { background: #a34a3a; color: #fff; box-shadow: 0 5px 0 #6e2d22; cursor: pointer; }
 .ig-card--checkup .cu-stamp-btn.is-ready:hover { transform: translateY(-2px); }
 
 .ig-card--checkup .cu-dock { grid-template-columns: minmax(0, 1fr) auto; }
