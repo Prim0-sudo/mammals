@@ -3625,7 +3625,7 @@ export const guidedLessons = [
     "title": "Game: Mammal Check-up (Medium)",
     "swapTitle": "Worksheet: Mammal or not?",
     "purpose": "use the three checks on harder visitors, including some that live in the sea.",
-    "teacher": "1. Open step 7 (Medium: six visitors, some from the sea, no glowing hint).\n2. For each visitor, the class does the action for each check before a child taps:\n   - Hair or fur? Stroke your arm.\n   - Breathes air? One big breath, in and out.\n   - Milk for babies? Rock a baby.\n3. A child stamps **Mammal** or **Not a mammal**. Ask: \"How do you know?\" Praise the clue, not just the right stamp.\n4. For a sea visitor, ask the dolphin question: \"Does it come up to breathe air, or does it have gills?\"",
+    "teacher": "1. Open step 7 (Medium: six visitors, some from the sea, no glowing hint).\n2. On Medium the children answer each check themselves. For each check, the class does its action, then votes Yes or No before a child taps the answer:\n   - Hair or fur? Stroke your arm.\n   - Breathes air? One big breath, in and out.\n   - Milk for babies? Rock a baby.\n3. The check then shows whether the class was right. A child stamps **Mammal** or **Not a mammal**. Ask: \"How do you know?\" Praise the clue, not just the right stamp.\n4. For a sea visitor, ask the dolphin question: \"Does it come up to breathe air, or does it have gills?\"",
     "look": "children who check all three clues, not just the first one (\"It lives in the sea but it breathes air, so it might be a mammal\").",
     "swapText": "the **Mammal or not?** worksheet at tables. Go round and ask each child to tell you the clue for one picture.",
     "open": {
@@ -3848,7 +3848,7 @@ export const guidedLessons = [
     "purpose": "use the clues to sort mammals and lookalikes.",
     "teacher": "1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). The button shows the Lookalikes: five mammals and\n   five animals that look like them (dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal and penguin).\n2. For each word, the class shows thumbs up for \"mammal\" or thumbs down for \"not\". A child taps the answer.\n3. Ask: \"What is the clue?\" Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.",
     "look": "children who are not fooled by where an animal lives or whether it flies.",
-    "swapText": "Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Same actions for the three checks as in Lesson 16 (stroke your arm, one big breath, rock a baby); a child stamps the answer and the class says the clue.",
+    "swapText": "Mammal Check-up on **Hard**: six tricky visitors and only one check each. The class agrees which check settles it and does its action (stroke your arm, one big breath or rock a baby); a child runs that check, stamps the answer and the class says the clue.",
     "bigQuestion": "\"A bat flies at night like an owl. So why is a bat a mammal?\"",
     "open": {
      "mode": "sort",
@@ -4549,7 +4549,7 @@ export const guidedLessons = [
     "purpose": "a fun, whole-unit quiz to show what the class knows.",
     "teacher": "1. Split the class into teams named after mammal families (for example Kangaroos, Bats, Whales). Each team has a move\n   to celebrate a right answer: Kangaroos hop, Bats flap, Whales blow \"Whoosh!\" from a pretend blowhole.\n2. Open step 7. **All Questions** plays the whole bank in a mixed order.\n3. Read the question and the answers aloud. The whole class votes standing (stand tall for answer 1, crouch for 2,\n   hands on heads for 3). Teams take turns to send a child to tap the biggest group's answer.\n4. Read the explanation aloud every time. If it is right, the tapping child's team does its move, and everyone joins\n   in. For a bonus, ask: \"Which topic is that from?\" or \"Tell us a clue.\"\n5. If the class is stuck, give one leading question (\"Fur or feathers?\" \"Does it breathe air?\").\n6. Play as many questions as the class enjoys, so every team has several turns; the app keeps the place for next time.\n   Everyone wins: count the celebration moves at the end, not the points.",
     "look": "children giving reasons and using clue words; which topics come easily and which need a revisit later.",
-    "swapText": "Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Teams take turns to stamp each visitor, the whole class doing the three check actions together.",
+    "swapText": "Mammal Check-up on **Hard**: six tricky visitors and only one check each. Teams take turns to pick the check that settles it, run it and stamp the visitor.",
     "open": {
      "knowledge": "all"
     },

@@ -156,8 +156,8 @@ Everyone stands up. Play a mammal song and move to it: each verse, the class pic
 
 **Look for:** children giving reasons and using clue words; which topics come easily and which need a revisit later.
 
-**Swap:** Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Teams take turns to stamp each visitor,
-the whole class doing the three check actions together.
+**Swap:** Mammal Check-up on **Hard**: six tricky visitors and only one check each. Teams take turns to pick the check
+that settles it, run it and stamp the visitor.
 
 ## Step 8 · Game: Our favourite
 

@@ -187,8 +187,9 @@ safe action for the bee and the jellyfish.
 
 **Big question:** "A bat flies at night like an owl. So why is a bat a mammal?"
 
-**Swap:** Mammal Check-up on **Hard**: six tricky visitors, no glowing hint. Same actions for the three checks as in
-Lesson 16 (stroke your arm, one big breath, rock a baby); a child stamps the answer and the class says the clue.
+**Swap:** Mammal Check-up on **Hard**: six tricky visitors and only one check each. The class agrees which check settles it
+and does its action (stroke your arm, one big breath or rock a baby); a child runs that check, stamps the answer and the class
+says the clue.
 
 ## Step 8 · Song break
 

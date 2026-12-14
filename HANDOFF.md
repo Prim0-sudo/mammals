@@ -1,5 +1,12 @@
 # Continue here — 9 December 2026
 
+## Check-up levels made harder (14 Dec 2026, owner: "too easy, the level doesnt really change") — PUSHED
+- Easy is unchanged: tap a check and it shows the answer, and the next check glows.
+- Medium ("You decide"): each check has Yes and No buttons. A wrong answer is a slip, so 2 slips still earn 2 stars (SETTINGS.medium.slips). The Y and N keys answer the next check.
+- Hard ("One check only"): after one check the others lock, so the child has to pick the check that settles it.
+- Five new lines were recorded with the local Kokoro. Rules, level notes and Lessons 16, 17 and 20 were updated, and tests added. The stamp buttons are solid light while waiting, with no M/N letters on the face.
+- The same change was made in Fish.
+
 ## Lesson review follow-up (11 Dec 2026)
 - Outside review distilled in docs/lessons/REVIEW-NOTES-2026-12-11.md (owner doesn't necessarily agree).
 - Cheap fixes done (f5d20d2e): L5 born/eggs rule matches step 3; L1 exit asks two clues (breathes air alone not enough); L18 exit asks three watcher rules; L20 worksheet step rings its sheet ("This lesson") and focuses Open. Lessons and PDFs rebuilt. Not pushed.

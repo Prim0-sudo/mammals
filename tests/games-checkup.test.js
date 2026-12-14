@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CHECKS, VISITORS, SETTINGS, STAR_SLIPS, buildRound, isMammal, why } from "../src/topics/games/checkup.js";
+import { CHECKS, VISITORS, SETTINGS, STAR_SLIPS, FIRST_LINES, RIGHT_GUESS, WRONG_GUESS, ONE_ONLY, buildRound, checksNeeded, isMammal, voiceLines, why } from "../src/topics/games/checkup.js";
 import { RULES } from "../src/topics/games/checkup-rules.js";
 import { seeded, roundStars } from "../src/topics/topic-games.js";
 
@@ -44,11 +44,31 @@ test("Check-up: a seed replays the same clinic", () => {
   assert.deepEqual(a, b);
 });
 
-test("Check-up: rules use the numbers from SETTINGS, and stars follow wrong stamps", () => {
+test("Check-up: rules use the numbers from SETTINGS, and stars follow mistakes", () => {
   const text = RULES.flatMap((s) => s.items).join(" ");
   for (const level of ["easy", "medium", "hard"]) assert.ok(text.includes(`${SETTINGS[level].visitors} `), level);
-  assert.ok(text.includes(`${STAR_SLIPS} wrong stamp`));
-  assert.equal(roundStars(0, STAR_SLIPS), 3);
-  assert.equal(roundStars(STAR_SLIPS, STAR_SLIPS), 2);
-  assert.equal(roundStars(STAR_SLIPS + 1, STAR_SLIPS), 1);
+  for (const level of ["easy", "medium", "hard"]) {
+    const two = SETTINGS[level].slips;
+    assert.ok(text.includes(`up to ${two} mistake`), level);
+    assert.equal(roundStars(0, two), 3);
+    assert.equal(roundStars(two, two), 2);
+    assert.equal(roundStars(two + 1, two), 1);
+  }
+  assert.equal(SETTINGS.easy.slips, STAR_SLIPS);
+});
+
+test("Check-up: each level asks for more thinking (owner, 14 Dec 2026)", () => {
+  assert.deepEqual(["easy", "medium", "hard"].map((l) => SETTINGS[l].mode), ["run", "decide", "one"]);
+  assert.equal(checksNeeded("easy"), CHECKS.length);
+  assert.equal(checksNeeded("medium"), CHECKS.length);
+  assert.equal(checksNeeded("hard"), 1);
+  // Medium counts wrong answers too, so it allows more slips for 2 stars than Easy.
+  assert.ok(SETTINGS.medium.slips > SETTINGS.easy.slips);
+  // Hard: every tricky non-mammal has at least one check that says no, so one well-picked check settles it.
+  for (const v of VISITORS.filter((x) => !x.mammal)) assert.ok(CHECKS.some((c) => !v[c.id][0]), v.id);
+  const lines = new Set(voiceLines((id) => id));
+  for (const line of [...Object.values(FIRST_LINES), RIGHT_GUESS, WRONG_GUESS, ONE_ONLY]) assert.ok(lines.has(line), line);
+  const text = RULES.flatMap((s) => s.items).join(" ");
+  assert.match(text, /Yes or No/);
+  assert.match(text, /only one check/);
 });

@@ -36,6 +36,25 @@
 .ig-card--checkup .cu-check.is-yes .cu-check__answer { color: #23704a; }
 .ig-card--checkup .cu-check.is-no { border-color: #c0614f; box-shadow: 0 4px 0 #c0614f; }
 .ig-card--checkup .cu-check.is-no .cu-check__answer { color: #a13a2c; }
+/* Medium: each check is a row with its own Yes and No; once answered the buttons go and a tick or cross shows. */
+.ig-card--checkup .cu-check--ask { grid-template-columns: 64px minmax(0, 1fr) auto; cursor: default; }
+.ig-card--checkup .cu-check--ask:hover { border-color: #b9d6ce; }
+.ig-card--checkup .cu-guess { display: flex; gap: 6px; }
+.ig-card--checkup .cu-guess__btn { min-width: 56px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 99px; font-size: 17px; font-weight: 800; color: #fff; cursor: pointer; }
+.ig-card--checkup .cu-guess__btn--yes { background: #2f7d4f; box-shadow: 0 4px 0 #1d5634; }
+.ig-card--checkup .cu-guess__btn--no { background: #a34a3a; box-shadow: 0 4px 0 #6e2d22; }
+.ig-card--checkup .cu-guess__btn:hover { transform: translateY(-1px); }
+.ig-card--checkup .cu-guess__btn:focus-visible { outline: 4px solid #ffcf4a; outline-offset: 2px; }
+.ig-card--checkup .cu-check--ask.is-running .cu-guess, .ig-card--checkup .cu-check--ask.is-done .cu-guess { display: none; }
+.ig-card--checkup .cu-check.is-right-guess::after, .ig-card--checkup .cu-check.is-wrong-guess::after {
+  position: absolute; top: -10px; right: -8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; font-weight: 900; color: #fff;
+}
+.ig-card--checkup .cu-check.is-right-guess::after { content: "\2713"; background: #2f7d4f; }
+.ig-card--checkup .cu-check.is-wrong-guess::after { content: "\2717"; background: #a34a3a; }
+/* Hard: after the one check, the others are locked. */
+.ig-card--checkup .cu-check.is-locked { cursor: default; background: #eef3f1; border-color: #d3dfdb; box-shadow: 0 4px 0 #d3dfdb; }
+.ig-card--checkup .cu-check.is-locked strong { color: #7d928c; }
+.ig-card--checkup .cu-check.is-locked .cu-check__art { filter: grayscale(1); opacity: .55; }
 @keyframes cu-glow { 50% { box-shadow: 0 4px 0 #d99a1c, 0 0 0 11px rgba(242, 182, 50, .18); } }
 @media (prefers-reduced-motion: reduce) { .ig-card--checkup .cu-check.is-glow { animation: none; } }
 
@@ -66,6 +85,9 @@
   .ig-card--checkup .cu-check strong { font-size: 16px; }
   .ig-card--checkup .cu-check__answer { font-size: 14px; }
   .ig-card--checkup .cu-check kbd { display: none; }
+  .ig-card--checkup .cu-check--ask { grid-template-columns: minmax(0, 1fr); }
+  .ig-card--checkup .cu-guess { width: 100%; }
+  .ig-card--checkup .cu-guess__btn { min-width: 0; flex: 1 1 0; min-height: 40px; padding: 4px 8px; font-size: 15px; }
   .ig-card--checkup .cu-stamp-btn { min-height: 52px; font-size: 17px; }
   .ig-card--checkup .cu-stamp-btn kbd { display: none; }
   .ig-card--checkup .cu-stamp { font-size: 24px; }

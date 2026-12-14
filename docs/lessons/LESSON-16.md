@@ -172,11 +172,11 @@ skin?" for each.
 **Purpose:** use the three checks on harder visitors, including some that live in the sea.
 
 1. Open step 7 (Medium: six visitors, some from the sea, no glowing hint).
-2. For each visitor, the class does the action for each check before a child taps:
+2. On Medium the children answer each check themselves. For each check, the class does its action, then votes Yes or No before a child taps the answer:
    - Hair or fur? Stroke your arm.
    - Breathes air? One big breath, in and out.
    - Milk for babies? Rock a baby.
-3. A child stamps **Mammal** or **Not a mammal**. Ask: "How do you know?" Praise the clue, not just the right stamp.
+3. The check then shows whether the class was right. A child stamps **Mammal** or **Not a mammal**. Ask: "How do you know?" Praise the clue, not just the right stamp.
 4. For a sea visitor, ask the dolphin question: "Does it come up to breathe air, or does it have gills?"
 
 **Look for:** children who check all three clues, not just the first one ("It lives in the sea but it breathes air, so

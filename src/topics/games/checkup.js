@@ -69,13 +69,19 @@ export const VISITORS = [
   { id: "owl", mammal: false, pool: "tricky", hair: feathers, air: lungs, milk: eggsNoMilk },
 ];
 
-// Per level: how many visitors of each kind, and whether the next check glows.
+// Per level: how many visitors of each kind, whether the next check glows, how the checks work and how
+// many slips still earn 2 stars (owner, 14 Dec 2026: the levels must ask for more thinking).
+//   run:    tap a check and it shows the answer (Easy).
+//   decide: answer Yes or No for each check yourself, then the check shows if you were right (Medium).
+//   one:    only one check per visitor, so pick the one that settles it, then stamp (Hard).
 export const SETTINGS = {
-  easy: { visitors: 4, mix: { mammals: [["plain", 2]], others: [["plain", 2]] }, glow: true },
-  medium: { visitors: 6, mix: { mammals: [["plain", 2], ["sea", 1]], others: [["plain", 2], ["sea", 1]] }, glow: false },
-  hard: { visitors: 6, mix: { mammals: [["eggs", 1], ["flier", 1], ["sea", 1]], others: [["tricky", 3]] }, glow: false },
+  easy: { visitors: 4, mix: { mammals: [["plain", 2]], others: [["plain", 2]] }, glow: true, mode: "run", slips: 1 },
+  medium: { visitors: 6, mix: { mammals: [["plain", 2], ["sea", 1]], others: [["plain", 2], ["sea", 1]] }, glow: false, mode: "decide", slips: 2 },
+  hard: { visitors: 6, mix: { mammals: [["eggs", 1], ["flier", 1], ["sea", 1]], others: [["tricky", 3]] }, glow: false, mode: "one", slips: 1 },
 };
 export const STAR_SLIPS = 1;
+// How many checks must be done before the card can be stamped.
+export const checksNeeded = (level) => (SETTINGS[level].mode === "one" ? 1 : CHECKS.length);
 
 const pick = (list, n, rand) => {
   const a = [...list];
@@ -128,9 +134,16 @@ export function why(visitor, name) {
 export const arriveLine = (name) => `Here comes ${withA(name)}.`;
 export const stampLine = (visitor, name) => (isMammal(visitor) ? `Yes! ${cap(withA(name))} is a mammal.` : `Right! ${cap(withA(name))} is not a mammal.`);
 export const FIRST_LINE = "Run all three checks first.";
+// Said when the card is stamped too soon, per mode.
+export const FIRST_LINES = { run: FIRST_LINE, decide: "Answer all three checks first.", one: "Run one check first." };
+// Medium: said before the check's own answer.
+export const RIGHT_GUESS = "Good thinking!";
+export const WRONG_GUESS = "Not quite.";
+// Hard: said when a second check is tapped.
+export const ONE_ONLY = "Only one check this time. Now stamp the card.";
 // Everything Check-up can say, given how the app names each animal.
 export function voiceLines(name) {
-  const lines = [FIRST_LINE];
+  const lines = [...Object.values(FIRST_LINES), RIGHT_GUESS, WRONG_GUESS, ONE_ONLY];
   for (const v of VISITORS) {
     const n = name(v.id);
     lines.push(n, arriveLine(n), why(v, n), stampLine(v, n), ...CHECKS.map((c) => v[c.id][1]));
