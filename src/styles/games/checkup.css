@@ -21,12 +21,13 @@
 .ig-card--checkup .cu-panel { min-height: 0; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
 .ig-card--checkup .cu-checks { display: flex; flex-direction: column; gap: 10px; }
 .ig-card--checkup .cu-check {
-  position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 84px; padding: 8px 12px;
+  position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 120px; padding: 8px 12px;
   text-align: left; color: #1d4a40; background: #fff; border: 3px solid #b9d6ce; border-radius: 18px; box-shadow: 0 4px 0 #b9d6ce; cursor: pointer;
 }
 .ig-card--checkup .cu-check:hover { border-color: #3f8a76; }
 .ig-card--checkup .cu-check:focus-visible, .ig-card--checkup .cu-stamp-btn:focus-visible { outline: 4px solid #ffcf4a; outline-offset: 2px; }
-.ig-card--checkup .cu-check__art { position: relative; width: 64px; height: 64px; border-radius: 50%; background: #eef7f4; }
+/* The feature pictures are big enough to see the gills, fin and backbone (owner, 15 Dec 2026). */
+.ig-card--checkup .cu-check__art { position: relative; width: 104px; height: 104px; border-radius: 18px; background: #eef7f4; }
 .ig-card--checkup .cu-check__art img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); object-fit: contain; }
 .ig-card--checkup .cu-check__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ig-card--checkup .cu-check strong { font-size: 19px; font-weight: 800; }
@@ -40,7 +41,7 @@
 .ig-card--checkup .cu-check.is-no { border-color: #c0614f; box-shadow: 0 4px 0 #c0614f; }
 .ig-card--checkup .cu-check.is-no .cu-check__answer { color: #a13a2c; }
 /* Medium: each check is a row with its own Yes and No; once answered the buttons go and a tick or cross shows. */
-.ig-card--checkup .cu-check--ask { grid-template-columns: 64px minmax(0, 1fr) auto; cursor: default; }
+.ig-card--checkup .cu-check--ask { grid-template-columns: 104px minmax(0, 1fr) auto; cursor: default; }
 .ig-card--checkup .cu-check--ask:hover { border-color: #b9d6ce; }
 .ig-card--checkup .cu-guess { display: flex; gap: 6px; }
 .ig-card--checkup .cu-guess__btn { min-width: 56px; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 99px; font-size: 17px; font-weight: 800; color: #fff; cursor: pointer; }
@@ -84,7 +85,7 @@
   .ig-card--checkup .cu-visitor { padding-bottom: 24px; } /* room for the lower half of the rug */
   .ig-card--checkup .cu-checks { flex-direction: row; }
   .ig-card--checkup .cu-check { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 4px; min-height: 0; padding: 6px 6px 8px; }
-  .ig-card--checkup .cu-check__art { width: 48px; height: 48px; }
+  .ig-card--checkup .cu-check__art { width: 76px; height: 76px; }
   .ig-card--checkup .cu-check strong { font-size: 16px; }
   .ig-card--checkup .cu-check__answer { font-size: 14px; }
   .ig-card--checkup .cu-check kbd { display: none; }

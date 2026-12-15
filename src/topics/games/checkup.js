@@ -117,7 +117,8 @@ export function buildRound(level, rand = Math.random) {
 
 export const answer = (visitor, check) => visitor[check];
 // "a dog", "an owl".
-export const withA = (name) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
+// "a European", "a unicorn": those start with a "you" sound, so they take "a".
+export const withA = (name) => `${/^[aeiou]/i.test(name) && !/^(eu|uni|use|one\b)/i.test(name) ? "an" : "a"} ${name}`;
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 // A mammal answers yes to every check.
 export const isMammal = (visitor) => CHECKS.every((c) => visitor[c.id][0]);
@@ -140,10 +141,12 @@ export const FIRST_LINES = { run: FIRST_LINE, decide: "Answer all three checks f
 export const RIGHT_GUESS = "Good thinking!";
 export const WRONG_GUESS = "Not quite.";
 // Hard: said when a second check is tapped.
+// Once a child knows the game, a right check gets one quick word, a different one each time (owner, 15 Dec 2026).
+export const CHEERS = ["Yes!", "Yep!", "Yeah!", "Correct!", "That's right!", "You got it!"];
 export const ONE_ONLY = "Only one check this time. Now stamp the card.";
 // Everything Check-up can say, given how the app names each animal.
 export function voiceLines(name) {
-  const lines = [...Object.values(FIRST_LINES), RIGHT_GUESS, WRONG_GUESS, ONE_ONLY];
+  const lines = [...Object.values(FIRST_LINES), RIGHT_GUESS, WRONG_GUESS, ONE_ONLY, ...CHEERS];
   for (const v of VISITORS) {
     const n = name(v.id);
     lines.push(n, arriveLine(n), why(v, n), stampLine(v, n), ...CHECKS.map((c) => v[c.id][1]));

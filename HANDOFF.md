@@ -1,5 +1,17 @@
 # Continue here — 9 December 2026
 
+## Check-up: calmer narration, bigger feature pictures, stray stamp frame (15 Dec 2026, owner)
+
+- Narration: the first two finished games (per device, localStorage checkup-rounds-heard) talk a child through in
+  full; after that a right Yes/No check gets one quick cheer word (CHEERS: Yes!, Yep!, Yeah!, Correct!, That's
+  right!, You got it!, never the same twice running), wrong answers are still explained in full, and arrival says
+  just the name. Lines wait their turn (new audio.say: never cuts off the line playing; a newer waiting line
+  replaces an older one), so quick taps no longer give "yes yes yes".
+- Feature pictures (gills, fin, backbone) 64 -> 104 px (76 px on phones), rounded squares.
+- The "pin" on the visitor was the last stamp's empty frame (its pop-in left inline styles); cleared each visitor.
+- "an European ..." -> "a European ..." (withA); new lines recorded with the local Kokoro.
+- Not done (proposed, owner undecided): "stamp first, then why" redesign.
+
 ## Family picker: big pictures, one section per page (14 Dec 2026, owner: "go back to the old big thumbnail style … left and right buttons") — PUSHED
 
 The 13 Dec list of small rows needed reading. Meet the Fish / Meet the Mammals (Meet the Words, Flip the Tiles, Picture

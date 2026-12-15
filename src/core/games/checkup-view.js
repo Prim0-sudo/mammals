@@ -1,7 +1,7 @@
 // Mammal Check-up (education): run the vet checks on each visitor, then stamp the card.
 // A mammal has hair or fur, breathes air and feeds its babies milk. Design: DESIGN.md, section 1.
 // Easy runs the checks for you, Medium asks you to answer each check, Hard allows one check only (see SETTINGS).
-import { CHECKS, SETTINGS, FIRST_LINES, RIGHT_GUESS, WRONG_GUESS, ONE_ONLY, arriveLine, buildRound, checksNeeded, isMammal, stampLine, why, withA } from "../../topics/games/checkup.js";
+import { CHECKS, CHEERS, SETTINGS, FIRST_LINES, RIGHT_GUESS, WRONG_GUESS, ONE_ONLY, arriveLine, buildRound, checksNeeded, isMammal, stampLine, why, withA } from "../../topics/games/checkup.js";
 import { roundStars } from "../../topics/topic-games.js";
 import { TopicGameView, esc } from "../topic-games-kit.js";
 import { painted } from "../../topics/painted-art.js";
@@ -37,6 +37,12 @@ const ARRIVE_HINT = {
 };
 const YES = "Mammal", NO = "Not a mammal", YES_KEY = "m";
 
+// Narration (owner, 15 Dec 2026): it talks a child through the first two games in full; after that right answers
+// get one quick cheer word ("Yep!", "Correct!" ...), and it speaks the name, wrong answers and the stamp in full. Lines wait their
+// turn (audio.say) instead of cutting each other off when checks are tapped quickly.
+const HEARD_KEY = "checkup-rounds-heard", FULL_ROUNDS = 2;
+const roundsHeard = () => { try { return Number(localStorage.getItem(HEARD_KEY)) || 0; } catch { return 0; } };
+
 export class View extends TopicGameView {
   constructor(game, root, meta) {
     super(game, root, meta);
@@ -59,6 +65,7 @@ export class View extends TopicGameView {
     this.needed = checksNeeded(this.level);
     this.round = buildRound(this.level);
     this.index = 0;
+    this.chatty = roundsHeard() < FULL_ROUNDS;
     this.slips = 0;
     this.wrongStamps = 0;
     this.wrongGuesses = 0;
@@ -109,6 +116,12 @@ export class View extends TopicGameView {
   say(text) {
     this.status.textContent = text;
   }
+  // A cheer word, never the same one twice running.
+  cheer() {
+    const pick = CHEERS.filter((w) => w !== this.lastCheer);
+    this.lastCheer = pick[Math.floor(Math.random() * pick.length)];
+    return this.lastCheer;
+  }
   // The first check still open, in order (Medium's Y and N keys answer it).
   openCheck() {
     return CHECKS.find((c) => !this.done.has(c.id) && !this.running.has(c.id));
@@ -132,6 +145,7 @@ export class View extends TopicGameView {
     img.alt = "";
     box.querySelector(".cu-pic").setAttribute("aria-label", `${this.name(v.id)}: hear the name`);
     box.querySelector(".cu-stamp").className = "cu-stamp";
+    box.querySelector(".cu-stamp").removeAttribute("style"); // the last stamp's pop-in left it showing (an empty frame)
     box.querySelector(".cu-stamp").textContent = "";
     this.root.querySelectorAll("[data-check]").forEach((el) => {
       el.classList.remove("is-yes", "is-no", "is-done", "is-locked", "is-right-guess", "is-wrong-guess");
@@ -144,7 +158,7 @@ export class View extends TopicGameView {
     this.root.querySelector(".cu-count").textContent = `Visitor ${this.index + 1} of ${this.round.length}`;
     this.setStamps(false);
     this.say(`Here comes ${withA(this.name(v.id))}. ${ARRIVE_HINT[this.mode]}`);
-    this.game.audio.speak(arriveLine(this.name(v.id)));
+    this.game.audio.say(this.chatty ? arriveLine(this.name(v.id)) : this.name(v.id));
     this.glow();
     if (!this.reduced) this.fromTo(box, { x: 120, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" });
     else this.gsap.set(box, { x: 0, autoAlpha: 1 });
@@ -167,7 +181,7 @@ export class View extends TopicGameView {
     // Hard: one check per visitor. A second tap says so instead of running.
     if (this.mode === "one" && this.done.size + this.running.size >= 1) {
       this.say(ONE_ONLY);
-      this.game.audio.speak(ONE_ONLY);
+      this.game.audio.say(ONE_ONLY);
       this.nudge(this.root.querySelector(`[data-check="${id}"]`));
       return;
     }
@@ -206,16 +220,17 @@ export class View extends TopicGameView {
     }
     if (!this.reduced) this.fromTo(el.querySelector(".cu-check__answer"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(2)", transformOrigin: "0% 50%" });
     this.glow();
-    const spoken = lead ? [lead, reason] : reason;
     const shown = lead ? `${lead} ${reason}` : reason;
+    // A wrong answer is always explained; right ones only while it is still talking a child through.
+    const spoken = lead === WRONG_GUESS ? [lead, reason] : this.chatty ? (lead ? [lead, reason] : reason) : (lead ? this.cheer() : null);
     if (this.done.size >= this.needed) {
       this.setStamps(true);
       this.say(`${shown} Now stamp the card.`);
-      this.game.audio.speak(spoken);
+      if (spoken) this.game.audio.say(spoken);
       this.root.querySelector("[data-stamp]").focus({ preventScroll: true });
     } else {
       this.say(shown);
-      this.game.audio.speak(spoken);
+      if (spoken) this.game.audio.say(spoken);
       this.focusNext();
     }
   }
@@ -225,7 +240,7 @@ export class View extends TopicGameView {
     if (this.done.size < this.needed) {
       const line = FIRST_LINES[this.mode];
       this.say(line);
-      this.game.audio.speak(line);
+      this.game.audio.say(line);
       this.nudge(this.root.querySelector(".cu-checks"));
       return;
     }
@@ -234,7 +249,7 @@ export class View extends TopicGameView {
       this.slips++;
       this.wrongStamps++;
       this.say(why(v, this.name(v.id)));
-      this.game.audio.speak(why(v, this.name(v.id)));
+      this.game.audio.say(why(v, this.name(v.id)));
       this.game.audio.tone(230);
       this.nudge(btn);
       return;
@@ -245,7 +260,7 @@ export class View extends TopicGameView {
     mark.className = `cu-stamp is-on ${yes ? "is-yes" : "is-no"}`;
     this.game.audio.tone(880);
     this.say(stampLine(v, this.name(v.id)));
-    this.game.audio.speak(stampLine(v, this.name(v.id)));
+    this.game.audio.say(stampLine(v, this.name(v.id)));
     if (!this.reduced) this.fromTo(mark, { scale: 1.8, autoAlpha: 0, rotation: -14 }, { scale: 1, autoAlpha: 1, rotation: -8, duration: 0.35, ease: "back.out(2)" });
     this.after(1500, () => this.leave());
   }
@@ -261,6 +276,7 @@ export class View extends TopicGameView {
   }
   finish() {
     this.visitor = null;
+    try { localStorage.setItem(HEARD_KEY, String(roundsHeard() + 1)); } catch {}
     this.setStamps(false);
     const stars = roundStars(this.slips, this.cfg.slips);
     const isBest = this.game.saveGameBest(this.meta.id, this.level, stars);

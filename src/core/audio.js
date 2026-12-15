@@ -15,6 +15,7 @@ export class AudioManager {
     this.nodes = new Set();
     this.clip = null;
     this.token = 0;
+    this.waiting = [];
     loadManifest();
   }
   // True when the line has a recording (the Plants section views ask before speaking).
@@ -23,6 +24,7 @@ export class AudioManager {
   }
   stop() {
     this.token++;
+    this.waiting = [];
     if (this.clip) { this.clip.onended = null; this.clip.pause(); this.clip = null; }
     for (const node of this.nodes) {
       try {
@@ -50,7 +52,8 @@ export class AudioManager {
       return false;
     }).map((line) => clips[line]);
     const play = (i) => {
-      if (i >= files.length || token !== this.token) return;
+      if (token !== this.token) return;
+      if (i >= files.length) { this.clip = null; if (this.waiting.length) this.speak(this.waiting.splice(0)); return; }
       const clip = new Audio(new URL("../../" + files[i], import.meta.url).href);
       this.clip = clip;
       const done = () => { if (this.clip !== clip) return; this.clip = null; play(i + 1); };
@@ -58,6 +61,14 @@ export class AudioManager {
       clip.play().catch(done);
     };
     play(0);
+  }
+  // Like speak, but never cuts off a line already playing: it waits its turn (games where taps come quickly).
+  // A newer queued line replaces an older one still waiting, so a burst of taps never stacks up.
+  say(text) {
+    const lines = (Array.isArray(text) ? text : [text]).filter(Boolean);
+    if (this.muted || !lines.length) return;
+    if (this.clip) this.waiting = lines;
+    else this.speak(lines);
   }
   tone(frequency = 640, duration = 0.12) {
     if (this.muted) return;
