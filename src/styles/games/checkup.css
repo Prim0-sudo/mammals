@@ -110,3 +110,17 @@
 .ig-card--checkup .cu-pic { display: block; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 18px; }
 .ig-card--checkup .cu-pic:focus-visible { outline: 4px solid #ffcf4a; outline-offset: 4px; }
 .ig-card--checkup .cu-name { cursor: pointer; }
+
+/* Owner, 15 Dec 2026: an answered check's picture grows on the left of the room with a big tick or cross. */
+.cu-show { position: fixed; z-index: 60; display: grid; place-items: center; padding: 14px; background: #fff; border: 4px solid #fff; border-radius: 28px; box-shadow: 0 14px 40px rgba(21, 60, 49, .3); pointer-events: none; }
+.cu-show img { width: 100%; height: 100%; object-fit: contain; }
+.cu-show__mark { position: absolute; right: -14px; bottom: -14px; display: grid; place-items: center; width: 42%; aspect-ratio: 1; border: 6px solid #fff; border-radius: 50%; font-size: clamp(40px, 9vmin, 96px); font-weight: 900; line-height: 1; color: #fff; box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.cu-show__mark--yes { background: #2f7d4f; }
+.cu-show__mark--no { background: #b4483c; }
+/* Medium: tap a check's picture to see it big, in a centred popout. */
+.ig-card--checkup .cu-check--ask .cu-check__art { cursor: zoom-in; }
+.ig-card--checkup .cu-zoom { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 16px; background: rgba(23, 60, 51, .45); }
+.ig-card--checkup .cu-zoom__box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(560px, 92vw); padding: 20px; background: #fffdf2; border: 3px solid #fff; border-radius: 26px; box-shadow: 0 16px 60px rgba(21, 60, 49, .35); }
+.ig-card--checkup .cu-zoom__box img { width: 100%; max-height: 62vh; object-fit: contain; }
+.ig-card--checkup .cu-zoom__box strong { font-size: 24px; font-weight: 800; color: #1d4a40; }
+.ig-card--checkup .cu-zoom__close { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #1d4a40; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }

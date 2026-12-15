@@ -81,6 +81,8 @@ export class View extends TopicGameView {
     this.status = this.root.querySelector(".cu-status");
     if (this.mode === "decide") {
       this.root.querySelectorAll("[data-guess]").forEach((b) => (b.onclick = () => this.check(b.closest("[data-check]").dataset.check, b.dataset.guess === "yes")));
+      // Tap a check's picture to look at it big (owner, 15 Dec 2026: the trait pictures were too small to see).
+      this.root.querySelectorAll(".cu-check--ask .cu-check__art").forEach((a) => (a.onclick = () => this.zoom(a.closest("[data-check]").dataset.check)));
     } else {
       this.root.querySelectorAll("[data-check]").forEach((el) => (el.onclick = () => this.check(el.dataset.check)));
     }
@@ -199,9 +201,12 @@ export class View extends TopicGameView {
       });
     }
     const token = this.token;
-    await this.flyBetween(this.art(c.art), el.querySelector(".cu-check__art"), this.root.querySelector(".cu-pic"), { size: 74, lift: 90, duration: 0.7 });
-    if (token !== this.token) return;
     const [yes, reason] = this.visitor[id];
+    // Owner, 15 Dec 2026: the picture grows and sits on the left of the room, a tick or cross lands on it,
+    // and only then does the box fill in and the voice speak. Medium marks the guess; Easy and Hard the answer.
+    const mark = this.mode === "decide" ? guess === yes : yes;
+    await this.showcase(this.art(c.art), el.querySelector(".cu-check__art"), mark);
+    if (token !== this.token) return;
     this.running.delete(id);
     this.done.add(id);
     el.classList.remove("is-running");
@@ -214,9 +219,6 @@ export class View extends TopicGameView {
       el.classList.add(right ? "is-right-guess" : "is-wrong-guess");
       if (!right) { this.slips++; this.wrongGuesses++; this.nudge(el); }
       lead = right ? RIGHT_GUESS : WRONG_GUESS;
-      this.game.audio.tone(right ? 660 : 230);
-    } else {
-      this.game.audio.tone(yes ? 660 : 330);
     }
     if (!this.reduced) this.fromTo(el.querySelector(".cu-check__answer"), { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(2)", transformOrigin: "0% 50%" });
     this.glow();
@@ -233,6 +235,39 @@ export class View extends TopicGameView {
       if (spoken) this.game.audio.say(spoken);
       this.focusNext();
     }
+  }
+  // The check picture flies out of its box, grows on the left of the room, and gets a big tick or cross.
+  showcase(src, from, right) {
+    const room = this.root.querySelector(".cu-visitor").getBoundingClientRect(), a = from.getBoundingClientRect();
+    const size = Math.round(Math.min(room.height * 0.8, room.width * 0.5, 320));
+    const x = room.left + Math.max(8, room.width * 0.02), y = room.top + (room.height - size) / 2;
+    const card = document.createElement("div");
+    card.className = "cu-show";
+    card.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px`;
+    card.innerHTML = `<img src="${esc(src)}" alt="" draggable="false"><span class="cu-show__mark cu-show__mark--${right ? "yes" : "no"}" aria-hidden="true">${right ? "✓" : "✗"}</span>`;
+    document.getElementById("effects").append(card);
+    const markEl = card.querySelector(".cu-show__mark");
+    const sound = () => this.game.audio.tone(right ? 660 : 230);
+    const wait = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
+    const leave = () => (this.reduced ? card.remove() : this.to(card, { autoAlpha: 0, scale: 0.85, duration: 0.3, onComplete: () => card.remove() }));
+    if (this.reduced) { sound(); return wait(0.9).then(leave); }
+    return new Promise((resolve) => {
+      this.fromTo(card, { x: a.left - x, y: a.top - y, scale: a.width / size, transformOrigin: "0 0" }, { x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.out" });
+      this.fromTo(markEl, { scale: 2.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, delay: 0.5, duration: 0.35, ease: "back.out(2)", onStart: sound,
+        onComplete: () => wait(0.75).then(() => { leave(); resolve(); }) });
+    });
+  }
+  // Medium: a centred popout with the check picture big. A tap anywhere closes it.
+  zoom(id) {
+    const c = CHECKS.find((x) => x.id === id);
+    if (!c || this.root.querySelector(".cu-zoom")) return;
+    const pop = document.createElement("div");
+    pop.className = "cu-zoom";
+    pop.innerHTML = `<div class="cu-zoom__box" role="dialog" aria-label="${esc(c.label)}"><img src="${esc(this.art(c.art))}" alt=""><strong>${esc(c.label)}</strong><button class="cu-zoom__close" type="button" aria-label="Close">×</button></div>`;
+    pop.onclick = () => pop.remove();
+    this.root.querySelector(".cu-play").append(pop);
+    pop.querySelector(".cu-zoom__close").focus({ preventScroll: true });
+    if (!this.reduced) this.fromTo(pop.querySelector(".cu-zoom__box"), { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.25, ease: "back.out(1.6)" });
   }
   stamp(yes) {
     if (this.busy || !this.visitor) return;
