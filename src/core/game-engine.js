@@ -394,7 +394,8 @@ export class GameEngine {
     return this.hasSavedRound(mode) ? '<span class="continue-badge">Continue</span>' : "";
   }
   openTile(id) {
-    if (id === "activities") this.activities();
+    if (id === "lessons") this.lessons.list();
+    else if (id === "activities") this.activities();
     else if (id === "phonics") this.phonics();
     else if (id === "wordplay") this.wordPlay();
     else if (id === "media") this.media();

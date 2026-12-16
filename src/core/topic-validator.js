@@ -10,7 +10,7 @@ export const modeOrder = [
   "wheel",
 ];
 // Home menu and Activities folder order (blueprint v6.1).
-export const homeTileOrder = ["learn", "activities", "knowledge", "media", "games", "phonics", "wordplay", "arts", "more"];
+export const homeTileOrder = ["learn", "activities", "knowledge", "media", "games", "phonics", "wordplay", "lessons", "arts", "more"]; // Lessons added 16 Dec 2026 (owner, from Fish)
 export const activityOrder = ["sort", "detective", "identify", "spelling", "flip", "wheel"];
 export function assetPaths(t) {
   return [
