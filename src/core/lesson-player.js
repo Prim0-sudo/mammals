@@ -81,7 +81,7 @@ export class LessonPlayer {
     document.getElementById("home").hidden = false;
     game.app.className = "game-screen chooser-screen doors-screen";
     const doors = [
-      { id: "lessons", title: "Lessons", line: "20 planned lessons, one step at a time", art: painted("games/card-nursery") || "assets/painted/games/card-nursery.webp" },
+      { id: "lessons", title: "Lessons", line: "20 planned lessons, one step at a time", art: "assets/painted/games/card-lessons.webp" },
       { id: "library", title: "Library", line: "Every game, word and picture to explore", art: game.topic.menu.tiles.find((t) => t.id === "media")?.image || "" },
     ];
     game.app.innerHTML = `<div class="game-toolbar"><button class="back-button" data-action="back" data-icon="previous">Home</button><div class="toolbar-progress"><span class="round-pill"></span></div></div><section class="game-card chooser-card doors-card"><div class="card-heading"><h1>How shall we explore?</h1></div><div class="choice-cards">${doors.map((d) => `<button class="choice-card" type="button" data-door="${d.id}" aria-label="${esc(`${d.title}. ${d.line}`)}"><span class="choice-card__art"><img src="${esc(d.art)}" alt="" draggable="false"></span><strong>${esc(d.title)}</strong></button>`).join("")}</div></section>`;

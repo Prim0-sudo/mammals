@@ -185,7 +185,7 @@ export const topic = {
       { id: "phonics", label: "Phonics & Sight Words", image: menuArt("phonics") },
       { id: "wordplay", label: "Word Play", image: menuArt("home-word-play") },
       // Owner, 16 Dec 2026 (from Fish): the Library had no way back to the Lessons but the club badge, so Lessons is a tile.
-      { id: "lessons", label: "Lessons", image: "assets/painted/games/card-nursery.webp" },
+      { id: "lessons", label: "Lessons", image: "assets/painted/games/card-lessons.webp" },
       { id: "arts", label: "Arts & Sheets", image: menuArt("create") },
       { id: "more", label: "More Topics", image: menuArt("home-more-topics") },
     ],
