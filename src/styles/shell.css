@@ -13,7 +13,9 @@
 body { overflow: hidden; height: 100svh; display: flow-root; }
 /* The live announcer sits after a full-height screen; pin it so it never adds a scroll line. */
 #announcer { top: 0; left: 0; }
-:where(button, a, summary, select, input):focus-visible { outline: 5px solid #1d4ed8; outline-offset: 4px; }
+:where(button, a, summary, select, input):focus-visible { outline: 3px solid #f4c542; outline-offset: 2px; }
+/* No focus rings for mouse and touch: main.js sets html.kbd once a key moves focus (owner, 18 Dec 2026, from Fish). */
+html:not(.kbd) :focus-visible { outline: none !important; }
 a { text-decoration: none; color: inherit; }
 
 /* Fixed controls */
