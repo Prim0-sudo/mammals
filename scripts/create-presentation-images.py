@@ -5,7 +5,8 @@ python -I scripts/create-presentation-images.py --source <source.json>
 Writes assets/presentation/<word id>.jpg and assets/presentation/group-<group id>.jpg.
 """
 import argparse, json, os
-from PIL import Image
+import math
+from PIL import Image, ImageDraw
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--source', required=True)
@@ -16,10 +17,35 @@ out = os.path.join(ROOT, 'assets', 'presentation')
 os.makedirs(out, exist_ok=True)
 
 
-def save(path, name, crop=True):
-    im = Image.open(os.path.join(ROOT, path)).convert('RGBA')
+def arrow(img, x, y, a):
+    """The app's orange body-part arrow (partPointers: tip at x%, y% of the square picture, a = direction in
+    degrees, 0 right, 90 down), drawn in so the slides point at the part too (owner, 18 Dec 2026)."""
+    side = min(img.size)
+    ox, oy = (img.width - side) / 2, (img.height - side) / 2
+    tx, ty = ox + x * side / 100, oy + y * side / 100
+    L, r = side * .2, math.radians(a)
+    ux, uy = math.cos(r), math.sin(r)
+    px, py = -uy, ux
+    pt = lambda back, off: (tx - ux * back + px * off, ty - uy * back + py * off)
+    d = ImageDraw.Draw(img)
+    # Same shape as the app's SVG arrow (viewBox 100 x 28, the tip at its right end): white edge, orange core.
+    for col, shaft, half, head, tip in (('white', .15, .145, .38, -.01), ('#f27a1e', .08, .08, .29, .05)):
+        tail, neck = pt(L * .95, 0), pt(L * head * .8, 0)
+        d.line([tail, neck], fill=col, width=round(L * shaft))
+        r0 = L * shaft / 2
+        d.ellipse([tail[0] - r0, tail[1] - r0, tail[0] + r0, tail[1] + r0], fill=col)
+        d.polygon([pt(L * tip, 0), pt(L * head, L * half), pt(L * head, -L * half)], fill=col)
+
+
+def save(path, name, crop=True, pointer=None):
+    full = os.path.join(ROOT, path)
+    if not os.path.exists(full) and full.endswith('.png'):  # some pictures only have their WebP twin
+        full = full[:-4] + '.webp'
+    im = Image.open(full).convert('RGBA')
     flat = Image.new('RGB', im.size, 'white')
     flat.paste(im, mask=im.getchannel('A'))
+    if pointer:
+        arrow(flat, *pointer)
     if crop:  # trim the white paper so the picture fills its slide frame
         box = flat.convert('L').point(lambda v: 255 if v < 238 else 0).getbbox()
         if box:
@@ -30,7 +56,7 @@ def save(path, name, crop=True):
 
 
 for w in src['words']:
-    save(w['image'], f"{w['id']}.jpg")
+    save(w['image'], f"{w['id']}.jpg", pointer=src.get('partPointers', {}).get(w['id']))
 for c in src['categories']:
     save(c['image'], f"group-{c['id']}.jpg", crop=False)
 total = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out))

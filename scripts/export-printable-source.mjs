@@ -16,5 +16,5 @@ const categories = topic.categories
 const phonicsImages = Object.fromEntries(
   fs.readdirSync("assets/topics/mammals/phonics-pictures").filter((f) => f.endsWith(".png")).map((f) => [f.slice(0, -4), `assets/topics/mammals/phonics-pictures/${f}`]),
 );
-fs.writeFileSync(process.argv[2], JSON.stringify({ words, categories, letterSources, blendSources, familySources, phonicsImages }, null, 1));
+fs.writeFileSync(process.argv[2], JSON.stringify({ words, categories, partPointers: topic.partPointers || {}, letterSources, blendSources, familySources, phonicsImages }, null, 1));
 console.log(`${words.length} words, ${categories.length} groups`);
