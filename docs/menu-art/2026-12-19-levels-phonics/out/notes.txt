@@ -1,0 +1,232 @@
+Mammal Discovery Club - level cards and Phonics tiles
+25 artwork files. The 11 pre-existing level cards were preserved as supplied.
+All 14 missing pictures were made individually with the built-in image generation tool.
+All 25 were visually checked against the brief. The 1024 x 1024 RGBA format, fully transparent corners and 40 px minimum clear margins were verified.
+All three levels in each set progress visually in difficulty. Phonics lettering and vowel colours were checked against the brief and the old tiles.
+
+For the preserved pictures, the earlier run's exact prompts are unavailable. The recorded prompts below are reconstructed from the brief (style paragraph, subject, and no-text constraint). The newly generated pictures have the actual final generation prompt recorded.
+
+level-checkup-easy.png
+Easy: 4 visitors that are easy to tell apart
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A puppy and a tortoise side by side on a little wooden vet mat, a coiled stethoscope in front: two visitors anyone can tell apart. Bright, calm, simple.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-checkup-medium.png
+Medium: 6 visitors, some live in the sea
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A grey seal and a shark side by side in a small vignette of shallow water at a rocky shore, a stethoscope and a blank clipboard (no writing) beside them.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-checkup-hard.png
+Hard: tricky visitors, only one check
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three tricky visitors close together under a big brass magnifying glass: a platypus beside a small egg, a bat with its wings open, and a curled-up hedgehog. Slightly moodier light, more to look at.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-homes-easy.png
+Easy: 3 homes, 5 animals one at a time, a thought bubble shows each home
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+One rabbit on a short, simple earth path leading to a warren hole in a grassy bank, a soft round thought bubble above the rabbit with a tiny burrow painted inside. Sunny afternoon.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-homes-medium.png
+Medium: 5 homes, 7 animals, remember who lives where
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A path that forks into three, leading to a badger sett, a fox den under roots and a squirrel drey in a tree, a badger and a fox on the paths. Golden evening light.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-homes-hard.png
+Hard: 7 homes, 9 animals, two at once, farm homes join in
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A busy little maze of paths with small wooden switch levers, leading to a burrow, a sett, a stable, a kennel and a hutch, three animals on the paths at once. Dusky blue sky with the first star.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-nursery-easy.png
+Easy: 3 babies with pictures and names
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A kangaroo mother with her joey peeking out of her pouch. Simple, warm, one pair.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-nursery-medium.png
+Medium: 5 babies
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three mothers each with her baby side by side: a ewe and lamb, a cow and calf, a sow and piglet, on a little patch of meadow.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-nursery-hard.png
+Hard: 6 babies, names only
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A young foal standing alone in the middle, looking round at several mothers (a mare, a donkey, a red deer hind and a cow), deciding which is its mother. Busy, many choices.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-otter-easy.png
+Easy: slow river, long breath, few snags
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+An otter swimming calmly underwater in a clear, sunny, slow river towards one silver fish, bubbles trailing up.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-otter-medium.png
+Medium: faster river, shorter breath, more snags and litter
+Reconstructed prompt for pre-existing image:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+An otter diving fast past a sunken branch and a tin can, swirls of current, two fish ahead. Greener, busier water.
+No text, words, numbers, labels, signs or writing anywhere.
+Notes: Preserved from the earlier run; visual and technical checks passed.
+
+
+level-otter-hard.png
+Hard: fast muddy river, a fishing line
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+An otter in murky brown river water, whiskers spread wide, a fishing line with a hook drifting across, snags and litter around, a fish only faintly visible. Dim, tense light.
+No text, words, numbers, labels, signs or writing anywhere. Match the otter and painted water vignette in the prior easy and medium card; match the style reference finish only. Keep a clear 40 px transparent margin all round.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-dash-easy.png
+Easy: an eagle only, long warning, burrows close together
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A rabbit nibbling clover beside its burrow hole on a sunny grassy bank, a small eagle shape far up in the blue sky.
+No text, words, numbers, labels, signs or writing anywhere. Match only the finish of the style refs, creating this new scene. The rabbit is a lifelike warm brown European rabbit with a cream belly and white tail; bright, calm, simple composition. A small soft-edged patch of blue sky behind the eagle. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-dash-medium.png
+Medium: an eagle and a fox, logs to hop
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A rabbit leaping over a fallen log, an eagle circling above and a fox peeking from the long grass. Golden afternoon light.
+No text, words, numbers, labels, signs or writing anywhere. Match the same warm brown European rabbit with cream belly and white tail from the Easy card and the same small painted grassy vignette; make the action and two hazards immediately readable. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-dash-hard.png
+Hard: faster rabbit, short warning, dusk
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A rabbit racing towards its burrow in orange dusk light, an eagle swooping down and a fox close behind. Fast, exciting, darker.
+No text, words, numbers, labels, signs or writing anywhere. Match the warm brown rabbit, white tail, eagle and red fox from Easy and Medium cards. Dynamic low running pose, clearly show the burrow exit ahead, the chasing fox behind, and the eagle swooping; vivid darker orange dusk. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-bat-easy.png
+Easy: slow moths, nothing to bump into, a free echo
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A small brown bat in a deep-blue night sky sending curved echo lines that light up one slow pale moth. A crescent moon. Nothing else.
+No text, words, numbers, labels, signs or writing anywhere. Style reference for the painted texture only. A small soft-edged deep-blue night vignette with only the bat, echo lines, one pale moth, and crescent moon. No branches or foliage, no other animals or objects. One clearly readable common brown bat with realistic ears and wings. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-bat-medium.png
+Medium: quicker moths, branches and a slow owl
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A bat weaving between oak branches at night, two moths ahead lit by its echo lines, a tawny owl perched far off on a branch.
+No text, words, numbers, labels, signs or writing anywhere. Match the warm brown bat with realistic wings from the Easy level. In this deeper blue night vignette show two distinct moths, oak obstacles, and a clearly recognisable smaller distant perched tawny owl, with more action than Easy. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+level-bat-hard.png
+Hard: fast moths, branches and an owl, things stay lit only briefly
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Almost black night, a bat dodging between branches, fast moths darting, a tawny owl swooping close with wings spread. Very dark and tense, but still readable.
+No text, words, numbers, labels, signs or writing anywhere. Match the same brown bat and tawny owl from the preceding cards. In the near-black vignette the owl is large and close behind, oak branches are tight obstacles, the moths have tiny motion strokes, and the bat is veering away. Faint brief echo highlights with enough light on the animals to remain readable at small size. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-alphabet.png
+Alphabet names & sounds
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three chunky wooden alphabet blocks stacked in a small pyramid on moss, front faces A (capital), b and c. Beside them a red squirrel rings a little brass hand bell, with small curved sound lines coming from it.
+Only exact letters "A", "b", "c" may appear. Top A block is painted entirely rich coral red, including its whole front face, with a deep dark burgundy A. No cream inset or border on A block. Bottom left is cream with navy lowercase b; bottom right cream with navy lowercase c. Plain rounded school print with very large crisp letters. Keep the squirrel holding the bell beside the pyramid without covering letters. Match the previous result's composition and finish, but make the A block's front face solid coral red like the red vowel tile in the old CVC reference. Keep at least 40 px clear transparent margin on every side.
+Notes: Initial attempt had a cream inset on the red A block. Regenerated with an entirely red face, as shown in the final asset.
+
+
+phonics-cvc.png
+Short vowels (CVC)
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three wooden letter tiles in a row on moss spelling c a t, the middle a tile red and slightly raised. A small hedgehog holds a little yellow pencil in its paws, pointing at the a.
+Only exact lowercase letters c, a, t in that order, one letter per tile. The a is single-storey rounded school print (like handwritten ? with a right stem), dark burgundy on an entirely coral-red wooden tile, slightly higher than the cream tiles; c and t deep navy on cream. Large crisp letter faces together occupy most of the image. The small realistic hedgehog holds a yellow pencil pointing at the a without obscuring any text. No other writing. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-blends.png
+Consonant blends
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Two wooden letter tiles, s and l, pushed together so they touch, with a green ribbon looped round both and tied in a bow. A young rabbit pushes them together from one side; two small curved motion marks behind.
+Only the exact lowercase letters "s" and "l" on two cream wooden tiles, dark navy, oversized crisp plain rounded school print, s left and l right. Lowercase l is the simple tall school-print stroke like the old blends reference. Place green ribbon and bow very low along both tiles, away from the letters. Rabbit small to the side, pushing the blocks, not in front. Match the old tile idea and the finish and letter scale of the new CVC and alphabet tiles. No other writing. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-families.png
+Sound families
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three wooden letter-tile rows stacked like steps against a mossy log: s ee, b ee, tr ee. The ee tiles are red in every row and line up exactly under one another. A dormouse sits on top of the steps.
+Exactly SIX wooden tiles total, two in each row. Top row cream tile navy lowercase s followed by coral-red tile dark burgundy ee. Middle row cream tile navy lowercase b followed by coral-red tile dark burgundy ee. Bottom row wider cream tile navy lowercase tr followed by coral-red tile dark burgundy ee. The three identical ee tiles are vertically aligned, right edges flush; the cream tiles form steps on the left, precisely like the old sound families reference. Large rounded school print. Each ee has exactly two lowercase e's, one red tile for the pair. Small lifelike golden-brown dormouse sits above the stack so no letter is obscured. A mossy log behind and a little moss base. No extra writing or tiles. Match the style of the new CVC and alphabet tiles. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-sound-blend.png
+Sound & Blend
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+Three wooden letter tiles s u n in a row, the u red. Under each tile a round acorn cup as its sound button, and under all three one curved blue arrow sweeping left to right, with a small warm sun shape at the arrow tip. A fox cub watches from the side.
+Only lowercase letters "s", "u", "n", one on each of the three wooden tiles, in that order. Navy s and n on cream, dark burgundy u on an entirely coral-red tile. Big crisp school print. Exactly three acorn cups, each directly below a tile. Below the row of cups, a blue curved arrow pointing right toward a small yellow sun symbol; make all of these readable and keep them off the letters. Small realistic fox cub sits at the side watching. Minimal moss and leaves. Match the old sound-blend design and the new CVC tile palette and painted finish. No other writing. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-listen-read.png
+Listen & Read
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+An open children's picture book on moss, its pages showing a simple painted animal and soft grey lines standing for text (no readable words), with a young brown hare sitting beside it, long ears up, listening, soft sound lines coming from the book.
+Open book is the hero, large and readable; on one page a single simple painted hedgehog, other page a few short straight soft grey strokes representing lines of print. Absolutely no readable words, letters, numbers, glyphs or writing anywhere. A young brown hare with distinctly long ears is beside the book, never covering the pages, with small curved sound marks rising from the book. Match the old listen-read visual idea and the painted moss setting of the new tiles. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+
+
+phonics-sight-words.png
+Weekly sight words
+Final generation prompt:
+Painted storybook menu illustration for Mammal Discovery Club, a mammal learning game for ages 4-7. One small isolated group in a square image with real transparent alpha, centred with clear margin, legible at 120 px. Warm watercolour and coloured-pencil texture, soft natural light from the upper left, rich natural colours, lifelike mammals with true fur and markings and friendly but not cartoon faces. Where it helps, the group sits on a tuft of moss with a few leaves, ferns and an acorn, or in a small soft-edged vignette of its own water or sky. No outlines around the group, no background, frame or cast shadow beyond a soft contact shadow, no watermark.
+A small fan of three white flash cards on a little twig easel, the front card showing the, the cards behind showing and and is partly. Beside the easel a mouse holding a small gold paper star.
+Exactly three cards. Front lower card showing the word "the" entirely. Middle card behind showing "and", top back card showing "is", staggered so all words are identifiable while the lower portions of the rear cards are overlapped. The only text anywhere is the exact lowercase words "the", "and", "is" in plain rounded school print. Use a single-storey a. As on old sight-words reference, vowels are red letters and consonants dark navy on these white cards. Make the cards and large crisp text the hero. Small realistic woodland mouse holds a gold paper star beside rustic twig easel on moss, no letters obscured by the mouse. Match the old tile composition and finish of the new phonics tiles. Keep at least 40 px clear transparent margin on every side.
+Notes: Visual checks passed; no outstanding issue observed.
+

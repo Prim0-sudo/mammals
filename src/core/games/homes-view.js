@@ -9,7 +9,6 @@ import { roundStars } from "../../topics/topic-games.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const word = (n) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] || String(n);
-const LEVEL_ART = { easy: "warren", medium: "sett", hard: "stable" };
 // The homes are drawn empty (owner, 24 November 2026): the word pictures show the animal inside, which
 // gave the answer away. The word pictures keep their animals, because there they teach whose home it is.
 const homeArt = (id) => `assets/topics/mammals/games/homes/${id}.webp`;
@@ -25,9 +24,6 @@ export class View extends TopicGameView {
   constructor(game, root, meta) {
     super(game, root, meta);
     this.levels();
-  }
-  levelArt(level) {
-    return homeArt(LEVEL_ART[level]);
   }
   // A home is drawn empty; anything else (an animal) is its word picture.
   art(id) {

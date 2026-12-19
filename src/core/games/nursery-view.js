@@ -9,16 +9,12 @@ import { roundStars } from "../../topics/topic-games.js";
 
 const word = (n) => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven"][n] || String(n);
 const capitalWord = (n) => word(n)[0].toUpperCase() + word(n).slice(1);
-const LEVEL_ART = { easy: "joey", medium: "lamb", hard: "foal" };
 const an = (w) => (/^[aeiou]/i.test(w) ? "an" : "a");
 
 export class View extends TopicGameView {
   constructor(game, root, meta) {
     super(game, root, meta);
     this.levels();
-  }
-  levelArt(level) {
-    return this.art(LEVEL_ART[level]);
   }
   // The deer mother is a hind with no antlers, not the stag of the deer word picture.
   art(id) {

@@ -9,7 +9,6 @@ import {
 } from "../../topics/games/bat.js";
 import { loadSheet, sheetReady, cycleFrame, drawCell } from "./sprites.js";
 
-const LEVEL_ART = { easy: "bat", medium: "nocturnal", hard: "owl" };
 const ASPECT = [0.78, 2.4]; // the wood's shape: deeper than wide on a phone, wide on a desktop
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ready = (img) => !!(img && img.complete && img.naturalWidth);
@@ -66,9 +65,6 @@ export class View extends TopicGameView {
     super(game, root, meta);
     this.sky = makeSky();
     this.levels();
-  }
-  levelArt(level) {
-    return this.art(LEVEL_ART[level]) || this.art("bat");
   }
   levelNote(level) {
     const s = SETTINGS[level];

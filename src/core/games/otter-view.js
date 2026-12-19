@@ -8,7 +8,6 @@ import {
 } from "../../topics/games/otter.js";
 import { loadSheet, sheetReady, cycleFrame, drawCell } from "./sprites.js";
 
-const LEVEL_ART = { easy: "otter", medium: "dive", hard: "whiskers" };
 const ASPECT = [0.78, 2.6]; // the river's shape: deeper than wide on a phone, wide on a desktop
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ready = (img) => !!(img && img.complete && img.naturalWidth);
@@ -65,9 +64,6 @@ export class View extends TopicGameView {
   constructor(game, root, meta) {
     super(game, root, meta);
     this.levels();
-  }
-  levelArt(level) {
-    return this.art(LEVEL_ART[level]) || this.art("otter");
   }
   levelNote(level) {
     const s = SETTINGS[level];

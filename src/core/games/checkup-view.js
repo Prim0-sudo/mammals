@@ -29,7 +29,6 @@ const LEVEL_NOTES = {
   medium: `${SETTINGS.medium.visitors} visitors. You answer each check yourself: Yes or No?`,
   hard: `${SETTINGS.hard.visitors} tricky visitors and only one check each. Pick the check that settles it.`,
 };
-const LEVEL_ART = { easy: "dog", medium: "seal", hard: "platypus" };
 const ARRIVE_HINT = {
   run: "Run the three checks.",
   decide: "Answer the three checks: Yes or No?",
@@ -51,9 +50,6 @@ export class View extends TopicGameView {
   }
   levelNote(level) {
     return LEVEL_NOTES[level];
-  }
-  levelArt(level) {
-    return this.art(LEVEL_ART[level]);
   }
   name(id) {
     return (this.item(id)?.name || id).toLowerCase();

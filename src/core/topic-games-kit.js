@@ -71,6 +71,10 @@ export class TopicGameView {
   painted(id, fallback = "") {
     return painted(id) || fallback;
   }
+  // The painted Easy / Medium / Hard card picture (owner, 19 Dec 2026: docs/menu-art/2026-12-19-levels-phonics/).
+  levelArt(level) {
+    return this.painted(`games/level-${this.meta.id}-${level}`, this.art(this.meta.image));
+  }
   // Every tween is tracked so holds pause it and leaving kills it.
   track(tween) {
     if (!tween) return tween;

@@ -9,7 +9,6 @@ import {
 } from "../../topics/games/dash.js";
 import { loadSheet, sheetReady, cycleFrame, drawCell } from "./sprites.js";
 
-const LEVEL_ART = { easy: "rabbit", medium: "fox", hard: "eagle" };
 const EARS = 0.84; // how far the rabbit sinks into a burrow: its ear tips stay above the ground
 const ASPECT = [1.1, 2.6]; // a landscape meadow, letterboxed on a phone
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -63,9 +62,6 @@ export class View extends TopicGameView {
   constructor(game, root, meta) {
     super(game, root, meta);
     this.levels();
-  }
-  levelArt(level) {
-    return this.art(LEVEL_ART[level]) || this.art("rabbit");
   }
   levelNote(level) {
     const s = SETTINGS[level];
