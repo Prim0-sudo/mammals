@@ -2,7 +2,7 @@
 // squares; each square shows the number of its colour. The child picks a numbered colour from the key,
 // then taps or drags over the squares. A square takes only its own colour (a wrong one gives a small
 // wobble), so the picture always comes out right. When every square is done the numbers go, the picture
-// gives a little bounce and confetti, and the word is said if it has a recording.
+// gives a little bounce and confetti. No spoken word (owner, 19 Dec 2026: no voices in the drawing activities).
 // Easy / Medium / Hard (owner, 19 Dec 2026): harder pictures have bigger grids and more colours. The grid
 // always fits the screen without scrolling: the stage is a size container and a square is the most that fits.
 // On a wide screen the key stands to the left of the picture, so tall and wide grids keep big squares.
@@ -105,8 +105,6 @@ export class PixelBoard {
     this.game.effects?.confetti?.(60);
     const gsap = window.gsap;
     if (gsap && !this.reduced.matches) this.tweens.push(gsap.fromTo(this.grid, { scale: .94 }, { scale: 1, duration: .6, ease: 'elastic.out(1, .45)', clearProps: 'scale' }));
-    const say = this.picture.say;
-    if (say) this.game.audio.hasRecording(say).then(ready => { if (ready && this.done && !this.gone && !this.game.paused) this.game.audio.speak(say); });
   }
   // Save picture, like Colour's: a PNG of the picture as it is now. Coloured squares in their colour,
   // squares still to do as outlined numbers, on white.
