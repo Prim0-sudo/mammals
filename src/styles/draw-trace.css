@@ -48,7 +48,8 @@
    dashes in the step's own colour, and the rest of the picture as light grey dashes so the child sees the whole shape. */
 .trace-guide .g-later { stroke:#8d9184; stroke-width:3; opacity:.45; stroke-dasharray:8 8; }
 .trace-guide .g-done { stroke-width:5; opacity:.1; }
-.trace-guide .g-road { stroke:#f6e7c4; stroke-width:26; opacity:.95; }
+/* No beige road under the step (owner, 19 Dec 2026: it hid the line, so a child could not see where a fin stops). */
+.trace-guide .g-road { display:none; }
 .trace-guide .g-now { stroke-width:6; opacity:1; stroke-dasharray:12 9; stroke-linecap:round; }
 .trace-lines path { stroke-width:6; pointer-events:none; }
 .trace-lines--demo { opacity:.75; }
