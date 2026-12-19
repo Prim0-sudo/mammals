@@ -12,11 +12,11 @@ export const drawColours = [['#2b2b28', 'Black'], ['#8a8a82', 'Grey'], ['#c8323c
 export const drawOptions = {
   pen: { label: 'Pen look', choices: [['pencil', 'Pencil'], ['crayon', 'Crayon'], ['marker', 'Marker'], ['watercolour', 'Watercolour'], ['chalk', 'Chalk'], ['rainbow', 'Rainbow']] },
   steps: { label: 'Steps', choices: [['all', 'All in one go'], ['pause', 'Step by step']] },
-  guide: { label: 'Path look', choices: [['dots', 'Dotted'], ['ghost', 'Faded']] },
+  guide: { label: 'Path look', choices: [['road', 'Dashed line'], ['dots', 'Dotted'], ['ghost', 'Faded']] },
   speed: { label: 'Speed', choices: [[.25, 'Very slow'], [.5, 'Slow'], [1, 'Normal'], [2, 'Fast'], [4, 'Very fast']] },
   timing: { label: 'Timing', choices: [['drawn', 'As I drew it'], ['even', 'Even and smooth']] }
 };
-const DEFAULTS = { pen: 'pencil', steps: 'all', guide: 'dots', speed: 1, timing: 'drawn' };
+const DEFAULTS = { pen: 'pencil', steps: 'all', guide: 'road', speed: 1, timing: 'drawn' };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const num = v => typeof v === 'number' && isFinite(v);
