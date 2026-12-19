@@ -3143,15 +3143,15 @@
         0,
         255
       ],
-      "sha256": "062d3a266950df4115da28950ba1e257577c8f35205b88869166fd89084a70f4",
-      "bytes": 634427,
+      "sha256": "a9125a940879d728bf871e9a550e5cf1843cca8057e59fe31347cb30d6d29c2b",
+      "bytes": 1069406,
       "dimensions": [
         1024,
         1024
       ],
       "mode": "RGBA",
       "iccProfile": false,
-      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-11-22-new/batch-6); checked against docs/word-art-redo/codex-redo-brief.md."
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
     },
     {
       "id": "lodge",
@@ -4439,15 +4439,15 @@
         0,
         255
       ],
-      "sha256": "a167364e0288e0914b2cf4a06dfa20acce637443667684a3ff7e7e342758934a",
-      "bytes": 723661,
+      "sha256": "97b5a66714de8e780f8c915e4e3a3e2321d9c6a9f4e3670503a291775eff3dab",
+      "bytes": 1263864,
       "dimensions": [
         1024,
         1024
       ],
       "mode": "RGBA",
       "iccProfile": false,
-      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-11-22-new/batch-8); checked against docs/word-art-redo/codex-redo-brief.md."
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
     },
     {
       "id": "pup",
@@ -6824,6 +6824,150 @@
       "mode": "RGBA",
       "iccProfile": false,
       "qaNotes": "Studio-photo style (Codex word-art redo, 2026-11-30-species/batch-10); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "adult",
+      "path": "assets/topics/mammals/vocabulary/adult.png",
+      "category": "life-cycle",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "962f49fd8edfe4cf8b9fc30cc3fc28d861dc4418259e195fc25a6487d8d5e252",
+      "bytes": 1374384,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "endangered",
+      "path": "assets/topics/mammals/vocabulary/endangered.png",
+      "category": "watching",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "df41fcf8810a3b063a5f65e48300c4adc6243a688d730433b6ef81769ce95b79",
+      "bytes": 810437,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "food-chain",
+      "path": "assets/topics/mammals/vocabulary/food-chain.png",
+      "category": "food",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "4bfbf858e9d9f7fb3710d0b70ff6359ddf384a0e6f710669ce46585902627778",
+      "bytes": 504424,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "grow",
+      "path": "assets/topics/mammals/vocabulary/grow.png",
+      "category": "life-cycle",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "fc700c58849f49a707fe893d3ecbda94a6d78a744290a59b3d41c37db10dd2ca",
+      "bytes": 746858,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "life-cycle",
+      "path": "assets/topics/mammals/vocabulary/life-cycle.png",
+      "category": "life-cycle",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "e5ea5e50146c77661e78a87d2ee399a8d2da918e1164a68ce575da072183d64a",
+      "bytes": 709872,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "migrate",
+      "path": "assets/topics/mammals/vocabulary/migrate.png",
+      "category": "survival",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "9fcbbe3f0bbed29debefa8359a633ef72eff1a6bf19775136f83a510a093b4ec",
+      "bytes": 820793,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "omnivore",
+      "path": "assets/topics/mammals/vocabulary/omnivore.png",
+      "category": "food",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "ec5f9a979106051a8bf23aafe15024a3f086c83f626e81df81c16dddc0116f6d",
+      "bytes": 1345738,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check); checked against docs/word-art-redo/codex-redo-brief.md."
+    },
+    {
+      "id": "warm-blooded",
+      "path": "assets/topics/mammals/vocabulary/warm-blooded.png",
+      "category": "body",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "d4d6cb596689f5c3e2ca22ff4b5d4bde874d72187e6974b9143104c8f0a39c6a",
+      "bytes": 635507,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "iccProfile": false,
+      "qaNotes": "Studio-photo style (Codex word-art redo, 2026-12-19-picture-check/warm-blooded-from-fish); checked against docs/word-art-redo/codex-redo-brief.md."
     }
   ],
   "excludedFromActiveTopic": {

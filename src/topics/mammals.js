@@ -161,6 +161,8 @@ export const topic = {
     pouch: [46, 66, 180], flipper: [30, 79, 270], fin: [63, 32, 180], blowhole: [54, 32, 135],
     // Mother and baby share one picture (an orangutan hugging her baby); the arrow shows which is which (owner, 8 Dec 2026).
     mother: [41, 27, 0], baby: [66, 46, 180],
+    // 19 Dec 2026 picture check: the calf drinks milk at its mother's udder.
+    milk: [25, 56, 270],
   },
   knowledgeQuestions,
   modes: modeRows.map(([id, label, description, visual]) => ({

@@ -17,10 +17,10 @@ export const soundMats = [
     "detail": "37 blends \u00b7 1 page",
     "cover": "assets/topics/mammals/sound-mat-covers/blends.webp",
     "path": "assets/printables/sound-mats/mammals-blends-mat-a4-v1.pdf",
-    "bytes": 2658191,
+    "bytes": 2691192,
     "a5Detail": "37 blends \u00b7 2 mats per page",
     "a5Path": "assets/printables/sound-mats/mammals-blends-mat-a5-v1.pdf",
-    "a5Bytes": 2658924
+    "a5Bytes": 2691923
   },
   {
     "id": "families-mat",

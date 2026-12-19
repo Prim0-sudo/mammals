@@ -1,0 +1,17 @@
+﻿Mammal Discovery Club - picture-check repaints, 19 December 2026
+
+All nine pictures were generated individually with the built-in ImageGen tool using the three-paragraph prompts in BRIEF.md. The lion, sniff and feed pictures were inspected for the studio-photo style. The generated RGBA images were resized onto 1024 x 1024 transparent canvases to provide clear margins. No background was added. Each final PNG was inspected at full size and at 120 x 120 pixels, including on a light and a dark background.
+
+Picture notes
+prey: The rabbit is clearly the larger, sharper foreground subject. The shared grass patch is somewhat generous.
+listen: Regenerated with pale neutral-grey sound waves and a softly fading lower shoulder edge.
+grow: Regenerated with a thin neutral-grey, white-edged arrow. The three tabby stages visibly increase in size.
+adult: The large ewe and much smaller lamb are easy to distinguish.
+life-cycle: Regenerated to remove a visible simulated transparency pattern. Four separate stages and four clockwise arrows are included. The arrows and small lambs are comparatively subtle at 120 px.
+omnivore: Regenerated to keep both bear ears, the salmon and the berry bush fully in frame. Both foods are visible.
+food-chain: The two arrows point right as requested. They are somewhat broader than the other arrows, but remain pale grey.
+migrate: The line of caribou visibly recedes into the distance. The dotted grey route arrow points ahead along the snow. Individual distant animals are tiny at 120 px.
+endangered: Regenerated to make the mother and infant larger and the cut stumps more prominent. A small portion of the very top of the foliage is clipped in the generated source. The baby's face remains small at 120 px because the tree and stumps also need to be visible.
+
+Validation
+All nine files are genuine PNGs, 1024 x 1024, RGBA, with fully transparent pixels and transparent corners. The word meanings were visually reviewed at 120 px; no child comprehension test was performed.
