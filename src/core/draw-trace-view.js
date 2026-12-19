@@ -123,10 +123,7 @@ export class DrawTraceView {
       const picture = this.resolve(button.dataset.tracePicture); if (!picture) return;
       game.state.tracePicture = picture.id;
       this.render();
-      // Say the word only when Amy has already recorded it; otherwise stay silent.
-      if (picture.say) game.audio.hasRecording(picture.say).then(ready => {
-        if (ready && this.active && !game.paused && game.state.tracePicture === picture.id) game.audio.speak(picture.say);
-      });
+      // No voice when a picture opens (owner, 19 Dec 2026: \"if I open pond, it's 'pond'. That's stupid\").
     };
     this.root.addEventListener('click', this.onClick);
     // The Teacher dialog can add or remove My pictures and the pen look can change: repaint the list.
