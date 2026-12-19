@@ -63,6 +63,8 @@ let settings = null;
 export function getSettings() {
   if (!settings) {
     const saved = read(SETTINGS) || {};
+    // 19 Dec 2026: for an hour Dotted was the default and got saved with the pen; put those back on the dashed line once.
+    if (saved.guideFix !== 1) { if (saved.guide === 'dots') delete saved.guide; saved.guideFix = 1; }
     settings = Object.fromEntries(Object.entries(DEFAULTS).map(([key, fallback]) => [key, drawOptions[key].choices.some(([value]) => value === saved[key]) ? saved[key] : fallback]));
   }
   return { ...settings };
@@ -70,7 +72,7 @@ export function getSettings() {
 export function saveSettings(next) {
   const current = getSettings();
   for (const key of Object.keys(DEFAULTS)) if (drawOptions[key].choices.some(([value]) => value === next?.[key])) current[key] = next[key];
-  settings = current; write(SETTINGS, current); notify('settings');
+  settings = current; write(SETTINGS, { ...current, guideFix: 1 }); notify('settings');
 }
 
 /* ---------- My pictures ---------- */
