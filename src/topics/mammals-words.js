@@ -30,7 +30,7 @@ moose|A very large deer; adult males have broad antlers.|A male moose standing s
 plains zebra|An African mammal in the horse family with striped fur.|A zebra standing side-on, with black and white stripes down to its hooves.|The plains zebra has stripes.
 white rhinoceros|A large mammal with one or two horns on its nose.|A white rhinoceros with two horns on its nose and thick grey skin.|The white rhinoceros has thick skin.
 common hippopotamus|A large mammal that spends much of the day in water.|A hippopotamus standing, with a barrel-shaped body and short legs.|The common hippopotamus comes up for air.
-dromedary camel|A mammal with one or two humps that store fat.|A one-humped camel standing, with long legs and a long curved neck.|The dromedary camel has a hump.
+dromedary camel|A camel with one hump that stores fat.|A one-humped camel standing, with long legs and a long curved neck.|The dromedary camel has a hump.
 tiger|A large wild cat with stripes.|A tiger walking, with orange fur, black stripes and a white chest.|The tiger has stripes.
 cheetah|A spotted wild cat that can run very fast.|A cheetah standing, with a slender body, solid black spots and dark tear marks.|The cheetah can run fast.
 leopard|A wild cat with dark ring-like markings on its coat.|A leopard standing, with ring-shaped rosette markings and a long tail.|The leopard rests on a branch.
@@ -137,7 +137,7 @@ golden eagle|A big bird with a hooked beak and strong claws called talons.|A gol
 mallard|A water bird with webbed feet and a flat beak.|A male mallard duck with a green head, standing on a patch of grass.|The mallard swims on the pond.
 chicken|A farm bird; hens lay eggs.|A brown hen standing side-on, with her red comb and yellow feet.|The hen lays an egg.
 king penguin|A black and white bird that cannot fly but swims very well.|A king penguin standing upright on a patch of snow, its orange neck patch showing.|The king penguin swims fast.
-grass snake|A long reptile with scaly skin and no legs.|A grass snake coiled up, its head raised and its scaly body curled round.|The grass snake slides on the sand.
+grass snake|A long reptile with scaly skin and no legs.|A grass snake coiled up, its head raised and its scaly body curled round.|The grass snake slides through the grass.
 common lizard|A reptile with scaly skin and a long tail; most have four legs.|A brown lizard resting on a mossy rock, its long thin tail curving behind it.|The common lizard sits in the sun.
 Hermann's tortoise|A slow reptile with a hard shell that lives on land.|A tortoise with a high patterned shell, walking on a patch of grass.|Hermann's tortoise eats a leaf.
 green sea turtle|A reptile with a shell that lives mostly in water.|A sea turtle swimming, its flat shell and paddle-shaped flippers spread out.|The green sea turtle swims in the sea.

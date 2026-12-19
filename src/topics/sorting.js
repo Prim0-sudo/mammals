@@ -16,13 +16,15 @@ const water = [...fam("whales"), ...fam("dolphins"), ...fam("sea-cows"), "sea-ot
 // walruses rest and have their pups on land, so they count as both (final check, 29 November 2026).
 const both = [...fam("seals"), ...ids("hippopotamus pygmy-hippopotamus polar-bear platypus otter beaver capybara water-vole water-shrew moose malayan-tapir lowland-tapir")];
 
+const EGG_NOTE = "It lays eggs, but it still feeds its babies milk, so it is a mammal.";
+
 export const sortingRules = [
   {
     id: "mammal-or-not",
     question: "Mammal or not?",
     note: "A mammal has hair or fur at some time in its life, breathes air and feeds its babies on milk. Birds, reptiles, amphibians and fish are animals too, but they are not mammals.",
     groups: [
-      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: wordOrder.mammals, explanation: "It is a mammal. It has hair at some time in its life, breathes air and feeds its babies on milk." },
+      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: wordOrder.mammals, explanation: "It is a mammal. It has hair at some time in its life, breathes air and feeds its babies on milk.", itemNotes: { platypus: EGG_NOTE, echidna: EGG_NOTE } },
       { id: "not-mammal", icon: "cross", label: "Not a mammal", imageId: "robin", members: wordOrder.neighbours, explanation: "It is an animal, but not a mammal. It does not feed its babies on milk." },
     ],
   },

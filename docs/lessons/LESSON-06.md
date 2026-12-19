@@ -66,7 +66,7 @@ babies?"
 
 **Class vote card.** Children on the "ask first tomorrow" list answer first.
 
-- The deer and her fawn is a safety question: stop on it. "Why do we stay far back?" (a mother protects her baby)
+- The deer and her fawn are a safety question: stop on it. "Why do we stay far back?" (a mother protects her baby)
 - Sneak peeks (foal, piglet, fawn, pup, joey): "Listen out for that word later today."
 - Stuck? "Does a baby mammal drink milk, or water, from its mother?" "Are mammal babies born, or do they hatch?" "A
   litter: one mother, or lots of mothers?"

@@ -35,7 +35,7 @@ tusk, trunk, pouch, flipper, fin, blowhole, big, small, large (and the clues: ha
 | 3 | Picture Pick: Elephants & cousins | Meet the Words: Elephants & cousins |
 | 4 | Slides: What is a mammal? | Video: What is a mammal? |
 | 5 | Song break | — |
-| 6 | Meet the Words: Bodies Up Close | Slides: Bodies Up Close (slides 62 and 63) |
+| 6 | Meet the Words: Bodies Up Close | Slides: Bodies Up Close (slides 62 to 64) |
 | 7 | Flip the Tiles: Bodies Up Close (10 words) | Sort It: Body part or movement? (10 words) |
 | 8 | Song break | — |
 | 9 | Word Play: Week 1 | Sight words: Week 1 |

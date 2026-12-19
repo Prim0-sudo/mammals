@@ -547,7 +547,7 @@ export const guidedLessons = [
    {
     "n": 6,
     "title": "Meet the Words: Bodies Up Close",
-    "swapTitle": "Slides: Bodies Up Close (slides 62 and 63)",
+    "swapTitle": "Slides: Bodies Up Close (slides 62 to 64)",
     "purpose": "teach the last seven body words. Lesson 4's warm-up checks them.",
     "teacher": "**Meet the Words card**, tusk to warm-blooded (usually where Lesson 2 stopped). Group the actions:\n\n- **Big-animal parts** (tusk, trunk): two fingers down from your mouth, then swing an arm from your nose. \"A tusk is a\n  very long tooth. Who else has tusks?\" (elephants) \"What can a trunk do?\" (smell, drink, pick things up)\n- **Pocket** (pouch): a pocket with your hands on your tummy. \"Who is in the pouch?\"\n- **Water parts** (flipper, fin, blowhole): flap your arms, a flat hand on your head, pat the top of your head and\n  blow \"pfff!\". \"A fish has fins too. Is a dolphin a fish?\" (no, it breathes air through its blowhole)\n- **Warm-blooded:** rub your hands warm. \"Your body makes its own heat. Every mammal is warm-blooded.\" Hug yourself\n  and shiver: \"A lizard or a frog is cold-blooded.\" \"Is a bird warm-blooded?\" (yes, but it has feathers, not fur)\n\nWarm-blooded is the last word in Bodies Up Close: the group is finished. Then play **\"Big or small?\"**: stand tall for\nbig, crouch for small: elephant, mouse, whale, rock hyrax, walrus, shrew. Then **\"Water or land?\"**: swim with your\narms for flipper, fin, blowhole; walk on the spot for the others.",
     "look": "children matching the part to its animal (trunk, elephant; blowhole, dolphin).",
@@ -1183,7 +1183,7 @@ export const guidedLessons = [
     "title": "Recall: Knowledge & Safety: Mothers & Young",
     "swapTitle": "Mothers & Young flashcards",
     "purpose": "recall the words Lesson 5 taught (mother, baby, born, egg, milk, feed, litter, kitten).",
-    "teacher": "**Class vote card.** Children on the \"ask first tomorrow\" list answer first.\n\n- The deer and her fawn is a safety question: stop on it. \"Why do we stay far back?\" (a mother protects her baby)\n- Sneak peeks (foal, piglet, fawn, pup, joey): \"Listen out for that word later today.\"\n- Stuck? \"Does a baby mammal drink milk, or water, from its mother?\" \"Are mammal babies born, or do they hatch?\" \"A\n  litter: one mother, or lots of mothers?\"",
+    "teacher": "**Class vote card.** Children on the \"ask first tomorrow\" list answer first.\n\n- The deer and her fawn are a safety question: stop on it. \"Why do we stay far back?\" (a mother protects her baby)\n- Sneak peeks (foal, piglet, fawn, pup, joey): \"Listen out for that word later today.\"\n- Stuck? \"Does a baby mammal drink milk, or water, from its mother?\" \"Are mammal babies born, or do they hatch?\" \"A\n  litter: one mother, or lots of mothers?\"",
     "look": "children choosing before the answer shows, and giving a reason.",
     "swapText": "hold up the Mothers & Young flashcards from mother to kitten (yesterday's words only). The class says the word and does its action.",
     "open": {

@@ -1274,7 +1274,7 @@ export class GameEngine {
       s.index + 1,
       s.items.length,
     );
-    this.answerEvents(group.id, `${name}: ${group.explanation}`);
+    this.answerEvents(group.id, `${name}: ${group.itemNotes?.[item.id] || group.explanation}`);
   }
   // Detective setup "Choose your picture clues": reveal style and time, then Start.
   // Outlines use the whole-animal pictures; the other styles use every word. The same pool resumes.
