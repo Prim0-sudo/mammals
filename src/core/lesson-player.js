@@ -11,6 +11,7 @@ import { foundationsData } from "./literacy.js";
 import { drawIcons } from "./shell-controls.js";
 import { painted } from "../topics/painted-art.js";
 import { worksheets } from "../topics/worksheets.js";
+import { pixelPicture } from "../topics/pixel-pictures.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
 import { lessonPictures, weekPictures, weekTitles, samePicture, lookAlike, cardSkip, lessonKeep } from "../topics/lesson-pictures.js";
 
@@ -425,7 +426,9 @@ export function openRoute(game, r) {
       // Draw, Trace & Colour builds its tab and level from these saved choices.
       const level = r.level || r.item?.match(/^(easy|medium|hard)-/)?.[1];
       // (It reads the Arts store first, then the engine's copy, so both get the step's choice.)
-      const prefs = { ...(game.drawTracePrefs || {}), tab, ...(level ? { level } : {}) };
+      // A pixel picture opens on its own Easy / Medium / Hard list (19 Dec 2026).
+      const pixelLevel = r.arts === "pixels" && r.item ? pixelPicture(r.item)?.level : null;
+      const prefs = { ...(game.drawTracePrefs || {}), tab, ...(level ? { level } : {}), ...(pixelLevel ? { pixelLevel } : {}) };
       game.drawTracePrefs = prefs;
       if (game.artsState) game.artsState.drawTrace = prefs;
       game.arts("trace");

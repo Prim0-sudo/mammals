@@ -253,8 +253,9 @@ export class WorksheetsView {
     const packs = [
       pack && card(pack.title, pack.path, a5 ? pack.a5Path : pack.path, `${pack.pageCount} worksheets · ${size(a5 ? pack.a5Bytes : pack.bytes)}`, 'All levels', { pack: true }),
       ...tracingPrintables.map(p => card(`Tracing: ${cap(p.level)}`, p.path, a5 ? p.a5Path : p.path, `${p.pageCount} pictures · ${a5 ? p.a5PageCount : p.pageCount} pages · ${size(a5 ? p.a5Bytes : p.bytes)}`, cap(p.level), { pack: true })),
-      // Colour by number (owner, 5 Dec 2026): the Pixels pictures from Draw, Trace & Colour, one per page.
-      pixelSheetsPack && card(pixelSheetsPack.title, pixelSheetsPack.path, a5 ? pixelSheetsPack.a5Path : pixelSheetsPack.path, `${pixelSheetsPack.pageCount} pictures · ${size(a5 ? pixelSheetsPack.a5Bytes : pixelSheetsPack.bytes)}`, 'Easy', { pack: true }),
+      // Colour by number (owner, 5 Dec 2026): the Pixels pictures from Draw, Trace & Colour, one per page,
+      // easy, medium and hard (19 Dec 2026).
+      pixelSheetsPack && card(pixelSheetsPack.title, pixelSheetsPack.path, a5 ? pixelSheetsPack.a5Path : pixelSheetsPack.path, `${pixelSheetsPack.pageCount} pictures · ${size(a5 ? pixelSheetsPack.a5Bytes : pixelSheetsPack.bytes)}`, 'All levels', { pack: true }),
       // Take-home sight words (6 Dec 2026): one sheet a week for Weekly sight words; each week page prints its own.
       // Since 7 Dec 2026: the full sheets (2 or 3 pages a week) and a one-page-a-week version; A5 is the one-page version.
       sightSheetsPack && card(sightSheetsPack.title, sightSheetsPack.path, a5 ? sightSheetsPack.a5Path : sightSheetsPack.path, a5 ? `${sightSheetsPack.pageCount} weeks, one page each · ${size(sightSheetsPack.a5Bytes)}` : `${sightSheetsPack.pageCount} weeks · ${sightSheetsPack.pages} pages · ${size(sightSheetsPack.bytes)}`, 'Easy', { pack: true }),

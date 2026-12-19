@@ -186,9 +186,11 @@
 /* ---- Little Bug Club look (16 November 2026): the section fills the card, Insects buttons and tiles. ---- */
 #app .arts-card #content { display:flex; flex-direction:column; }
 #app .arts-root { flex:1; min-height:0; display:flex; flex-direction:column; gap:10px; }
-#app .arts-card:has(.trace-play, .colour-play, .craft-play) { padding:12px 16px; }
+#app .arts-card:has(.trace-play, .colour-play, .craft-play, .pixel-play) { padding:12px 16px; }
+/* Pixels shows its own status line, so the empty feedback row gives its room to the grid (19 Dec 2026). */
+#app .arts-card:has(.pixel-play) #feedback:empty { display:none; }
 #app .arts-card:has(.trace-play) .card-heading { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
-#app .arts-card:has(.colour-play, .craft-play) .card-heading { margin-bottom:8px; }
+#app .arts-card:has(.colour-play, .craft-play, .pixel-play) .card-heading { margin-bottom:8px; }
 #app .arts-root .learn-action, #app .arts-root .primary-button, .trace-name-dialog .primary-button {
   min-height:48px; padding:8px 18px; border-radius:16px; font-weight:800; font-size:16px; line-height:1.15;
 }
@@ -210,7 +212,7 @@
 #app .arts-root .trace-picture-grid:has(> :only-child) { display:flex; justify-content:center; flex:0 0 auto; }
 #app .arts-root .trace-picture-grid:has(> :only-child) > .trace-picture { width:min(260px, 48%); height:clamp(170px, 32vh, 260px); }
 @media (max-width:500px) {
-  #app .arts-card:has(.trace-play, .colour-play, .craft-play) { padding:8px; }
+  #app .arts-card:has(.trace-play, .colour-play, .craft-play, .pixel-play) { padding:8px; }
   #app .arts-root .learn-action, #app .arts-root .primary-button { padding:8px 10px; font-size:16px; }
 }
 /* Switch rows sit together in the middle (Insects' segment bar centres itself with auto margins). */
@@ -259,7 +261,9 @@
 /* Colour by pixel (owner list 4 Dec 2026). */
 #app .pixel-picture .trace-thumb { background:#eef3e4; }
 #app .pixel-picture .trace-thumb svg { width:100%; height:100%; display:block; }
-#app .pixel-play { display:flex; flex-direction:column; align-items:center; gap:8px; min-height:0; }
+/* The board fills the screen below the title and never scrolls (Easy / Medium / Hard, 19 Dec 2026): the stage is a
+   size container and each square is as big as fits, up to 40px. Wide screens put the key in a column on the left. */
+#app .pixel-play { flex:1 1 0; width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; min-height:0; }
 #app .pixel-key { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 #app .pixel-key__colour { display:inline-flex; align-items:center; gap:8px; min-height:52px; margin:0; padding:5px 14px 5px 5px; border:2px solid #b9cba5; border-radius:999px; background:#fff; color:#244e3b; font:inherit; font-weight:800; cursor:pointer; box-shadow:0 3px 0 #b9cba5; }
 #app .pixel-key__num { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--swatch); color:#fff; font-size:1.2rem; text-shadow:0 1px 2px #0008; box-shadow:inset 0 0 0 2px #0002; }
@@ -267,16 +271,35 @@
 #app .pixel-key__colour[aria-pressed="true"] { border-color:#244e3b; box-shadow:0 0 0 3px #ffe27a, 0 3px 0 #244e3b; }
 #app .pixel-key__colour.is-finished .pixel-key__name::after { content:" ✓"; color:#2e7d32; }
 #app .pixel-status { margin:0; min-height:1.4em; font-weight:800; color:#244e3b; text-align:center; }
-#app .pixel-stage { width:100%; display:flex; justify-content:center; }
-#app .pixel-grid { --cell:min(calc((100vw - 64px) / var(--cols)), calc((100dvh - 460px) / var(--rows)), 40px); display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); grid-auto-rows:var(--cell); padding:8px; background:#eef3e4; border:2px solid #b9cba5; border-radius:14px; touch-action:none; user-select:none; -webkit-user-select:none; }
+#app .pixel-stage { flex:1 1 0; min-height:0; width:100%; display:flex; justify-content:center; align-items:flex-start; container-type:size; }
+#app .pixel-grid { --cell:min(calc((100cqw - 20px) / var(--cols)), calc((100cqh - 20px) / var(--rows)), 40px); display:grid; grid-template-columns:repeat(var(--cols), var(--cell)); grid-auto-rows:var(--cell); padding:8px; background:#eef3e4; border:2px solid #b9cba5; border-radius:14px; touch-action:none; user-select:none; -webkit-user-select:none; }
 #app .pixel-cell { display:grid; place-items:center; border:1px solid #e3e8d8; margin:-.5px; font-size:calc(var(--cell) * .45); font-weight:800; color:#8a9a85; cursor:pointer; background:#fff; }
 #app .pixel-cell.is-blank { border-color:transparent; background:transparent; cursor:default; }
 #app .pixel-cell.is-match { background:#fff8cf; color:#244e3b; }
+/* Helper off (19 Dec 2026): the chosen colour's squares look like the rest. */
+#app .pixel-grid.is-unhelped .pixel-cell.is-match { background:#fff; color:#8a9a85; }
+#app .pixel-bar { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; }
+#app .arts-root .pixel-helper { min-height:40px; padding:4px 14px; font-size:15px; box-shadow:0 2px 0 #b9cba5; }
 #app .pixel-cell.is-done { background:var(--swatch); color:transparent; border-color:#0000000f; }
 #app .pixel-cell.is-wrong { animation:pixel-wobble .3s ease; }
 #app .pixel-grid.is-finished .pixel-cell { border-color:transparent; cursor:default; }
 @keyframes pixel-wobble { 25% { transform:translateX(-3px); } 75% { transform:translateX(3px); } }
 @media (prefers-reduced-motion:reduce) { #app .pixel-cell.is-wrong { animation:none; outline:2px solid #e58aa0; } }
+#app .pixel-play--many .pixel-key { gap:6px 8px; }
+#app .pixel-play--many .pixel-key__colour { min-height:44px; padding-right:10px; gap:6px; }
+#app .pixel-play--many .pixel-key__num { width:34px; height:34px; font-size:1.05rem; }
+@media (orientation:landscape) and (min-width:700px) {
+  #app .pixel-play { display:grid; grid-template-columns:max-content minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; align-items:stretch; column-gap:16px; }
+  /* The key is one column; its chips shrink a little on short screens so ten colours still fit. */
+  #app .pixel-key { grid-column:1; grid-row:1 / 3; display:flex; flex-direction:column; flex-wrap:nowrap; justify-content:flex-start; align-items:stretch; gap:6px; min-height:0; }
+  #app .pixel-key__colour { flex:0 1 52px; min-height:46px; padding-block:2px; white-space:nowrap; }
+  #app .pixel-play--many .pixel-key__colour { flex-basis:44px; min-height:38px; }
+  #app .pixel-play--many .pixel-key__num { width:32px; height:32px; }
+  #app .pixel-bar { grid-column:2; grid-row:1; }
+  #app .pixel-stage { grid-column:2; grid-row:2; height:100%; }
+  #app .pixel-dock { grid-column:1 / -1; grid-row:3; }
+}
+}
 @media (max-width:560px) { #app .pixel-key__colour { min-height:46px; padding-right:10px; } #app .pixel-key__num { width:34px; height:34px; } #app .pixel-key__name { font-size:.85rem; } }
 
 /* Print them: the Colour by number PDF as the last card of the Pixels list (owner, 5 Dec 2026). */

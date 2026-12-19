@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pixelPictures, pixelKey } from '../src/topics/pixel-pictures.js';
+import { pixelPictures, pixelKey, pixelLevels } from '../src/topics/pixel-pictures.js';
 
 test('every pixel picture is a clean grid with a key for each letter', () => {
   const ids = new Set();
@@ -13,6 +13,19 @@ test('every pixel picture is a clean grid with a key for each letter', () => {
     for (const [, colour] of pixelKey(p)) assert.match(colour, /^#[0-9a-f]{6}$/);
   }
   assert.ok(pixelPictures.length >= 5);
+});
+
+test('pixel pictures come in Easy, Medium and Hard, harder ones bigger with more colours (owner, 19 Dec 2026)', () => {
+  assert.deepEqual(pixelLevels.map(l => l.id), ['easy', 'medium', 'hard']);
+  const at = id => pixelPictures.filter(p => p.level === id);
+  for (const p of pixelPictures) assert.ok(pixelLevels.some(l => l.id === p.level), `${p.id} has no level`);
+  assert.ok(at('easy').length >= 6, 'six easy pictures');
+  assert.ok(at('medium').length >= 3 && at('hard').length >= 3, 'three medium and three hard pictures');
+  const squares = p => p.rows.length * p.rows[0].length, colours = p => Object.keys(p.key).length;
+  const most = (list, f) => Math.max(...list.map(f)), least = (list, f) => Math.min(...list.map(f));
+  assert.ok(most(at('easy'), colours) <= 6, 'easy pictures use at most six colours');
+  assert.ok(least(at('medium'), squares) > most(at('easy'), squares) && least(at('hard'), squares) > most(at('medium'), squares), 'each level has bigger grids');
+  assert.ok(least(at('medium'), colours) >= 7 && least(at('hard'), colours) >= 9, 'medium has 7+ colours, hard 9+');
 });
 
 test('the Colour by number printables match the pixel pictures (re-run scripts/create-pixel-sheets.py)', async () => {

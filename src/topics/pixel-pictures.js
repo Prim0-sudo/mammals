@@ -2,9 +2,10 @@
 // square; every square is coloured, background too (owner, 6 Dec 2026: a full square like the KS1 pixel art sheets). Each picture's key gives every letter its colour
 // and name; the colours are numbered 1, 2, 3... in key order, and each square shows its number.
 // Mammals only, and each drawn the right way (pig's pink snout, fox's white cheeks, whale's spout).
+// Medium and hard pictures (19 Dec 2026) are bigger scenes with more colours, drawn with a small shape script and kept here as plain rows.
 export const pixelPictures = [
   {
-    id: 'pig', name: 'Pig', say: 'pig',
+    id: 'pig', name: 'Pig', say: 'pig', level: 'easy',
     key: { P: ['#f48fb1', 'Pink'], D: ['#d81b60', 'Dark pink'], K: ['#212121', 'Black'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -26,7 +27,7 @@ export const pixelPictures = [
     ],
   },
   {
-    id: 'mouse', name: 'Mouse', say: 'mouse',
+    id: 'mouse', name: 'Mouse', say: 'mouse', level: 'easy',
     key: { G: ['#9e9e9e', 'Grey'], P: ['#f8bbd0', 'Light pink'], K: ['#212121', 'Black'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -48,7 +49,7 @@ export const pixelPictures = [
     ],
   },
   {
-    id: 'fox', name: 'Fox', say: 'fox',
+    id: 'fox', name: 'Fox', say: 'fox', level: 'easy',
     key: { O: ['#fb8c00', 'Orange'], W: ['#ffffff', 'White'], K: ['#212121', 'Black'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -70,7 +71,7 @@ export const pixelPictures = [
     ],
   },
   {
-    id: 'rabbit', name: 'Rabbit', say: 'rabbit',
+    id: 'rabbit', name: 'Rabbit', say: 'rabbit', level: 'easy',
     key: { T: ['#d2a679', 'Tan'], P: ['#f8bbd0', 'Light pink'], K: ['#212121', 'Black'], W: ['#ffffff', 'White'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -92,7 +93,7 @@ export const pixelPictures = [
     ],
   },
   {
-    id: 'whale', name: 'Whale', say: 'whale',
+    id: 'whale', name: 'Whale', say: 'whale', level: 'easy',
     key: { B: ['#1e63b8', 'Blue'], W: ['#ffffff', 'White'], K: ['#212121', 'Black'], S: ['#81d4fa', 'Light blue'], A: ['#00897b', 'Sea green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -114,7 +115,7 @@ export const pixelPictures = [
     ],
   },
   {
-    id: 'hedgehog', name: 'Hedgehog', say: 'hedgehog',
+    id: 'hedgehog', name: 'Hedgehog', say: 'hedgehog', level: 'easy',
     key: { N: ['#8d5a3b', 'Brown'], T: ['#ffcc99', 'Peach'], K: ['#212121', 'Black'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
     rows: [
       'SSSSSSSSSSSSSSSS',
@@ -135,6 +136,158 @@ export const pixelPictures = [
       'EEEEEEEEEEEEEEEE',
     ],
   },
+  {
+    id: 'elephant', name: 'Elephant', say: 'elephant', level: 'medium',
+    key: { G: ['#9e9e9e', 'Grey'], A: ['#616161', 'Dark grey'], W: ['#ffffff', 'White'], K: ['#212121', 'Black'], Y: ['#fdd835', 'Yellow'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSSSSS',
+      'SSYYSSSSSSSSSSSSSSSSSS',
+      'SYYYYSSSSSSSSSSSSSSSSS',
+      'SSYYSSSSSSSSSSGGGGSSSS',
+      'SSSSSGGGGGGGGAAAGGGSSS',
+      'SSSSGGGGGGGGGAAAGKGSSS',
+      'SSSGGGGGGGGGGAAAAGGSSS',
+      'SSAGGGGGGGGGGAAAGGGSSS',
+      'SAAGGGGGGGGGGAAAGGGSSS',
+      'SASGGGGGGGGGGGGSSWGSSS',
+      'SASSGGGGGGGGGGGSWSGSSS',
+      'SSSSGGGGGGGGGGGSSSGGSS',
+      'SSSSGGSGGSGGSGGSSSGGSS',
+      'EEEEGGEGGEGGEGGEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+    ],
+  },
+  {
+    id: 'lion', name: 'Lion', say: 'lion', level: 'medium',
+    key: { N: ['#8d5a3b', 'Brown'], O: ['#fb8c00', 'Orange'], Y: ['#fdd835', 'Yellow'], W: ['#ffffff', 'White'], K: ['#212121', 'Black'], P: ['#f48fb1', 'Pink'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSSSSNNNNNNNNSSSSSSS',
+      'SSSSSSYYOOOOOONYYSSSSS',
+      'SSSSSNYOOOOOOOONYSSSSS',
+      'SSSSSNOOOYYYYOOONSSSSS',
+      'SSSSNNOOYYYYYYOONNSSSS',
+      'SSSSNOOYYKYYYKYOONSSSS',
+      'SSSSNOOYYYYYYYYOONSSSS',
+      'SSSSNOOYYYYYYYYOONSSSS',
+      'SSSSNNOYYWPPPYYONNSSSS',
+      'SSSSSNOOYWWKWYOONSSSSS',
+      'SSSESNNOOYWWYOONNSESSS',
+      'SSESSSNNOOOOOONNSSSESS',
+      'EEEEEEENNNNNNNNEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+    ],
+  },
+  {
+    id: 'cow', name: 'Cow', say: 'cow', level: 'medium',
+    key: { W: ['#ffffff', 'White'], K: ['#212121', 'Black'], P: ['#f48fb1', 'Pink'], T: ['#d2a679', 'Tan'], N: ['#8d5a3b', 'Brown'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSSSSSTSSTSSS',
+      'SSSSSSSSSSSSSSSWKWSSSS',
+      'SSSSSWWWWWWWWSWWWKWSSS',
+      'SSWSWWKKWWWWWWWWWPPSSS',
+      'SSWWWWKWWWWWWWWWPPPPSS',
+      'SSWWWWWWWWWKKWWSSPPSSS',
+      'SSWSWWWWKWWWKWSSSSSSSS',
+      'NNKNWWWWWWWWWWNNNNNNNN',
+      'NSSSWSWSNPPWNWSSNSSSNS',
+      'NEEEWEWENEEWNWEENEEENE',
+      'EEEEWEWEEEEWEWEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEE',
+    ],
+  },
+  {
+    id: 'zebra', name: 'Zebra', say: 'zebra', level: 'hard',
+    key: { W: ['#ffffff', 'White'], K: ['#212121', 'Black'], N: ['#8d5a3b', 'Brown'], F: ['#2e7d32', 'Dark green'], T: ['#d2a679', 'Tan'], Y: ['#fdd835', 'Yellow'], D: ['#1e63b8', 'Blue'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSSYYSSSSSSSSSSSSSS',
+      'SSSSSSSSSSSYYYYSSSSWSSSSSSSS',
+      'SSSSSSSSSSSSYYSSSSKKWSSSSSSS',
+      'SSSFSSSSSSSSSSSSSKSSWWSSSSSS',
+      'FFFFFFFSSSSSSSSSKSKWKWWSSSSS',
+      'FFFFFFFSSSSSSSSKSWKWWWWKSSSS',
+      'FFFFFFFSSWKWKWKKKWKSWWKKSSSS',
+      'SSSFSSSWKWKWKWKWKWKSSSSSSSSS',
+      'SSSNSKKWKWKWKWKWKWSSSSSSSSSS',
+      'SSSNSKKWKWKWKWKWKWSSSSSSSSSS',
+      'SSSNSKSWKWKWKWKWKSSSSSSSSSSS',
+      'SSSNSKSWSWKWKWKSKSSSSSSSSSSS',
+      'SSSNSSSWSWSSSSKSKSSSSSSSSSSS',
+      'SSSNSSSWSWSSSSKSKSSSSSSSSSSS',
+      'EEENEEEWEWEEEEKEKEEEEEEEEEEE',
+      'EEEEEEEKEKEEEEKEKEEEDDDDDDEE',
+      'EFEEEEEEEEFEFEEEEEEDDDDDDDDE',
+      'EEFEEEETTEEFEEEEETEEDDDDDDEE',
+      'EEEEEEEEEEEEEEEEEEEEEEEEEEEE',
+    ],
+  },
+  {
+    id: 'giraffe', name: 'Giraffe', say: 'giraffe', level: 'hard',
+    key: { Y: ['#fdd835', 'Yellow'], N: ['#8d5a3b', 'Brown'], T: ['#d2a679', 'Tan'], K: ['#212121', 'Black'], W: ['#ffffff', 'White'], O: ['#fb8c00', 'Orange'], F: ['#2e7d32', 'Dark green'], S: ['#81d4fa', 'Light blue'], E: ['#66bb6a', 'Green'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSNNSSSSSSSS',
+      'SSSOOSSSSSWSSSSSSSNSSSSSSSSS',
+      'SSOOOOSSSWWWSSSSSYYKYSSSSSSS',
+      'SSOOOOSSWSSSWSSSSYYYYTSSSSSS',
+      'SSSOOSSSSSSSSSSSNYYSSSSSSSSS',
+      'SSSSSSSSSSSSSSSSNYSSSSSSSSSS',
+      'SSSSSSSSSSSSSSSNNYSSSFFFFFSS',
+      'SSSSSSSSSSSSSSSYYSSSFFFFFFFS',
+      'SSSSSSSSYYYYYYYYYSSSFFFFFFFS',
+      'SSSSSSYYYYYYYYYNSSSSSFFFFFSS',
+      'SSSSSNNYYNYYNYYNYSSSSSSSNSSS',
+      'SSSSSNYNYYYNYYYYYSSSSSSSNSSS',
+      'SSSSSNYYNYNYYNYYSSSSSSSSNSSS',
+      'SSSSSNSYYYYYYYSYSSSSSSSSNSSS',
+      'SSSSSSSYSYSSSYSYSSSSSSSSNSSS',
+      'SSSSSSSYSYSSSYSYSSSSSSSSNSSS',
+      'EEEEEEEYEYEEEYEYEEEEEEEENEEE',
+      'EEEEEEEKEKEEEKEKEEEEEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEEEEEEEE',
+      'EEEEEEEEEEEEEEEEEEEEEEEEEEEE',
+    ],
+  },
+  {
+    id: 'dolphin', name: 'Dolphin', say: 'dolphin', level: 'hard',
+    key: { B: ['#78909c', 'Blue grey'], L: ['#cfd8dc', 'Light grey'], K: ['#212121', 'Black'], W: ['#ffffff', 'White'], Y: ['#fdd835', 'Yellow'], U: ['#ffe0b2', 'Sand'], N: ['#8d5a3b', 'Brown'], F: ['#2e7d32', 'Dark green'], S: ['#81d4fa', 'Light blue'], D: ['#1e63b8', 'Blue'] },
+    rows: [
+      'SSSSSSSSSSSSSSSSSSSSSSSSSSSS',
+      'SSSSWSSSSSSSSSSSSSSSSSYYSSSS',
+      'SSSWWWSSSBSSSSSSSSSSSYYYYSSS',
+      'SSWSSSWSSBBBBBBBSSSSSYYYYSSS',
+      'SSSSSSSSSBBBBBLLLLLSSSYYSSSS',
+      'SSSSSSSSBLLLLLLLLLLLSSSSSSSS',
+      'SSSSSSSLLLLLLLLLLKLLSSFFFFFS',
+      'SSSSSSLLLLLLLLLLLLLSSFSSNSSF',
+      'SSSSSSLLLLSSSSSSSSSSSSSSNSSS',
+      'SSSSSBBBBSSSSSSSSSSSSSSSNSSS',
+      'SSSSSBBBSSSSSSSSSSSSSSSSNSSS',
+      'SSSSSBBSSSSSSSSSSSSSSSSSNSSS',
+      'SSSBSBSSSSSSSSSSSSSSSUUUNSSS',
+      'SSSSBBSSSSSSSSSSSSSSUUUUUUSS',
+      'DDWDDDWDWDDDWDDDDDDDDDDDDDDD',
+      'DDDWDDDWDDDDDWDDDDDDDDDDDDDD',
+      'DDDDDDDDDDDDDDDDDDDDDDDDDDDD',
+      'DDDDDDDDDDDDDDDDDDDDDDDDDDDD',
+      'DDDDDDDDDDDDDDDDDDDDDDDDDDDD',
+      'DDDDDDDDDDDDDDDDDDDDDDDDDDDD',
+    ],
+  },
+];
+
+// Easy / Medium / Hard (owner, 19 Dec 2026): easy pictures are 16 x 16 squares with up to six colours, medium
+// 22 x 16 with seven or eight, hard 28 x 20 with nine or ten. The Pixels tab shows one level at a time.
+export const pixelLevels = [
+  { id: 'easy', label: 'Easy' },
+  { id: 'medium', label: 'Medium' },
+  { id: 'hard', label: 'Hard' },
 ];
 
 export const pixelPicture = id => pixelPictures.find(p => p.id === id) || null;

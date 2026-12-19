@@ -2,7 +2,7 @@ import { convertCached, loadSteps } from './line-art.js';
 import { colourPickerHtml, ColourPicker } from './colour-picker.js';
 import { ColourBoard } from './colouring-view.js';
 import { PixelBoard, pixelThumb } from './pixel-view.js';
-import { pixelPictures, pixelPicture } from '../topics/pixel-pictures.js';
+import { pixelPictures, pixelPicture, pixelLevels } from '../topics/pixel-pictures.js';
 import { pixelSheetsPack } from '../topics/pixel-sheets.js';
 import { drawTraceLevels, drawTraceStyles, drawTraceFile, drawTraceSteps, drawTracePicture } from '../topics/draw-trace-pictures.js';
 import { drawTracePlans } from '../topics/draw-trace-plans.js';
@@ -105,15 +105,18 @@ export class DrawTraceView {
     this.prefs = game.state.drawTrace = game.drawTracePrefs = {
       level: this.levels.some(level => level.id === saved.level) ? saved.level : this.levels[0].id,
       style: drawTraceStyles.some(style => style.id === saved.style) ? saved.style : drawTraceStyles[0].id,
-      tab: ['colour', 'pixel'].includes(saved.tab) ? saved.tab : 'trace'
+      tab: ['colour', 'pixel'].includes(saved.tab) ? saved.tab : 'trace',
+      // Pixels has its own Easy / Medium / Hard (owner, 19 Dec 2026): bigger grids and more colours.
+      pixelLevel: pixelLevels.some(level => level.id === saved.pixelLevel) ? saved.pixelLevel : pixelLevels[0].id
     };
     this.onClick = event => {
       if (this.child || game.paused) return;
-      const button = event.target.closest('[data-trace-tab],[data-trace-level],[data-trace-style],[data-trace-pen],[data-trace-picture],[data-colour-picture],[data-pixel-picture]');
+      const button = event.target.closest('[data-trace-tab],[data-trace-level],[data-trace-pixel-level],[data-trace-style],[data-trace-pen],[data-trace-picture],[data-colour-picture],[data-pixel-picture]');
       if (!button) return;
       if (button.dataset.traceTab) { this.prefs.tab = button.dataset.traceTab; this.render(); this.root.querySelector(`[data-trace-tab="${this.prefs.tab}"]`)?.focus({ preventScroll: true }); return; }
       if (button.dataset.pixelPicture) { if (pixelPicture(button.dataset.pixelPicture)) { game.state.pixelPicture = button.dataset.pixelPicture; this.render(); game.els.title.focus({ preventScroll: true }); } return; }
       if (button.dataset.colourPicture) { if (this.colourSource(button.dataset.colourPicture)) { game.state.colourPicture = button.dataset.colourPicture; this.render(); game.els.title.focus({ preventScroll: true }); } return; }
+      if (button.dataset.tracePixelLevel) { this.prefs.pixelLevel = button.dataset.tracePixelLevel; this.paintPicker(); return; }
       if (button.dataset.traceLevel) { this.prefs.level = button.dataset.traceLevel; this.paintPicker(); return; }
       if (button.dataset.traceStyle) { this.prefs.style = button.dataset.traceStyle; this.paintPicker(); return; }
       if (button.dataset.tracePen) { saveSettings({ pen: button.dataset.tracePen }); return; }
@@ -179,7 +182,7 @@ export class DrawTraceView {
     const colouring = this.prefs.tab === 'colour';
     const tabs = segment('Draw, Trace & Colour', 'tab', [{ id: 'trace', label: 'Draw & Trace' }, { id: 'colour', label: 'Colour' }, { id: 'pixel', label: 'Pixels' }], this.prefs.tab);
     const pixels = this.prefs.tab === 'pixel';
-    const levels = !pixels && drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) : '';
+    const levels = pixels ? segment('Level', 'pixel-level', pixelLevels, this.prefs.pixelLevel) : drawTraceLevels.length ? segment('Level', 'level', this.levels, this.prefs.level) : '';
     const tracing = colouring || pixels ? '' : (drawTraceLevels.length ? segment('How to play', 'style', drawTraceStyles, this.prefs.style) : '') + segment('Pen look', 'pen', pens, getSettings().pen);
     this.root.innerHTML = `<div class="trace-options">${tabs}${levels}${tracing}</div><div class="trace-picture-grid" data-trace-grid></div>${drawTraceLevels.length || pixels ? '' : '<p class="printables-hint media-soon">Mammal tracing pictures are coming soon. Until then, draw your own.</p>'}`;
     this.paintPicker();
@@ -189,12 +192,12 @@ export class DrawTraceView {
     const grid = this.root.querySelector('[data-trace-grid]'); if (!grid) return;
     const level = this.levels.find(entry => entry.id === this.prefs.level), pen = getSettings().pen;
     const press = (key, value) => this.root.querySelectorAll(`[data-trace-${key}]`).forEach(button => button.setAttribute('aria-pressed', String(button.getAttribute(`data-trace-${key}`) === value)));
-    press('level', this.prefs.level); press('style', this.prefs.style); press('pen', pen);
-    const key = `${this.prefs.tab}:${level.id}`;
+    press('level', this.prefs.level); press('pixel-level', this.prefs.pixelLevel); press('style', this.prefs.style); press('pen', pen);
+    const key = `${this.prefs.tab}:${this.prefs.tab === 'pixel' ? this.prefs.pixelLevel : level.id}`;
     if (grid.dataset.level === key && !force) return;
     grid.dataset.level = key;
     if (this.prefs.tab === 'pixel') {
-      grid.innerHTML = pixelPictures.map(p => `<button type="button" class="trace-picture pixel-picture" data-pixel-picture="${escape(p.id)}"><span class="trace-thumb">${pixelThumb(p)}</span><strong>${escape(p.name)}</strong></button>`).join('')
+      grid.innerHTML = pixelPictures.filter(p => p.level === this.prefs.pixelLevel).map(p => `<button type="button" class="trace-picture pixel-picture" data-pixel-picture="${escape(p.id)}"><span class="trace-thumb">${pixelThumb(p)}</span><strong>${escape(p.name)}</strong></button>`).join('')
         // The same pictures to print (owner, 5 Dec 2026); also in Worksheets as the Colour by number pack.
         + (pixelSheetsPack ? `<a class="trace-picture pixel-print" href="${escape(pixelSheetsPack.path)}" target="_blank" rel="noopener" aria-label="Print all ${pixelSheetsPack.pageCount} pictures (PDF, new tab)"><span class="trace-thumb"><img src="assets/printables/previews/colour-by-number.webp" alt="" loading="lazy" draggable="false"></span><strong>Print them</strong></a>` : '');
       return;

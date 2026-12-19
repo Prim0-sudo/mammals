@@ -1,6 +1,6 @@
 """Colour by number printables (owner, 5 Dec 2026): the Pixels pictures as worksheets.
 
-One page per picture from src/topics/pixel-pictures.js: a square grid with the number of its colour in
+One page per picture from src/topics/pixel-pictures.js, easy first, then medium and hard (19 Dec 2026): a square grid with the number of its colour in
 each square, and the numbered colour key underneath. Writes assets/printables/worksheets/
 colour-by-number-a4-v1.pdf (one picture per A4 page), colour-by-number-a5-v1.pdf (two copies of each
 picture on landscape A4, cut in half) and src/topics/pixel-sheets.js for the Worksheets cards.
@@ -72,10 +72,11 @@ c5 = canvas.Canvas(os.path.join(OUTDIR, A5NAME), pagesize=landscape(A4))
 c5.setTitle('Mammal Discovery Club: Colour by number (A5)'); c5.setAuthor('Mammal Discovery Club')
 for p in pictures:
     draw = sheet(p)
-    draw(c4); footer(c4, 'Print on A4 at actual size (100%)'); c4.showPage()
+    level = p.get('level', '').capitalize()
+    draw(c4); footer(c4, f'{level} · Print on A4 at actual size (100%)'.lstrip(' ·')); c4.showPage()
     for i in (0, 1):
         c5.saveState(); c5.translate(i * LW / 2, (LH - H * S5) / 2); c5.scale(S5, S5)
-        draw(c5); footer(c5, 'A5 · print on A4 landscape, cut in half'); c5.restoreState()
+        draw(c5); footer(c5, f'{level} · A5 · print on A4 landscape, cut in half'.lstrip(' ·')); c5.restoreState()
     c5.saveState(); c5.setStrokeColorRGB(*GREY); c5.setLineWidth(.8); c5.setDash(5, 4)
     c5.line(LW / 2, 14, LW / 2, LH - 14); c5.restoreState()
     c5.showPage()

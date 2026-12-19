@@ -1,12 +1,19 @@
-// Colour by pixel (owner list 4 Dec 2026), the Pixels tab of Draw, Trace & Colour. A mammal drawn in big
+// Colour by pixel (owner list 4 Dec 2026), the Pixels tab of Draw, Trace & Colour. A picture drawn in big
 // squares; each square shows the number of its colour. The child picks a numbered colour from the key,
 // then taps or drags over the squares. A square takes only its own colour (a wrong one gives a small
 // wobble), so the picture always comes out right. When every square is done the numbers go, the picture
 // gives a little bounce and confetti, and the word is said if it has a recording.
+// Easy / Medium / Hard (owner, 19 Dec 2026): harder pictures have bigger grids and more colours. The grid
+// always fits the screen without scrolling: the stage is a size container and a square is the most that fits.
+// On a wide screen the key stands to the left of the picture, so tall and wide grids keep big squares.
+// Helper (owner, 19 Dec 2026): on by default, the squares of the chosen colour glow; switched off they don't,
+// which makes finding them harder. The choice lasts for the browser session.
 // Child-view contract: setPaused(paused) and destroy() with listener and tween cleanup.
-import { pixelKey } from '../topics/pixel-pictures.js';
+import { pixelKey, pixelLevels } from '../topics/pixel-pictures.js';
 import { downloadBlob, fileSlug } from './draw-trace-store.js';
 
+const HELPER_KEY = 'pixelHelper';
+const helperOn = () => { try { return sessionStorage.getItem(HELPER_KEY) !== 'off'; } catch { return true; } };
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 // A small finished picture for the list.
@@ -22,14 +29,14 @@ export class PixelBoard {
     this.game = game; this.root = game.els.content; this.picture = picture; this.onDone = onDone;
     this.key = pixelKey(picture);
     this.number = Object.fromEntries(this.key.map(([letter, , , n]) => [letter, n]));
-    this.chosen = this.key[0][0]; this.painting = false; this.tweens = [];
+    this.chosen = this.key[0][0]; this.painting = false; this.tweens = []; this.helper = helperOn();
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    game.els.title.hidden = false; game.els.title.textContent = picture.name; game.els.round.textContent = 'Pixels';
+    game.els.title.hidden = false; game.els.title.textContent = picture.name; game.els.round.textContent = `Pixels · ${pixelLevels.find(level => level.id === picture.level)?.label || ''}`.replace(/ · $/, '');
     const w = picture.rows[0].length;
-    this.root.innerHTML = `<div class="pixel-play">
+    this.root.innerHTML = `<div class="pixel-play${this.key.length > 6 ? ' pixel-play--many' : ''}">
       <div class="pixel-key" role="group" aria-label="Colours">${this.key.map(([letter, colour, name, n]) => `<button type="button" class="pixel-key__colour${colour === '#ffffff' ? ' is-white' : ''}" data-pixel-colour="${letter}" style="--swatch:${colour}" aria-pressed="false" aria-label="${n}: ${escape(name)}"><span class="pixel-key__num">${n}</span><span class="pixel-key__name">${escape(name)}</span></button>`).join('')}</div>
-      <p class="pixel-status" data-pixel-status aria-live="polite"></p>
-      <div class="pixel-stage"><div class="pixel-grid" data-pixel-grid style="--cols:${w};--rows:${picture.rows.length}" role="img" aria-label="${escape(picture.name)} to colour by number">${picture.rows.map((row, y) => [...row].map((ch, x) => ch === '.' ? '<span class="pixel-cell is-blank"></span>' : `<span class="pixel-cell" data-pixel-cell="${ch}" data-x="${x}" data-y="${y}" style="--swatch:${picture.key[ch][0]}">${this.number[ch]}</span>`).join('')).join('')}</div></div>
+      <div class="pixel-bar"><p class="pixel-status" data-pixel-status aria-live="polite"></p><button type="button" class="learn-action pixel-helper" data-pixel-act="helper" aria-label="Helper" aria-pressed="${this.helper}">Helper <span data-pixel-helper-state>${this.helper ? 'on' : 'off'}</span></button></div>
+      <div class="pixel-stage"><div class="pixel-grid${this.helper ? '' : ' is-unhelped'}" data-pixel-grid style="--cols:${w};--rows:${picture.rows.length}" role="img" aria-label="${escape(picture.name)} to colour by number">${picture.rows.map((row, y) => [...row].map((ch, x) => ch === '.' ? '<span class="pixel-cell is-blank"></span>' : `<span class="pixel-cell" data-pixel-cell="${ch}" data-x="${x}" data-y="${y}" style="--swatch:${picture.key[ch][0]}">${this.number[ch]}</span>`).join('')).join('')}</div></div>
       <div class="trace-dock pixel-dock"><button type="button" class="learn-action" data-pixel-act="again">Start again</button><button type="button" class="learn-action" data-pixel-act="save" data-ui-icon="download">Save picture</button><button type="button" class="primary-button" data-pixel-act="next">More pictures</button></div>
     </div>`;
     this.grid = this.root.querySelector('[data-pixel-grid]'); this.status = this.root.querySelector('[data-pixel-status]');
@@ -39,7 +46,8 @@ export class PixelBoard {
       const pick = event.target.closest('[data-pixel-colour]');
       if (pick) { this.choose(pick.dataset.pixelColour); return; }
       const act = event.target.closest('[data-pixel-act]')?.dataset.pixelAct;
-      if (act === 'again') this.reset();
+      if (act === 'helper') this.setHelper(!this.helper);
+      else if (act === 'again') this.reset();
       else if (act === 'save') this.save();
       else if (act === 'next') this.onDone();
     };
@@ -57,6 +65,13 @@ export class PixelBoard {
     this.grid.addEventListener('pointermove', this.onMove);
     this.grid.addEventListener('pointerup', this.onUp); this.grid.addEventListener('pointercancel', this.onUp);
     this.choose(this.chosen); this.count();
+  }
+  setHelper(on) {
+    this.helper = on;
+    try { sessionStorage.setItem(HELPER_KEY, on ? 'on' : 'off'); } catch {}
+    this.grid.classList.toggle('is-unhelped', !on);
+    const button = this.root.querySelector('[data-pixel-act="helper"]');
+    button.setAttribute('aria-pressed', String(on)); button.querySelector('[data-pixel-helper-state]').textContent = on ? 'on' : 'off';
   }
   choose(letter) {
     this.chosen = letter;
