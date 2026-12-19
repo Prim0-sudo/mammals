@@ -85,7 +85,7 @@ Note: the Activities folder's Back button is labelled "Games" in the code (it re
 
 ## 2. Topic lessons, word groups and collections
 
-Total words in the app: **374** (all `kind: "word"`, each with picture, definition and sentence). Source: `mammals-words.js`, `word-order.js`, `curriculum.js`.
+Total words in the app: **382** (counts refreshed 19 Dec 2026) (all `kind: "word"`, each with picture, definition and sentence). Source: `mammals-words.js`, `word-order.js`, `curriculum.js`.
 
 ### 2a. The six topic lessons (Teacher selection > Lesson)
 
@@ -93,14 +93,14 @@ Lessons are made from word groups plus extra words; they overlap. Ids are what a
 
 | Lesson id | Title (exact) | Groups it uses | Words | 5 sample words |
 | --- | --- | --- | --- | --- |
-| `mammals` | 1. What is a mammal? | mammals, body (+ milk) | 221 | house cat, lion, tiger, cheetah, leopard |
-| `young` | 2. Mothers and young | life-cycle, food (+14 animals) | 51 | house cat, lion, pet dog, horse, pig |
+| `mammals` | 1. What is a mammal? | mammals, body (+ milk) | 222 | house cat, lion, tiger, cheetah, leopard |
+| `young` | 2. Mothers and young | life-cycle, food (+14 animals) | 56 | house cat, lion, pet dog, horse, pig |
 | `homes` | 3. Homes and habitats | homes, habitats (+12 animals) | 50 | red fox, brown bear, polar bear, Eurasian badger, Eurasian otter |
-| `moving` | 4. Moving and staying safe | movement, survival (+10) | 45 | grey wolf, meerkat, European hedgehog, ear, nose |
+| `moving` | 4. Moving and staying safe | movement, survival (+10) | 46 | grey wolf, meerkat, European hedgehog, ear, nose |
 | `neighbours` | 5. Mammal or not? | neighbours (+11 e.g. fur, milk, whale, bat, platypus) | 43 | large flying fox, platypus, humpback whale, bottlenose dolphin, fur |
-| `watching` | 6. Be an animal watcher | watching (+34 UK wildlife and concepts) | 46 | house cat, Scottish wildcat, pet dog, red fox, Eurasian badger |
+| `watching` | 6. Be an animal watcher | watching (+34 UK wildlife and concepts) | 47 | house cat, Scottish wildcat, pet dog, red fox, Eurasian badger |
 
-Levels (Teacher selection > Level): `1` Level 1 = 111 words (familiar); `2` Level 2 = 171; `3` Level 3 = 92 (harder).
+Levels (Teacher selection > Level): `1` Level 1 = 111 words (familiar); `2` Level 2 = 179; `3` Level 3 = 92 (harder).
 
 ### 2b. Collections (Teacher selection > Collection)
 
@@ -110,24 +110,25 @@ Levels (Teacher selection > Level): `1` Level 1 = 111 words (familiar); `2` Leve
 | `farm` | On the farm | 27 | horse, pony, donkey, pig, wild boar |
 | `sea` | Sea mammals | 45 | sea otter, blue whale, fin whale, humpback whale, minke whale |
 | `wild-world` | Wild mammals of the world | 108 | lion, tiger, cheetah, leopard, snow leopard |
+| `lookalikes` | Lookalikes | 10 | large flying fox, platypus, humpback whale, bottlenose dolphin, harbour seal |
 | `staying-safe` | Staying safe | 27 | house cat, pet dog, red fox, grey wolf, brown bear |
 
 ### 2c. Meet the Words groups (Home > Meet the Words)
 
-Picker shows **All Words** (374) first, then these ten in this order. Minutes: about 30–40 s a card with talk, so pick a family or ~12–15 words for a 10-minute step.
+Picker shows **All Words** (382) first, then these ten in this order. Minutes: about 30–40 s a card with talk, so pick a family or ~12–15 words for a 10-minute step.
 
 | Group id | Card title (exact) | Words | In lesson | 5 sample words |
 | --- | --- | --- | --- | --- |
 | `mammals` | Meet the Mammals | 188 | 1 | house cat, lion, tiger, cheetah, leopard |
-| `body` | Bodies Up Close | 32 | 1 | fur, wool, spines, stripes, spots |
-| `life-cycle` | Mothers & Young | 18 | 2 | mother, baby, born, egg, milk |
-| `food` | Food & Feeding | 19 | 2 | grass, hay, bamboo, leaf, fruit |
+| `body` | Bodies Up Close | 33 | 1 | fur, wool, spines, stripes, spots |
+| `life-cycle` | Mothers & Young | 21 | 2 | mother, baby, born, egg, milk |
+| `food` | Food & Feeding | 21 | 2 | grass, hay, bamboo, leaf, fruit |
 | `homes` | Homes & Shelters | 15 | 3 | burrow, warren, sett, den, holt |
 | `movement` | On the Move | 20 | 4 | walk, wade, run, gallop, scamper |
-| `survival` | Senses & Survival | 15 | 4 | sniff, listen, breathe, groom, hide |
+| `survival` | Senses & Survival | 16 | 4 | sniff, listen, breathe, groom, hide |
 | `habitats` | Habitats & Seasons | 23 | 3 | habitat, land, forest, rainforest, branch |
 | `neighbours` | Other Animals | 32 | 5 | house sparrow, robin, barn owl, golden eagle, mallard |
-| `watching` | Animal Watching | 12 | 6 | grown-up, quiet, stay back, gentle, binoculars |
+| `watching` | Animal Watching | 13 | 6 | grown-up, quiet, stay back, gentle, binoculars |
 
 ### 2d. Families (second picker inside Meet the Mammals and Other Animals)
 
@@ -183,12 +184,12 @@ All 1920 x 1080, Previous / Next / Full screen, Teacher notes under each slide, 
 
 | Deck id | Dropdown label | Title on screen | Slides | Minutes |
 | --- | --- | --- | --- | --- |
-| `intro` | Start here | Start here: What is a mammal? | 14 | ~12–14 |
-| `full` | Whole topic | Mammals: the whole topic | 147 | too long for one step: use a section (below) |
+| `intro` | Start here | Start here: What is a mammal? | 16 | ~12–14 |
+| `full` | Whole topic | Mammals: the whole topic | 156 | too long for one step: use a section (below) |
 | `lookalike` | Dolphin or shark? | Mammal or lookalike? Dolphin or shark? | 12 | ~10–12 |
 | `bat-bird` | Bat or bird? | Mammal or lookalike? Bat or bird? | 12 | ~10–12 |
 
-`intro` slides: 1 Start here: What is a mammal? · 2 Animals come in groups · 3 Hair or fur · 4 A backbone · 5 Lungs to breathe air · 6 Babies drink milk · 7 A warm body · 8 Most mammal babies are born · 9 Is a whale a mammal? · 10 Is a bat a mammal? · 11 Is a penguin a mammal? · 12 Is a shark a mammal? · 13 Is a person a mammal? · 14 Remember the clues.
+`intro` slides: 1 Start here: What is a mammal? · 2 Animals come in groups · 3 Hair or fur · 4 A backbone · 5 Lungs to breathe air · 6 Babies drink milk · 7 A warm body · 8 Most mammal babies are born · 9 Is a whale a mammal? · 10 Is a bat a mammal? · 11 Is a penguin a mammal? · 12 Is a shark a mammal? · 13 Is a person a mammal? · 14 Every mammal, most mammals · 15 What every mammal needs · 16 Remember the clues.
 
 `lookalike` slides: 1 cover · 2 Which one is the mammal? · 3–8 six clues (tail, breathing air, skin, fin bones, milk, warm inside) · 9 The dolphin is the mammal · 10 An orca: mammal or fish? · 11 A tuna: mammal or fish? · 12 How to spot a dolphin.
 
@@ -200,17 +201,17 @@ All 1920 x 1080, Previous / Next / Full screen, Teacher notes under each slide, 
 | --- | --- | --- | --- | --- |
 | 1–3 | Cover, "10 stops on the way", What is a mammal? (`cover`, `agenda`, `what-is-a-mammal`) | 3 | 3 | 1 |
 | 4–54 | Meet the Mammals (`mammals-intro`, `mammals-1`…`48`, `mammals-q1/q2`) | 51 | cap ~15 (pick a run) | 1 |
-| 55–65 | Bodies Up Close (`body-…`) | 11 | ~10 | 1 |
-| 66–73 | Mothers & Young (`life-cycle-…`) | 8 | ~8 | 2 |
-| 74–81 | Food & Feeding (`food-…`) | 8 | ~8 | 2 |
-| 82–88 | Homes & Shelters (`homes-…`) | 7 | ~7 | 3 |
-| 89–97 | On the Move (`movement-…`) | 9 | ~9 | 4 |
-| 98–104 | Senses & Survival (`survival-…`) | 7 | ~7 | 4 |
-| 105–113 | Habitats & Seasons (`habitats-…`) | 9 | ~9 | 3 |
-| 114–124 | Other Animals (`neighbours-…`) | 11 | ~10 | 5 |
-| 125–130 | Animal Watching (`watching-…`) | 6 | ~6 | 6 |
-| 131–145 | Staying safe (`safety-intro`, `safety-rules`, `safety-q1`…`q13`) | 15 | ~12 | 6 |
-| 146–147 | What we learned (`recap`), Keep exploring (`keep-exploring`) | 2 | 2 | any |
+| 55–66 | Bodies Up Close (`body-…`, ends with `body-9` Warm-blooded) | 12 | ~10 | 1 |
+| 67–76 | Mothers & Young (`life-cycle-…`, `life-cycle-circle`) | 10 | ~8 | 2 |
+| 77–87 | Food & Feeding (`food-…`, `eats-both`, `food-chain-row`) | 11 | ~8 | 2 |
+| 88–94 | Homes & Shelters (`homes-…`) | 7 | ~7 | 3 |
+| 95–103 | On the Move (`movement-…`) | 9 | ~9 | 4 |
+| 104–111 | Senses & Survival (`survival-…`, `winter-ways`) | 8 | ~7 | 4 |
+| 112–120 | Habitats & Seasons (`habitats-…`) | 9 | ~9 | 3 |
+| 121–131 | Other Animals (`neighbours-…`) | 11 | ~10 | 5 |
+| 132–139 | Animal Watching (`watching-…`, `endangered-mammals`) | 8 | ~6 | 6 |
+| 140–154 | Staying safe (`safety-intro`, `safety-rules`, `safety-q1`…`q13`) | 15 | ~12 | 6 |
+| 155–156 | What we learned (`recap`), Keep exploring (`keep-exploring`) | 2 | 2 | any |
 
 (The lesson column is inferred from the matching word group; the deck itself does not tag lessons.)
 
@@ -282,6 +283,8 @@ Empty placeholder: "Mammal songs are coming soon. Until then, try the words in M
 | `neighbours` | Other Animals | 32 | 32 / 16 / 8 / 4 |
 | `watching` | Animal Watching | 12 | 12 / 6 / 3 / 2 |
 
+The word counts in this flashcard table are from 9 Dec. The groups now hold 382 words (section 2c); the eight "picture coming" words in docs/word-art-status.json join the printable flashcards when their art lands.
+
 Layout values: `1` A4 · 1 large card, `2` A4 · 2 cards, `4` A4 · 4 cards, `8` A4 landscape · 8 cards. There are no flashcard packs per lesson or per family.
 
 **Sound mats** (same tab, A4 or "A4 landscape · 2 A5 mats"):
@@ -347,22 +350,22 @@ All six are built (none is a placeholder). Each has Easy / Medium / Hard, a How 
 
 ## 5. Knowledge & Safety (Home > Knowledge & Safety)
 
-Source: `knowledge-bank.js` via `topic.knowledgeQuestions`. **134 questions**, each with choices, one right answer and an explanation; 14 have a painted teaching scene. A group card plays all its questions (with Continue if left part-way). Roughly 30–45 s a question.
+Source: `knowledge-bank.js` via `topic.knowledgeQuestions`. **153 questions**, each with choices, one right answer and an explanation; 14 have a painted teaching scene. A group card plays all its questions (with Continue if left part-way). Roughly 30–45 s a question.
 
 | Card (exact) | Group id | Questions | Lesson (via group) |
 | --- | --- | --- | --- |
-| All Questions | `all` | 134 | all |
+| All Questions | `all` | 153 | all |
 | Staying Safe | `safety` | 13 (questions marked safe) | 6 |
 | Meet the Mammals | `mammals` | 20 | 1 |
 | Bodies Up Close | `body` | 19 | 1 |
-| Mothers & Young | `life-cycle` | 12 | 2 |
-| Food & Feeding | `food` | 13 | 2 |
+| Mothers & Young | `life-cycle` | 14 | 2 |
+| Food & Feeding | `food` | 18 | 2 |
 | Homes & Shelters | `homes` | 11 | 3 |
 | On the Move | `movement` | 11 | 4 |
-| Senses & Survival | `survival` | 11 | 4 |
+| Senses & Survival | `survival` | 18 | 4 |
 | Habitats & Seasons | `habitats` | 12 | 3 |
-| Other Animals | `neighbours` | 17 | 5 |
-| Animal Watching | `watching` | 8 | 6 |
+| Other Animals | `neighbours` | 18 | 5 |
+| Animal Watching | `watching` | 12 | 6 |
 
 The 13 safety question ids: `wild-big`, `mother-near`, `hedgehog-touch`, `seal-pup-alone`, `cows-field`, `wildlife`, `pet`, `hands`, `baby-alone`, `quiet`, `feed-wild`, `jellyfish-beach`, `bee-near` (each also counts in its own group). Example question ids: `milk` ("What do mammal mothers make to feed their babies?"), `hair`, `eggs`.
 

@@ -142,7 +142,7 @@ def lesson_story(l):
             row = Table([notes], colWidths=[nw + (8 if i < n - 1 else 0) for i in range(n)])
             row.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 0)]))
             inner += [Spacer(1, 4), row]
-        card = Table([[inner]], colWidths=[cw])
+        card = Table([[inner]], colWidths=[cw], splitInRow=1)  # a long step may run over a page (Insects)
         card.setStyle(TableStyle([('BOX', (0, 0), (-1, -1), .6, LINE), ('LINEBEFORE', (0, 0), (0, -1), 5, PINK if song else GREEN2),
                                   ('LEFTPADDING', (0, 0), (-1, -1), 12), ('RIGHTPADDING', (0, 0), (-1, -1), 10),
                                   ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 10)]))
@@ -151,6 +151,20 @@ def lesson_story(l):
                        ('Support and extend', l.get('support') and bullets(l['support'])),
                        ('Home link', l.get('home') and prose(l['home'], small))):
         if flow: story += [KeepTogether([Paragraph(head, h3)] + flow)]
+    return story
+
+
+def cards_story():
+    """The routine cards from docs/lessons/LESSON-FRAME.md (19 Dec review), on their own pages, so a printed plan's
+    "Class vote card" cue has its card beside it (from Fish a0470f3)."""
+    frame = open(os.path.join(ROOT, 'docs', 'lessons', 'LESSON-FRAME.md'), encoding='utf-8').read()
+    part = frame.split('## Routine cards', 1)[1].split('\n## ', 1)[0]
+    intro, *cards = re.split(r'\n### ', part)
+    story = [Paragraph('Routine cards', title), Spacer(1, 3),
+             Paragraph('THE SAME ROUTINES RUN EVERY DAY. EACH PLAN NAMES ITS CARD AND ADDS ONLY WHAT IS NEW.', sub)]
+    for c in cards:
+        head, _, text = c.partition('\n')
+        story += [KeepTogether([Paragraph(inline(head.strip()), h3)] + prose(text.strip(), small)), Spacer(1, 6)]
     return story
 
 
@@ -169,6 +183,7 @@ def build(path, lessons):
     for i, l in enumerate(lessons):
         if i: story.append(PageBreak())
         story += lesson_story(l)
+    story += [PageBreak()] + cards_story()  # every plan, single or full set, ends with the routine cards
     doc.build(story)
 
 

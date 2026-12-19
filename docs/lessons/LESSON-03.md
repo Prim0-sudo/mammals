@@ -1,6 +1,8 @@
 # Lesson 3 · Week 1, Day 3 · Bodies big and small
 
-The step table is what the app shows as buttons; the step details are the teacher PDF.
+Revision 2 (19 December 2026), rewritten for flow after the 19 Dec review. The routines are the cards in
+LESSON-FRAME.md; each step names its card and adds only today's lines. The step table is what the app shows as
+buttons; the step details are the teacher PDF.
 
 **Topic lesson:** 1. What is a mammal? · **New words:** Bodies Up Close (last part: tusk to warm-blooded) · **Sight words:** Week 1 (day 3: Word Play)
 
@@ -16,8 +18,9 @@ By the end of the lesson, children can:
 
 ## Preparation
 
-- Projector or big screen, sound on.
+- Projector or big screen, sound on. Space to stand and move.
 - Optional, for a longer session: the **Elephant trunk puppet** craft (Arts & Sheets > Crafts), prepared in advance.
+- Yesterday's "ask first tomorrow" list.
 
 ## Key words
 
@@ -45,133 +48,102 @@ Steps not reached today carry over to the start of Lesson 4 (after the Hello son
 
 ## Step 1 · Hello song
 
-Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class today's big question:
-"Some mammals are tiny and some are enormous. Are they all mammals? How do we know?"
+**Hello card.** "Show me how small a mouse is." (finger and thumb close) "Show me how big a whale is." (arms as wide as
+they go) "One is tiny, one is enormous."
+
+**Big question:** "Are big and small mammals all mammals? How do we know?"
 
 ## Step 2 · Recall: Knowledge & Safety: Bodies Up Close
 
 **Purpose:** check yesterday's body words (mouth to antlers), and any from Lesson 1 the class missed.
 
-1. Open step 2. Knowledge & Safety > Bodies Up Close shows **Continue**: tap it to carry on from where Lesson 2
-   stopped.
-2. Everyone stands. Read the question, then point to each answer and give it a move: hands on heads for the first,
-   arms out wide for the second, crouch down for the third. Children make the move for their answer; a child taps
-   the class choice. Read the explanation aloud.
-3. Add an action where it fits:
-   - Hooves: stamp like a horse. "Which animal walks on hooves?"
-   - Antlers: branches above your head. "Do they stay on all year?" (they drop off and grow back)
-   - Paw pads: creep silently on tiptoe. "Why do soft pads help a cat?" (to walk quietly)
-   - Snout: push your nose forward like a pig sniffing the ground.
-4. Questions on trunk, tusk, pouch, flipper, fin or blowhole are a sneak peek at today's new words. Vote, read the
-   explanation, and say: "Listen out for that word later today."
-5. Play as many questions as the class enjoys; the app keeps the place, and Lesson 4 carries on from there.
-6. Leading questions when the class is stuck: "Is a hoof soft or hard? Which answer is a hard-footed animal?" "Look at
-   the picture. What is the animal doing with that part?"
-7. Before you open the next step, everyone does three of yesterday's actions (stamp a hoof, make antlers, shake a
-   lion's mane), then sits.
+**Class vote card** (tap **Continue**). Children on yesterday's "ask first tomorrow" list answer first.
+
+- Act it where it fits: stamp a hoof, antlers above your head ("Do they stay on all year?" they drop off and grow
+  back), creep on soft paw pads ("Why do soft pads help a cat?" to walk quietly), push your snout forward.
+- Sneak peeks (trunk, tusk, pouch, flipper, fin, blowhole): "Listen out for that word later today."
+- Stuck? "Is a hoof soft or hard?" "Look at the picture. What is the animal doing with that part?"
 
 **Look for:** children who explain their choice with a body word.
 
-**Swap:** Slides: Bodies Up Close, slides 59 to 62. Cover each word with your hand; the class names the part, says
-what it is for, then you uncover it.
+**Swap:** Slides: Bodies Up Close, slides 59 to 62. Cover each word with your hand; the class names the part, says what
+it is for, then you uncover it.
 
 ## Step 3 · Picture Pick: Elephants & cousins
 
-**Purpose:** today's animal of the day; the elephant family shows that one family can hold very big and very small
-animals.
+**Purpose:** today's animal of the day; one family holds very big and very small animals.
 
-1. Open step 3. It opens Picture Pick on Elephants & cousins (African bush elephant, African forest elephant, Asian
-   elephant, rock hyrax, aardvark). Tap **Spin**.
-2. Ask the class to name the animal first. If nobody knows, read the name or tap **Listen**.
-3. Tap the **magnifier** to zoom in. Ask: "What can you see? Tell me about this animal."
-4. Leading questions when they are stuck:
-   - **Size:** "Is it big or small? Bigger than you?" Stretch tall and wide for an elephant, crouch small for a rock
-     hyrax.
-   - **Trunk and nose:** "What is that long part on its face? What is it for?" (the aardvark's long snout digs for
-     termites)
-   - **Ears:** "Big ears or small ears?" (the African bush elephant's are very large; the aardvark's stand up)
-   - **Skin and fur:** "Hairy, or bare wrinkly skin?" (the rock hyrax is small and furry)
-   - **Tusks:** "Can you see any long teeth sticking out?"
-5. When the rock hyrax comes up: "The rock hyrax is a cousin of the elephant. What is the same? What is different?"
-   (both mammals with fur or hair; one is huge, one small enough to sit on a rock)
-6. Tap **Next** and spin again. Aim for three or four animals.
+**Picture Pick card** (African bush elephant, African forest elephant, Asian elephant, rock hyrax, aardvark). Today's
+job: "Show me its size with your body." Stretch tall and wide for an elephant, crouch small for a rock hyrax.
+
+- "What is that long part on its face? What is it for?" (the aardvark's long snout digs for termites)
+- "Big ears or small?" (the African bush elephant's are very large; the aardvark's stand up) "Hairy, or bare wrinkly
+  skin?" (the rock hyrax is small and furry) "Any long teeth sticking out?"
+- Compare, when the rock hyrax comes up: "It is a cousin of the elephant. What is the same? What is different?" (both
+  mammals with fur or hair; one is huge, one small enough to sit on a rock)
 
 **Look for:** children using big, small, long and short to compare.
 
-**Swap:** Meet the Words > Meet the Mammals > Elephants & cousins. Show each card, ask the same questions, tap
-Listen.
+**Swap:** Meet the Words > Meet the Mammals > Elephants & cousins. Show each card, ask the same questions, tap Listen.
 
 ## Step 4 · Slides: What is a mammal?
 
 **Purpose:** remind the class of the clues, then see that big and small mammals share them.
 
-1. Open step 4. It opens Media > Presentation > Whole topic at slide 1.
-2. **Slide 1:** read the line "From tiny mice to giant whales". Ask: "Show me how small a mouse is." (finger and thumb
-   close together) "Show me how big a whale is." (arms as wide as they go) "Is a mouse a mammal? Is a whale?"
-3. **Slide 2:** "These are the ten stops on our mammal journey. We are on stop 2, Bodies Up Close." Point at it. Do
-   not read every stop.
-4. **Slide 3:** read the clues together with the actions from Lesson 1: stroke your arm (hair or fur), one big breath
-   (lungs), feel your back (backbone), rock a baby (milk). Ask: "Look at the orangutan and her baby. Which clues can
-   you see?"
-5. Then ask about size: "Does a tiny mouse have a backbone? Does a giant whale?" (yes, every mammal has one) "Does a
-   whale breathe with lungs, even in the sea?" (yes)
-6. Leading questions when the class is unsure: "Does a fish breathe with lungs or gills?" "Feel your own back. Is
-   there a backbone? Are you a mammal?"
+**Slides card**, Whole topic slides 1 to 3.
+
+1. Slide 1, picture first: "Tell your partner what you see." Then read "From tiny mice to giant whales". "Is a mouse
+   a mammal? Is a whale?"
+2. Slide 2: "These are the stops on our mammal journey. We are at Bodies Up Close." Point at it; do not read every
+   stop.
+3. Slide 3: "Look at the orangutan and her baby. Which clues can you see?" Do the Lesson 1 actions: stroke your arm,
+   one big breath, feel your back, rock a baby.
+4. "Does a tiny mouse have a backbone? Does a giant whale?" (yes, every mammal has one) "Does a whale breathe with
+   lungs, even in the sea?" (yes) Stuck? "Does a fish breathe with lungs or gills?" "Feel your back. Are you a
+   mammal?"
 
 **Look for:** children saying that size does not change the clues.
 
-**Swap:** play the narrated video What is a mammal?, then ask: "Which mammals in the video were big? Which were
-small? What clues do they all have?"
+**Swap:** play the narrated video What is a mammal?, then "Stand up. Show me one thing you heard." Ask: "Which mammals
+were big? Which were small? What clues do they all have?"
 
 ## Step 5 · Song break
 
-Everyone stands up. Play a mammal song. Alternate between moving big (stomping elephant) and small (scurrying mouse)
-each time the music changes.
+**Song break card.** Topic move: stomp like an elephant when the music is loud, scurry like a mouse when it is soft.
 
 ## Step 6 · Meet the Words: Bodies Up Close
 
-**Purpose:** teach the last six body words. Lesson 4's warm-up checks them.
+**Purpose:** teach the last seven body words. Lesson 4's warm-up checks them.
 
-1. Open step 6. Meet the Words > Bodies Up Close starts where Lesson 2 stopped, usually at **tusk**. If Lesson 2
-   stopped earlier, teach those words first; if a keen class went further, start where the cards open.
-2. For each card: show the picture, let the class guess the word, tap **Listen**, and everyone says it together.
-3. Today's words, in order:
-   - **tusk** (a walrus with two long tusks): point two fingers down from your mouth. "A tusk is a very long tooth.
-     Who else has tusks?" (elephants)
-   - **trunk** (an elephant reaching for a twig): swing one arm from your nose. "What can an elephant do with its
-     trunk?" (smell, drink, pick things up)
-   - **pouch** (a kangaroo with a joey peeking out): make a pocket with your hands on your tummy. "Who is in the
-     pouch?"
-   - **flipper** (a seal on its belly): flap your arms by your sides. "Where does a seal use its flippers?" (in the
-     water, to swim)
-   - **fin** (a dolphin's back fin out of the water): one hand flat on your head like a fin. "A fish has fins too. Is
-     a dolphin a fish?" (no, it breathes air)
-   - **blowhole** (a dolphin's head from above): pat the top of your head. "What does the dolphin do with its
-     blowhole?" (breathes air) Everyone blows out hard, "pfff!", like a dolphin at the surface.
-   - **warm-blooded:** rub your hands together and feel them get warm. "Your body makes its own heat. Every mammal is
-     warm-blooded." Then hug yourself and shiver: "A lizard or a frog is cold-blooded: it is as warm or as cold as the
-     air around it." Ask: "Is a bird warm-blooded?" (yes, but it is not a mammal: it has feathers)
-4. **Warm-blooded is the last word in Bodies Up Close.** The group is finished. Play "Big or small?": name an animal and
-   children stand tall for big or crouch for small: elephant, mouse, whale, rock hyrax, walrus, shrew. Then "Water or
-   land?": swim with your arms for parts used in water (flipper, fin, blowhole) and walk on the spot for the others.
+**Meet the Words card**, tusk to warm-blooded (usually where Lesson 2 stopped). Group the actions:
+
+- **Big-animal parts** (tusk, trunk): two fingers down from your mouth, then swing an arm from your nose. "A tusk is a
+  very long tooth. Who else has tusks?" (elephants) "What can a trunk do?" (smell, drink, pick things up)
+- **Pocket** (pouch): a pocket with your hands on your tummy. "Who is in the pouch?"
+- **Water parts** (flipper, fin, blowhole): flap your arms, a flat hand on your head, pat the top of your head and
+  blow "pfff!". "A fish has fins too. Is a dolphin a fish?" (no, it breathes air through its blowhole)
+- **Warm-blooded:** rub your hands warm. "Your body makes its own heat. Every mammal is warm-blooded." Hug yourself
+  and shiver: "A lizard or a frog is cold-blooded." "Is a bird warm-blooded?" (yes, but it has feathers, not fur)
+
+Warm-blooded is the last word in Bodies Up Close: the group is finished. Then play **"Big or small?"**: stand tall for
+big, crouch for small: elephant, mouse, whale, rock hyrax, walrus, shrew. Then **"Water or land?"**: swim with your
+arms for flipper, fin, blowhole; walk on the spot for the others.
 
 **Look for:** children matching the part to its animal (trunk, elephant; blowhole, dolphin).
 
 **Big question:** "A walrus and an elephant both have tusks. What is a tusk for?"
 
 **Swap:** Slides: Bodies Up Close, slides 62 to 64 (horn, antlers, tusk, trunk; pouch, flipper, fin, blowhole;
-warm-blooded).
-Point at each, the class says the word and does the action.
+warm-blooded). Point at each, the class says the word and does the action.
 
 ## Step 7 · Flip the Tiles: Bodies Up Close (10 words)
 
 **Purpose:** a memory game that brings back body words from all three lessons.
 
-1. Open step 7. It opens Flip the Tiles on Bodies Up Close, a board of **10 words**.
-2. A child turns two tiles. Before turning the second, ask the class: "Where do you think the match is?"
-3. When a pair matches, the class says the word together and does its action (stroke your arm for fur, stamp for
-   hoof, swing a trunk). Ask one quick question: "Which animal has this?"
-4. When the pair does not match, ask everyone to remember: "The tail is in the corner. Who remembers where?"
+1. Open step 7 (a board of **10 words**). Before a child turns the second tile: "Where do you think the match is?"
+2. A match: the class says the word, does its action (stroke your arm, stamp a hoof, swing a trunk), and says which
+   animal has it.
+3. No match: "The tail is in the corner. Who remembers where?"
 
 **Look for:** children naming the word as soon as the tile turns, before you say it.
 
@@ -180,24 +152,20 @@ the movement.
 
 ## Step 8 · Song break
 
-A second mammal song, standing up: children choose a big mammal or a small one and move like it.
+**Song break card.** Topic move: each child picks a big mammal or a small one and moves like it; on "Freeze!" the class
+guesses big or small.
 
 ## Step 9 · Word Play: Week 1
 
 **Purpose:** day 3 of the sight-word week: Word Play for Week 1, with today's idea of big and small.
 
-1. Open step 9. It opens Word Play > Week 1.
-2. **Opposites, big and small:** arms wide for "big", hands close for "small". "An elephant is big. A rock hyrax is
-   small. What else is big? What else is small?" Children answer with a mammal.
-3. **Opposites, hot and cold:** fan yourself for hot, hug yourself and shiver for cold. "Which mammal lives where it
-   is cold?" (polar bear, arctic fox)
-4. **Similar words, big and large:** "Big and large mean the same. The elephant is large." Children say the sentence
-   with large.
-5. **Two meanings, bat:** "A bat is an animal that flies at night. A bat is also a stick you hit a ball with." Flap
-   wings, then swing a pretend bat. Bat is in the -at family from Lesson 1.
-6. **Doing word, go and went:** "Today I go to school. Yesterday I went to school." March on the spot for go, point
-   behind you for went.
-7. Do the **Find the word** check with children taking turns at the screen.
+1. Open step 9 (Word Play > Week 1).
+2. **Big and small:** arms wide, hands close. "An elephant is big. A rock hyrax is small. What else is big?"
+3. **Hot and cold:** fan yourself, then shiver. "Which mammal lives where it is cold?" (polar bear, arctic fox)
+4. **Big and large:** "They mean the same. The elephant is large." Children say it with large.
+5. **Bat, two meanings:** flap wings for the animal, swing a pretend bat for the stick. Bat is an -at word.
+6. **Go and went:** march on the spot for go, point behind you for went. "Yesterday I went to school."
+7. The **Find the word** check, children taking turns.
 
 **Look for:** children using big, small or large in their own sentence about a mammal.
 
@@ -205,22 +173,25 @@ A second mammal song, standing up: children choose a big mammal or a small one a
 
 ## Step 10 · Big and small, all mammals
 
-**Purpose:** remember today's big idea: mammals come in all sizes and they share the same clues.
+**Purpose:** answer the Big question: mammals come in all sizes and share the same clues.
 
-1. Open step 10. It opens Whole topic at slide 28 (African forest elephant, Asian elephant, rock hyrax and aardvark).
-2. Ask: "Which is the biggest? Which is the smallest? Are they all mammals? How do you know?"
-3. Partner talk: children tell a partner one big mammal and one small mammal, and one clue they share.
-4. Exit question, one child at a time: "Show me big or small with your hands for a whale. For a mouse. Is a mouse a
-   mammal? Tell me one clue."
+**Wrap-up and ticket out card.** The button opens Whole topic slide 28 (African forest elephant, Asian elephant, rock
+hyrax and aardvark).
 
-**Got it if:** "A mouse is a mammal: it has fur", or any other mammal clue.
+1. Back to our question: "Which is the biggest? The smallest? Are they all mammals?" Children show a clue they share:
+   stroke your arm, feel your back.
+2. Partner tell: one big mammal, one small mammal, and one clue they share.
+3. Ticket out: "Show me with your hands how big a rock hyrax is. Is it a mammal? Show me a clue."
 
-**Swap:** Whole topic slide 65, the quick check "Which body part is a row of bones along the back?" The class chooses,
-tap once to show the answer, then ask: "Does a tiny mouse have one? Does a giant whale?" Then the exit question.
+**Got it if:** small hands, "yes", and a mammal clue (fur, a backbone, milk). Unsure children go on the "ask first
+tomorrow" list.
+
+**Swap:** Whole topic slide 65, "Which body part is a row of bones along the back?", with the **Class vote card**. Then
+"Does a tiny mouse have one? Does a giant whale?" Then the ticket out.
 
 ## Step 11 · Goodbye song
 
-Sing the Goodbye song with the actions and wave goodbye.
+**Goodbye card.**
 
 ---
 
@@ -236,16 +207,18 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 10. A child who says a mouse is a mammal and gives a clue has met objective 2. In step 6,
-note children who match each of the six new parts to its animal (objective 1). In step 9, listen for big, small or
-large in children's own sentences (objective 3).
+The ticket out in step 10. A child who says the rock hyrax is a mammal and shows a clue has met objective 2. In step
+6, note children who match each new part to its animal (objective 1). In step 9, listen for big, small or large in
+children's own sentences (objective 3).
 
-**Next lesson's recall:** Lesson 4 starts with Knowledge & Safety > Bodies Up Close, carrying on from where today
-stopped, as a class vote for as many questions as the class enjoys, on all the body words.
+**Next lesson's recall:** Lesson 4 starts with Knowledge & Safety > Bodies Up Close (Class vote card), carrying on from
+where today stopped, on all the body words.
 
 ## Support and extend
 
 - **Support:** give a choice: "Is a trunk on an elephant or on a seal?"
+- **Shy child:** points to the part first; a partner says the word.
+- **Quick finishers:** draw a big elephant and a small rock hyrax, and one clue they share.
 - **Extend:** "A walrus and an elephant both have tusks. What are tusks?" (very long teeth) "Why might a big animal
   need long teeth?"
 

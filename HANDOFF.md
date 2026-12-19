@@ -1,5 +1,18 @@
 # Continue here — 9 December 2026
 
+## Lesson plans rewritten for flow (19 Dec 2026, owner: "good, not good enough")
+
+All 20 lessons rewritten from docs/lessons/REVIEW-2026-12-19.md: shared routine cards in LESSON-FRAME.md (Hello and
+Goodbye chants, one Class vote scheme "whisper, then 3-2-1 show", Picture Pick job, picture-first slides, ticket out),
+a Big question each wrap-up answers, topic moves in every song break, sheet day = day 5; INVENTORY counts refreshed;
+lessons.js and teacher PDFs rebuilt (Fish, Plants and Insects had the same pass). Note: Detective ignores `group` in
+the lesson player, so L2 step 8 keeps its Lesson 1 scope.
+- Finished 19 Dec: Meet the Words card now freezes after every four words; the Class vote scheme is one line (no table)
+  so it prints. No sound words in the plans (moo, baa, snore, whoosh, shh, buzz replaced by silent moves; "Find your
+  mum" mother calls "Lamb, come home!"; roar and howl stay as words, acted without a sound). L8 "soil" -> "ground".
+- create-lesson-plans.py: every PDF ends with the routine cards (cards_story(), from Fish a0470f3) and long step cards
+  split over pages (splitInRow=1, from Insects). Checked the last two pages of lesson-07.
+
 ## Check-up: calmer narration, bigger feature pictures, stray stamp frame (15 Dec 2026, owner)
 
 - Narration: the first two finished games (per device, localStorage checkup-rounds-heard) talk a child through in

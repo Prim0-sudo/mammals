@@ -1,7 +1,8 @@
 # Lesson 9 · Week 2, Day 4 · Mammal homes
 
-The step table is what the app shows as buttons; the step details are the teacher PDF. This is the first lesson of
-topic 3 (Homes and habitats).
+Revision 3 (19 December 2026), rewritten for flow after the 19 Dec review. Routines are the cards in LESSON-FRAME.md;
+each step names its card and adds only today's lines. This is the first lesson of topic 3 (Homes and habitats). The
+step table is what the app shows as buttons; the step details are the teacher PDF.
 
 **Topic lesson:** 3. Homes and habitats · **New words:** Homes & Shelters (first part: burrow to drey) · **Sight words:** Week 2
 
@@ -17,11 +18,12 @@ By the end of the lesson, children can:
 
 ## Preparation
 
-- Projector or big screen, sound on.
+- Projector or big screen, sound on. Space to stand and move.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the badger,
   otter and stoat cards.
 - For the swap in step 7: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).
 - For the swap in step 8: **Animal homes** worksheet, one per child (Arts & Sheets > Worksheets).
+- Sheet day: the Week 2 take-home sight-word sheet goes home in Lesson 10 (day 5).
 
 ## Key words
 
@@ -50,50 +52,38 @@ Steps not reached today carry over to the start of Lesson 10 (after the Hello so
 
 ## Step 1 · Hello song
 
-Children stand in a circle. Play the Hello song and sing along with the actions. Tell the class today's big question:
-"Where do you sleep at night? Today we find out: where do mammals live?"
+**Hello card.** "Where do you sleep at night? Show me: lie down and close your eyes! Up you get."
+
+**Big question:** "Where do mammals live?"
 
 ## Step 2 · Recall: Knowledge & Safety: Food & Feeding
 
 **Purpose:** recall the words from Lesson 8 (chew, graze, gnaw, drink, plant-eater, meat-eater, predator, prey), with
 the foods from Lesson 7.
 
-1. Open step 2. The Food & Feeding card starts with a fresh shuffle of its 13 questions.
-2. Everyone stands. Read the question, point to each answer and give it a move: hands on heads for the first, arms
-   out wide for the second, crouch down for the third. Children make the move for their answer; a child taps the
-   class choice. Read the explanation aloud.
-3. Ask one child: "How did you know?" Do the action from yesterday when it fits: chew, graze, gnaw, creep like a fox.
-4. If a child is stuck, give a leading question:
-   - "Remember fox and rabbits. Who was hunting? That one is the predator."
-   - "A cow, a rabbit and a horse eat only plants. Are they plant-eaters or meat-eaters?"
-   - "A beaver cuts down small trees. Does it kick them, or gnaw them with its teeth?"
-5. Play as many questions as the class enjoys. Lesson 10 moves on to the Homes & Shelters card, so the rest of Food &
-   Feeding is not needed (the app keeps one Knowledge place at a time).
-6. Before you open the next step, everyone does three of yesterday's actions (chew, gnaw a log, creep like a fox),
-   then sits.
+**Class vote card** (a fresh shuffle of 13 questions). After each answer, do yesterday's action when it fits: chew,
+graze, gnaw, creep like a fox.
+
+- Stuck? "Remember fox and rabbits. Who was hunting? That one is the predator." "A cow, a rabbit and a horse eat only
+  plants. Plant-eaters or meat-eaters?" "Does a beaver kick small trees down, or gnaw them?"
+- Lesson 10 moves on to Homes & Shelters, so the rest of Food & Feeding is not needed (the app keeps one Knowledge
+  place at a time).
 
 **Look for:** children answering the predator and plant-eater questions confidently.
 
-**Swap:** Whole topic slides 86 and 87, the two Food & Feeding quick checks, then ask your own: "Is a lion a
-plant-eater or a meat-eater?"
+**Swap:** Whole topic slides 86 and 87, the two Food & Feeding quick checks, with the Class vote card. Then your own:
+"Is a lion a plant-eater or a meat-eater?"
 
 ## Step 3 · Picture Pick: Weasel family
 
-**Purpose:** animal of the day; look closely and describe. Several of this family have homes with special names (a
-badger's sett, an otter's holt).
+**Purpose:** animal of the day. Several of this family have homes with special names (a badger's sett, an otter's
+holt).
 
-1. Open step 3. Tap **Spin**. When the reel stops, the card shows the animal, its name and a short description.
-2. Ask the class to name the animal first. If nobody knows, read the name aloud, or tap **Listen**.
-3. Tap the **magnifier** to zoom in. Ask: "What can you see? Tell me about this animal."
-4. Let children describe it in their own words. If they get stuck, move to leading questions:
-   - **Shape:** "Is its body long or short? Its legs?" (long bodies, short legs and thick fur)
-   - **Face:** "What colours are on its face?" (the badger has a black and white striped face)
-   - **Tail:** "What colour is the tip of its tail?" (the stoat has a black tip)
-   - **Feet:** "What helps an otter swim?" (webbed feet)
-   - **Sea otter:** "What is it doing?" (floating on its back)
-5. Tap **Next** and spin again. Aim for three or four animals.
-6. Finish with a wondering question: "A badger and an otter both have homes with special names. Do you know them? We
-   will find out today."
+**Picture Pick card.** Today's job: "Find the tail. What colour is the tip?" (the stoat has a black tip)
+
+- Shape: long bodies, short legs and thick fur. Face: the badger has a black and white striped face.
+- Feet: "What helps an otter swim?" (webbed feet) Sea otter: "What is it doing?" (floating on its back)
+- Wonder: "A badger and an otter both have homes with special names. Do you know them? We find out today."
 
 **Look for:** children describing body shape (long, short) and markings (stripes, tip).
 
@@ -103,15 +93,15 @@ badger's sett, an otter's holt).
 
 **Purpose:** teach that each mammal has a home that keeps it safe, and that homes have special names.
 
-1. Open step 4. Play the narrated video "Mammal homes".
-2. Pause it yourself when you hear "Quick question!" (A drey is a nest high up in a tree. Who lives there?) and "Your
-   turn!" (Which pet might sleep in a kennel?). Let the class answer before you play on.
-3. After the video, ask the open question first: "Which homes did you hear?" Then leading questions:
-   - "Who lives together in a warren?" (rabbits)
-   - "Who lives in a sett, with tunnels and cosy rooms?" (badgers)
-   - "Where does a fox keep its cubs?" (in a den)
-   - "Where do bats sleep?" (in a roost, often hanging upside down)
-   - "Why does a mammal need a home?" (to keep it safe)
+**Video card.** Listen for: "Which homes do you hear?"
+
+1. Pause at "Quick question!" (A drey is a nest high up in a tree. Who lives there?) and "Your turn!" (Which pet might
+   sleep in a kennel?). Let the class answer, then play on.
+2. **Stand up. Show me one thing you heard.** Five children show it (dig a burrow, hang in a roost, climb to a drey)
+   and say it; the rest copy.
+3. Leading questions, if needed: "Who lives together in a warren?" (rabbits) "Who lives in a sett, with tunnels and
+   cosy rooms?" (badgers) "Where does a fox keep its cubs?" (in a den) "Where do bats sleep?" (in a roost, often
+   hanging upside down) "Why does a mammal need a home?" (to keep it safe)
 
 **Look for:** children linking an animal to its home ("Badgers live in a sett").
 
@@ -119,16 +109,15 @@ badger's sett, an otter's holt).
 
 ## Step 5 · Slides: Homes & Shelters
 
-**Purpose:** see the wild homes with clear pictures, straight after the video.
+**Purpose:** see the wild homes in clear pictures before the words are taught.
 
-1. Open step 5. It opens Media > Presentation > Whole topic at slide 88 (Homes & Shelters). Ask what the class already
-   knows: "Have you ever seen a hole in the ground, or a nest in a tree?"
-2. Slides 89 and 90 show burrow, warren and sett, then den, holt, cave and roost. Point to each picture: "Is this home
-   under the ground, in a tree, or by the water?"
-3. On slide 91, talk about nest and drey; tree hollow and lodge come next. Slide 92 (hutch, kennel, stable and barn)
-   is tomorrow's: show it as a sneak peek, or use **Jump to** for slides 93 and 94.
-4. Slides 93 and 94 are quick checks ("What is a burrow?" and "Where do wild rabbits live?"). Everyone stands and
-   chooses with the moves, as in step 2; tap once to show the answer.
+**Slides card.** The button opens the Whole topic deck at slide 88 (Homes & Shelters). "Have you ever seen a hole in
+the ground, or a nest in a tree?"
+
+1. Slides 89, 90 and 91: picture first. "Tell your partner: is this home under the ground, in a tree, or by the
+   water?" Children point down, up or wave like water.
+2. Slide 92 (hutch, kennel, stable and barn) is tomorrow's: a quick sneak peek.
+3. The quick checks (slides 93 and 94) wait for the wrap-up.
 
 **Look for:** children saying where each home is (under the ground, in a tree, by the water).
 
@@ -136,30 +125,25 @@ badger's sett, an otter's holt).
 
 ## Step 6 · Song break
 
-Everyone stands up. Play a mammal song and move to it.
+**Song break card.** Topic move: dig, curl up, climb to the drey.
 
 ## Step 7 · Meet the Words: Homes & Shelters
 
 **Purpose:** teach the wild home words. Lesson 10's warm-up checks them.
 
-1. Open step 7. This is the first time the class meets Homes & Shelters, so the cards start at **burrow**.
-2. For each card: show the picture, let the class say what they think the word is, then tap **Listen** for the word,
-   its meaning and its sentence. Everyone says the word together.
-3. Ask one question or do one action per card:
-   - **burrow:** "How does an animal make a burrow?" (it digs) Dig fast with your paws.
-   - **warren:** "Lots of burrows joined together. Who lives in a warren?" (rabbits) Make tunnels with your arms.
-   - **sett:** "A badger's home has tunnels and rooms under the ground. Where is this sett?" (in an earth bank, under
-     tree roots)
-   - **den:** "The fox is curled up asleep. Where?" (under tree roots) Curl up small like a sleeping fox.
-   - **holt:** "Whose home is by the river?" (the otter's) Swim with your arms.
-   - **cave:** "Is it light or dark inside? Who rests in a cave?" (the bat)
-   - **roost:** "Which way up are the bats?" (upside down) Wrap your arms round you like folded wings.
-   - **nest:** "What is this nest made of?" (grass) "Who made it?" (a mouse) Make a round nest with your arms.
-   - **drey:** "Where is the squirrel's drey? High or low?" (high in a tree) Climb up, up, up.
-4. Today's words end at **drey**. A keen class can carry on into tree hollow and beyond; Lesson 10 starts wherever
-   you stop (the app keeps the place).
-5. Quick game to finish: you say an animal, the class calls out its home. "Rabbit!" (warren) "Badger!" (sett)
-   "Otter!" (holt) "Squirrel!" (drey) "Bat!" (roost)
+**Meet the Words card**, burrow to drey (first time: the cards start at **burrow**). Group the actions:
+
+- **Under the ground** (burrow, warren, sett, den): dig fast with your paws. "Lots of burrows joined together. Who
+  lives in a warren?" (rabbits) "A badger's sett has tunnels and rooms, in an earth bank or under tree roots." "The fox
+  is curled up asleep in its den, under tree roots." Curl up small.
+- **By the water** (holt): swim with your arms. "Whose home is by the river?" (the otter's)
+- **Dark places** (cave, roost): wrap your arms round you like folded wings. "Who rests in a cave?" (the bat) "Which
+  way up are the bats?" (upside down)
+- **Up high and cosy** (nest, drey): make a round nest with your arms, then climb up, up, up. "What is this nest made
+  of?" (grass) "Who made it?" (a mouse) "Where is the squirrel's drey?" (high in a tree)
+
+Finish with a calling game: you say an animal, the class calls its home. "Rabbit!" (warren) "Badger!" (sett) "Otter!"
+(holt) "Squirrel!" (drey) "Bat!" (roost)
 
 **Look for:** children naming the home when they hear the animal.
 
@@ -170,58 +154,60 @@ there?"
 
 **Purpose:** send each animal to its own home, using today's words.
 
-1. Open step 8. It opens Mammal Games > Home Before Dark on **Easy**: three homes and five animals, one at a time. A
-   thought bubble shows each animal's home. Read the How to play panel aloud the first time.
+1. Open step 8 (Mammal Games > Home Before Dark, **Easy**: three homes and five animals, one at a time). A thought
+   bubble shows each animal's home. Read the How to play panel aloud the first time.
 2. When an animal comes in, the class says its home before anyone touches the screen: "A badger... to the sett!"
-3. A child taps the switches where the path splits. The lit path shows where the animal will go. Ask: "Which way
-   now?"
-4. A wrong home is a slip: the animal sniffs, says whose home it is, and walks back to try again. Ask: "Whose home was
-   that?"
-5. Dark comes after a while; animals still out go home on their own but count as missed. Each animal that gets home
-   lights a star.
-6. You may meet a lodge (beaver) or a tree hollow: "That is a word for tomorrow. Where do you think it is?"
-7. Play a second round if the class is keen, with new children at the switches.
+3. A child taps the switches where the path splits. The lit path shows the way. "Which way now?"
+4. A wrong home is a slip: the animal sniffs, says whose home it is, and walks back. "Whose home was that?"
+5. Dark comes after a while; animals still out go home on their own but count as missed. Each animal home lights a
+   star.
+6. A lodge (beaver) or a tree hollow may come up: "That is a word for tomorrow. Where do you think it is?"
+7. A second round if the class is keen, with new children at the switches.
 
 **Look for:** children saying the home name before the tap, without looking at the bubble.
 
-**Swap:** the Animal homes worksheet at the tables. Walk round and ask each child: "Who lives here? What is it
-called?"
+**Swap:** the Animal homes worksheet at the tables. Walk round and ask each child: "Who lives here? What is it called?"
 
 ## Step 9 · Song break
 
-A second mammal song, standing up.
+**Song break card.** Topic move: hop like a rabbit into its warren, swim like an otter to its holt, hang like a bat in
+its roost.
 
 ## Step 10 · Sound & Blend: den, nest, sett
 
 **Purpose:** day 4 of the sight-word week: sound out Mammals words with the short **e** sound of the -ed family.
 
-1. Remind the class of the -ed family: "red, bed, fed, Ted. What sound is in the middle?" (e)
-2. Open step 10. It opens Phonics & Sight Words > Sound & Blend at **den**, with the Group filter on Homes & Shelters.
-3. Tap **Sound it out**. Children say each sound with you, touching a finger for each: d, e, n. Then blend: "den!"
+1. "red, bed, fed, Ted. What sound is in the middle?" (e)
+2. Open step 10 (Phonics & Sight Words > Sound & Blend at **den**, Group filter on Homes & Shelters).
+3. Tap **Sound it out**. Children touch a finger for each sound: d, e, n. Then blend: "den!"
 4. Use the search box for **nest** (n, e, s, t) and **sett** (s, e, t: the two t's make one sound).
-5. Ask: "Which sound is the same in den, nest, sett and bed?" (e, in the middle)
-6. Make a sentence: "Ted the fox is in bed in his den." Everyone curls up.
+5. "Which sound is the same in den, nest, sett and bed?" (e, in the middle)
+6. "Ted the fox is in bed in his den." Everyone curls up.
 
 **Look for:** children blending the sounds into the word, not only saying the sounds.
 
-**Swap:** Short vowels (CVC), at the **den** card: Spell the word, then Sound it out. If the class is keen, tap on to
-**dig** and **hop** and do the actions.
+**Swap:** Short vowels (CVC), at the **den** card: Spell the word, then Sound it out. A keen class taps on to **dig**
+and **hop** and does the actions.
 
 ## Step 11 · Remember the homes
 
-1. Open step 11: Whole topic slide 89 (Burrow, warren and sett). Ask: "Why does a mammal need a home?" (to rest, keep
-   safe and raise its babies)
-2. Children turn to a partner and each tell one animal and its home.
-3. Exit question, one child at a time: "Who lives in a sett?" or "What is a squirrel's home called?" A child who
-   answers can line up hopping like a rabbit going into its warren.
+**Wrap-up and ticket out card.** The button opens slide 93, the first Homes & Shelters quick check.
 
-**Got it if:** they name the right home for an animal and say a home keeps it safe.
+1. Back to our question: "Where do mammals live?" Children point: down (under the ground), up (in a tree), wave (by
+   the water). "And why does a mammal need a home?" (to rest, keep safe and raise its babies)
+2. Slides 93 and 94 ("What is a burrow?" and "Where do wild rabbits live?") with the Class vote card.
+3. Partner tell: one animal and its home.
+4. Ticket out: "An otter. Whisper its home, then show me how it gets there." (a holt; swim) Then hop like a rabbit
+   into its warren to the door.
 
-**Swap:** Which One Is It?, 10 words; the button shows only Lesson 3's words.
+**Got it if:** the child names the holt for the otter and shows swimming, and says a home keeps an animal safe. A
+child who says "a nest" or "a burrow" goes on the "ask first tomorrow" list.
+
+**Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words.
 
 ## Step 12 · Goodbye song
 
-Sing the Goodbye song with the actions and wave goodbye.
+**Goodbye card.**
 
 ---
 
@@ -236,16 +222,19 @@ Sing the Goodbye song with the actions and wave goodbye.
 
 ## Checking understanding
 
-The exit question in step 11. A child who names the home for an animal has met objective 2; a child who says a home
-keeps an animal safe has met objective 3. In step 10, note who can blend **den** on their own (objective 4).
+The ticket out in step 11. A child who names the right home for an animal has met objective 2; a child who says a
+home keeps an animal safe has met objective 3. In step 10, note who can blend **den** on their own (objective 4).
+Children on the "ask first tomorrow" list answer first in Lesson 10's recall.
 
-**Next lesson's recall:** Lesson 10 starts with Knowledge & Safety > Homes & Shelters as a class vote, as many of its 11
-questions as the class enjoys. Most are about today's homes (burrow, warren, sett, den, holt, drey, roost); a few are a
-sneak peek at tomorrow's.
+**Next lesson's recall:** Lesson 10 starts with Knowledge & Safety > Homes & Shelters (Class vote card), as many of its
+11 questions as the class enjoys. Most are about today's homes (burrow, warren, sett, den, holt, drey, roost); a few are
+a sneak peek at tomorrow's.
 
 ## Support and extend
 
-- **Support:** give two choices: "Does a badger live in a sett or a drey?" The child says the whole sentence back.
+- **Support:** two choices: "Does a badger live in a sett or a drey?" The child says the whole sentence back.
+- **Shy child:** points to the home on the slide first; a partner says the word.
+- **Quick finishers:** draw a badger and its sett.
 - **Extend:** "A fox's den, a badger's sett and a rabbit's warren are all under the ground. Why is under the ground a
   safe place?"
 
@@ -269,6 +258,6 @@ sneak peek at tomorrow's.
 | 8 | `{ game: "homes", level: "easy" }` · swap: `{ arts: "worksheets", item: "animal-homes" }` |
 | 9 | `{ song: "theme-6" }` |
 | 10 | `{ phonics: "words", group: "homes", word: "den" }` · swap: `{ phonics: "cvc", item: "den" }` |
-| 11 | `{ deck: "full", slide: 88 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "homes" } }` |
+| 11 | `{ deck: "full", slide: 92 }` · swap: `{ mode: "identify", group: "homes", count: 10 }` |
 | 12 | `{ song: "goodbye-3" }` |
 | Extras | `{ arts: "trace", item: "medium-02-rabbit-by-its-burrow" }` · `{ arts: "trace", item: "hard-01-rabbit-warren" }` · `{ arts: "trace", item: "hard-03-badger-at-its-sett" }` · `{ mode: "spelling", group: "homes", count: 10 }` |

@@ -37,6 +37,103 @@ The order can bend to the topic, but songs keep cutting it up and every lesson e
    get stuck, what to look for. No age notes.
 5. **Only use what is in INVENTORY.md.** Name screens exactly as the app does.
 
+## Routine cards (19 Dec 2026, after the owner's "the flow isn't working")
+
+The same routines run in every lesson, so they are written once, here. A lesson names the card in bold
+("**Class vote card.**") and adds only its own lines: today's question, today's job, today's moves. The app shows a
+step's own text, so the lesson keeps that short cue line; the cards below are the full version for the teacher.
+
+### Hello card
+
+1. Children stand in a circle. Play the Hello song. **No song yet?** Say the hello chant with a wave:
+   "Hello, hello, how do you do? Wave to me, and I'll wave to you!"
+2. Ask today's **Hello question** (the lesson writes it as step 1's **Big question:**, a banner in the app).
+   Children hold the answer in their heads: "Tell me at the end." The wrap-up comes back to it.
+3. Children named on yesterday's "ask first tomorrow" list answer the first recall question.
+
+### Goodbye card
+
+Sing the Goodbye song with the actions and wave goodbye. **No song yet?** Say the goodbye chant with a wave:
+"Goodbye, goodbye, it's time to go. Wave to me, high and low!"
+
+### Song break card
+
+Everyone stands. Play a mammal song (Media > Songs). **No song yet?** Chant the lesson's moves to a steady clap, four
+times each. Every song break has a **topic move** written in the lesson (for example "munch like a cow, stretch like
+a giraffe, nibble like a mouse"). Children sit on "And... freeze! Sit down like a sleepy mouse."
+
+### Class vote card (Knowledge & Safety and every quick-check slide)
+
+One scheme for the whole unit: **answer 1, reach up tall; answer 2, arms out wide; answer 3, crouch down small.**
+
+1. If the card shows **Continue**, tap it: the class carries on where it stopped.
+2. Read the question and the answers, pointing to each and showing its move.
+3. **Whisper, then 3-2-1 show:** children whisper their answer to a partner, then everyone moves at once on "3, 2, 1,
+   show!". Ask a child who looked sideways first: "Why did you choose that?"
+4. A child taps the biggest group's answer. Read the explanation aloud.
+5. Play as many questions as the class enjoys; the app keeps the place. Questions about words not taught yet are a
+   sneak peek: "That is one of today's words. Listen out for it."
+
+### Picture Pick card
+
+1. Tap **Spin**. The class names the animal first; if nobody knows, tap **Listen**.
+2. Tap the **magnifier** to zoom in. Give **today's job** (the lesson names it; it changes every day): "whisper one
+   thing you see to your partner", "find the tail", "make its face", "show me how it moves", "count its legs".
+3. Stuck? Lead from big to small: tail (long or short?), fur (colour, spots or stripes?), ears (big or small?), face
+   (whiskers? eyes?), feet (claws, hooves, paws?).
+4. One comparing question from the lesson, then the clue question: "Which clue shows it is a mammal?"
+5. Tap **Next** and spin again: three or four animals, a different child answering each time.
+
+### Video card
+
+1. Before play, give one thing to listen for (the lesson names it).
+2. The video does not stop by itself: pause it when you hear "Quick question!" or "Your turn!".
+3. **After every video:** "Stand up. Show me one thing you heard." Five children show it with their body and say
+   it; the rest copy. Then sit.
+
+### Slides card
+
+1. **Picture first, no reading.** Show the slide and say nothing. "Tell your partner what the animal is doing."
+   Then one child tells the class.
+2. Read a line only when it adds something the class did not say. The words are taught properly in Meet the Words,
+   so the slides do not teach them twice.
+3. The quick-check slides wait for the wrap-up, where they are the recall (Class vote card).
+
+### Meet the Words card
+
+1. The cards start at the first word of the range, or where the class stopped last time.
+2. For each card: show the picture, the class guesses, tap **Listen**, everyone says the word.
+3. The lesson groups the words, one shared action for each group, so children do a few actions, not one per word.
+4. **Runs of four:** after every four words, freeze. Say the four words in a row; the class does each move. Then
+   carry on.
+5. A keen class carries on past the last word; the next lesson starts wherever you stop (the app keeps the place).
+
+### Sight words card
+
+1. Tap each word to hear it. Say it together, whisper it, then say it in a big voice.
+2. Point to a word: "Which word is this?" Say a word: a child points to it.
+3. The **Find the word** check, children taking turns at the screen.
+4. Then the lesson's own day: the week page (day 1), the -family listening game (day 2), Word Play (day 3), Sound &
+   Blend (day 4), quick review and the sheet (day 5).
+
+**Sheet days:** each week's **take-home sight-word sheet** goes home on **day 5** (Lessons 5, 10, 15 and 20). Print
+it the day before. The Word Play sheet for the week can go home with it.
+
+### Wrap-up and ticket out card
+
+1. **Back to our question.** Say the Hello question again. Children answer with a clue they can show: "Same family?
+   Show me a clue: whiskers, claws."
+2. If the lesson names quick-check slides, play them now with the **Class vote card**: they are today's recall.
+3. Partner tell: each child tells a partner one thing from today.
+4. **Ticket out:** children line up. Each child whispers the lesson's **ticket question** to you (a "show me" question
+   with a tricky item, never yes or no), then hops to the door like a joey.
+5. Anyone not yet sure goes on the **"ask first tomorrow"** list; they answer first in the next lesson's recall.
+
+### Help and stretch (in every lesson)
+
+- **Shy child:** points first; a partner says the word.
+- **Quick finishers:** draw today's animal and its clue.
+
 ## A step
 
 | Field | Meaning |
@@ -79,7 +176,8 @@ A test opens every route in all 20 lessons and fails if any screen, clip or shee
 
 ## Decisions after the reviews (9 Dec)
 
-1. **Movement, not cuts:** the recall is played standing (stand tall for one answer, crouch for the other). Steps
+1. **Movement, not cuts:** the recall is played standing (the Class vote card: reach up tall, arms out wide, crouch
+   down small; one scheme for the unit since 19 Dec). Steps
    are never dropped or shortened to save sitting time (owner, 9 Dec: "I never said to cut sitting time"); Picture Pick
    looks at three or four animals.
 2. **Eggs are a fair "not a mammal" clue (owner, 9 Dec):** mammal babies are born; birds, reptiles and fish lay
@@ -118,7 +216,7 @@ home (one thing to say or do at home).
 
 - **Songs.** At least 3 Hello and 3 Goodbye songs, plus phonics, ABC and theme songs. The owner will share the three
   Hello songs the school uses as style references; ours are new songs in the same feel (new words and tunes, not copies).
-  Until they exist, song steps open the Songs tab.
+  Until they exist, song steps open the Songs tab and the Hello, Goodbye and Song break cards give the chants.
 - **Review decks.** Optional review slide decks a teacher can use when a class needs it. Supplementary only: not a
   lesson in the 20.
 - **CVC and CVCC worksheets** in a style the owner will show.
