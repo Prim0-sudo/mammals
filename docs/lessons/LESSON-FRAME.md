@@ -36,6 +36,9 @@ The order can bend to the topic, but songs keep cutting it up and every lesson e
 4. **Written like a teacher's plan:** purpose, numbered steps, the questions to ask, leading questions when children
    get stuck, what to look for. No age notes.
 5. **Only use what is in INVENTORY.md.** Name screens exactly as the app does.
+6. **Children may make animal noises in class games and moves** (owner, 19 Dec): moo, baa, a soft roar or
+   howl.
+   The "no sound words" rule covers only what the app plays (narration, videos, slides), never what children do.
 
 ## Routine cards (19 Dec 2026, after the owner's "the flow isn't working")
 
