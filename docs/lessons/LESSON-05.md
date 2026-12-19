@@ -99,7 +99,7 @@ questions.
 
 **Video card.** Listen for: "what the babies drink". At the pauses:
 
-- "What is a baby sheep called?" Stand like a sheep on four legs, then answer. (a lamb)
+- "What is a baby sheep called?" Stand like a sheep on four legs and say "baa" softly, then answer. (a lamb)
 - "What is a baby fox called?" (a cub; baby badgers and baby bears are cubs too)
 
 Then "Stand up. Show me one thing you heard." Ask: "What do all mammal babies drink?" (milk from their mum) "Who lays

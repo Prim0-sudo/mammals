@@ -126,7 +126,7 @@ The quick checks (slides 110 and 111) wait for the wrap-up.
 
 ## Step 6 · Song break
 
-**Song break card.** Topic move: sniff like a dog, curl up like a hedgehog, stand tall like a meerkat, point your chin up like a howling wolf, without a sound.
+**Song break card.** Topic move: sniff like a dog, curl up like a hedgehog, stand tall like a meerkat, point your chin up and howl softly like a wolf.
 
 ## Step 7 · Meet the Words: Senses & Survival
 
@@ -140,10 +140,10 @@ The quick checks (slides 110 and 111) wait for the wrap-up.
 - **Hiding** (hide, camouflage, curl up, lookout): hide behind your hands, freeze still, curl into a ball, tiptoe and
   look around. "Who is the mouse hiding from?" "What colour is the fox's coat in the snow?" "What sticks out when a
   hedgehog curls up?" (spines) "What is the meerkat watching for?"
-- **Groups and sounds** (herd, pack, roar, howl): shuffle close together, walk in a line behind a leader, a silent lion
-  roar (mouth wide, no sound), then a silent wolf howl, chin up. "Safer alone or together?" "Who is the wolf calling to?" (its pack)
+- **Groups and sounds** (herd, pack, roar, howl): shuffle close together, walk in a line behind a leader, a big lion
+  roar, then quiet again ("Loud or quiet?"), then a soft wolf howl, chin up. "Safer alone or together?" "Who is the wolf calling to?" (its pack)
 - **Sleep and winter** (sleep, nocturnal, hibernate, migrate): hands under your cheek, eyes wide in the dark, curl up
-  and breathe slowly, walk a long way on the spot. "Badgers are nocturnal. When are they awake?" "When does the
+  and snore very softly, walk a long way on the spot. "Badgers are nocturnal. When are they awake?" "When does the
   hedgehog wake up?" "Some animals travel far every year, to find food or warmth or to have their babies. Humpback
   whales swim to warm seas." Then show slide 109 (Three ways through winter) and act all three: curl up asleep, walk a
   long way, hug yourself in a thick coat.

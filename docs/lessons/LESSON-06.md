@@ -105,8 +105,8 @@ mum?" After: "Stand up. Show me one thing you heard." Then:
 - "Why was it hard to find Mum?" (all the sheep look the same) "How did the lamb find her?" (she knew Mum's voice)
   "How did Mum make sure?" (she sniffed her lamb)
 
-Play **"Find your mum"** standing up: one child is the mother sheep and calls "Lamb, come home!"; the lamb closes their
-eyes and points to where the voice came from. Swap children as often as the class enjoys.
+Play **"Find your mum"** standing up: one child is the mother sheep and calls "Baa!"; the lamb closes their
+eyes and points to where the baa came from. Swap children as often as the class enjoys.
 
 **Look for:** children retelling with words like milk, mum and voice.
 
@@ -124,7 +124,7 @@ it: crouch small, peek out, hop, hop, dive back in head first.
 
 **Meet the Words card**, puppy to life cycle (usually where Lesson 5 stopped). Group the actions:
 
-- **Farm babies** (calf, lamb, kid, piglet, foal): act the mother for each: cow horns, a sheep on four legs, a goat's butt, a pig's snout, a trotting horse.
+- **Farm babies** (calf, lamb, kid, piglet, foal): act the mother for each: cow horns and a "moo", a sheep on four legs and a "baa", a goat's butt, a pig's snout, a trotting horse.
   "A baby whale and a baby elephant are calves too!" "The kid can jump." Jump. "Look at the foal's legs: long or
   short?" (long) Stand up slowly and wobbly.
 - **Wild babies** (fawn, cub, pup, joey, and puppy): freeze still for the fawn ("Why do its white spots help?" they

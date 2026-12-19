@@ -108,7 +108,7 @@ This deck is today's teaching. Show it full screen.
    - Slide 5, teeth or a beak: a big toothy smile, then a beak with two fingers.
    - Slide 6, milk: rock a pretend baby. "A bat mum has one baby, called a pup. It holds on to her and drinks her
      milk."
-   - Slide 7, ears: cup your hands behind your ears. Open your mouth for a tiny call, then listen for the echo.
+   - Slide 7, ears: cup your hands behind your ears. Make a tiny squeak, then listen for the echo.
    - Slide 8, upside down: hang your head down and dangle your arms, then stand up slowly. "A bird perches the right
      way up."
 3. **Vote again.** Slide 9: "Who was right? Tell me two clues."
@@ -141,7 +141,7 @@ Group the actions:
   - Seahorse: "Is it a horse?" (No: a small fish with a head like a horse.)
 - **Minibeasts** (red wood ant, honey bee, red admiral, seven-spot ladybird, garden spider, garden snail, common
   earthworm): wiggle your fingers like little legs.
-  - Bee: "How many legs does an insect have?" (six) Flap your hands fast, without a sound. "A bee buzzes near us. What do we do?" (Stay calm
+  - Bee: "How many legs does an insect have?" (six) Flap your hands fast and buzz quietly. "A bee buzzes near us. What do we do?" (Stay calm
     and still; tell a grown-up if it stings.)
   - Ladybird: count the spots together.
   - Spider: "Count its legs. Is a spider an insect?" (No: eight legs.)

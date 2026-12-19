@@ -102,7 +102,7 @@ winter sleep called?" (hibernation)
 Then "Stand up. Show me one thing you heard." Collect them: go with a grown-up, be quiet, stay back, look closely,
 wash your hands. The first four become watcher promises, each with an action:
 
-- **Grown-up:** hold your partner's hand. **Quiet:** finger to lips. **Stay back:** two big steps backwards.
+- **Grown-up:** hold your partner's hand. **Quiet:** finger to lips. "Shh." **Stay back:** two big steps backwards.
   **Gentle:** stroke your own arm very softly.
 - "Why be quiet?" (So the animals do not run away.) "Why stay back?" (So the animal feels safe, and so do we.) Stuck?
   "If a giant ran up to you shouting, how would you feel?" "Why do we not feed wild animals?" (They find their own

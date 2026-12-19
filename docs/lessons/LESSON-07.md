@@ -175,7 +175,7 @@ first letter and say its sound. Then: "Who eats this?"
 
 1. Read the **-ed** family: red, bed, fed, Ted. "What sound is the same at the end?"
 2. Listening game: stand up for an -ed word, sit for any other: "red, bed, cat, fed, dog, Ted, sun, bed." "When you
-   hear **bed**, lie down and close your eyes!"
+   hear **bed**, lie down and snore!"
 3. A silly sentence together: "Ted the dog is fed in bed."
 
 **Look for:** children standing for the -ed words only.

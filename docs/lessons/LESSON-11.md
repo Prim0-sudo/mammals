@@ -143,7 +143,7 @@ rainforest.
 - **Trees** (forest, rainforest, branch, hedge): arms up tall like trees; fingers for rain; one arm out for a
   branch; crouch and hide for a hedge. "Orangutans live in the rainforest. Wet or dry?" "Can you be a monkey on a
   branch?" "The hedgehog hides in the hedge."
-- **Near people** (land, garden, farm): stamp your feet for land, then cow horns for the farm. "Do we live on land or in
+- **Near people** (land, garden, farm): stamp your feet for land, then cow horns for the farm and everyone says "moo". "Do we live on land or in
   water?" "What mammals could visit your garden?" "Who else lives on a farm?"
 - **Big wide places** (grassland, mountain, desert): sweep a flat hand; hands together in a peak; fan your face.
   "Snow leopards live on the mountain. Warm or cold at the top?" "Does it rain a lot in the desert, or a little?"

@@ -68,7 +68,7 @@ mammals."
 mammal? How do you know?"
 
 - Stuck? "Count a spider's legs. Is it an insect?" "A jellyfish on the beach: do we touch it?"
-- Then three actions from Lesson 17 (a crab walk, octopus arms, bee wings, without a sound) and sit.
+- Then three actions from Lesson 17 (a crab walk, octopus arms, a quiet buzz) and sit.
 
 **Look for:** quick, confident answers with a clue.
 
@@ -147,7 +147,7 @@ now?"
 **Purpose:** a fun, whole-unit quiz to show what the class knows.
 
 1. **Celebration teams**, named after mammal families (for example Kangaroos, Bats, Whales). Each team has a move for a
-   right answer: Kangaroos hop, Bats flap, Whales blow a big breath from a pretend blowhole.
+   right answer: Kangaroos hop, Bats flap, Whales blow "Whoosh!" from a pretend blowhole.
 2. Open step 7. **All Questions** plays the whole bank in a mixed order.
 3. **Class vote card**: the whole class votes; teams take turns to send a child to tap the biggest group's answer.
 4. Right answer? The tapping child's team does its move and everyone joins in. Bonus: "Which topic is that from?" or

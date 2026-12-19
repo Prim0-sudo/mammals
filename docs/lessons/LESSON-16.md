@@ -61,8 +61,8 @@ Steps not reached today carry over to the start of Lesson 17 (after the Hello so
 **Class vote card.** If the card shows Continue, it carries on from Lesson 15's topic close; a fresh round is fine too.
 Read the explanation every time, right or wrong.
 
-- Stuck? "Sniff like a dog. What is a dog's nose good at?" "Why is an arctic fox white in winter?" "Curl up and breathe
-  slowly. What does a hedgehog do all winter?" (it hibernates)
+- Stuck? "Sniff like a dog. What is a dog's nose good at?" "Why is an arctic fox white in winter?" "Curl up and snore
+  softly. What does a hedgehog do all winter?" (it hibernates)
 
 **Look for:** children who choose quickly and give the reason, and those who copy their neighbours: ask them first
 next time.
@@ -97,7 +97,7 @@ This deck is today's teaching: read the clue slides.
    wide for "the shark". Count and remember: "We will check at the end."
 2. Clue slides 3–8. Ask the slide's question, let children guess, then tap to show the answer. Do each clue:
    - Slide 3, the tail: flat hands wave up and down (dolphin); standing hands wave side to side (shark).
-   - Slide 4, breathing: crouch "under the water", puff your cheeks, then stand and blow a big breath from a pretend
+   - Slide 4, breathing: crouch "under the water", puff your cheeks, then stand and blow "Whoosh!" from a pretend
      blowhole. "A shark never needs to come up. It has gills." Children name the pair: "A dolphin breathes through a
      blowhole; a shark has gills."
    - Slide 5, skin: stroke the back of your hand (smooth dolphin), rub your palms (rough shark).

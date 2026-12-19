@@ -8,8 +8,9 @@ a Big question each wrap-up answers, topic moves in every song break, sheet day 
 lessons.js and teacher PDFs rebuilt (Fish, Plants and Insects had the same pass). Note: Detective ignores `group` in
 the lesson player, so L2 step 8 keeps its Lesson 1 scope.
 - Finished 19 Dec: Meet the Words card now freezes after every four words; the Class vote scheme is one line (no table)
-  so it prints. No sound words in the plans (moo, baa, snore, whoosh, shh, buzz replaced by silent moves; "Find your
-  mum" mother calls "Lamb, come home!"; roar and howl stay as words, acted without a sound). L8 "soil" -> "ground".
+  so it prints. Owner, 19 Dec: children MAY make animal noises in class games;
+  "no sound words" covers only what the app plays. The class noises are back in the plans (moo, baa, growl, snore,
+  roar, howl, squeak, buzz, whoosh, shh; "Find your mum" mother calls "Baa!"). L8 "soil" -> "ground".
 - create-lesson-plans.py: every PDF ends with the routine cards (cards_story(), from Fish a0470f3) and long step cards
   split over pages (splitInRow=1, from Insects). Checked the last two pages of lesson-07.
 

@@ -93,7 +93,7 @@ questions.
 **Purpose:** teach the idea of a family: mammals that are alike are grouped together.
 
 **Slides card.** Teach three family signs first: **cat family**, draw whiskers from your cheeks; **dog family**, sniff
-the air, nose up; **bear family**, big paws up and a slow, heavy walk.
+the air, nose up; **bear family**, big paws up, a slow, heavy walk and a soft growl.
 
 Slides 5 to 10, picture first: the class makes the sign it thinks fits before you say a word. One question a slide:
 
@@ -125,7 +125,7 @@ pick one, name it if they can, and put it in the cat, dog or bear pile, saying w
 - **Bear family** (brown bear, polar bear, giant panda, American black bear, sun bear, sloth bear): big paws up for
   every bear. Then one question each: thick fur; white fur on the Arctic sea ice ("Why is white good there?"); munch
   bamboo for the panda; the black bear climbs trees; the sun bear is the smallest, with a golden patch on its chest;
-  the sloth bear sucks up termites with long lips (pout your lips and suck in).
+  the sloth bear sucks up termites with long lips (pout your lips and suck in: "shhhlp!").
 - Tap **Back** and choose **Rabbits, hares & pikas** (European rabbit, brown hare, mountain hare, snowshoe hare,
   American pika): hop for every one. Then: rabbit, long ears and strong back legs; brown hare, bigger, with very long
   ears and legs (run on the spot); mountain hare, white in winter, on snow; snowshoe hare, big back feet for snow (big
