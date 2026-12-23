@@ -63,7 +63,7 @@ await test("Launch, v6.1 Home, Activities folder and Home button", () => {
   // Guided lessons (9 Dec 2026): Explore opens two doors, Lessons and Library (the menu).
   assert(qa("[data-door]").map((x) => x.dataset.door).join() === "lessons,library", "Explore doors");
   click('[data-door="library"]');
-  assert(qa(".home-grid .home-tile").length === 9, "Home needs nine tiles");
+  assert(qa(".home-grid .home-tile").length === 10, "Home needs ten tiles");
   assert(q(".featured-game"), "Featured banner missing");
   click('.home-grid [data-tile="activities"]');
   assert(qa(".folder-tile").map((x) => x.dataset.mode).join() === "sort,detective,identify,spelling,flip,wheel", "Activities folder order");
@@ -75,15 +75,17 @@ await test("Launch, v6.1 Home, Activities folder and Home button", () => {
   assert(q(".launch-explore"), "Home failed");
 });
 await test("All vocabulary assets decode, plus all scene/category/menu assets", async () => {
-  for (const path of assetPaths(topic)) {
-    const image = new Image();
-    image.src = path;
-    await image.decode();
-    assert(
-      image.naturalWidth > 0 && image.naturalHeight > 0,
-      "Bad dimensions " + path,
-    );
-  }
+  // Load events, not decode(): decode() never settles while the tab is in the background.
+  const paths = [...assetPaths(topic)], bad = [];
+  const worker = async () => {
+    for (let path = paths.pop(); path; path = paths.pop()) {
+      const image = new Image();
+      await new Promise((done) => { image.onload = image.onerror = done; image.src = path; });
+      if (!image.naturalWidth || !image.naturalHeight) bad.push(path);
+    }
+  };
+  await Promise.all(Array.from({ length: 12 }, worker));
+  assert(!bad.length, "Bad pictures: " + bad.join(", "));
 });
 await test("Category learning completes every word with focus on results", () => {
   const items = topic.items.filter((x) => x.categoryId === "mammals");
@@ -379,7 +381,7 @@ await test("Leaving a Flip comparison cancels its pending callback", async () =>
   game.menu();
   await wait(550);
   assert(
-    game.state.screen === "menu" && qa(".home-grid .home-tile").length === 9,
+    game.state.screen === "menu" && qa(".home-grid .home-tile").length === 10,
     "Stale callback changed menu",
   );
 });
@@ -701,12 +703,19 @@ await test("Guided lessons: the list, a lesson page, and every kind of step open
   assert(game.scope.lesson === "neighbours" && game.state.stage === "play", "Step scope applied");
   game.lessons.endStep();
   assert(JSON.stringify(game.scope) === before, "Step scope restored");
-  // One of each route shape, opened for real.
+  // A selection left on in Settings must not empty a step (Lesson 7 plays food words), and comes back after it.
+  game.applyScope({ lesson: "mammals" });
+  game.lessons.begin({ lesson: 7, step: 1, which: "open", title: "t" }, { mode: "flip", group: "food", count: 10 });
+  assert(game.state.items?.length === 10 && game.state.items.every((i) => i.categoryId === "food"), "A Settings selection emptied a lesson step");
+  game.lessons.endStep();
+  assert(game.scope.lesson === "mammals", "The Settings selection did not come back");
+  game.applyScope({});
+  // Every step, swap and extra of all 20 lessons, opened for real (each different route once).
   const videoTitle = (key) => [...storyVideos, ...lessonVideos].find((v) => v.src.includes(key))?.title;
   const seen = new Set(), bad = [];
   for (const l of guidedLessons) for (const r of [...l.steps.flatMap((x) => [x.open, x.swap]), ...l.extras]) {
     if (!r) continue;
-    const shape = Object.keys(r).sort().join() + ":" + (r.phonics || r.arts || r.media || r.mode || "");
+    const shape = JSON.stringify(r);
     if (seen.has(shape)) continue;
     seen.add(shape);
     game.lessons.begin({ lesson: l.n, step: 1, which: "open", title: "t" }, r);
@@ -732,6 +741,20 @@ await test("Guided lessons: the list, a lesson page, and every kind of step open
   }
   assert(!bad.length, bad.join("; "));
   game.launch();
+});
+await test("A Settings selection: no group is falsely Coming soon and Flip never opens a page without a board", () => {
+  for (const scope of [{ lesson: "mammals" }, { lesson: "watching" }, { collection: "farm" }, { level: "1" }]) {
+    game.applyScope(scope);
+    game.start("learn");
+    assert(!q(".category-card--soon"), "Group wrongly marked Coming soon in " + JSON.stringify(scope));
+    game.start("flip"); click('[data-flip-kind="group"]');
+    for (const id of qa("[data-category]").map((b) => b.dataset.category)) {
+      game.start("flip"); click('[data-flip-kind="group"]'); click(`[data-category="${id}"]`);
+      assert(game.state.stage === "families" || q("[data-count]"), `Flip ${id} has no board in ${JSON.stringify(scope)}`);
+    }
+  }
+  game.applyScope({});
+  game.menu();
 });
 await test("Second pack changes categories, item count, scene and spelling adapter", async () => {
   const synthetic = structuredClone(topic);
