@@ -733,6 +733,8 @@ export class GameEngine {
     const s = this.state;
     s.stage = "groups";
     const pool = this.pool(s.mode);
+    // A pair needs two words; a group the Settings selection leaves out is not listed (it is not "Coming soon").
+    const least = s.mode === "flip" ? 2 : 1;
     const allImage = (s.mode === "wheel" && this.topic.pickAllImage) || this.topic.menu.tiles.find((t) => t.id === "learn")?.image || this.topic.categories[0].image;
     const list = [
       { id: "all", label: "All Words", image: allImage, imageAlt: "", count: pool.length },
@@ -740,7 +742,7 @@ export class GameEngine {
         ...c,
         count: pool.filter((i) => i.categoryId === c.id).length,
       })),
-    ].filter((c) => c.count > 0 || (this.topic.showEmptyGroups && c.id !== "all"));
+    ].filter((c) => c.count >= least || (this.topic.showEmptyGroups && c.id !== "all" && !this.topic.items.some((i) => i.categoryId === c.id)));
     // A group whose words are not drawn yet shows as a "Coming soon" card that cannot be chosen
     // (topic.showEmptyGroups, Mammals 21 November 2026), so the picker keeps its final layout.
     const cards = list
