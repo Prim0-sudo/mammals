@@ -18,9 +18,8 @@ By the end of the lesson, children can:
 ## Preparation
 
 - Projector or big screen, sound on. Space to stand and move.
-- For the ticket out: the **European rabbit**, **lion** and **cow** cards from the Meet the Mammals picture
-  flashcards, 4 a page (Media > Flashcards).
-- For the swap in step 3: the giraffe cards from the same Meet the Mammals flashcards.
+- For the swap in step 3: the giraffe cards from the Meet the Mammals picture flashcards, 4 a page (Media >
+  Flashcards).
 - For the swap in step 7: **Food & Feeding** picture flashcards, 4 a page (Media > Flashcards).
 - Optional: an apple cut in half, to show the seeds inside when you meet **fruit**. Do not bring nuts into class.
 - Sheet day: the Week 2 take-home sight-word sheet goes home in Lesson 10 (day 5).
@@ -160,7 +159,7 @@ Then the sight word **like**: "The panda likes bamboo. What do you like?" Childr
 
 **Look for:** children naming the picture and an animal that eats it.
 
-**Swap:** Picture Pick on the Food & Feeding words. A child taps **Spin**. The class names the picture; point to the
+**Swap:** Picture Pick on the Food & Feeding words. A child taps **Start** (or the basket). The class names the picture; point to the
 first letter and say its sound. Then: "Who eats this?"
 
 ## Step 9 · Song break
@@ -190,11 +189,9 @@ first letter and say its sound. Then: "Who eats this?"
    gulp krill. "And what does every mammal need?" (water)
 2. Slides 86 and 87 ("What does a cow eat?" and "Where does a dugong find seagrass to eat?") with the Class vote card.
 3. Partner tell: one animal and its food.
-4. Ticket out, holding up the rabbit, lion and cow cards: "A rabbit, a lion, a cow. Point to one that eats only plants,
-   munch like it and whisper what it eats." (grass, leaves)
+4. Ticket out: "A giant panda and a giraffe. Show me how each one eats, and whisper its food." (bamboo; leaves)
 
-**Got it if:** the child points to the rabbit or the cow (both eat only plants) and not the lion. Pointing at the lion?
-Ask "What does a lion eat?" and put them on the "ask first tomorrow" list.
+**Got it if:** bamboo for the panda and leaves for the giraffe. Only one? Put them on the "ask first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words. Tap **Hide middle
 picture** first.
@@ -216,13 +213,13 @@ picture** first.
 
 ## Checking understanding
 
-The ticket out in step 11. A child who picks a plant-eater and can say what it eats has met objective 2; a child who
+The ticket out in step 11. A child who gives both animals their food has met objective 2; a child who
 says "water" in the wrap-up has met objective 3. Children on the "ask first tomorrow" list answer first in Lesson 8's
 recall.
 
-**Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding (Class vote card), as many of its 13
-questions as the class enjoys. Most are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); a few are a
-sneak peek at tomorrow's words.
+**Next lesson's recall:** Lesson 8 starts with Knowledge & Safety > Food & Feeding (Class vote card), as many of its 18
+questions as the class enjoys. Some are about today's foods (grass, seagrass, leaves, bamboo, krill, nuts); the rest are a
+sneak peek.
 
 ## Support and extend
 

@@ -19,7 +19,7 @@ By the end of the lesson, children can:
 
 - Projector or big screen, sound on. Space to stand and move.
 - **Sheet day.** Print the **Week 1 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words >
-  Week 1 > Print). It goes home today. The **Week 1 Word Play sheet** (Word Play > Week 1 > Print) can go with it.
+  Week 1 > Print one page). It goes home today. The **Week 1 Word Play sheet** (Word Play > Week 1 > Print this week's sheet) can go with it.
 - For the ticket out: the **kitten**, **calf** and **piglet** cards from the Mothers & Young picture flashcards, 4 a
   page (Media > Flashcards).
 - For the swap in step 8: **Mothers and babies** worksheet (Arts & Sheets > Worksheets), one per child.
@@ -61,7 +61,7 @@ send the take-home sheet home.
 
 **Purpose:** check yesterday's families (bears, rabbits and hares) and the mammal clues.
 
-**Class vote card** (tap **Continue** to carry on from Lesson 4's topic close; a fresh start is fine too). Children on
+**Class vote card** (it carries on from Lesson 4's topic close; a fresh start is fine too). Children on
 the "ask first tomorrow" list answer first.
 
 - When a question touches yesterday's families, add the sign: bear paws for "A giant panda is a kind of which
@@ -159,7 +159,7 @@ the room; swap roles when the music changes.
 
 **Purpose:** match babies to their mothers and hear how each mother feeds her baby milk.
 
-1. Open step 8 (**Easy**: three babies and their mothers). Read the How to play panel aloud the first time.
+1. Open step 8 (**Easy**: three babies and their mothers). The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. Before a child taps a baby, then its mother (or drags it to her), the class says the baby's name and points to the
    mother.
 3. When the right mother calls her baby home, the app says how she feeds it milk: "What did the baby drink?"
@@ -186,7 +186,7 @@ Find the word.
 
 1. Read the -at family: cat, hat, mat, bat. "Which -at word is a mammal?" (cat, bat, rat)
 2. "Here is a cat and a kitten." Children stand up when they hear "here", "is", "a" or "and".
-3. If the class knows all five words, tick **the class knows this week** on the page.
+3. If the class knows all five words, tick **The class knows week 1** on the page.
 4. Hand out the Week 1 take-home sheet (and the Word Play sheet if printed).
 
 **Look for:** children who find each word straight away; reading it before the audio is a stretch.
@@ -204,10 +204,10 @@ Find the word.
 2. Quick checks, slides 75 and 76 ("What is a young cat called?" "What is a young dog called?"), with the **Class
    vote card**.
 3. Partner tell: one mother, her baby, and what the baby drinks. ("A cat feeds her kitten milk.")
-4. Ticket out, holding up the kitten, calf or piglet card: "Whose baby is this? Show me the mother. What did she feed
-   it?"
+4. Ticket out, holding up the kitten, calf or piglet card: "Who is its mother? A chick comes out of an egg. How did
+   this baby come?" (it was born)
 
-**Got it if:** they name the mother or point to her and say "milk". Unsure children go on the "ask first
+**Got it if:** they name the mother and say the baby was born. "From an egg"? They go on the "ask first
 tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. Tap **Hide middle picture** first. The
@@ -231,9 +231,8 @@ class hears a word and a child picks its picture.
 
 ## Checking understanding
 
-The ticket out in step 11. A child who shows the mother and says the baby drank her milk has met objective 1. In step
-7, note who can say that mammal babies are born, birds hatch from eggs, and all mammal babies drink milk (objective
-2). In step 8, listen for children naming the baby and its mother together (objective 3).
+The ticket out in step 11. A child who names the mother and says the baby was born has met the first half of objective
+2. In the wrap-up and partner tell, listen for "milk from its mother" (objectives 1 and 2). In step 8, listen for children naming the baby and its mother together (objective 3).
 
 **Next lesson's recall:** Lesson 6 starts with Knowledge & Safety > Mothers & Young (Class vote card) on the words
 taught in step 7. Many of that group's questions are about baby names (puppy, lamb, foal) that Lesson 6 teaches;

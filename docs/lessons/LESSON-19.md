@@ -65,7 +65,7 @@ Two steps back, finger to lips.
 ## Step 2 · Recall: Animal Watching words
 
 **Purpose:** recall yesterday's Animal Watching words. Not a Knowledge round: the Staying Safe card in step 8 already
-asks most of the Animal Watching questions.
+asks half of the Animal Watching questions.
 
 1. Open step 2 (Whole topic slide 133). Everyone stands. For each picture: the class says the word and does
    yesterday's action, then a child says why it matters: grown-up (hold a hand), quiet (finger to lips), stay back
@@ -131,7 +131,7 @@ meet are gentle. But wild animals are not pets, and farm animals are big and str
    - **Leave baby animals alone; the mother is usually close by.** Rock a baby, put it down gently, step back. (Tell a
      grown-up, who can get help if it is needed.)
    - **Walk calmly round cows and horses, with a grown-up.** Walk slowly on the spot holding a partner's hand. "Cows
-     look after their calves. We walk calmly and shut the gate."
+     look after their calves. We walk calmly and leave gates as we find them."
    - **Be quiet and still, and the animals may stay.** Freeze, finger on lips.
    - **Wash your hands after touching any animal.** Palms, backs, between the fingers.
 2. **Safe or not safe?** Children stand. Say a scene; they reach up tall with a thumbs up for safe, or crouch small

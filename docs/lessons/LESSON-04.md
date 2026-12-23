@@ -54,13 +54,13 @@ first in Lesson 5: it leads straight into Lesson 5's recall.
 
 **Hello card.** "Show me a big lion: claws out, mouth wide. Now a small house cat: lick your paw. One is big, one is small. They look alike."
 
-**Big question:** "A lion and a house cat: are they in the same family?"
+**Big question:** "A lion is big and a house cat is small. Why are they in one family?"
 
 ## Step 2 · Recall: Knowledge & Safety: Bodies Up Close
 
 **Purpose:** finish the Bodies Up Close questions, including yesterday's words (tusk to warm-blooded).
 
-**Class vote card** (tap **Continue**). Children on yesterday's "ask first tomorrow" list answer first.
+**Class vote card** (it carries on from Lesson 3). Children on yesterday's "ask first tomorrow" list answer first.
 
 - Act yesterday's words: swing a trunk ("What can it do?" smell, drink, pick things up), two-finger tusks ("a very
   long tooth"), a pouch pocket, flap flippers, pat your head and blow "pfff!" for the blowhole.
@@ -126,12 +126,12 @@ pick one, name it if they can, and put it in the cat, dog or bear pile, saying w
   every bear. Then one question each: thick fur; white fur on the Arctic sea ice ("Why is white good there?"); munch
   bamboo for the panda; the black bear climbs trees; the sun bear is the smallest, with a golden patch on its chest;
   the sloth bear sucks up termites with long lips (pout your lips and suck in: "shhhlp!").
-- Tap **Back** and choose **Rabbits, hares & pikas** (European rabbit, brown hare, mountain hare, snowshoe hare,
+- Tap **Families**, turn to the Small mammals page and choose **Rabbits, hares & pikas** (European rabbit, brown hare, mountain hare, snowshoe hare,
   American pika): hop for every one. Then: rabbit, long ears and strong back legs; brown hare, bigger, with very long
   ears and legs (run on the spot); mountain hare, white in winter, on snow; snowshoe hare, big back feet for snow (big
   wide steps); pika, short round ears, a small round cousin of the rabbit that lives on mountains.
 
-The American pika finishes both families. A keen class taps **Back** and chooses another family.
+The American pika finishes both families. A keen class taps **Families** and chooses another family.
 
 **Look for:** children telling a rabbit from a hare, and naming at least three bears.
 
@@ -171,7 +171,7 @@ After each answer: "Which family is it in?"
 **Look for:** children blending the sounds into a word without help.
 
 **Swap:** Phonics & Sight Words > Short vowels (CVC), which opens at cat (the first card). Then rat (third card) and
-bat (fifth card). The second card is dog: "Is dog an -at word? Listen to the middle."
+bat (fourth card). The second card is dog: "Is dog an -at word? Listen to the middle."
 
 ## Step 10 · Topic close: Knowledge & Safety: Meet the Mammals
 
@@ -183,12 +183,12 @@ families.
 1. **Class vote card** on Meet the Mammals. Before you close it, ask these yourself if they did not come up: "A giant
    panda is a kind of which animal?" (a bear) "Is a koala a kind of bear?" (no, it is a pouched mammal; Lesson 5's
    animal of the day). The app keeps the place for Lesson 5.
-2. Back to our question: "A lion and a house cat. Same family? Show me a clue." Children draw whiskers and make claws.
-   (yes, the cat family)
+2. Back to our question: "Why are a lion and a house cat in one family?" Children draw whiskers and make claws.
+   (the cat family)
 3. Partner tell: one family, and one animal in it. ("The bear family. A polar bear.")
-4. Ticket out: "A giant panda. Show me its family sign. Tell me one clue that it is a mammal."
+4. Ticket out: "A grey wolf. Show me its family sign. What do you see that puts it in that family?"
 
-**Got it if:** bear paws for the panda and a mammal clue (fur, milk). Unsure children go on the "ask
+**Got it if:** the dog family sniff and a clue from its body (a long nose). Unsure children go on the "ask
 first tomorrow" list.
 
 **Swap:** Slides: Whole topic slides 53 and 54, the two Meet the Mammals quick checks (what mothers make to feed their
@@ -212,7 +212,7 @@ babies; what all mammals have), with the Class vote card. Then the Big question,
 
 ## Checking understanding
 
-The ticket out in step 10. A child who puts the panda with the bears and names a mammal clue has met
+The ticket out in step 10. A child who puts the wolf with the dogs and gives a reason has met
 objectives 1 and 3. In step 6, note who can tell a rabbit from a hare (objective 2). In step 9, note who blends c-a-t
 without help (objective 4).
 

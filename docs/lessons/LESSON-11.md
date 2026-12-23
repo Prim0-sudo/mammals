@@ -126,7 +126,7 @@ camel has two; the llama and alpaca have none.)
 
 **Look for:** children answering "Where does it live?" with a habitat word.
 
-**Swap:** Picture Pick > Habitats & Seasons. Spin; for each place the class says one mammal that could live there.
+**Swap:** Picture Pick > Habitats & Seasons. Tap **Start** (or the basket); for each place the class says one mammal that could live there.
 
 ## Step 6 · Song break
 
@@ -158,7 +158,8 @@ the word.
 **Purpose:** use the big idea: most mammals live on land or in water, some live in both, and sea mammals still come up
 to breathe air.
 
-1. Open step 8 (Sort It > Land or water?, 10 words). Tap the **i** and read the teacher note aloud the first time.
+1. Open step 8 (Sort It > Land or water?, 10 words). The first time, say: "Some mammals
+   live on land, some in the sea or in rivers. Sea mammals still come up to breathe air."
 2. For each animal: "What is it? Where does it live?" Then everyone shows: stamp feet for **Land**, swimming arms for
    **Water**.
 3. A child taps. Read the explanation. "How do you know?" Praise a reason ("It has hooves, so it walks on land." "It
@@ -203,10 +204,10 @@ action.
 2. Slides 119 and 120 ("Which animal spends its whole life in water but breathes air?": a dolphin; "Where does a polar
    bear live?": on the Arctic sea ice) with the Class vote card.
 3. Partner tell: one says an animal, the partner says where it lives.
-4. Ticket out: "A polar bear. Whisper its habitat, then show me the body part that helps it live there." (the sea ice;
-   hug yourself for thick fur) Or a camel: the desert; wide feet.
+4. Ticket out: "A camel. Whisper its habitat, then show me the body part that helps it walk there." (the desert; wide,
+   padded feet)
 
-**Got it if:** the child names the habitat and shows a body part that helps (thick fur, wide feet, flippers). Habitat
+**Got it if:** the child names the habitat and shows or says wide feet. Habitat
 only? Put them on the "ask first tomorrow" list.
 
 **Swap:** Listen & Read, "Where does it live?" (a Talk together line). Play it, then each child answers it for one

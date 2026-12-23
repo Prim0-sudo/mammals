@@ -154,7 +154,7 @@ This is the end of the group: the class has now met all 23 Habitats & Seasons wo
 **Purpose:** use the habitat idea in play: a rabbit lives in the meadow, eats plants and hides in its burrow from the
 eagle.
 
-1. Open step 8 (Easy: an eagle only, with a warning, and plenty of burrows). Read How to play the first time.
+1. Open step 8 (Easy: an eagle only, with a warning, and plenty of burrows). The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. Before playing: "What does a rabbit eat?" (leaves: a plant-eater) "Who hunts it?" (the eagle) "Where is it safe?"
    (in its burrow) Then: "It is autumn in the game. Where will the rabbit be in winter?"
 3. The class is the rabbit's helper: everyone crouches and calls "Hide!" at the eagle's cry and shadow. A child hops
@@ -191,7 +191,7 @@ home.
 
 **Purpose:** close topic 3 with a round on the habitat words.
 
-Tap **Continue**. Vote standing (**Class vote card**) for four questions, then straight to step 13.
+It carries on from step 2. Vote standing (**Class vote card**) for four questions, then straight to step 13.
 
 - After the four, ask these yourself: "A seal pup is alone on the beach. Who do we tell?" (a grown-up) "There are cows in
   the field. Why should we stay back?" (they are big, and a mother protects her calf)
@@ -221,10 +221,10 @@ picture** first.
 1. Back to our question: "What do mammals do when the seasons change?" Say the seasons in order with the moves, then
    faster. Children show one: grow like a lamb, hide a nut, curl up like a hedgehog.
 2. Partner tell: one names a season; the other says what a mammal does then.
-3. Ticket out, holding up the four season cards in a muddle: "Point to winter. Show me what a hedgehog does then."
-   (It curls up and sleeps.) Tricky item: "Point to the season a squirrel hides nuts." (autumn)
+3. Ticket out, holding up the four season cards in a muddle: "Point to the season after summer. What do mammals
+   do then?" (autumn: eat lots, hide nuts) Tricky item: "How does a polar bear keep warm?" (thick fur and fat)
 
-**Got it if:** they point to winter and curl up to sleep. Pointing to another season? Put
+**Got it if:** they point to autumn and give one thing mammals do then. Pointing to another season? Put
 them on the "ask first tomorrow" list.
 
 **Swap:** hold up the four season flashcards in a muddle. Children put them in order and do each move.
@@ -246,8 +246,8 @@ them on the "ask first tomorrow" list.
 
 ## Checking understanding
 
-The ticket out in step 13. A child who points to winter and shows the hedgehog's long sleep has met
-objective 1. Children on the "ask first tomorrow" list answer first in Lesson 13's recall.
+The ticket out in step 13. A child who points to autumn and says what mammals do then has met
+objective 1; one who explains the polar bear's thick fur has met objective 3. Children on the "ask first tomorrow" list answer first in Lesson 13's recall.
 
 **Next lesson's recall:** Lesson 13 starts with Knowledge & Safety > Habitats & Seasons (Class vote card) on the
 words taught in step 7 (snow to winter).

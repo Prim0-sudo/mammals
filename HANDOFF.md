@@ -2,6 +2,11 @@
 
 NEXT: nothing left here for the sister-fixes job; next is this app's debloat, when its turn comes.
 
+LESSON CHECKS, 24 Dec 2026 (on this PC, not pushed): all 20 plans, lessons.js and PDFs updated. 88 tests, check, 29/29 in the browser.
+- Accuracy: no "tap Continue"; Picture Pick says Start, not Spin; game steps start on Easy, so How to play is Levels > How to play > Got it; Other Animals opens on the family picker (tap All Other Animals); print button and tick names; 18 Food & Feeding questions.
+- Teaching: 24 of 25 suggestions taken, some reworded. Endings use a new example and do not hold their own answer. Facts put right: an aardvark digs with its claws; leave gates as you find them.
+- Lesson 17's lookalike pairs lost platypus and duck (it lays eggs too) and seal and penguin (now the ending); hedgehog and sea urchin added.
+
 MAMMALS DONE (23 Dec 2026): last commit d09fd689. Committed on this PC only, NOT pushed. Brought over from Birds:
 - A selection left on in Settings no longer empties a lesson step (`begin` in lesson-player.js).
 - With a selection on, Flip lists only groups that can be played (`categories` in game-engine.js).

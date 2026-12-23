@@ -69,7 +69,7 @@ a giraffe, nibble like a mouse"). Children sit on "And... freeze! Sit down like 
 
 One scheme for the whole unit: **answer 1, reach up tall; answer 2, arms out wide; answer 3, crouch down small.**
 
-1. If the card shows **Continue**, tap it: the class carries on where it stopped.
+1. It opens on a question. A round the class did not finish carries on by itself.
 2. Read the question and the answers, pointing to each and showing its move.
 3. **Whisper, then 3-2-1 show:** children whisper their answer to a partner, then everyone moves at once on "3, 2, 1,
    show!". Ask a child who looked sideways first: "Why did you choose that?"
@@ -79,7 +79,7 @@ One scheme for the whole unit: **answer 1, reach up tall; answer 2, arms out wid
 
 ### Picture Pick card
 
-1. Tap **Spin**. The class names the animal first; if nobody knows, tap **Listen**.
+1. Tap **Start** (or the basket). The class names the animal first; if nobody knows, tap **Listen**.
 2. Tap the **magnifier** to zoom in. Give **today's job** (the lesson names it; it changes every day): "whisper one
    thing you see to your partner", "find the tail", "make its face", "show me how it moves", "count its legs".
 3. Stuck? Lead from big to small: tail (long or short?), fur (colour, spots or stripes?), ears (big or small?), face
@@ -161,7 +161,7 @@ split in two.
 | `{ deck: "intro", slide: 0 }` | Media > Presentation at that deck and slide (0-based). Decks: intro, full, lookalike, bat-bird. |
 | `{ video: "whiskers" }` | Media > Videos at that video (the file key from the inventory). |
 | `{ media: "videos" }` / `{ media: "flashcards", scope: "body" }` | A Media tab (flashcards with that scope). |
-| `{ words: "body" }` / `{ words: "mammals", family: "cats" }` | Meet the Words for a group, or one family. `family: "all"` skips the family picker. |
+| `{ words: "body" }` / `{ words: "mammals", family: "cats" }` | Meet the Words for a group, or one family. A group with families opens its family picker, whose first card is **All Mammals** (or **All Other Animals**); `family: "all"` does the same. |
 | `{ knowledge: "body" }` | Knowledge & Safety for one group (`all` and `safety` too). |
 | `{ mode: "wheel", group: "mammals", family: "cats" }` | An activity: `mode` is identify, detective, sort, flip, wheel or spelling. Optional: `group`, `family`, `rule` (sort), `count` (10/20/30/"all"), `reveal` (detective), `scope`. |
 | `{ game: "checkup", level: "easy" }` | A Mammal Game at a level (easy, medium, hard). `level` is always given. |

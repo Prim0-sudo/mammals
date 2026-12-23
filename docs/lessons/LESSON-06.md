@@ -105,8 +105,8 @@ mum?" After: "Stand up. Show me one thing you heard." Then:
 - "Why was it hard to find Mum?" (all the sheep look the same) "How did the lamb find her?" (she knew Mum's voice)
   "How did Mum make sure?" (she sniffed her lamb)
 
-Play **"Find your mum"** standing up: one child is the mother sheep and calls "Baa!"; the lamb closes their
-eyes and points to where the baa came from. Swap children as often as the class enjoys.
+Play **"Find your mum"** standing up: three children are sheep and call "Baa!" in turn; one is Mum. The lamb
+hears Mum first, then shuts their eyes and points to her voice. Swap children as often as the class enjoys.
 
 **Look for:** children retelling with words like milk, mum and voice.
 
@@ -139,7 +139,7 @@ her baby. "Cow!" (calf) "Sheep!" (lamb) "Horse!" (foal) "Goat!" (kid) "Kangaroo!
 
 **Look for:** children naming the baby when they hear the mother.
 
-**Big question:** "A cow, a whale and an elephant all have a calf. Does the baby's name tell us its family?"
+**Big question:** "Why does a baby animal stay close to its mother?"
 
 **Swap:** Whole topic slides 70 to 74 (Puppy, calf, lamb and kid · Piglet, foal, fawn and cub · Pup, joey, grow and
 adult · Life cycle · A mammal's life cycle). Read each word, then play the mother-and-baby calling game.
@@ -148,7 +148,7 @@ adult · Life cycle · A mammal's life cycle). Read each word, then play the mot
 
 **Purpose:** a calm table step: match each baby to its mother, using today's words.
 
-1. Open step 7 to show the sheet on screen; hold up a printed copy too. Do the first pair together.
+1. Open step 7 and tap **Open** to show the sheet on screen; hold up a printed copy too. Do the first pair together.
 2. Children work at the tables. Walk round: "Who is this baby? What is it called? What does it drink?"
 3. Finishers tell a partner each pair: "The foal's mother is the horse." Stuck? "This baby has hooves and a woolly
    coat. Which mother has a woolly coat too?"
@@ -185,10 +185,10 @@ the listening game comes tomorrow.
 1. Back to our question: "What is a baby animal called?" Point at each picture; the class calls the name and makes
    the mother's sound.
 2. Partner tell: one baby and its mother. "A calf is a baby cow."
-3. Ticket out: "A baby whale. What is it called? Show me what it drinks." (a calf; rock a baby for milk) A child who
-   answers lines up hopping like a joey.
+3. Ticket out: "A horse and a lion. What is each one's baby called? What do both babies drink?" (a foal, a cub; their
+   mother's milk) A child who answers lines up hopping like a joey.
 
-**Got it if:** they name the baby and show it drinks milk. Unsure children go on the "ask first tomorrow" list.
+**Got it if:** they name both babies and say "milk". Unsure children go on the "ask first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. Tap **Hide middle picture** first. The
 class hears a word and a child picks its picture.
@@ -210,7 +210,7 @@ class hears a word and a child picks its picture.
 
 ## Checking understanding
 
-The ticket out in step 10. A child who names the baby and shows it drinks milk has met objectives 1 and 2. In step 4,
+The ticket out in step 10. A child who names both babies and says they drink milk has met objectives 1 and 2. In step 4,
 note who can retell the story in order (objective 3). The "ask first tomorrow" children answer first in Lesson 7's
 recall.
 

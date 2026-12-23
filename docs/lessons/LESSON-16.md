@@ -58,7 +58,7 @@ Steps not reached today carry over to the start of Lesson 17 (after the Hello so
 
 **Purpose:** recall the Senses & Survival words from Lesson 15 (sniff to migrate).
 
-**Class vote card.** If the card shows Continue, it carries on from Lesson 15's topic close; a fresh round is fine too.
+**Class vote card.** It carries on from Lesson 15's topic close; a fresh round is fine too.
 Read the explanation every time, right or wrong.
 
 - Stuck? "Sniff like a dog. What is a dog's nose good at?" "Why is an arctic fox white in winter?" "Curl up and snore
@@ -126,7 +126,7 @@ then blow a big breath from your blowhole.
 **Purpose:** meet the first animals that are not mammals: the birds, the reptiles and the amphibians. Lesson 17's
 warm-up checks them.
 
-**Meet the Words card**, house sparrow to fire salamander (Other Animals, all families). Group the actions:
+**Meet the Words card**: tap **All Other Animals** first, then house sparrow to fire salamander. Group the actions:
 
 - **Birds** (house sparrow, robin, barn owl, golden eagle, mallard, chicken, king penguin): flap your wings. "What
   colour is a robin's chest?" "Barn owl: when does it hunt? Make big owl eyes." "An eagle's strong claws are talons."

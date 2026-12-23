@@ -61,7 +61,7 @@ bite!"
 **Purpose:** recall the food words from Lesson 7 (grass, hay, bamboo, leaf, fruit, berries, seed, nuts, seagrass,
 krill, water).
 
-**Class vote card** (13 questions, shuffled).
+**Class vote card** (18 questions, shuffled).
 
 - Stuck? "What do cows munch all day long?" "What does a giraffe reach with its long neck?" "Does seagrass grow in
   the sea, or on a mountain?"
@@ -126,8 +126,8 @@ Group the actions:
   and meat? Then you are an omnivore too."
 - **Hunter and hunted** (predator, prey): creep low and slow, then sit up tall and freeze. "Why are the rabbit's ears
   up?" (it is watching for the fox)
-- **food chain:** the human food chain. Three children hold hands in a line: grass, rabbit, fox. Each says "I am eaten
-  by..." the next one.
+- **food chain:** make one with children. Grass, rabbit and fox hold hands in a line. Grass: "A rabbit eats me!"
+  Rabbit: "A fox eats me!" Fox: "I am the hunter!"
 
 Food chain is the last card: Food & Feeding is finished. Open slides 84 and 85 (Plant-eater, meat-eater or both? and A
 food chain) through Media > Presentation; picture first, partner talk.
@@ -143,7 +143,7 @@ freezes. "Who is the predator? Who is the prey?" A child is the fox for a second
 
 **Purpose:** practise today's words in a game: the rabbit is a plant-eater and prey, and hides from a predator.
 
-1. Open step 7 (Mammal Games > Burrow Dash, **Easy**). Read the How to play panel aloud the first time.
+1. Open step 7 (Mammal Games > Burrow Dash, **Easy**). The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. Before you start: "The rabbit eats leaves. Plant-eater or meat-eater?" "Who hunts the rabbit?" On Easy, only the
    eagle comes.
 3. A child taps to hop over stones; when the eagle cries and its shadow comes, swipe down or tap **Hide** near a
@@ -184,7 +184,7 @@ freezes. "Who is the predator? Who is the prey?" A child is the fox for a second
 
 **Purpose:** close topic 2 with a short round on mothers and babies.
 
-**Class vote card.** If the card shows **Continue**, tap it; otherwise a fresh shuffle starts. Go faster this time.
+**Class vote card.** A fresh shuffle starts. Go faster this time.
 
 - End with praise: "You know the names of ten baby animals. And every mammal baby drinks...?" (milk)
 
@@ -200,10 +200,11 @@ and its mother.
 1. Back to our question: "Who eats what?" Children show it: munch for a plant-eater, bite for a meat-eater, both for
    an omnivore. "A cow?" "A lion?" "A bear?"
 2. Partner tell: one plant-eater and one meat-eater.
-3. Ticket out: "A lion, a rabbit and a bear. Show me the predator with your claws. Which one eats plants AND meat?"
+3. Ticket out: "A seal chases a fish. Which one is the predator? Which is the prey? Is the seal a plant-eater or a
+   meat-eater? Why?"
 
-**Got it if:** predator: the child names the lion (or the bear), not the rabbit. Diet: the child names the bear as the
-one that eats both. Mark the two parts separately; a child with only one goes on the "ask first tomorrow" list.
+**Got it if:** the seal is the predator and the fish is the prey; and the seal is a meat-eater, because it eats fish.
+Mark the two parts separately; a child with only one goes on the "ask first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words. Tap **Hide middle
 picture** first.
@@ -225,8 +226,8 @@ picture** first.
 
 ## Checking understanding
 
-The ticket out in step 11, marked in two parts. Naming the lion as the predator meets objective 3; naming the bear as
-the one that eats both, or sorting a cow as a plant-eater with a reason, meets objective 2. Watch the actions in step 6
+The ticket out in step 11, marked in two parts. Naming predator and prey meets objective 3; calling the seal a
+meat-eater, with a reason, meets objective 2. Watch the actions in step 6
 for objective 1. Children on the "ask first tomorrow" list answer first in Lesson 9's recall.
 
 **Next lesson's recall:** Lesson 9 starts with Knowledge & Safety > Food & Feeding again (Class vote card). It starts

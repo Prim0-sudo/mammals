@@ -23,8 +23,8 @@ By the end of the lesson, children can:
 - Six corners of the room, one per topic. Optional: a picture or a card in each corner (a cat, a mother and baby, a
   burrow, a kangaroo hopping, a dolphin and a shark, binoculars).
 - Sheet day: the **Week 4 take-home sight words** printed in Lesson 16 or 19, one per child (or print them now:
-  Phonics & Sight Words > Weekly sight words > Week 4 > Print). The Week 4 Word Play sheet can go home with it (Word
-  Play > Week 4 > Print).
+  Phonics & Sight Words > Weekly sight words > Week 4 > Print one page). The Week 4 Word Play sheet can go home with it (Word
+  Play > Week 4 > Print this week's sheet).
 - **Draw your own mammal** worksheet, one per child (Arts & Sheets > Worksheets), and crayons.
 - Choose three favourite games for the class to vote on in step 8.
 - Optional: your own stickers or certificates. The app does not make certificates.
@@ -81,7 +81,7 @@ mammal" clue.
 
 1. Before opening, offer three families the class has loved (for example Cat family, Bats, Whales, Pouched &
    egg-laying mammals, Rodents). Whisper, then 3-2-1 show: reach up tall, arms out wide or crouch down small.
-2. Open step 3 and choose the winning family. **Picture Pick card.** Today's job: "Tell me everything you know about
+2. Open step 3, tap **Families** and choose the winning family (the arrows turn the pages). **Picture Pick card.** Today's job: "Tell me everything you know about
    this animal." Several children add something.
 3. Stuck? Lead from the whole unit:
    - **Clues:** "Fur or feathers? Does it breathe air? Does its baby drink milk?"
@@ -188,7 +188,7 @@ thumbs up, binoculars.
 **Sight words card** (day 5): **some, they, are, for, this, can**. Then:
 
 1. Read the -ot family once more: cot, dot, pot, hot.
-2. If the class knows the words, tick "class knows this week".
+2. If the class knows the words, tick **The class knows week 4**.
 3. Hand out the **Week 4 take-home sight words** sheet (and the Word Play sheet) now, or as children line up.
 
 **Look for:** children finding each word when they hear it. Most children will join in after the audio; that is fine.
@@ -226,11 +226,11 @@ in the mud, nibbled nuts and burrows. Be quiet, watch from far away, and leave e
 3. **Six corners, last time:** "Go to the corner of your favourite topic." Do its action; partner tell: one thing you
    learnt there.
 4. Back to our question: "What makes an animal a mammal?" Everyone shows two clues: stroke your arm, rock a baby.
-5. Ticket out: "A dolphin, a shark and a bat. Whisper the two mammals, and show me one clue." Then a cheer: "Well
+5. Ticket out: "A penguin, a seal and a shark. Whisper the mammal, and tell me two ways you know." Then a cheer: "Well
    done, wildlife watchers!" Hand out any stickers or certificates of your own.
 
-**Got it if:** dolphin and bat, with a clue (fur or hair, milk, breathes air). Not yet? Note them on the "ask first"
-list for the next mammal session.
+**Got it if:** the seal, with two clues, one of them fur or milk (a penguin breathes air too). Not yet? Note them on the
+"ask first" list for the next mammal session.
 
 **Swap:** Start here, slide 16, **Remember the clues**: say the clues together for the last time, then the parade, the
 six corners and the ticket out.
@@ -278,7 +278,7 @@ words go home today.
 | --- | --- |
 | 1 | `{ song: "hello-2" }` (Songs tab until the song exists) |
 | 2 | `{ knowledge: "neighbours" }` · swap: `{ media: "flashcards", scope: "neighbours" }` |
-| 3 | `{ mode: "wheel", group: "mammals" }` (family picker; the class picks) · swap: `{ media: "flashcards", scope: "mammals" }` |
+| 3 | `{ mode: "wheel", group: "mammals" }` (opens on all of Meet the Mammals; tap Families to choose) · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ deck: "full", slide: 154 }` · swap: `{ deck: "intro", slide: 15 }` |
 | 5 | `{ media: "videos" }` (the class picks) · swap: `{ video: "whiskers" }` |
 | 6 | `{ song: "theme-3" }` |

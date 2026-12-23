@@ -56,7 +56,7 @@ Steps not reached today carry over to the start of Lesson 18 (after the Hello so
 **Hello card.** "Yesterday a dolphin was a mammal and a shark was a fish. Today: two animals with wings." Flap your
 arms together.
 
-**Big question:** "A bat and a bird both have wings. Which one is the mammal?"
+**Big question:** "A bat and a bird both have wings. How can we tell which is the mammal?"
 
 ## Step 2 · Recall: Knowledge & Safety: Other Animals
 
@@ -131,7 +131,7 @@ dangling).
 **Purpose:** meet the rest of the animals that are not mammals: the fish, the minibeasts and the other sea animals.
 Lesson 18's warm-up checks them.
 
-**Meet the Words card**, Other Animals, all families. The cards carry on from roach (or wherever Lesson 16 stopped).
+**Meet the Words card**: tap **All Other Animals** first. The cards carry on from roach (or wherever Lesson 16 stopped).
 Group the actions:
 
 - **Fish** (roach, goldfish, Atlantic salmon, blacktip reef shark, spiny seahorse): open and close your hands at your
@@ -171,8 +171,8 @@ safe action for the bee and the jellyfish.
 2. For each word: reach up tall for "mammal", arms out wide for "not". Whisper, then 3-2-1 show. A child says the
    clue, then taps.
 3. Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.
-4. Then say the lookalike pairs, one at a time: dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal
-   and penguin. "Which one is the mammal? What is the clue?"
+4. Then say the lookalike pairs, one at a time: dolphin and shark, bat and owl, whale and salmon, hedgehog
+   and sea urchin. "Which one is the mammal? What is the clue?"
 
 **Look for:** children who are not fooled by where an animal lives or whether it flies.
 
@@ -207,7 +207,7 @@ Which?"
 
 **Purpose:** a short Knowledge round to close topic 5, Mammal or not?
 
-**Class vote card.** Tap **Continue**: the card carries on from the warm-up, so the questions are new today. After
+**Class vote card.** It carries on from the warm-up, so the questions are new today. After
 each answer, a challenge: "How is that animal not like a mammal?" The app keeps the place for Lesson 18.
 
 **Look for:** children answering the questions on today's animals (fish breathe with gills; a spider has eight legs).
@@ -218,17 +218,17 @@ each answer, a challenge: "How is that animal not like a mammal?" The app keeps 
 
 **Wrap-up and ticket out card.** The button opens Bat or bird? slide 10.
 
-1. Back to our question: "A bat and a bird both have wings. Which one is the mammal?" Children show a clue: spread a
+1. Back to our question: "A bat and a bird both have wings. How can we tell which is the mammal?" Children show a clue: spread a
    hand for a wing, rock a baby.
 2. Slides 10–11 with the **Class vote card**: the owl, then the flying squirrel (reach up tall for mammal, arms out
    wide for bird). "Why?" (The owl flies at night like a bat, but it has feathers and a beak and lays eggs: a bird. The
    flying squirrel glides, has fur and its babies drink milk: a mammal.)
 3. Slide 12: say the clues with the actions: fur, a hand for a wing, teeth, drinks milk, big ears, upside down.
 4. Partner tell: one says an animal; the other says "mammal" or "not" and a clue. Swap.
-5. Ticket out: "A bat, an owl, a robin. Which one has a hand for a wing? Show me, and whisper one more clue."
+5. Ticket out: "A seal and a penguin both swim in the sea. Which one is the mammal? How do you know?"
 
-**Got it if:** the child picks the bat, spreads a hand and gives a second clue (fur, milk, teeth), not "it flies, so
-it is a bird". Not yet? Add them to the "ask first tomorrow" list.
+**Got it if:** the child picks the seal and gives a clue a penguin does not have (fur, or milk for its baby). Only
+"it breathes air"? Not yet: add them to the "ask first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?). Tap **Hide middle picture**
 first. The class hears a word and a child picks its picture.
@@ -251,11 +251,11 @@ first. The class hears a word and a child picks its picture.
 
 ## Checking understanding
 
-The ticket out in step 11, and the clues children give in step 7. A child who says why a bat is a mammal with two
-clues has met objective 1; a child who sorts and gives the clue has met objective 2. Children who still think "it
+The ticket out in step 11, and the clues children give in step 7. A child who picks the seal and gives the clue has
+met objective 2; note who says why a bat is a mammal, with two clues, in the wrap-up (objective 1). Children who still think "it
 flies, so it is a bird" go on the "ask first tomorrow" list and answer first in Lesson 18's recall.
 
-**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (Continue from step 10, Class vote
+**Next lesson's recall:** Lesson 18 starts with Knowledge & Safety > Other Animals (it carries on from step 10, Class vote
 card) on the fish, minibeasts and sea animals taught in step 6 (roach to moon jellyfish).
 
 ## Support and extend

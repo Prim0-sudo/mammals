@@ -51,13 +51,13 @@ Steps not reached today carry over to the start of Lesson 4 (after the Hello son
 **Hello card.** "Show me how small a mouse is." (finger and thumb close) "Show me how big a whale is." (arms as wide as
 they go) "One is tiny, one is enormous."
 
-**Big question:** "Are big and small mammals all mammals? How do we know?"
+**Big question:** "A mouse is tiny and a whale is huge. What is the same about them?"
 
 ## Step 2 · Recall: Knowledge & Safety: Bodies Up Close
 
 **Purpose:** check yesterday's body words (mouth to antlers), and any from Lesson 1 the class missed.
 
-**Class vote card** (tap **Continue**). Children on yesterday's "ask first tomorrow" list answer first.
+**Class vote card** (it carries on from Lesson 2). Children on yesterday's "ask first tomorrow" list answer first.
 
 - Act it where it fits: stamp a hoof, antlers above your head ("Do they stay on all year?" they drop off and grow
   back), creep on soft paw pads ("Why do soft pads help a cat?" to walk quietly), push your snout forward.
@@ -76,7 +76,7 @@ it is for, then you uncover it.
 **Picture Pick card** (African bush elephant, African forest elephant, Asian elephant, rock hyrax, aardvark). Today's
 job: "Show me its size with your body." Stretch tall and wide for an elephant, crouch small for a rock hyrax.
 
-- "What is that long part on its face? What is it for?" (the aardvark's long snout digs for termites)
+- "What is that long part on its face? What is it for?" (the aardvark's long snout sniffs out termites; its strong claws dig for them)
 - "Big ears or small?" (the African bush elephant's are very large; the aardvark's stand up) "Hairy, or bare wrinkly
   skin?" (the rock hyrax is small and furry) "Any long teeth sticking out?"
 - Compare, when the rock hyrax comes up: "It is a cousin of the elephant. What is the same? What is different?" (both
@@ -178,12 +178,12 @@ guesses big or small.
 **Wrap-up and ticket out card.** The button opens Whole topic slide 28 (African forest elephant, Asian elephant, rock
 hyrax and aardvark).
 
-1. Back to our question: "Which is the biggest? The smallest? Are they all mammals?" Children show a clue they share:
+1. Back to our question: "Which is the biggest? The smallest? What is the same about them?" Children show a clue they share:
    stroke your arm, feel your back.
 2. Partner tell: one big mammal, one small mammal, and one clue they share.
-3. Ticket out: "Show me with your hands how big a rock hyrax is. Now show me one clue that it is a mammal."
+3. Ticket out: "A robin and a mouse are both small. Which one is the mammal? How do you know?"
 
-**Got it if:** small hands and a mammal clue (fur, breathes air, milk). Unsure children go on the "ask first
+**Got it if:** the mouse, with a clue a robin does not have (fur, or milk for its babies). Unsure children go on the "ask first
 tomorrow" list.
 
 **Swap:** Whole topic slide 65, "Which body part is a row of bones along the back?", with the **Class vote card**. Then
@@ -207,7 +207,7 @@ tomorrow" list.
 
 ## Checking understanding
 
-The ticket out in step 10. A child who says the rock hyrax is a mammal and shows a clue has met objective 2. In step
+The ticket out in step 10. A child who picks the mouse and gives a clue has met objective 2. In step
 6, note children who match each new part to its animal (objective 1). In step 9, listen for big, small or large in
 children's own sentences (objective 3).
 

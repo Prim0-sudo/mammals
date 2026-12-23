@@ -20,7 +20,7 @@ By the end of the lesson, children can:
 
 - Projector or big screen, sound on. A clear space.
 - Sheet day: the **Week 3 take-home sight words**, one per child, printed in Lesson 14 (or print now: Phonics & Sight
-  Words > Weekly sight words > Week 3 > Print). It goes home today; the Week 3 Word Play sheet can go with it.
+  Words > Weekly sight words > Week 3 > Print one page). It goes home today; the Week 3 Word Play sheet can go with it.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page, the meerkat and hyena cards pulled out.
 - For the swap in step 7: **Senses & Survival** picture flashcards, 4 a page (Media > Flashcards).
 - Optional, for a longer session: the **Paper plate hedgehog** craft, prepared in advance (see More swaps).
@@ -63,7 +63,7 @@ not reached, Lesson 16's warm-up covers it: that warm-up is Senses & Survival an
 
 **Purpose:** recall the movement words taught in Lesson 14 (stretch to fly) and finish the On the Move round.
 
-**Class vote card.** Tap **Continue** to finish Lesson 14's round (or a fresh round starts).
+**Class vote card.** It carries on from Lesson 14's round (or a fresh round starts).
 
 - Stuck? "Paddle your hands. Who swims like that?" "Arms still or flapping for a glide?"
 - "What does a sugar glider use instead of wings?" (flaps of skin)
@@ -122,7 +122,7 @@ The quick checks (slides 110 and 111) wait for the wrap-up.
 
 **Look for:** children sorting the words into senses, ways to hide, groups and sounds.
 
-**Swap:** Picture Pick > Senses & Survival. Spin; the class does the action on the card.
+**Swap:** Picture Pick > Senses & Survival. Tap **Start** (or the basket); the class does the action on the card.
 
 ## Step 6 · Song break
 
@@ -161,7 +161,7 @@ the word.
 
 **Purpose:** use the senses in play: a bat is nocturnal and listens to find moths in the dark.
 
-1. Open step 8 (Easy: slow moths, nothing to bump into, and free echoes). Read How to play the first time.
+1. Open step 8 (Easy: slow moths, nothing to bump into, and free echoes). The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. Before playing: "Is it day or night?" (night) "How does the bat find moths in the dark?" (Bats can see, but at
    night they mostly listen for echoes.)
 3. A child flies the bat. Each time the echo rings go out, the class whispers "echo!" and cups their ears. When a moth
@@ -190,7 +190,7 @@ the word.
 1. Yes or no with this week's mammals: "Can a bat fly?" (yes) "Is a hedgehog nocturnal?" (yes) "Can a camel swim in
    the ocean?" (no) Children nod or shake, then you point to the word.
 2. The -ip family once more: lip, dip, tip, sip. Everyone touches their lip on each.
-3. If the whole class reads the four words, tap the **class knows this week** tick.
+3. If the whole class reads the four words, tick **The class knows week 3**.
 4. Show the Week 3 take-home sheet: it goes home today.
 
 **Look for:** every child reading yes and no on sight.
@@ -220,10 +220,10 @@ middle picture** first.
 2. Quick checks, slides 110 and 111 (**Class vote card**): "What does a whale breathe?" (Air.) "What is a dog very
    good at?" (Smelling.)
 3. Partner tell: one way a mammal stays safe, and which mammal does it.
-4. Ticket out, with the take-home sheet: "Show me how a hedgehog stays safe. Why does that work?" Tricky item: "A
-   badger is nocturnal. Show me when it is awake."
+4. Ticket out, with the take-home sheet: "Show me how a meerkat stays safe. Why does that help?" Tricky item: "A
+   badger is nocturnal. What is it doing at lunchtime?" (sleeping)
 
-**Got it if:** they curl up tight and say why (its spines keep others away). Not sure what nocturnal means?
+**Got it if:** they stand tall, look about and say why (to spot danger). Not sure about the badger?
 Put them on the "ask first tomorrow" list.
 
 **Swap:** The Hedgehog's Long Sleep: "What did the hedgehog do in autumn? In winter? In spring?"
@@ -245,11 +245,11 @@ Put them on the "ask first tomorrow" list.
 
 ## Checking understanding
 
-The ticket out in step 12. A child who curls up and says why that keeps a hedgehog safe has met objective 2; a
+The ticket out in step 12. A child who stands lookout and says why that keeps a meerkat safe has met objective 2; a
 child who says what nocturnal or hibernate means has met objective 3. Children on the "ask first tomorrow" list
 answer first in Lesson 16's recall.
 
-**Next lesson's recall:** Lesson 16 starts with Knowledge & Safety > Senses & Survival (Continue, Class vote card) on
+**Next lesson's recall:** Lesson 16 starts with Knowledge & Safety > Senses & Survival (Class vote card) on
 the words taught in step 7 (sniff to migrate).
 
 ## Support and extend

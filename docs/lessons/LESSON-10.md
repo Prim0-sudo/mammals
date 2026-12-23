@@ -20,7 +20,7 @@ By the end of the lesson, children can:
 
 - Projector or big screen, sound on. Space to stand and move.
 - Sheet day: print the **Week 2 take-home sight words**, one per child (Phonics & Sight Words > Weekly sight words >
-  Week 2 > Print). It goes home today. The Week 2 Word Play sheet can go with it.
+  Week 2 > Print one page). It goes home today. The Week 2 Word Play sheet can go with it.
 - For the swap in step 3: **Meet the Mammals** picture flashcards, 4 a page (Media > Flashcards). Pull out the horse,
   pony, donkey and zebra cards.
 - For the swap in step 6: **Homes & Shelters** picture flashcards, 4 a page (Media > Flashcards).
@@ -168,7 +168,7 @@ audio; that is fine. Then:
 1. **Find the word**, quick turns: every child who has not had a turn this week goes first.
 2. The -ed family once more (red, bed, fed, Ted), with the stand-up game: "bed, dog, fed, ball, Ted, red."
 3. "The dog has a red ball." "Which words do we know?" Children come and point.
-4. Show the take-home sheet: it goes home today. Tick the "class knows this week" box if the class is ready.
+4. Show the take-home sheet: it goes home today. Tick **The class knows week 2** if the class is ready.
 
 **Look for:** children finding **has** and **like** when they hear them; reading them before the audio is a stretch.
 
@@ -181,10 +181,10 @@ audio; that is fine. Then:
 1. Back to our question: "Who builds which home?" Point at each picture: reach up tall for people, arms wide for the
    animal.
 2. Partner tell: one home an animal makes and one home people build.
-3. Ticket out, take-home sheet in hand: "A pet rabbit and a wild rabbit. Whisper where each one sleeps." (a hutch; a
-   burrow or warren)
+3. Ticket out, backs to the screen: "A horse and a beaver. Where does each one sleep? Who built it?" (a stable,
+   people; a lodge, the beaver)
 
-**Got it if:** "A pet rabbit lives in a hutch; a wild rabbit lives in a burrow or warren." Only one half? Put them on the "ask
+**Got it if:** both homes, and who built each one. Only one half? Put them on the "ask
 first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words. Tap **Hide middle
@@ -208,7 +208,7 @@ picture** first.
 
 ## Checking understanding
 
-The ticket out in step 10. A child who names a hutch for a pet rabbit and a burrow or warren for a wild rabbit has met
+The ticket out in step 10. A child who names the stable and the lodge, and says who built each, has met
 objectives 1 and 2. In step 4, note who can retell one season of the badgers' year (objective 3). Children on the "ask
 first tomorrow" list answer first in Lesson 11's recall.
 

@@ -195,11 +195,11 @@ dog."
    walk; claw: dig; tongue: lick and eat).
 2. Quick checks, slides 65 and 66 (backbone, lungs), with the **Class vote card**. Stuck? "Feel your back. Soft all
    the way down, or can you feel bones?" "Do mammals breathe with gills, like fish, or with lungs?"
-3. Partner tell: one body part and its job. "A hoof is a hard foot."
-4. Ticket out: "A horse and a dog. Show me with your hands: which one has hooves? What is a hoof for?"
+3. Partner tell: one body part and its job. "Claws can dig."
+4. Ticket out: "A goat and a deer. Show me what each has on its head. What are a goat's feet called? What are they for?"
 
-**Got it if:** they show a hoof for the horse and say it is a hard foot for walking. A child who mixes up paw and hoof,
-or horn and antlers, goes on the "ask first tomorrow" list.
+**Got it if:** two fingers for the goat's horns, spread hands for the deer's antlers, and "hooves, for walking". A child
+who mixes them up goes on the "ask first tomorrow" list.
 
 **Swap:** Flip the Tiles on Bodies Up Close, a board of 10 words. When a pair matches, the class says the word and
 what the part is for.
@@ -221,8 +221,8 @@ what the part is for.
 
 ## Checking understanding
 
-The ticket out in step 11. A child who shows a hoof and names the horse has met objectives 1 and 3. A child who says
-what the part does has met objective 2. Ask the "ask first tomorrow" children first in Lesson 3's recall.
+The ticket out in step 11. A child who shows horns and antlers and says "hooves" has met objectives 1 and 3. A child
+who says what a hoof is for has met objective 2. Ask the "ask first tomorrow" children first in Lesson 3's recall.
 
 **Next lesson's recall:** Lesson 3 starts with Knowledge & Safety > Bodies Up Close (Class vote card), carrying on from
 where today stopped, on the words taught so far.

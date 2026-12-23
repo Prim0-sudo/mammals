@@ -59,7 +59,7 @@ and so do we." Make binoculars with your hands and look round the room.
 
 **Purpose:** recall yesterday's fish, minibeasts and sea animals (roach to moon jellyfish).
 
-**Class vote card.** Tap **Continue**: the card carries on from Lesson 17's topic close (if it reaches the end, a
+**Class vote card.** It carries on from Lesson 17's topic close (if it reaches the end, a
 fresh round starts). Some questions are about Lesson 16's birds, reptiles and amphibians: good revision. After each
 answer: "How do you know?"
 
@@ -200,10 +200,10 @@ doing word.
 2. Quick checks with the **Class vote card**: slide 138, "What do binoculars help us do?", then slide 139, "What can
    footprints in the mud tell us?"
 3. Partner tell: each tells one thing a good watcher does.
-4. Ticket out: "A squirrel in the park. Show me three things a watcher does." Then a tricky one for some: "You find
-   droppings on the path. Show me what you do." (Hands behind your back, never touch, wash hands.)
+4. Ticket out: "A squirrel drops a nut by your feet. Show me two things a good watcher does now." Then, for some: "You
+   find droppings on the path. Show me what you do. Why?" (Hands behind your back: they can carry germs.)
 
-**Got it if:** three watcher rules: with a grown-up, quiet, stay back. Two is nearly there: add them to the "ask first
+**Got it if:** they step back and stay still and quiet. Going closer, or picking up the nut? Add them to the "ask first
 tomorrow" list.
 
 **Swap:** show Whole topic slide 133 (grown-up, quiet, stay back, gentle) and play the watcher freeze game. Call out
@@ -228,9 +228,8 @@ a rule; children do the action and freeze: "Quiet!" (finger to lips), "Stay back
 
 ## Checking understanding
 
-The ticket out in step 10. A child who shows three watcher rules (with a grown-up, quiet, stay back) has met objective
-1 (two is nearly there: ask them first next time); a child who says "never touch droppings" and "wash hands" has met
-objective 3. Note any child who says they would go closer or stroke a wild animal, and come back to it gently in
+The ticket out in step 10. A child who steps back and stays quiet is using objective 1 (listen for "with a grown-up"
+in the partner tell); a child who says why we never touch droppings has met objective 3. Note any child who says they would go closer or stroke a wild animal, and come back to it gently in
 Lesson 19.
 
 **Next lesson's recall:** Lesson 19 starts with a standing recall of the Animal Watching words on Whole topic slides

@@ -122,7 +122,7 @@ out loud.
 
 **Purpose:** use the clues to decide whether an animal is a mammal.
 
-1. Open step 6. Choose **Easy**. Read the How to play panel aloud the first time.
+1. Open step 6. It starts on **Easy**. The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. For each visitor, the class does each check before a child taps: hair or fur (stroke your arm), breathes air (one
    big breath), milk for babies (rock a baby).
 3. A child stamps **Mammal** or **Not a mammal**. "How do you know?" Praise a clue, not just a right answer.
@@ -156,10 +156,10 @@ end?"
 1. Back to our question: "This morning I told you a secret. Why are you a mammal?" Children show a clue: stroke your
    arm (hair), rock a baby (milk).
 2. Partner tell: each tells a partner one clue.
-3. Ticket out, holding up the cat card and the penguin card: "Which is the mammal? Put your finger on the clue."
+3. Ticket out, holding up the cat and penguin cards: "Both breathe air. Which is the mammal? How do you know?"
 
-**Got it if:** the child picks the cat and touches its fur (or says "its babies drink milk"). Pointing at the penguin's
-breathing? Not yet: a penguin breathes air too. Put them on the "ask first tomorrow" list.
+**Got it if:** the child picks the cat and gives a clue (fur, or "its babies drink milk"). Only "it breathes air"?
+Not yet: a penguin breathes air too. Put them on the "ask first tomorrow" list.
 
 **Swap:** Which One Is It?, 10 words. Tap **Hide middle picture** first. The class hears a word and a child picks its
 picture.

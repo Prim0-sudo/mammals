@@ -146,7 +146,7 @@ muddle; arms still for glide, flap for fly.
 
 **Purpose:** use the big idea in play: an otter swims and dives, but it is a mammal, so it must come up for air.
 
-1. Open step 8 (Easy: a slow river, a long breath and a few snags). Read How to play the first time.
+1. Open step 8 (Easy: a slow river, a long breath and a few snags). The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. Before playing: "Can an otter breathe under water?" (No: it breathes air, so it must come up.)
 3. A child steers the otter (drag up and down) to catch fish. The class watches the air bar; when it is low, everyone
    calls "Up for air!" and takes one big breath with the otter.
@@ -184,11 +184,11 @@ muddle; arms still for glide, flap for fly.
 1. Back to our question: "How do mammals move in the water, and in the air?" Call out a word; the class does it: swim,
    dive, float, paddle. Tap Next to slide 101: glide, fly.
 2. Partner tell: "One mammal that swims and one that flies."
-3. Ticket out: "Show me how a bat moves. Is that gliding or flying?" Tricky item: "Show me an otter at the surface.
-   Why must it come up?" (to breathe air)
+3. Ticket out: "Show me a sugar glider going from tree to tree. Now a bat. What is different?" Tricky item: "A dolphin
+   has been under water a long time. What must it do? Why?"
 
-**Got it if:** "The otter comes up to breathe air", and flapping arms for the bat. Mixing up dive and
-float? Put them on the "ask first tomorrow" list.
+**Got it if:** arms still for the glider and flapping for the bat, and "come up to breathe air". Not yet?
+Put them on the "ask first tomorrow" list.
 
 **Swap:** Sort It > Body part or movement?, 10 words. The class does the movement or points to the body part before a
 child taps.
@@ -209,11 +209,11 @@ child taps.
 
 ## Checking understanding
 
-The ticket out in step 11. A child who says the otter comes up to breathe air has met objective 2; a
-child who flaps for the bat and says it is flying, not gliding, has met objective 3. Children on the "ask first tomorrow"
+The ticket out in step 11. A child who says the dolphin must come up to breathe air has met objective 2; a
+child who shows gliding and flying and says what is different has met objective 3. Children on the "ask first tomorrow"
 list answer first in Lesson 15's recall.
 
-**Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Continue, Class vote card) on the
+**Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Class vote card) on the
 words taught in step 7 (stretch to fly).
 
 ## Support and extend

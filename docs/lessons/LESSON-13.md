@@ -60,7 +60,7 @@ Steps not reached today carry over to the start of Lesson 14 (after the Hello so
 
 **Purpose:** recall the water, snow and season words taught in Lesson 12 (snow to winter).
 
-**Class vote card.** If Lesson 12 did not finish its topic close, the card shows Continue; otherwise a fresh round
+**Class vote card.** It opens on a question. The round
 mixes all the habitat words, good revision for the whole topic.
 
 - Stuck? Use Lesson 12's moves: "Shiver. Which season is that?" "Make a big circle. Is that a pond or a lake?"
@@ -122,7 +122,7 @@ The quick checks (slides 102 and 103) wait for the wrap-up.
 
 **Look for:** children saying what the animal in the picture is doing.
 
-**Swap:** Picture Pick > On the Move. Spin; the class does the movement on the card.
+**Swap:** Picture Pick > On the Move. Tap **Start** (or the basket); the class does the movement on the card.
 
 ## Step 6 · Song break
 

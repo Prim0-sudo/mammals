@@ -61,7 +61,7 @@ Steps not reached today carry over to the start of Lesson 10 (after the Hello so
 **Purpose:** recall the words from Lesson 8 (chew, graze, gnaw, drink, plant-eater, meat-eater, predator, prey), with
 the foods from Lesson 7.
 
-**Class vote card** (a fresh shuffle of 13 questions). After each answer, do yesterday's action when it fits: chew,
+**Class vote card** (a fresh shuffle of 18 questions). After each answer, do yesterday's action when it fits: chew,
 graze, gnaw, creep like a fox.
 
 - Stuck? "Remember fox and rabbits. Who was hunting? That one is the predator." "A cow, a rabbit and a horse eat only
@@ -155,7 +155,7 @@ there?"
 **Purpose:** send each animal to its own home, using today's words.
 
 1. Open step 8 (Mammal Games > Home Before Dark, **Easy**: three homes and five animals, one at a time). A thought
-   bubble shows each animal's home. Read the How to play panel aloud the first time.
+   bubble shows each animal's home. The first time, tap **Levels**, then **How to play**, and read it aloud. Tap **Got it**, then **Easy**.
 2. When an animal comes in, the class says its home before anyone touches the screen: "A badger... to the sett!"
 3. A child taps the switches where the path splits. The lit path shows the way. "Which way now?"
 4. A wrong home is a slip: the animal sniffs, says whose home it is, and walks back. "Whose home was that?"
@@ -186,8 +186,8 @@ its roost.
 
 **Look for:** children blending the sounds into the word, not only saying the sounds.
 
-**Swap:** Short vowels (CVC), at the **den** card: Spell the word, then Sound it out. A keen class taps on to **dig**
-and **hop** and does the actions.
+**Swap:** Short vowels (CVC), at the **den** card: Spell the word, then Sound it out. A keen class taps **Next word** for
+**run**, **hop** and **dig** and does the actions.
 
 ## Step 11 · Remember the homes
 
