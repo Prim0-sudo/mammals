@@ -980,7 +980,9 @@ export class GameEngine {
     const saved = this.progress.data.rounds[s.mode];
     if (saved) {
       const items = fromIds(saved.items, this.lookup);
-      if (items && saved.category === (s.category || null) && saved.count === count && saved.index < items.length) {
+      // A saved sort may hold a word its rule no longer asks (the lists were evened out, 24 Dec 2026): start afresh.
+      const placed = s.mode !== "sort" || items?.every((item) => sortingGroup(sortingRule(s.category), item));
+      if (items && placed && saved.category === (s.category || null) && saved.count === count && saved.index < items.length) {
         Object.assign(s, { items, index: saved.index, score: saved.score || 0, sessionKind: "saved" });
         this.round();
         this.focus();

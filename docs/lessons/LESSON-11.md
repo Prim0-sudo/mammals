@@ -164,8 +164,9 @@ to breathe air.
    **Water**.
 3. A child taps. Read the explanation. "How do you know?" Praise a reason ("It has hooves, so it walks on land." "It
    has flippers and a blowhole, so it lives in water.")
-4. At the end, count the Water cards. "Why so few?" (Most mammals live on land.) "Which mammals live in water?"
-   (whales, dolphins, porpoises, manatees, sea otters)
+4. At the end: "Which mammals in our game live in water?"
+   (whales, dolphins, porpoises, manatees, sea otters) "In the whole world, do more kinds of mammal live on land or in
+   water?" (on land)
 5. Mammals that live on land and in water (the otter, the hippopotamus, the polar bear, seals) are left out of this
    sort on purpose.
 

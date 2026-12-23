@@ -128,6 +128,19 @@ await test("Back restores focus to selected category; Escape exits picker", () =
   );
   assert(game.state.screen === "menu", "Escape failed");
 });
+await test("Sort It: a saved round with a word the sort no longer asks starts afresh", () => {
+  const rule = sortingRules[0], placed = topic.items.find((i) => sortingGroup(rule, i)), stray = topic.items.find((i) => !sortingGroup(rule, i));
+  game.start("sort");
+  click(`[data-sort-rule="${rule.id}"]`);
+  click('[data-count="10"]');
+  game.menu();
+  game.progress.data.rounds.sort = { ...game.progress.data.rounds.sort, category: rule.id, count: 10, index: 0, items: [stray.id, placed.id] };
+  game.start("sort");
+  click(`[data-sort-rule="${rule.id}"]`);
+  click('[data-count="10"]');
+  assert(game.state.items.length === 10 && game.state.items.every((i) => sortingGroup(rule, i)), "A stray saved word was asked");
+  game.menu();
+});
 await test("Sort It: picture-pair rules, whole rule pool and gentle retry flow", () => {
   game.start("sort");
   assert(q("h1").textContent === "What shall we sort?" && qa(".sort-card").length === sortingRules.length, "Sort rules picker missing");

@@ -144,6 +144,12 @@ test("Stars reflect first-attempt accuracy, with a gentle minimum", () => {
   assert.equal(stars(7, 12), 2);
   assert.equal(stars(11, 12), 3);
 });
+test("Sort It: the evened-out sorts keep both answers about as likely", () => {
+  for (const id of ["mammal-or-not", "land-or-water"]) {
+    const sides = sortingRules.find((r) => r.id === id).groups.map((g) => sortingPool({ groups: [g] }, topic.items).length);
+    assert.ok(Math.max(...sides) <= Math.min(...sides) * 1.25, id + " is lopsided: " + sides.join(" to "));
+  }
+});
 test("Sort It: six authored sorts, placed words, no word in two groups, every sort playable", () => {
   assert.equal(sortingRules.length, 6, "Five paired sorts (Warm-blooded or cold-blooded? added 14 Dec 2026) and Which family?");
   const placed = new Set(Object.values(wordOrder).flat()), ids = new Set(topic.items.map((x) => x.id));

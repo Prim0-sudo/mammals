@@ -16,6 +16,11 @@ const water = [...fam("whales"), ...fam("dolphins"), ...fam("sea-cows"), "sea-ot
 // walruses rest and have their pups on land, so they count as both (final check, 29 November 2026).
 const both = [...fam("seals"), ...ids("hippopotamus pygmy-hippopotamus polar-bear platypus otter beaver capybara water-vole water-shrew moose malayan-tapir lowland-tapir")];
 
+// Mammal or not? and Land or water? ask a fair mix of well-known animals and the ones children take for something else,
+// about as many on each side, so the answer is not nearly always the same (24 Dec 2026, as in Birds and Fish).
+const MAMMALS = ids("cat dog lion elephant giraffe monkey human horse cow pig mouse rabbit bear fox hedgehog kangaroo bat platypus echidna whale blue-whale orca dolphin porpoise narwhal seal walrus manatee sea-otter beaver nine-banded-armadillo sugar-glider");
+const LAND = ids("elephant giraffe tiger zebra monkey kangaroo camel horse cow sheep deer cat fox bear rabbit squirrel hedgehog mole sloth chimpanzee rhinoceros okapi gibbon fennec-fox nine-banded-armadillo");
+
 const EGG_NOTE = "It lays eggs, but it still feeds its babies milk, so it is a mammal.";
 
 export const sortingRules = [
@@ -24,7 +29,7 @@ export const sortingRules = [
     question: "Mammal or not?",
     note: "A mammal has hair or fur at some time in its life, breathes air and feeds its babies on milk. Birds, reptiles, amphibians and fish are animals too, but they are not mammals.",
     groups: [
-      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: wordOrder.mammals, explanation: "It is a mammal. It has hair at some time in its life, breathes air and feeds its babies on milk.", itemNotes: { platypus: EGG_NOTE, echidna: EGG_NOTE } },
+      { id: "mammal", icon: "tick", label: "Mammal", imageId: "lion", members: MAMMALS, explanation: "It is a mammal. It has hair at some time in its life, breathes air and feeds its babies on milk.", itemNotes: { platypus: EGG_NOTE, echidna: EGG_NOTE } },
       { id: "not-mammal", icon: "cross", label: "Not a mammal", imageId: "robin", members: wordOrder.neighbours, explanation: "It is an animal, but not a mammal. It does not feed its babies on milk." },
     ],
   },
@@ -33,7 +38,7 @@ export const sortingRules = [
     question: "Land or water?",
     note: "Sort by where the mammal spends most of its life: on land, or in the sea and rivers. Sea mammals still come up to breathe air. Mammals that live on both, such as the hippopotamus, the otter and the polar bear, are left out.",
     groups: [
-      { id: "land", icon: "land", label: "Land", imageId: "zebra", members: wordOrder.mammals.filter((id) => !water.includes(id) && !both.includes(id)), explanation: "This mammal lives on land." },
+      { id: "land", icon: "land", label: "Land", imageId: "zebra", members: LAND.filter((id) => !water.includes(id) && !both.includes(id)), explanation: "This mammal lives on land." },
       { id: "water", icon: "water", label: "Water", imageId: "dolphin", members: water, explanation: "This mammal lives in the water and comes up to breathe air." },
     ],
   },
