@@ -66,7 +66,8 @@ the "ask first tomorrow" list answer first.
 
 - When a question touches yesterday's families, add the sign: bear paws for "A giant panda is a kind of which
   animal?"
-- The big wild deer question: stop and talk. "Why should we stay back? Who should be with us?" (a grown-up)
+- Before you sit, ask it yourself: "We see a big wild deer. Why should we stay back? Who should be with us?" (a
+  grown-up)
 - Stuck? "Does a whale breathe air, or water like a fish?" "Was the panda with the bears or the cats?"
 
 **Look for:** children giving yesterday's reasons (long ears, strong back legs; big, thick fur, short tail).
@@ -209,8 +210,8 @@ Find the word.
 **Got it if:** they name the mother or point to her and say "milk". Unsure children go on the "ask first
 tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. The class hears a word and a child
-picks its picture.
+**Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. Tap **Hide middle picture** first. The
+class hears a word and a child picks its picture.
 
 ## Step 12 · Goodbye song
 

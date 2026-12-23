@@ -172,7 +172,8 @@ the word.
 
 **Look for:** children saying the bat listens, and using the word nocturnal.
 
-**Swap:** Detective, 10 words, **Silhouette** reveal. The button shows only Lesson 4's words (Moving and staying safe).
+**Swap:** Detective, 10 words. The button shows only Lesson 4's words (Moving and staying safe). Set
+**Reveal** to **Mosaic**, tap **Start reveal**, then **Guess**, and read the three words aloud.
 "Like camouflage, the animal is hard to see. Who can spot it first?"
 
 ## Step 9 · Song break
@@ -203,11 +204,12 @@ the word.
 **Class vote card.** A fresh shuffled round starts; Lesson 16's warm-up carries on from where you stop.
 
 - Sleep, nocturnal or hibernate questions: everyone does that word's action from step 7.
-- The curled-up hedgehog in the garden: "Why do we leave it alone? Who do we tell?" (a grown-up)
+- If the curled-up hedgehog in the garden comes up: "Why do we leave it alone? Who do we tell?" (a grown-up)
 
 **Look for:** children giving a reason with a survival word ("It is safer in a herd").
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 4's words (Moving and staying safe).
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 4's words (Moving and staying safe). Tap **Hide
+middle picture** first.
 
 ## Step 12 · Remember: how mammals stay safe
 
@@ -218,10 +220,10 @@ the word.
 2. Quick checks, slides 110 and 111 (**Class vote card**): "What does a whale breathe?" (Air.) "What is a dog very
    good at?" (Smelling.)
 3. Partner tell: one way a mammal stays safe, and which mammal does it.
-4. Ticket out, with the take-home sheet: "Show me how a hedgehog stays safe." Tricky item: "A badger is nocturnal.
-   Show me when it is awake."
+4. Ticket out, with the take-home sheet: "Show me how a hedgehog stays safe. Why does that work?" Tricky item: "A
+   badger is nocturnal. Show me when it is awake."
 
-**Got it if:** they show a way to stay safe and name a mammal that uses it. Not sure what nocturnal or hibernate means?
+**Got it if:** they curl up tight and say why (its spines keep others away). Not sure what nocturnal means?
 Put them on the "ask first tomorrow" list.
 
 **Swap:** The Hedgehog's Long Sleep: "What did the hedgehog do in autumn? In winter? In spring?"
@@ -243,7 +245,7 @@ Put them on the "ask first tomorrow" list.
 
 ## Checking understanding
 
-The ticket out in step 12. A child who shows a way to stay safe and names a mammal that uses it has met objective 2; a
+The ticket out in step 12. A child who curls up and says why that keeps a hedgehog safe has met objective 2; a
 child who says what nocturnal or hibernate means has met objective 3. Children on the "ask first tomorrow" list
 answer first in Lesson 16's recall.
 
@@ -276,7 +278,7 @@ home today.
 | 5 | `{ deck: "full", slide: 103 }` · swap: `{ mode: "wheel", group: "survival" }` |
 | 6 | `{ song: "theme-5" }` |
 | 7 | `{ words: "survival" }` · swap: `{ media: "flashcards", scope: "survival" }` |
-| 8 | `{ game: "bat", level: "easy" }` · swap: `{ mode: "detective", count: 10, reveal: "silhouette", scope: { lesson: "moving" } }` |
+| 8 | `{ game: "bat", level: "easy" }` · swap: `{ mode: "detective", count: 10, reveal: "mosaic", scope: { lesson: "moving" } }` |
 | 9 | `{ song: "theme-6" }` |
 | 10 | `{ phonics: "sight", week: 3 }` (print: the Week 3 sheet from this week page) · swap: `{ wordplay: 3 }` |
 | 11 | `{ knowledge: "survival" }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "moving" } }` |

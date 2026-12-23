@@ -166,8 +166,8 @@ music stops.
 
 **Look for:** children saying the word and its action when a pair is found.
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 6's words (Be an animal watcher): the class hears a
-word and a child picks its picture.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 6's words (Be an animal watcher). Tap **Hide middle
+picture** first. The class hears a word and a child picks its picture.
 
 ## Step 8 · Topic close: Knowledge & Safety: Staying Safe
 
@@ -222,7 +222,8 @@ the p to t … hot! That is in our -ot family." "dog, change the g to t … dot!
 3. Ticket out, a different scene for each child: "We find a baby rabbit on its own. Show me what you do." "We want to
    stroke a dog in the park. Show me what you do first." "A jellyfish on the beach. Show me what you do."
 
-**Got it if:** the safe action and a reason: "Leave it, its mother is close by, tell a grown-up." Not yet? Add them to
+**Got it if:** the safe action for their scene. The baby rabbit: leave it and tell a grown-up. The dog: ask its owner
+first. The jellyfish: do not touch, and tell a grown-up. Not yet? Add them to
 the "ask first tomorrow" list.
 
 **Swap:** play the narrated video **Be a mammal watcher** again, then say each watcher rule together with its action.

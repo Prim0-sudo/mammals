@@ -150,8 +150,8 @@ hares and pika). Ask the same questions.
 
 **Look for:** children giving a body clue for their choice, not just a guess.
 
-**Swap:** Which One Is It?, 10 words; the button shows only Meet the Mammals words. After each answer: "Which family
-is it in?"
+**Swap:** Which One Is It?, 10 words; the button shows only Meet the Mammals words. Tap **Hide middle picture** first.
+After each answer: "Which family is it in?"
 
 ## Step 8 · Song break
 
@@ -180,15 +180,15 @@ families.
 
 **Wrap-up and ticket out card.**
 
-1. **Class vote card** on Meet the Mammals. Good fits today: "A giant panda is a kind of which animal?" (a bear) "Is a
-   koala a kind of bear?" (no, it is a pouched mammal; Lesson 5's animal of the day). The app keeps the place for
-   Lesson 5.
+1. **Class vote card** on Meet the Mammals. Before you close it, ask these yourself if they did not come up: "A giant
+   panda is a kind of which animal?" (a bear) "Is a koala a kind of bear?" (no, it is a pouched mammal; Lesson 5's
+   animal of the day). The app keeps the place for Lesson 5.
 2. Back to our question: "A lion and a house cat. Same family? Show me a clue." Children draw whiskers and make claws.
    (yes, the cat family)
 3. Partner tell: one family, and one animal in it. ("The bear family. A polar bear.")
 4. Ticket out: "A giant panda. Show me its family sign. Tell me one clue that it is a mammal."
 
-**Got it if:** bear paws for the panda, with a reason and a mammal clue (fur, milk). Unsure children go on the "ask
+**Got it if:** bear paws for the panda and a mammal clue (fur, milk). Unsure children go on the "ask
 first tomorrow" list.
 
 **Swap:** Slides: Whole topic slides 53 and 54, the two Meet the Mammals quick checks (what mothers make to feed their
@@ -212,7 +212,7 @@ babies; what all mammals have), with the Class vote card. Then the Big question,
 
 ## Checking understanding
 
-The ticket out in step 10. A child who puts the panda with the bears, gives a reason and names a mammal clue has met
+The ticket out in step 10. A child who puts the panda with the bears and names a mammal clue has met
 objectives 1 and 3. In step 6, note who can tell a rabbit from a hare (objective 2). In step 9, note who blends c-a-t
 without help (objective 4).
 

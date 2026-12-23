@@ -200,10 +200,11 @@ and **hop** and does the actions.
 4. Ticket out: "An otter. Whisper its home, then show me how it gets there." (a holt; swim) Then hop like a rabbit
    into its warren to the door.
 
-**Got it if:** the child names the holt for the otter and shows swimming, and says a home keeps an animal safe. A
+**Got it if:** the child names the holt for the otter and shows swimming. A
 child who says "a nest" or "a burrow" goes on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words.
+**Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words. Tap **Hide middle
+picture** first.
 
 ## Step 12 · Goodbye song
 

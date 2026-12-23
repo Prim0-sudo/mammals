@@ -225,7 +225,7 @@ mammal.
 | Worksheet: Animal homes | A calm table step; links homes to habitats. |
 | Trace: Monkeys in the trees (Draw & Trace, Hard) | Fine motor practice; talk about the rainforest. |
 | Colour by number: Whale (on screen) | A quiet finish: "Where does a whale live?" |
-| Which One Is It? (10 words) | The button shows only Lesson 3's words (Homes and habitats). |
+| Which One Is It? (10 words) | Tap **Hide middle picture** first. The button shows only Lesson 3's words (Homes and habitats). |
 
 ## Checking understanding
 

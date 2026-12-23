@@ -181,9 +181,9 @@ hyrax and aardvark).
 1. Back to our question: "Which is the biggest? The smallest? Are they all mammals?" Children show a clue they share:
    stroke your arm, feel your back.
 2. Partner tell: one big mammal, one small mammal, and one clue they share.
-3. Ticket out: "Show me with your hands how big a rock hyrax is. Is it a mammal? Show me a clue."
+3. Ticket out: "Show me with your hands how big a rock hyrax is. Now show me one clue that it is a mammal."
 
-**Got it if:** small hands, "yes", and a mammal clue (fur, a backbone, milk). Unsure children go on the "ask first
+**Got it if:** small hands and a mammal clue (fur, breathes air, milk). Unsure children go on the "ask first
 tomorrow" list.
 
 **Swap:** Whole topic slide 65, "Which body part is a row of bones along the back?", with the **Class vote card**. Then

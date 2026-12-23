@@ -306,7 +306,7 @@ Layout values: `1` A4 · 1 large card, `2` A4 · 2 cards, `4` A4 · 4 cards, `8`
 | --- | --- | --- | --- | --- |
 | `learn` | Meet the Words | Home > Meet the Words | Picture card per word: name, definition, sentence, Listen; kind-of tags ("A kind of bear") and arrows on body-part pictures. Vocabulary. | 5–15 (by group size) |
 | `sort` | Sort It | Home > Activities > Sort It | Put each word in one of two groups (or pick its family). Classification. Plays the whole sort pool in one go, so narrow it with Teacher > Lesson, or stop early. | 8–12 |
-| `detective` | Detective | Home > Activities > Detective | A picture is revealed bit by bit; guess it from 4 choices. Reveal: Mosaic / Pixel / Silhouette; Time: 30 / 45 / 60 s. Observation, vocabulary. Plays all words in scope. | 8–12 |
+| `detective` | Detective | Home > Activities > Detective | A picture is revealed bit by bit; tap Guess and choose from 3 written words. Reveal: Mosaic / Pixel / Silhouette; Time: 30 / 45 / 60 s. Observation, vocabulary. Plays all words in scope. | 8–12 |
 | `identify` | Which One Is It? | Home > Activities > Which One Is It? | Read/hear a word, pick its picture. Count 10 / 20 / 30 / 60 / All. Word recognition. | 8–12 (10–20 words) |
 | `spelling` | Homeward Trail | Home > Activities > Homeward Trail | Hangman-style letter guessing; each right word helps the rabbit hop home; 9 wrong guesses per word. Count 10 / 20 / 30 / All. Spelling, letter names. | 10–15 |
 | `flip` | Flip the Tiles | Home > Activities > Flip the Tiles | Memory pairs; at least 10 different words; board up to 10 / 20 / 30 words (20 / 40 / 60 tiles). Memory, vocabulary. | 8–12 (10 words) |

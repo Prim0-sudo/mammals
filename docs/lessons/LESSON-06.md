@@ -66,7 +66,7 @@ babies?"
 
 **Class vote card.** Children on the "ask first tomorrow" list answer first.
 
-- The deer and her fawn are a safety question: stop on it. "Why do we stay far back?" (a mother protects her baby)
+- Before you sit, ask it yourself: "We see a deer with her fawn. Why do we stay far back?" (a mother protects her baby)
 - Sneak peeks (foal, piglet, fawn, pup, joey): "Listen out for that word later today."
 - Stuck? "Does a baby mammal drink milk, or water, from its mother?" "Are mammal babies born, or do they hatch?" "A
   litter: one mother, or lots of mothers?"
@@ -190,8 +190,8 @@ the listening game comes tomorrow.
 
 **Got it if:** they name the baby and show it drinks milk. Unsure children go on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. The class hears a word and a child
-picks its picture.
+**Swap:** Which One Is It?, 10 words; the button shows only Mothers & Young words. Tap **Hide middle picture** first. The
+class hears a word and a child picks its picture.
 
 ## Step 11 · Goodbye song
 

@@ -64,8 +64,8 @@ mammals."
 
 **Purpose:** a last recall of the Other Animals words from Lessons 16 and 17 (Lesson 19 taught no new words).
 
-**Class vote card.** A fresh shuffled round starts (Lesson 19's round was Staying Safe). After each answer: "Is it a
-mammal? How do you know?"
+**Class vote card.** A fresh shuffled round starts (Lesson 19's round was Staying Safe). After each answer: "How is it
+not like a mammal?"
 
 - Stuck? "Count a spider's legs. Is it an insect?" "A jellyfish on the beach: do we touch it?"
 - Then three actions from Lesson 17 (a crab walk, octopus arms, a quiet buzz) and sit.

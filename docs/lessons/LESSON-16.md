@@ -138,8 +138,9 @@ warm-up checks them.
 - **Amphibians** (common frog, common toad, tadpole, smooth newt, fire salamander): jump like a frog. "Dry or damp
   skin?" "How is a toad different?" (dry, bumpy skin; it walks more than it hops) "What will the tadpole grow into?"
 
-After each group: "Is it a mammal? How do you know?" (Feathers, and birds lay eggs. Dry scales. Damp skin, and it
-starts life in water as a tadpole. No fur, and no milk for the babies.)
+After each group: "How are they not like a mammal?" (Feathers, and birds lay eggs. Dry scales. Damp skin, and it
+starts life in water as a tadpole. No fur, and no milk for the babies.) Then a trick call to keep them thinking:
+"Dolphin!" (a mammal) "Bat!" (a mammal) "Robin!" (not a mammal)
 
 **Look for:** children giving the "not a mammal" clue: feathers, lays eggs, dry scales, starts as a tadpole, no milk
 for the babies.
@@ -191,10 +192,11 @@ often.
 3. Ticket out, holding up the penguin card and the whale card: "Both swim in the sea. Which is the mammal? Show me the
    clue." (The whale: a blowhole, milk. The penguin has feathers.)
 
-**Got it if:** a real clue (feathers, scales, gills, blowhole, milk), not only "it lives in the sea". Only "it lives in
-the sea"? Put them on the "ask first tomorrow" list.
+**Got it if:** they pick the whale and show a real clue (a blowhole, milk, or no feathers). Only "it is big"? Put them
+on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?).
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?). Tap **Hide middle picture**
+first.
 
 ## Step 11 · Goodbye song
 

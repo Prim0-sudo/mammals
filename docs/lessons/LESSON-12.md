@@ -193,7 +193,8 @@ home.
 
 Tap **Continue**. Vote standing (**Class vote card**) for four questions, then straight to step 13.
 
-- The safety questions (a seal pup alone on the beach, a field of cows): "Why should we stay back?" "Who do we tell?"
+- After the four, ask these yourself: "A seal pup is alone on the beach. Who do we tell?" (a grown-up) "There are cows in
+  the field. Why should we stay back?" (they are big, and a mother protects her calf)
 
 **Look for:** children answering with a habitat word and giving a reason.
 
@@ -210,7 +211,8 @@ Tap **Continue**. Vote standing (**Class vote card**) for four questions, then s
 
 **Look for:** children answering with a home word and naming who lives there.
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 3's words (Homes and habitats).
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 3's words (Homes and habitats). Tap **Hide middle
+picture** first.
 
 ## Step 13 · Remember the seasons
 
@@ -219,10 +221,10 @@ Tap **Continue**. Vote standing (**Class vote card**) for four questions, then s
 1. Back to our question: "What do mammals do when the seasons change?" Say the seasons in order with the moves, then
    faster. Children show one: grow like a lamb, hide a nut, curl up like a hedgehog.
 2. Partner tell: one names a season; the other says what a mammal does then.
-3. Ticket out, holding up the four season cards in a muddle: "Show me winter. What does a hedgehog do then?" (Tricky
-   item: "Point to the season a squirrel hides nuts.")
+3. Ticket out, holding up the four season cards in a muddle: "Point to winter. Show me what a hedgehog does then."
+   (It curls up and sleeps.) Tricky item: "Point to the season a squirrel hides nuts." (autumn)
 
-**Got it if:** they say the seasons in order and one thing mammals do in winter. Mixing up pond, lake and ocean? Put
+**Got it if:** they point to winter and curl up to sleep. Pointing to another season? Put
 them on the "ask first tomorrow" list.
 
 **Swap:** hold up the four season flashcards in a muddle. Children put them in order and do each move.
@@ -244,7 +246,7 @@ them on the "ask first tomorrow" list.
 
 ## Checking understanding
 
-The ticket out in step 13. A child who names the seasons in order and says one thing mammals do in winter has met
+The ticket out in step 13. A child who points to winter and shows the hedgehog's long sleep has met
 objective 1. Children on the "ask first tomorrow" list answer first in Lesson 13's recall.
 
 **Next lesson's recall:** Lesson 13 starts with Knowledge & Safety > Habitats & Seasons (Class vote card) on the

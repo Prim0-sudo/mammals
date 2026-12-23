@@ -190,13 +190,14 @@ first letter and say its sound. Then: "Who eats this?"
    gulp krill. "And what does every mammal need?" (water)
 2. Slides 86 and 87 ("What does a cow eat?" and "Where does a dugong find seagrass to eat?") with the Class vote card.
 3. Partner tell: one animal and its food.
-4. Ticket out, holding up the rabbit, lion and cow cards: "A rabbit, a lion, a cow. Point to the one that eats only
-   plants."
+4. Ticket out, holding up the rabbit, lion and cow cards: "A rabbit, a lion, a cow. Point to one that eats only plants,
+   munch like it and whisper what it eats." (grass, leaves)
 
 **Got it if:** the child points to the rabbit or the cow (both eat only plants) and not the lion. Pointing at the lion?
 Ask "What does a lion eat?" and put them on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words.
+**Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words. Tap **Hide middle
+picture** first.
 
 ## Step 12 · Goodbye song
 

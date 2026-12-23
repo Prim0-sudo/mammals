@@ -72,8 +72,8 @@ from it. After each answer: "How do you know?"
 **Look for:** children using the group names (bird, reptile, amphibian) and the clue words (feathers, scales, damp
 skin).
 
-**Swap:** hold up the Other Animals flashcards from house sparrow to fire salamander. Children call out the name, then
-show thumbs down for "not a mammal" and say the clue.
+**Swap:** hold up the Other Animals flashcards from house sparrow to fire salamander. Children call out the name, do
+its move and say one clue (feathers, scales or damp skin).
 
 ## Step 3 · Picture Pick: Bats
 
@@ -151,8 +151,10 @@ Group the actions:
   - Jellyfish: "It is soft and see-through, and it can sting, even on the sand. Do we touch one on the beach?" (No:
     leave it and tell a grown-up.)
 
-After each group: "Is it a mammal? How do you know?" (Gills; six or eight legs; a shell; no fur, and no milk for the
-babies.) Moon jellyfish ends the group: the class has met all 32 Other Animals words.
+After each group: "How are they not like a mammal?" (Gills; six or eight legs; a shell; no fur, and no milk for the
+babies.) Then a trick call: "Whale!" (a mammal) "Shark!" (not a mammal) "Seal!" (a mammal)
+
+Moon jellyfish ends the group: the class has met all 32 Other Animals words.
 
 **Look for:** children giving a "not a mammal" clue for each group, and knowing a spider is not an insect.
 
@@ -164,12 +166,12 @@ safe action for the bee and the jellyfish.
 
 **Purpose:** use the clues to sort mammals and lookalikes.
 
-1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words). Say: "Careful, some are tricky. Tell me the clue
-   before you tap."
+1. Open step 7 (Activities > Sort It > Mammal or not?, 10 words): five mammals and five animals that look like them,
+   mixed up. Say: "Careful, these are tricky. Tell me the clue before you tap."
 2. For each word: reach up tall for "mammal", arms out wide for "not". Whisper, then 3-2-1 show. A child says the
    clue, then taps.
 3. Help children use the clue words: fur, feathers, scales, gills, eggs, milk, breathes air.
-4. Then the lookalike pairs, one at a time: dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal
+4. Then say the lookalike pairs, one at a time: dolphin and shark, bat and owl, platypus and duck, whale and salmon, seal
    and penguin. "Which one is the mammal? What is the clue?"
 
 **Look for:** children who are not fooled by where an animal lives or whether it flies.
@@ -206,7 +208,7 @@ Which?"
 **Purpose:** a short Knowledge round to close topic 5, Mammal or not?
 
 **Class vote card.** Tap **Continue**: the card carries on from the warm-up, so the questions are new today. After
-each answer, a challenge: "Is that animal a mammal? How do you know?" The app keeps the place for Lesson 18.
+each answer, a challenge: "How is that animal not like a mammal?" The app keeps the place for Lesson 18.
 
 **Look for:** children answering the questions on today's animals (fish breathe with gills; a spider has eight legs).
 
@@ -228,8 +230,8 @@ each answer, a challenge: "Is that animal a mammal? How do you know?" The app ke
 **Got it if:** the child picks the bat, spreads a hand and gives a second clue (fur, milk, teeth), not "it flies, so
 it is a bird". Not yet? Add them to the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?): the class hears a word
-and a child picks its picture.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 5's words (Mammal or not?). Tap **Hide middle picture**
+first. The class hears a word and a child picks its picture.
 
 ## Step 12 · Goodbye song
 
@@ -281,7 +283,7 @@ card) on the fish, minibeasts and sea animals taught in step 6 (roach to moon je
 | 4 | `{ deck: "bat-bird", slide: 0 }` · swap: `{ video: "bat-or-bird" }` |
 | 5 | `{ song: "theme-3" }` |
 | 6 | `{ words: "neighbours", family: "all" }` · swap: `{ deck: "full", slide: 125 }` |
-| 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10 }` · swap: `{ game: "checkup", level: "hard" }` |
+| 7 | `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { collection: "lookalikes" } }` · swap: `{ game: "checkup", level: "hard" }` |
 | 8 | `{ song: "theme-4" }` |
 | 9 | `{ phonics: "sight", week: 4 }` · swap: `{ phonics: "families", item: "short-o" }` |
 | 10 | `{ knowledge: "neighbours" }` · swap: `{ deck: "full", slide: 129 }` |

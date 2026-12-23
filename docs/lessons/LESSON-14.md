@@ -187,7 +187,7 @@ muddle; arms still for glide, flap for fly.
 3. Ticket out: "Show me how a bat moves. Is that gliding or flying?" Tricky item: "Show me an otter at the surface.
    Why must it come up?" (to breathe air)
 
-**Got it if:** "An otter (or a dolphin) comes up to breathe air", and flapping arms for the bat. Mixing up dive and
+**Got it if:** "The otter comes up to breathe air", and flapping arms for the bat. Mixing up dive and
 float? Put them on the "ask first tomorrow" list.
 
 **Swap:** Sort It > Body part or movement?, 10 words. The class does the movement or points to the body part before a
@@ -209,8 +209,8 @@ child taps.
 
 ## Checking understanding
 
-The ticket out in step 11. A child who says an otter or a dolphin comes up to breathe air has met objective 2; a
-child who shows still arms for glide and flapping for fly has met objective 3. Children on the "ask first tomorrow"
+The ticket out in step 11. A child who says the otter comes up to breathe air has met objective 2; a
+child who flaps for the bat and says it is flying, not gliding, has met objective 3. Children on the "ask first tomorrow"
 list answer first in Lesson 15's recall.
 
 **Next lesson's recall:** Lesson 15 starts with Knowledge & Safety > On the Move (Continue, Class vote card) on the

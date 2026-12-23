@@ -153,18 +153,19 @@ one at a time.
 
 **Purpose:** look closely, like a watcher, to name an animal from only part of the picture.
 
-1. Open step 7. The button shows only Lesson 6's words (Be an animal watcher), 10 of them. Choose **Silhouette** (like
-   spotting an animal at dusk) or **Mosaic**, and the shorter or longer timer.
-2. As the picture appears bit by bit, children whisper ideas to a partner, like watchers in a hide. Then a child taps
-   one of the four choices.
+1. Open step 7. It opens on the first of 10 pictures from Lesson 6's words (Be an animal watcher). At the top, set
+   **Reveal** to **Mosaic** and pick a **Time**. For a whole animal you can choose **Silhouette** instead, like
+   spotting it at dusk: the outline shows at once, so just tap **Guess**.
+2. Tap **Start reveal**. As the picture appears bit by bit, children whisper ideas to a partner, like watchers in a
+   hide. Tap **Guess**, read the three words aloud, pointing to each, and a child taps one.
 3. After each animal: "Where might we see this animal? How would we watch it kindly?" (A red fox at dusk, from a
    window. A seal on the beach, from far back with a grown-up.)
 4. Praise good looking: "You spotted its ears first. That is what a real watcher does."
 
 **Look for:** children naming the part they spotted ("I saw the stripes on its face, so it is a badger").
 
-**Swap:** Which One Is It?, 10 words. The button shows only Lesson 6's words: the class hears a word and a child picks
-its picture.
+**Swap:** Which One Is It?, 10 words. The button shows only Lesson 6's words. Tap **Hide middle picture** first. The class
+hears a word and a child picks its picture.
 
 ## Step 8 · Song break
 

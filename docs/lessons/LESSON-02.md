@@ -154,16 +154,16 @@ the part, then you uncover it.
 
 **Purpose:** use close looking to recognise a body part from a piece of the picture.
 
-1. Open step 8 (Activities > Detective). The button shows only Lesson 1's words: whole animals and body parts.
-   Choose **Mosaic** and the longest time.
-2. As the picture is revealed: "What can you see so far? Fur or skin? A paw or a hoof?" Children whisper a guess to a
-   partner before a child taps one of the four choices.
+1. Open step 8. It opens Activities > Detective on the first of 10 pictures, from Lesson 1's words: whole animals and
+   body parts. At the top, set **Reveal** to **Mosaic** and **Time** to **60 seconds**.
+2. Tap **Start reveal** to uncover the picture: "What can you see so far? Fur or skin? A paw or a hoof?" Children
+   whisper a guess to a partner. Tap **Guess**, read the three words aloud, pointing to each, and a child taps one.
 3. When the answer shows: "Which part of the animal gave it away?" ("I saw the stripes." "I saw the hoof.")
 
 **Look for:** children naming the body part that gave it away, and praising a good reason more than a right name.
 
-**Swap:** Which One Is It?, 10 words, with the same Bodies Up Close words: the class hears a word and a child picks its
-picture.
+**Swap:** Which One Is It?, 10 words, with the same Bodies Up Close words. Tap **Hide middle picture** first. The
+class hears a word and a child picks its picture.
 
 ## Step 9 · Song break
 

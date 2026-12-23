@@ -184,10 +184,11 @@ audio; that is fine. Then:
 3. Ticket out, take-home sheet in hand: "A pet rabbit and a wild rabbit. Whisper where each one sleeps." (a hutch; a
    burrow or warren)
 
-**Got it if:** "A pet rabbit lives in a hutch; a wild rabbit lives in a warren." Only one half? Put them on the "ask
+**Got it if:** "A pet rabbit lives in a hutch; a wild rabbit lives in a burrow or warren." Only one half? Put them on the "ask
 first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words.
+**Swap:** Which One Is It?, 10 words; the button shows only the Homes & Shelters words. Tap **Hide middle
+picture** first.
 
 ## Step 11 · Goodbye song
 

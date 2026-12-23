@@ -152,7 +152,8 @@ Calm-down breath: everyone stands still, takes one big breath, and sits.
 
 **Purpose:** recognise the movement words when they hear them.
 
-1. The button shows only Lesson 4's words (Moving and staying safe), 10 of them.
+1. The button shows only Lesson 4's words (Moving and staying safe), 10 of them. Tap **Hide middle picture** first: it
+   shows the answer.
 2. The app says a word. Before anyone taps, the class does the movement (or points to the body part for paw, hoof,
    tail). A child taps the picture: "How did you know?"
 3. Lesson 15 words (sniff, hide, howl): "This one is for Lesson 15. Guess what it means from the picture."

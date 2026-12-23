@@ -130,7 +130,8 @@ out loud.
 
 **Look for:** children naming the clue that decided it ("It has feathers, so it is not a mammal").
 
-**Swap:** Sort It > Mammal or not?, 10 words. A child taps the answer; the class says the clue.
+**Swap:** Sort It > Mammal or not?, 10 words: five mammals and five lookalikes, mixed up. A child taps the answer; the
+class says the clue.
 
 ## Step 7 · Song break
 
@@ -160,7 +161,8 @@ end?"
 **Got it if:** the child picks the cat and touches its fur (or says "its babies drink milk"). Pointing at the penguin's
 breathing? Not yet: a penguin breathes air too. Put them on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words: the class hears a word and a child picks its picture.
+**Swap:** Which One Is It?, 10 words. Tap **Hide middle picture** first. The class hears a word and a child picks its
+picture.
 
 ## Step 10 · Goodbye song
 
@@ -207,7 +209,7 @@ taught in step 5.
 | 3 | `{ mode: "wheel", group: "mammals", family: "cats" }` · swap: `{ media: "flashcards", scope: "mammals" }` |
 | 4 | `{ song: "theme-1" }` |
 | 5 | `{ words: "body" }` · swap: `{ video: "what-is-a-mammal" }` |
-| 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10 }` |
+| 6 | `{ game: "checkup", level: "easy" }` · swap: `{ mode: "sort", rule: "mammal-or-not", count: 10, scope: { collection: "lookalikes" } }` |
 | 7 | `{ song: "theme-2" }` |
 | 8 | `{ phonics: "sight", week: 1 }` · swap: `{ wordplay: 1 }` |
 | 9 | `{ deck: "intro", slide: 15 }` · swap: `{ mode: "identify", count: 10, scope: { lesson: "mammals" } }` |

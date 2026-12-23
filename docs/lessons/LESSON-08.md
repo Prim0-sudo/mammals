@@ -65,7 +65,7 @@ krill, water).
 
 - Stuck? "What do cows munch all day long?" "What does a giraffe reach with its long neck?" "Does seagrass grow in
   the sea, or on a mountain?"
-- The hedgehog question says never give a hedgehog milk. Stop on it: "Why not?" (it makes them ill)
+- Before you sit, say it yourself: "Never give a hedgehog milk. Why not?" (it makes them ill)
 - Step 10 opens a different Knowledge card, so the app will not keep today's place here. That is fine: Lesson 9 plays
   Food & Feeding again. End with munch grass, stretch for a leaf, lap water, and sit.
 
@@ -200,12 +200,13 @@ and its mother.
 1. Back to our question: "Who eats what?" Children show it: munch for a plant-eater, bite for a meat-eater, both for
    an omnivore. "A cow?" "A lion?" "A bear?"
 2. Partner tell: one plant-eater and one meat-eater.
-3. Ticket out: "A fox, a rabbit and a bear. Show me the predator with your claws. Which one eats plants AND meat?"
+3. Ticket out: "A lion, a rabbit and a bear. Show me the predator with your claws. Which one eats plants AND meat?"
 
-**Got it if:** predator: the child names the fox (or the bear), not the rabbit. Diet: the child names the bear as the
+**Got it if:** predator: the child names the lion (or the bear), not the rabbit. Diet: the child names the bear as the
 one that eats both. Mark the two parts separately; a child with only one goes on the "ask first tomorrow" list.
 
-**Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words.
+**Swap:** Which One Is It?, 10 words; the button shows only the Food & Feeding words. Tap **Hide middle
+picture** first.
 
 ## Step 12 · Goodbye song
 
@@ -224,7 +225,7 @@ one that eats both. Mark the two parts separately; a child with only one goes on
 
 ## Checking understanding
 
-The ticket out in step 11, marked in two parts. Naming the fox as the predator meets objective 3; naming the bear as
+The ticket out in step 11, marked in two parts. Naming the lion as the predator meets objective 3; naming the bear as
 the one that eats both, or sorting a cow as a plant-eater with a reason, meets objective 2. Watch the actions in step 6
 for objective 1. Children on the "ask first tomorrow" list answer first in Lesson 9's recall.
 
