@@ -272,12 +272,16 @@ export class LessonPlayer {
   begin(step, route) {
     const game = this.game;
     this.step = { ...step, route };
-    if (route.scope) {
-      // The step's own selection, without touching the class's saved selection or rounds.
+    const all = normaliseScope({}), picked = Object.keys(all).some((k) => game.scope[k] !== all[k]);
+    if (route.scope || picked) {
+      // The step's own selection, without touching the class's saved selection or rounds. A step with none
+      // plays every word: a selection left on in Settings could empty it (23 Dec 2026).
       this.step.scope = game.scope;
       this.step.rounds = { ...game.progress.data.rounds };
+      this.step.learn = { ...game.progress.data.learn };
       if (route.mode) delete game.progress.data.rounds[route.mode];
-      game.scope = normaliseScope(route.scope);
+      if (picked) game.progress.data.learn = {};
+      game.scope = normaliseScope(route.scope || {});
     }
     try { openRoute(game, route); } catch (e) { console.error("Lesson step could not open", route, e); }
     this.bar();
@@ -292,6 +296,7 @@ export class LessonPlayer {
       game.returnUnplayed?.();
       game.scope = step.scope;
       game.progress.data.rounds = step.rounds;
+      game.progress.data.learn = step.learn;
       game.progress.write();
     }
     document.querySelector(".lesson-bar")?.remove();
@@ -460,7 +465,8 @@ function openMode(game, r) {
     case "flip":
       if (!group || group === "all") { game.clean(); s.category = "all"; s.flipMixed = true; game.flipCountSetup(); }
       else game.chooseCategory(group);
-      if (r.count) return game.startFlip(r.count);
+      // A small family or group plays all its words, not a board it cannot fill.
+      if (r.count) return game.startFlip(Math.min(r.count, game.sessionPool().length));
       return;
     case "identify":
       if (group && group !== "all") { s.category = group; game.wordCount(); }
