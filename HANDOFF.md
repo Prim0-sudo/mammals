@@ -1,5 +1,15 @@
 # Continue here — 9 December 2026
 
+NEXT: nothing left here for the sister-fixes job; next is this app's debloat, when its turn comes.
+
+MAMMALS DONE (23 Dec 2026): last commit d09fd689. Committed on this PC only, NOT pushed. Brought over from Birds:
+- A selection left on in Settings no longer empties a lesson step (`begin` in lesson-player.js).
+- With a selection on, Flip lists only groups that can be played (`categories` in game-engine.js).
+- `tests/browser.html` on the preview server: 29 checks, opens every step of all 20 lessons.
+- Lesson plans: Hide middle picture, Start reveal and Guess, no waiting for a quiz question, no same-answer runs, tickets out. PDFs rebuilt.
+- Not copied: the new Worksheets screen and the one-page crafts (they wait for the owner).
+- Left as found, not from this job: .claude/launch.json (modified).
+
 ## Lesson plans rewritten for flow (19 Dec 2026, owner: "good, not good enough")
 
 All 20 lessons rewritten from docs/lessons/REVIEW-2026-12-19.md: shared routine cards in LESSON-FRAME.md (Hello and
