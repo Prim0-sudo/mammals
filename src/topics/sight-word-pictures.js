@@ -63,7 +63,7 @@ export const familyPictures = {
   block: phonics("block"),
   bug: phonics("bug"),
   cap: phonics("cap"),
-  doll: phonics("doll"),
+  stroll: vocab("walk"),
   fig: phonics("fig"),
   hen: phonics("hen"),
   hug: phonics("hug"),

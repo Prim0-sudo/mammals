@@ -59,7 +59,7 @@ test("Literacy pack: the menus still have Weekly sight words and Word Play, and 
   assert.ok(topic.menu.tiles.some((t) => t.id === "wordplay" && t.label === "Word Play"));
   assert.equal(wordPlaySheetsPack.weeks.length, 36);
   for (const sheet of [wordPlaySheetsPack, ...wordPlaySheetsPack.weeks]) {
-    // A browser keeps the vendor/literacy/v1/ address; Node follows the link to the pack's release/ folder.
+    // A browser keeps the vendor/literacy/v3/ address; Node follows the link to the pack's release/ folder.
     assert.match(sheet.path, new RegExp(`/(?:vendor/literacy/${lock.release}|ludimi-literacy/release)/sheets/word-play/word-play-[a-z0-9-]+\\.pdf$`), sheet.path);
     assert.ok(fs.existsSync(new URL(sheet.path)), sheet.path);
   }

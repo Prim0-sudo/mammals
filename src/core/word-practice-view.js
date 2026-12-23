@@ -62,7 +62,7 @@ export class WordPracticeView {
       return;
     }
     let index = pool.findIndex((w) => w.id === this.state.id);
-    if (index < 0) index = 0;
+    if (index < 0) index = Math.max(0, pool.findIndex((w) => w.name.toLocaleLowerCase("en-GB") === query)); // "hop" before "grasshopper"
     const item = pool[index];
     this.state.id = item.id;
     this.card.append(el("p", "phonics-word-position", `${this.kind === "reading" ? "Sentence" : "Word"} ${index + 1} of ${pool.length}`));

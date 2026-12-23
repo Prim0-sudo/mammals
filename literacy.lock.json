@@ -1,7 +1,7 @@
 {
   "major": 1,
-  "release": "v2",
+  "release": "v3",
   "repo": "Prim0-sudo/ludimi-literacy",
-  "commit": "8158c3affe691a79cc7468e8cdc21546e0ca7522",
-  "manifestSha256": "b6b9d7b949cdf6b3cd5180a65a67903492b0a0979b8dda11c2f660dde416e1e7"
+  "commit": "c92cb4de08fa43b27d6c96c4fd30acce0a5570bd",
+  "manifestSha256": "dfc2af141d63884ee250734612080f277bf36a01769e923c1612daecbccde090"
 }

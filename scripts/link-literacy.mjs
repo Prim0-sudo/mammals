@@ -1,5 +1,5 @@
 // Links the shared literacy pack into vendor/literacy/ for npm start, npm test and npm run check:
-//   vendor/literacy/v1     -> <ludimi-literacy>/release
+//   vendor/literacy/v3     -> <ludimi-literacy>/release
 //   vendor/literacy/assets -> <ludimi-literacy>/assets
 // The pack is found at LUDIMI_LITERACY, or as a ludimi-literacy folder beside this repo or beside any
 // folder above it (so a worktree under .claude/worktrees finds it too). vendor/ is not committed and

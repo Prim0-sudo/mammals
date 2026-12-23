@@ -1,6 +1,6 @@
 # Mammal Discovery Club: content inventory for lesson writers
 
-Read from the code on 9 December 2026 (branch main, commit b647c66; shared literacy pack v2, commit 8158c3a).
+Read from the code on 9 December 2026 (branch main, commit b647c66; shared literacy pack v3, commit 8158c3a).
 Lesson writers may use only what is listed here. Every id is the one the code uses. "Minutes" are rough
 class estimates (slides about 1 min a slide; videos use the real file length; games 8 to 15 min).
 Where the code does not say something, this file says "not tagged" or "not checked" rather than guessing.
@@ -411,7 +411,7 @@ Note: "Sound families" (phonemes, 49) is different from the weekly **word family
 | 16 | 9 | if, best, your, very, much, three, their, own, time | -ap: lap, map, tap, cap |
 | 17 | 9 | live, love, friend, today, when, next, old, does, because | -en: ten, men, hen, den |
 | 18 | 9 | every, day, been, before, find, father, door, Mr, Mrs | -ick: sick, lick, pick, wick |
-| 19 | 12 | fast, along, too, nice, bring, always, call, another, wish, could, would, morning | -oll: doll, roll, toll, troll |
+| 19 | 12 | fast, along, too, nice, bring, always, call, another, wish, could, would, morning | -oll: roll, toll, troll, stroll |
 | 20 | 11 | were, think, hope, send, many, buy, blue, never, did, just, right | -uck: buck, luck, tuck, duck |
 | 21 | 11 | place, present, holiday, road, cream, rain, woods, back, first, new, over | -ack: sack, rack, pack, Jack |
 | 22 | 11 | long, came, last, week, head, night, made, went, once, open, black | -ell: bell, sell, tell, well |

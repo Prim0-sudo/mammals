@@ -2,13 +2,13 @@
 export const sightSheetsPack = {
   "title": "Take-home sight words",
   "path": "assets/printables/sight-words/sight-words-all-a4-v2.pdf",
-  "bytes": 6565074,
+  "bytes": 6563854,
   "pageCount": 36,
   "pages": 91,
   "compactPath": "assets/printables/sight-words/sight-words-all-compact-a4-v2.pdf",
-  "compactBytes": 6446139,
+  "compactBytes": 6444917,
   "a5Path": "assets/printables/sight-words/sight-words-all-compact-a5-v2.pdf",
-  "a5Bytes": 9516986,
+  "a5Bytes": 9517388,
   "weeks": [
     {
       "week": 1,
@@ -157,10 +157,10 @@ export const sightSheetsPack = {
     {
       "week": 19,
       "path": "assets/printables/sight-words/sight-words-week-19-a4-v2.pdf",
-      "bytes": 308553,
+      "bytes": 307333,
       "pages": 3,
       "compactPath": "assets/printables/sight-words/sight-words-week-19-compact-a4-v2.pdf",
-      "compactBytes": 304673
+      "compactBytes": 303451
     },
     {
       "week": 20,
