@@ -187,6 +187,8 @@
   #app .home-grid { flex: none; grid-auto-rows: auto; padding-bottom: 12px; }
   #app .home-tile .tile-art { flex: none; height: 92px; }
   #app .home-tile strong { min-height: 2.4em; padding: 4px 6px; font-size: 15px; }
+  /* Activities tiles are stretched to fill the screen, so the picture takes the spare height, not the space under the name. */
+  #app .folder-grid .home-tile .tile-art { flex: 1 1 0; height: auto; min-height: 92px; }
 }
 
 /* Media, one shape for every control (checker flags, 21 Nov): video Download and captions buttons
