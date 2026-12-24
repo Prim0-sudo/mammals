@@ -143,6 +143,7 @@ class Confetti {
   fire(count, { from, gold = false, reduced = false, sound } = {}) {
     const tier = count >= 100 ? "finale" : count > 40 ? "cheer" : "pop";
     if (reduced && tier === "pop") return;
+    if (this.canvas && !this.canvas.isConnected) this.stop();
     if (!this.ensureCanvas()) return;
     if (this.W !== window.innerWidth || this.H !== window.innerHeight) this.size();
     const at = this.origin(from);
@@ -175,7 +176,9 @@ class Confetti {
   }
 
   frame(dt) {
-    if (!this.ensureCanvas()) return this.stop();
+    // Leaving a screen clears the effects layer, canvas and all: the burst ends there. (It used to make
+    // a new canvas here, so the old pieces went on falling over the next screen.)
+    if (!this.canvas?.isConnected) return this.stop();
     dt = clamp(dt || 0, 0, 1 / 20);
     const { ctx, W, H, k } = this;
     ctx.clearRect(0, 0, W, H);
