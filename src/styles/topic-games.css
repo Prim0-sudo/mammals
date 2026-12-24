@@ -288,8 +288,9 @@
 @media (max-width: 500px) {
   #app .ig-card.is-playing { padding: 8px; border-radius: 22px; }
   #app .ig-intro { font-size: 16px; }
-  #app .ig-level-grid { grid-auto-rows: minmax(0, 1fr); }
-  #app .ig-level { grid-template-columns: 90px 1fr !important; }
+  #app .ig-levels { flex: 1 0 auto; }
+  #app .ig-level-grid { flex: 1 0 auto; grid-auto-rows: minmax(max-content, 1fr); }
+  #app .ig-level { grid-template-columns: 90px 1fr !important; padding-block: 8px; gap: 2px 6px; }
   .ig-level__art { grid-row: 1 / span 3; width: 84px; height: 76px; }
   #app .ig-level .ig-level__note { text-align: left; font-size: 16px; }
   .ig-stage { border-radius: 18px; border-width: 3px; }

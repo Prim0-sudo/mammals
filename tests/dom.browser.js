@@ -7,6 +7,7 @@ import { getSkin } from "../src/core/skins/index.js";
 import { eligible } from "../src/core/logic.js";
 import { sortingRules, sortingGroup, sortingPool } from "../src/topics/sorting.js";
 import { familyById } from "../src/topics/families.js";
+import { openRoute } from "../src/core/lesson-player.js";
 const familyMembers = (id) => familyById(id).members;
 const eligibleCount = (mode) => eligible(topic, mode).length;
 // Mammals: groups with no words yet are "Coming soon" cards (topic.showEmptyGroups), not choices.
@@ -127,6 +128,16 @@ await test("Back restores focus to selected category; Escape exits picker", () =
     new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
   );
   assert(game.state.screen === "menu", "Escape failed");
+});
+await test("A lesson's Detective step deals only its own group; the setup screen plays the whole topic", () => {
+  const group = topic.categories.find((c) => c.id !== topic.categories[0].id && game.pool("detective").filter((i) => i.categoryId === c.id).length >= 3).id; // body parts never hide in Detective
+  openRoute(game, { mode: "detective", group, count: 10 });
+  assert(game.state.items.length && game.state.items.every((i) => i.categoryId === group), "The Detective step dealt another group's word");
+  game.menu();
+  game.start("detective");
+  click('[data-action="detective-begin"]');
+  assert(game.sessionPool().some((i) => i.categoryId !== group), "Detective from its own menu should play every group");
+  game.menu();
 });
 await test("Sort It: a saved round with a word the sort no longer asks starts afresh", () => {
   const rule = sortingRules[0], placed = topic.items.find((i) => sortingGroup(rule, i)), stray = topic.items.find((i) => !sortingGroup(rule, i));

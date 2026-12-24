@@ -460,7 +460,7 @@ function openMode(game, r) {
       game.chooseSortRule(r.rule);
       break;
     case "detective":
-      game.beginDetective(r.reveal || game.detectiveSettings.kind || "mosaic", game.detectiveSettings.duration);
+      game.beginDetective(r.reveal || game.detectiveSettings.kind || "mosaic", game.detectiveSettings.duration, group || "all");
       break;
     case "flip":
       if (!group || group === "all") { game.clean(); s.category = "all"; s.flipMixed = true; game.flipCountSetup(); }

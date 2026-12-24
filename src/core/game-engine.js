@@ -963,7 +963,9 @@ export class GameEngine {
     const s = this.state,
       pool = this.pool(s.mode);
     if (s.mode === "sort") return sortingPool(sortingRule(s.category), pool);
-    if (s.mode === "detective") return s.category === "outline" ? pool.filter(canSilhouette) : pool;
+    if (s.mode === "detective" && s.category === "outline") return pool.filter(canSilhouette);
+    // Body parts never hide in Detective, so a group with nothing left to hide plays the whole set.
+    if (s.mode === "detective" && pool.filter((i) => inPick(i, s.category)).length < 3) return pool;
     if (s.category?.startsWith("pick:")) return flipPick(s.category, pool);
     return s.category && s.category !== "all" ? pool.filter((i) => inPick(i, s.category)) : pool;
   }
@@ -1328,10 +1330,11 @@ export class GameEngine {
     this.bind("detective-begin", () => this.beginDetective(kind.value, Number(duration.value)));
     this.focus();
   }
-  beginDetective(kind, duration) {
+  // category: a group or family from a lesson step; the setup screen always plays the whole set.
+  beginDetective(kind, duration, category = "all") {
     this.clean();
     this.detectiveSettings = { kind, duration };
-    this.state.category = kind === "silhouette" ? "outline" : "all";
+    this.state.category = kind === "silhouette" ? "outline" : category;
     this.wordCount();
   }
   detective(item) {
