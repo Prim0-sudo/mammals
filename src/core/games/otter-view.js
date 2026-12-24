@@ -392,7 +392,7 @@ export class View extends TopicGameView {
         r.bestCombo > 1 ? `Best dive combo: ×${r.bestCombo}.` : "Tip: catch more than one fish on the same dive to build a combo.",
       ],
       best: isBest,
-      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level]} points`,
+      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level] || 0} points`,
     });
   }
 

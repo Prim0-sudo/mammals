@@ -388,7 +388,7 @@ export class View extends TopicGameView {
         "Bats are nocturnal. They hunt in the dark by listening, then sleep in their roost by day.",
       ],
       best: isBest,
-      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level]} points`,
+      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level] || 0} points`,
     });
   }
 

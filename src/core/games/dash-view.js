@@ -404,7 +404,7 @@ export class View extends TopicGameView {
       stars: got,
       lines: [`You collected ${r.leaves} ${r.leaves === 1 ? "leaf" : "leaves"} and scored ${r.points} points.`, hid],
       best: isBest,
-      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level]} points`,
+      bestLine: isBest ? "New best for this level!" : `Best: ${this.game.gameBest(this.meta.id)[this.level] || 0} points`,
     });
   }
 
