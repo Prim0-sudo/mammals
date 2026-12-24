@@ -290,8 +290,10 @@ export class View extends TopicGameView {
     mark.textContent = yes ? YES : NO;
     mark.className = `cu-stamp is-on ${yes ? "is-yes" : "is-no"}`;
     this.game.audio.tone(880);
-    this.say(stampLine(v, this.name(v.id)));
-    this.game.audio.say(stampLine(v, this.name(v.id)));
+    // Hard: breathing air does not settle it (birds and frogs do too), so a right stamp after that still hears what does.
+    const line = this.mode === "one" && this.done.has("air") && v.air[0] ? why(v, this.name(v.id)) : stampLine(v, this.name(v.id));
+    this.say(line);
+    this.game.audio.say(line);
     if (!this.reduced) this.fromTo(mark, { scale: 1.8, autoAlpha: 0, rotation: -14 }, { scale: 1, autoAlpha: 1, rotation: -8, duration: 0.35, ease: "back.out(2)" });
     this.after(1500, () => this.leave());
   }
