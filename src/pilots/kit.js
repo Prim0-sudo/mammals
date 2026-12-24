@@ -48,6 +48,7 @@ export class Pilot {
     this.events = new AbortController();
     this.over = false;
     this.slips = 0;
+    this.shaking = new Set();
     this.host.innerHTML = `<div class="pl pl--${this.meta.id}"><div class="pl-dock"><p class="pl-say" role="status" aria-live="polite"></p><span class="pl-count"></span></div><div class="pl-stage"></div><div class="pl-tray" hidden></div></div>`;
     this.frame = this.host.firstElementChild;
     this.sayEl = this.host.querySelector(".pl-say");
@@ -175,7 +176,12 @@ export class Pilot {
   count(text) { this.countEl.textContent = text; }
   good() { this.env.tone(880, 0.14); }
   bad() { this.slips++; this.env.tone(230, 0.16); }
-  shake(node) { this.to(node, { x: "+=9", duration: 0.06, yoyo: true, repeat: 5, ease: "sine.inOut" }); }
+  // One shake at a time, so that quick taps can't push the thing off its place.
+  shake(node) {
+    if (this.reduced || this.shaking.has(node)) return;
+    this.shaking.add(node);
+    this.to(node, { x: "+=9", duration: 0.06, yoyo: true, repeat: 5, ease: "sine.inOut", onComplete: () => this.shaking.delete(node) });
+  }
   sparkle(x, y, colour = "#ffd84d", n = 9) {
     if (this.reduced) return;
     for (let i = 0; i < n; i++) {
@@ -190,6 +196,7 @@ export class Pilot {
     const wrap = document.createElement("div");
     wrap.className = "pl-end";
     wrap.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p class="pl-stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}<span>${"★".repeat(3 - stars)}</span></p>${lines.map((l) => `<p>${esc(l)}</p>`).join("")}<div class="pl-end__row"><button type="button" class="pl-button" data-again>Play again</button><button type="button" class="pl-button pl-button--plain" data-leave>New ideas</button></div></section>`;
+    for (const el of this.frame.children) el.inert = true;
     this.frame.append(wrap);
     wrap.querySelector("[data-again]").onclick = () => { this.start(); this.enter(); };
     wrap.querySelector("[data-leave]").onclick = () => this.env.leave();
