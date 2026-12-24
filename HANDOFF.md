@@ -1,5 +1,13 @@
 # Continue here — 9 December 2026
 
+SHARED FAULTS FIXED, 24 Dec 2026, morning (on this PC, not pushed), from the list in Reptiles' `docs/SISTER-FIXES-TODO.md`. One commit each. 89 tests, check, 30/30 in the browser.
+- Knowledge & Safety: answers, picture, Hide buttons and Next no longer cover each other on phones and on low, wide screens.
+- Phones: Activities tiles have no white strip; Meet the Words pictures are big enough to see; family pages stay clear of the Play bar.
+- Lessons: the first drawing step opens its own picture. "Spin again" is now "tap Next, then Start again" (LESSON-FRAME too, so every PDF was remade: the routine cards are in each plan).
+- Level cards line up; the basket picture stops short of the tabs; matching families no longer cover the title; a best score of 0 no longer says "undefined".
+- Mammal Games: in the Nursery the baby stands beside its mother with its name on the card; Dash Play again starts clean; confetti stops when you leave; Check-up cards stay put, and on Hard a right stamp says what settles it.
+- Seen, not fixed: Check-up writes names in small letters, so "a nile crocodile" (the `name()` helper in checkup-view.js). Its spoken lines would need recording again.
+
 NEXT: nothing left here for the sister-fixes job; next is this app's debloat, when its turn comes.
 
 LESSON CHECKS, 24 Dec 2026 (on this PC, not pushed): all 20 plans, lessons.js and PDFs updated. 88 tests, check, 29/29 in the browser.
