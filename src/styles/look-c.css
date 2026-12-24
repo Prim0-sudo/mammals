@@ -359,7 +359,7 @@
 }
 /* Phones, Meet the Words groups: the pictures were a sliver high, so each row keeps room for its picture and the panel scrolls. */
 @media (max-width: 500px) {
-  #app .category-grid { grid-auto-rows: 154px; }
+  #app .picker-layout:not(.is-paged) .category-grid { grid-auto-rows: 154px; } /* family pages keep fitting the screen */
   #app .category-card .category-icon { min-height: 64px; }
   #app .category-card .count-pill { min-width: 28px; height: 28px; font-size: 15px; }
 }
