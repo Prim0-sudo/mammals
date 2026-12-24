@@ -11,7 +11,7 @@ import { area, closed, inside, starsFor } from "../src/pilots/net.js";
 
 test("every pilot has a picture the app already has and an id of its own", () => {
   assert.equal(new Set([...PILOTS, ...TOPIC_GAMES].map((g) => g.id)).size, PILOTS.length + TOPIC_GAMES.length);
-  for (const id of [...PILOTS.map((p) => p.image), "nuts"]) assert.ok(existsSync(new URL(`../${topic.items.find((x) => x.id === id)?.image}`, import.meta.url)), id);
+  for (const id of PILOTS.map((p) => p.image)) assert.ok(existsSync(new URL(`../${topic.items.find((x) => x.id === id)?.image}`, import.meta.url)), id);
 });
 test("Beaver Dam: every gap can be filled, and never by one log", () => {
   for (const gap of GAPS) {

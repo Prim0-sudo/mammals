@@ -29,7 +29,7 @@ export class Game extends Pilot {
       s("rect", { x: x - 8, y: 230, width: 16, height: 50, fill: "#7a4a26" }, this.svg);
       s("path", { d: `M${x} ${250 - h}L${x + 52} 250H${x - 52}Z`, fill: "#3f8a4b" }, this.svg);
     }
-    s("rect", { x: LEFT, y: 288, width: STEP * WIDE, height: FLOOR - 288, fill: "#bcdff0" }, this.svg);
+    s("rect", { x: LEFT, y: 288, width: STEP * WIDE, height: FLOOR - 288, fill: "#d8c096" }, this.svg);
     this.water = s("rect", { x: LEFT, y: FLOOR - 26, width: STEP * WIDE, height: 26, fill: "#4aa3dc" }, this.svg);
     s("path", { d: `M0 300Q150 280 ${LEFT} 300V600H0ZM1000 300Q880 280 ${LEFT + STEP * WIDE} 300V600H1000Z`, fill: "#a8733f" }, this.svg);
     s("path", { d: `M0 300Q150 280 ${LEFT} 300V322Q150 302 0 322ZM1000 300Q880 280 ${LEFT + STEP * WIDE} 300V322Q880 302 1000 322Z`, fill: "#6fae4c" }, this.svg);
@@ -38,6 +38,7 @@ export class Game extends Pilot {
     this.beaver = this.group(130, 235);
     this.pic(this.env.art("beaver"), 0, 0, 190, this.beaver);
     this.done = 0;
+    this.changed = false;
     this.round();
   }
   log(n, parent) {
@@ -59,7 +60,7 @@ export class Game extends Pilot {
     this.nodes = this.choices(gap.logs.map((n, i) => ({ n, i, label: `Log ${number(n)} long`, html: `<svg class="pl-log" viewBox="0 0 ${n * STEP} ${HIGH}" style="width:${n * 34}px;height:26px" aria-hidden="true"></svg>` })), (c) => this.put(c.i));
     this.nodes.forEach((el, i) => this.log(gap.logs[i], el.firstElementChild));
     this.refocus();
-    this.say(`This gap is ${number(gap.n)} long. Which logs fill it exactly?`);
+    this.say(`This gap is ${number(gap.n)} steps long. Which logs fill it exactly?`);
   }
   left() { return this.now.n - this.placed.reduce((sum, p) => sum + p.n, 0); }
   put(i) {
@@ -92,6 +93,7 @@ export class Game extends Pilot {
     if (this.busy) return;
     p.g.outer.remove();
     this.placed.splice(this.placed.indexOf(p), 1);
+    this.changed = true;
     this.nodes[p.i].disabled = false;
     let at = LEFT;
     for (const q of this.placed) { this.to(q.g, { x: at, duration: 0.25, ease: "power2.out" }); at += q.n * STEP; }
@@ -111,7 +113,7 @@ export class Game extends Pilot {
     this.sparkle(LEFT + (this.now.n * STEP) / 2, this.y + HIGH / 2);
     this.after(2300, () => {
       this.marks.remove();
-      this.done === GAPS.length ? this.finish({ title: "The dam holds!", lines: ["A beaver's dam makes a deep, still pond, and the beaver builds its home there.", this.slips ? "Count the steps in the gap before you pick." : "Every log fitted first time."] }) : this.round();
+      this.done === GAPS.length ? this.finish({ title: "The dam holds!", lines: ["A beaver's dam makes a deep, still pond, and the beaver builds its home there.", this.slips || this.changed ? "Count the steps in the gap before you pick." : "Every log fitted first time."] }) : this.round();
     });
   }
 }

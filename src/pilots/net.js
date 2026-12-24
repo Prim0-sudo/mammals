@@ -32,7 +32,7 @@ export class Game extends Pilot {
   setup() {
     this.stage.classList.add("is-drawing");
     s("rect", { width: 1000, height: 600, fill: this.gradient("sea", [[0, "#5cc3e8"], [0.5, "#2583b8"], [1, "#0f4a7a"]]) }, this.svg);
-    for (let i = 0; i < 5; i++) s("path", { d: `M${80 + i * 210} 0L${20 + i * 210} 420L${110 + i * 210} 420L${150 + i * 210} 0Z`, fill: "#fff", opacity: 0.08 }, this.svg);
+    for (let i = 0; i < 5; i++) s("path", { d: `M${80 + i * 210} 0L${20 + i * 210} 600L${110 + i * 210} 600L${150 + i * 210} 0Z`, fill: "#fff", opacity: 0.08 }, this.svg);
     s("path", { d: "M0 600V560Q120 530 260 556T560 550T820 556T1000 540V600Z", fill: "#0b355a" }, this.svg);
     this.trailG = s("g", {}, this.svg);
     this.fishG = s("g", {}, this.svg);
@@ -83,7 +83,7 @@ export class Game extends Pilot {
     this.time += dt;
     this.count(`Fish ${this.fed} · ${Math.max(0, Math.ceil(SECONDS - this.time))}s`);
     if (this.time >= SECONDS) {
-      this.finish({ title: "Well fed whale!", stars: starsFor(this.fed), lines: [`The whale caught ${this.fed} fish.`, "Humpback whales really do blow rings of bubbles to trap fish."] });
+      this.finish({ title: this.fed ? "Well fed whale!" : "Hungry whale!", stars: starsFor(this.fed), lines: [this.fed ? `The whale caught ${this.fed} fish.` : "No fish this time. Swim in a ring round a shoal.", "Humpback whales really do blow rings of bubbles to trap fish."] });
       return;
     }
     const w = this.w, kx = (this.keys.has("ArrowRight") ? 1 : 0) - (this.keys.has("ArrowLeft") ? 1 : 0), ky = (this.keys.has("ArrowDown") ? 1 : 0) - (this.keys.has("ArrowUp") ? 1 : 0);

@@ -100,7 +100,9 @@ export class Game extends Pilot {
   }
   nut(spot) {
     const g = this.group(40, 0, spot.node);
-    this.pic(this.env.art("nuts"), 0, 0, 74, g);
+    s("path", { d: "M0 24C-20 20 -26 2 -22 -10H22C26 2 20 20 0 24Z", fill: "#c98a45", stroke: "#6b3d17", "stroke-width": 4, "stroke-linejoin": "round" }, g);
+    s("path", { d: "M-26 -8Q-24 -28 0 -28T26 -8Q0 0 -26 -8ZM0 -28V-36", fill: "#8a5a30", stroke: "#6b3d17", "stroke-width": 4, "stroke-linejoin": "round" }, g);
+    s("path", { d: "M-10 2Q-10 10 -5 15", stroke: "#f0c48c", "stroke-width": 4, "stroke-linecap": "round", fill: "none" }, g);
     this.from(g, { y: -40, duration: 0.3, ease: "power2.in" });
     return g;
   }
@@ -112,7 +114,7 @@ export class Game extends Pilot {
     this.slips++;
     this.turn++;
     this.finding = false;
-    this.spots.forEach((p) => { this.off(p.node); this.to([p.drift, p.cap], { opacity: 0, duration: 0.4 }); });
+    this.spots.forEach((p) => { p.drift.setAttribute("rx", 50); this.off(p.node); this.to([p.drift, p.cap], { opacity: 0, duration: 0.4 }); });
     this.to(this.snow, { opacity: 0, duration: 0.4 });
     this.watch();
   }

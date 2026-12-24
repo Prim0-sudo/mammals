@@ -146,6 +146,11 @@ export class Pilot {
     if (!this.where || (at !== document.body && !this.frame.contains(at))) return;
     this.where.querySelector('.pl-tap:not([aria-disabled="true"]), .pl-choice:not(:disabled)')?.focus({ preventScroll: true });
   }
+  // After Play again: put the keyboard back in the game.
+  enter() {
+    const first = '.pl-tap:not([aria-disabled="true"]), .pl-choice:not(:disabled)';
+    (this.svg.hasAttribute("tabindex") ? this.svg : this.stage.querySelector(first) || this.tray.querySelector(first))?.focus({ preventScroll: true });
+  }
   off(node, off = true) {
     node.setAttribute("aria-disabled", String(off));
     node.setAttribute("tabindex", off ? "-1" : "0");
@@ -186,7 +191,7 @@ export class Pilot {
     wrap.className = "pl-end";
     wrap.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p class="pl-stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}<span>${"★".repeat(3 - stars)}</span></p>${lines.map((l) => `<p>${esc(l)}</p>`).join("")}<div class="pl-end__row"><button type="button" class="pl-button" data-again>Play again</button><button type="button" class="pl-button pl-button--plain" data-leave>New ideas</button></div></section>`;
     this.frame.append(wrap);
-    wrap.querySelector("[data-again]").onclick = () => this.start();
+    wrap.querySelector("[data-again]").onclick = () => { this.start(); this.enter(); };
     wrap.querySelector("[data-leave]").onclick = () => this.env.leave();
     if (!this.reduced) this.track(this.gsap.from(wrap.firstElementChild, { scale: 0.85, autoAlpha: 0, duration: 0.35, ease: "back.out(1.7)" }));
     this.env.confetti(stars, wrap.querySelector(".pl-stars"));
