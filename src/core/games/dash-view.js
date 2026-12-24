@@ -145,6 +145,7 @@ export class View extends TopicGameView {
     this.ending = false;
     this.pose = { sy: 1 };
     this.sink = 0;
+    this.home = this.runner = null; // last round's ending, or Play again starts with it still drawn
     this.crumbs = [];
     this.layout();
     this.run = createRun(this.level, { seed: (Date.now() ^ (Math.random() * 1e9)) >>> 0 });
