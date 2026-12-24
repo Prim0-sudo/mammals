@@ -79,6 +79,7 @@
 }
 .ig-card--nursery .nu-mother__say::after { content: ""; position: absolute; left: 50%; top: 100%; border: 8px solid transparent; border-top-color: #c9b27a; transform: translateX(-50%); }
 .ig-card--nursery .nu-mother__say.is-on { opacity: 1; }
+.ig-card--nursery .nu-mother.is-done .nu-mother__say { opacity: 0; }
 
 @media (max-width: 900px) {
   .ig-card--nursery .nu-stage--6 .nu-mothers, .ig-card--nursery .nu-stage--5 .nu-mothers { --mums: 3; }
@@ -89,7 +90,7 @@
   .ig-card--nursery .nu-count { font-size: 16px; align-self: start; }
   .ig-card--nursery .nu-stage { padding: 6px; gap: 4px; }
   /* Room for the picked ring at the edges; babies wander less on a narrow screen. */
-  .ig-card--nursery .nu-meadow { padding: 10px 8px 8px; --jk: .4; }
+  .ig-card--nursery .nu-meadow { padding: 10px 8px 14px; --jk: .4; }
   .ig-card--nursery .nu-baby__name { font-size: 16px; padding: 1px 8px; }
   .ig-card--nursery .nu-baby__card { min-width: 0; padding: 10px 12px; font-size: 20px; }
   .ig-card--nursery .nu-mothers { gap: 20px 6px; } /* room for the name tag between the rows */
@@ -98,5 +99,5 @@
   .ig-card--nursery .nu-mother__name { font-size: 16px; }
   .ig-card--nursery .nu-mother__kid { top: 4px; right: 4px; }
   .ig-card--nursery .nu-mother__fed { padding: 3px 6px; font-size: 14px; }
-  .ig-card--nursery .nu-mother__say { font-size: 14px; }
+  .ig-card--nursery .nu-mother__say { bottom: calc(100% - 12px); padding: 4px 10px; font-size: 14px; } /* on its own card, so the name above stays clear */
 }
