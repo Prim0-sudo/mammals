@@ -324,3 +324,27 @@
 #app .sight-words { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
 #app .sight-word { min-height:66px; padding:6px 4px; overflow-wrap:anywhere; font-size:clamp(1.3rem,2.5vw,1.9rem); border:3px solid #b9cba5; border-radius:16px; box-shadow:0 4px 0 #b9cba5; }
 #app .sight-word:hover:not(:disabled) { border-color:#1e5631; box-shadow:0 4px 0 #1e5631; }
+/* Phones, Knowledge & Safety (from Reptiles, 24 Dec 2026): tall answers ran under the explanation. Each picture now sits beside
+   its words, and a question that is still too long scrolls inside the panel. */
+@media (max-width: 500px) {
+  #app .game-panel[data-game="knowledge"] #content { flex: 1 0 auto; }
+  #app .game-panel[data-game="knowledge"] .sort-clue:not(.sort-clue--scene) { flex: 1 1 72px; min-height: 0; max-height: 170px; }
+  #app .game-panel[data-game="knowledge"] .answer { flex-direction: row; gap: 12px; min-height: 66px; padding: 6px 14px; }
+  #app .game-panel[data-game="knowledge"] .answer .answer-art { flex: 0 0 54px; width: 54px; height: 54px; }
+  #app .game-panel[data-game="knowledge"] .feedback { font-size: 17px; line-height: 1.25; }
+  #app .game-panel[data-game="knowledge"] .feedback .button { min-height: 48px; }
+}
+/* Phones: a long question keeps its full height, so the picture no longer rides up over the Hide buttons (24 Dec 2026). */
+@media (max-width: 500px) {
+  #app .game-panel[data-game="knowledge"] > .game-heading { flex-shrink: 0; }
+  /* The two Hide buttons sit side by side, the scene shrinks and the answers are a little lower, so Next stays on the screen. */
+  #app .game-panel[data-game="knowledge"] .teacher-tools--heading:has(.toggle + .toggle) { flex-direction: row; width: calc(100% + 82px); }
+  #app .game-panel[data-game="knowledge"] .card-heading:has(.toggle + .toggle) h1 { min-height: 52px; } /* clear of Listen */
+  #app .game-panel[data-game="knowledge"] .teacher-tools--heading .toggle { height: 40px; }
+  #app .game-panel[data-game="knowledge"] .teacher-tools--heading:has(.toggle + .toggle) .toggle { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-size: 12.8px; }
+  #app .game-panel[data-game="knowledge"] #content:has(.sort-clue--scene) { flex: 1 0 auto; gap: 10px; }
+  #app .game-panel[data-game="knowledge"] #content:has(.sort-clue--scene) .sort-clue--scene { flex: 1 1 100px; min-height: 100px; max-height: 211px; width: auto; max-width: 100%; }
+  #app .game-panel[data-game="knowledge"] .answers { gap: 8px; }
+  #app .game-panel[data-game="knowledge"] .answer { min-height: 58px; padding: 3px 14px; }
+  #app .game-panel[data-game="knowledge"] .answer .answer-art { flex: 0 0 48px; width: 48px; height: 48px; }
+}
