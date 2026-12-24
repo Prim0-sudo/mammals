@@ -85,7 +85,7 @@ One scheme for the whole unit: **answer 1, reach up tall; answer 2, arms out wid
 3. Stuck? Lead from big to small: tail (long or short?), fur (colour, spots or stripes?), ears (big or small?), face
    (whiskers? eyes?), feet (claws, hooves, paws?).
 4. One comparing question from the lesson, then the clue question: "Which clue shows it is a mammal?"
-5. Tap **Next** and spin again: three or four animals, a different child answering each time.
+5. Tap **Next**, then **Start** again: three or four animals, a different child answering each time.
 
 ### Video card
 
