@@ -60,9 +60,9 @@
 #app .phonics-word-picture { grid-area:pic; width:100%; height:clamp(180px,34vh,300px); object-fit:contain; }
 #app .phonics-word-body { grid-area:body; min-width:0; }
 #app .bug-word-reader .wheel-word { display:flex; flex-wrap:wrap; justify-content:center; gap:.04em; margin:4px 0 10px; font-size:clamp(2rem,5.5vw,3.4rem); font-weight:800; color:#1e5631; letter-spacing:.02em; }
-#app .wheel-letter { display:inline-block; padding:2px 2px; border-bottom:5px solid transparent; border-radius:6px; }
-#app .wheel-letter.is-active { background:#ffe9a3; border-bottom-color:#d9a21b; }
-#app .wheel-letter.is-silent { color:#7c8b78; border-bottom-style:dotted; border-bottom-color:#9aa995; }
+#app .wheel-letter { display:inline-block; padding:2px 2px 7px; border-radius:8px; }
+#app .wheel-letter.is-active { background:#ffd75e; }
+#app .wheel-letter.is-silent { color:#5f6e5b; background:#e4e8dc; }
 #app .wheel-word.is-blending .wheel-letter { background:#ddf0d2; }
 #app .bug-word-reader .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 #app .bug-word-reader button { min-height:46px; padding:8px 14px; font:inherit; font-weight:800; color:#173b2a; background:#fff; border:2px solid #9fb88a; border-radius:14px; box-shadow:0 3px 0 #b9cba5; cursor:pointer; }

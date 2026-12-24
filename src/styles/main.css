@@ -774,8 +774,7 @@ img {
   width: clamp(20px, 3.4vw, 37px);
   height: 39px;
   background: #fffef5;
-  border: 1px solid #d4d7bd;
-  border-bottom: 3px solid #8da577;
+  border: 2px solid #a9bd93;
   border-radius: 6px;
   display: grid;
   place-items: center;
