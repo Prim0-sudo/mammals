@@ -1,5 +1,7 @@
 # Continue here — 9 December 2026
 
+RELEASE, 24 Dec 2026: the owner asked for everything to go to main today. This commit is the one to push; if `git status` shows main ahead of origin, the push is still waiting for the owner's yes. Pushing main is the release (ludimi.org's auto-release picks it up); never deploy by hand. Lines below that say "not pushed" were true when written.
+
 SHARED FAULTS FIXED, 24 Dec 2026, morning (on this PC, not pushed), from the list in Reptiles' `docs/SISTER-FIXES-TODO.md`. One commit each. 89 tests, check, 30/30 in the browser.
 - Knowledge & Safety: answers, picture, Hide buttons and Next no longer cover each other on phones and on low, wide screens.
 - Phones: Activities tiles have no white strip; Meet the Words pictures are big enough to see; family pages stay clear of the Play bar.
