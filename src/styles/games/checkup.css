@@ -87,7 +87,13 @@
   .ig-card--checkup .cu-check { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 4px; min-height: 0; padding: 6px 6px 8px; }
   .ig-card--checkup .cu-check__art { width: 76px; height: 76px; }
   .ig-card--checkup .cu-check strong { font-size: 16px; }
-  .ig-card--checkup .cu-check__answer { font-size: 14px; }
+  /* Room is kept for the answers and for a two-line message, so the cards stay put while a child plays. Medium's
+     Yes and No row (44px) makes way for the answer. */
+  .ig-card--checkup .cu-status { min-height: 2.4em; }
+  .ig-card--checkup .cu-checks { --answer: 35px; }
+  .ig-card--checkup .cu-checks--decide { --answer: 44px; }
+  .ig-card--checkup .cu-check__answer { min-height: var(--answer); font-size: 14px; }
+  .ig-card--checkup .cu-check--ask:not(.is-running, .is-done) .cu-check__answer { min-height: calc(var(--answer) - 44px); }
   .ig-card--checkup .cu-check kbd { display: none; }
   .ig-card--checkup .cu-check--ask { grid-template-columns: minmax(0, 1fr); }
   .ig-card--checkup .cu-guess { width: 100%; }
@@ -101,8 +107,14 @@
   .ig-card--checkup .layered-scene--checkup .layered-scene__plane { background-size: auto 72%; background-position: 50% 0; }
   .ig-card--checkup .layered-scene--checkup [data-layer="scene-checkup-back"] { background-color: #dcbb94; }
 }
+@media (max-width: 640px) {
+  .ig-card--checkup .cu-checks { --answer: 53px; }
+}
 @media (max-width: 500px) {
-  .ig-card--checkup .cu-status { font-size: 16px; }
+  .ig-card--checkup .cu-status { min-height: 2.6em; font-size: 16px; }
+  .ig-card--checkup .cu-checks { --answer: 88px; }
+  .ig-card--checkup .cu-check { padding: 6px 3px 8px; }
+  .ig-card--checkup .cu-check__art { width: 60px; height: 60px; }
   .ig-card--checkup .cu-count { font-size: 14px; }
   .ig-card--checkup .cu-dock { grid-template-columns: minmax(0, 1fr); }
 }
