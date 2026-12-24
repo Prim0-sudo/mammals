@@ -69,9 +69,9 @@
 .ig-card--nursery .nu-mother__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 5px rgba(40, 60, 20, .3)); }
 .ig-card--nursery .nu-mother__name { font-size: 18px; font-weight: 900; color: #2c3b1c; }
 /* Her baby, once home, stands beside her, with its name on the card's top edge, so neither the mother nor her name is covered. */
-.ig-card--nursery .nu-mother.is-done .nu-mother__art img { width: 46%; }
-.ig-card--nursery .nu-mother__kid { position: absolute; right: 6px; top: 8px; width: 50%; height: var(--art); pointer-events: none; }
-.ig-card--nursery .nu-mother__kid img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(40, 60, 20, .35)); }
+.ig-card--nursery .nu-mother.is-done .nu-mother__art img { width: 58%; }
+.ig-card--nursery .nu-mother__kid { position: absolute; right: 6px; top: 8px; width: 35%; height: var(--art); pointer-events: none; }
+.ig-card--nursery .nu-mother__kid img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 78%; filter: drop-shadow(0 4px 4px rgba(40, 60, 20, .35)); }
 .ig-card--nursery .nu-mother__fed { position: absolute; left: 50%; bottom: calc(100% - 12px); z-index: 2; width: max-content; max-width: 100%; padding: 3px 10px; border-radius: 14px; background: #2b7a4b; color: #fff; font-size: 15px; font-weight: 900; line-height: 1.1; text-align: center; transform: translateX(-50%); }
 .ig-card--nursery .nu-mother__say {
   position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 3; padding: 6px 12px; border-radius: 14px; background: #fffdf2; border: 2px solid #c9b27a;
