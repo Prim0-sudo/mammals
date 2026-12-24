@@ -827,6 +827,8 @@ a { text-decoration: none; color: inherit; }
 #app .jar-scene:has(.bug-jar)::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -3%; width: 92%; height: 24%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #a9c76c, #8fb35a 62%, #8fb35a00); pointer-events: none; }
 #app .jar-scene .bug-jar { width: max(200px, min(600px, 78cqw, (100cqh - 150px) * 1.376)); height: auto; aspect-ratio: 600 / 436; filter: drop-shadow(0 10px 8px #5a3d1a33); }
 #app .jar-scene:has(.bug-jar) .jar-prize { inset: -34% -20% 28%; z-index: 2; }
+/* Upright screens: the picked picture stops short of the Picture Reel and Field Basket tabs. */
+@media (max-aspect-ratio: 1/1) { #app .jar-scene:has(.bug-jar) .jar-prize { top: -16%; } }
 #app .jar-scene:has(.bug-jar) .prize-art { width: clamp(160px, 52cqh, 330px); height: clamp(160px, 52cqh, 330px); }
 #app .jar-stage:has(.bug-jar) .jar-chip { width: 54px; height: 54px; }
 #app .jar-stage:has(.bug-jar) .jar-chip.is-hot, #app .jar-stage:has(.bug-jar) .jar-chip.is-picked { width: 64px; height: 64px; }
