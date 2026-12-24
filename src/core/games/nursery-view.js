@@ -260,7 +260,8 @@ export class View extends TopicGameView {
     await this.flyBetween(this.art(baby), from, slot, { size, lift: clone ? 40 : 110, duration: clone ? 0.5 : 0.85, keep: true });
     clone?.remove();
     if (token !== this.token || !this.s) return;
-    slot.innerHTML = `<img src="${esc(this.art(baby))}" alt="" draggable="false"><span>${esc(nameOf(baby))}</span>`;
+    slot.innerHTML = `<img src="${esc(this.art(baby))}" alt="" draggable="false">`;
+    mother.insertAdjacentHTML("beforeend", `<span class="nu-mother__fed">${esc(nameOf(baby))}</span>`);
     mother.disabled = true;
     mother.classList.add("is-done");
     mother.setAttribute("aria-label", `${nameOf(mum)}, with her ${nameOf(baby)}`);
