@@ -36,7 +36,7 @@ export const PAIRS = [
 
 // Other mothers on the list whose young can share a baby's name, so they never meet in a round:
 // a dog's puppy is also called a pup, and a red deer's young is called a calf.
-export const ALSO = { pup: ["dog"], calf: ["deer"] };
+export const ALSO = { pup: ["dog"], calf: ["deer"], kitten: ["rabbit"] };
 // Babies with no word picture: their game picture.
 export const BABY_ART = { hoglet: "hoglet", kit: "kit", leveret: "leveret", cria: "cria" };
 

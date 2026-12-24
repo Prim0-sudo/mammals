@@ -51,7 +51,8 @@ test("Home Before Dark: no walker could fairly live in two homes on the board, o
       for (const w of r.walkers) assert.equal(matchesOnBoard(w.id, r.homes), 1, `${level} seed ${seed}: ${w.id} on ${r.homes}`);
       // Never a squirrel beside a nest or tree hollow, a fox beside a sett, a rabbit beside a hutch.
       const has = (a, b) => r.homes.includes(a) && r.homes.includes(b);
-      assert.ok(!has("drey", "nest") && !has("drey", "tree-hollow") && !has("roost", "tree-hollow") && !has("den", "sett") && !has("warren", "hutch"));
+      assert.ok(!has("drey", "nest") && !has("drey", "tree-hollow") && !has("roost", "tree-hollow") && !has("warren", "hutch"));
+      assert.ok(!(has("den", "sett") && r.walkers.some((w) => w.id === "fox")), "no fox when both a den and a sett stand on the board");
     }
 });
 
@@ -94,4 +95,18 @@ test("Home Before Dark: the rules take their numbers from SETTINGS", () => {
   assert.match(text, /Medium: seven homes/);
   assert.match(text, /after 120 seconds/);
   assert.deepEqual(RULES.map((s) => s.title), ["How to play", "Controls", "Levels", "Stars"]);
+});
+
+// The game audit, 25 Dec 2026: a home used to be left out for good when just one of its walkers had two homes.
+test("Homes game: every home and every walker turns up on Hard", () => {
+  const homes = new Set(), walkers = new Set();
+  for (let seed = 1; seed <= 600; seed++) {
+    const r = buildRound("hard", seeded(seed));
+    r.homes.forEach((h) => homes.add(h));
+    r.walkers.forEach((w) => walkers.add(w.id));
+  }
+  for (const [home, h] of Object.entries(HOMES)) {
+    assert.ok(homes.has(home), home);
+    for (const w of h.walkers) assert.ok(walkers.has(w), w);
+  }
 });

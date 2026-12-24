@@ -39,7 +39,7 @@ export const ALSO = {
   "common-pipistrelle": ["tree-hollow"],
   "brown-long-eared-bat": ["tree-hollow"],
   "greater-horseshoe-bat": ["tree-hollow"],
-  "pine-marten": ["den"],
+  "pine-marten": ["den", "drey"],
   "sugar-glider": ["nest"],
   fox: ["sett"],
   rabbit: ["hutch"],
@@ -125,6 +125,10 @@ export function follow(tree, sides) {
   return node.leaf;
 }
 
+// The walkers of a home that could live in no other home on the board (so a home is never left out
+// because just one of its walkers has two homes).
+const onlyHere = (home, board) => HOMES[home].walkers.filter((w) => matchesOnBoard(w, board) === 1);
+
 // A pure, seeded round: which homes stand on the board and in what order, and who walks in, in order.
 // Every home gets at least one walker, and no walker could fairly live in two homes on the board.
 export function buildRound(level, rand = Math.random) {
@@ -133,7 +137,7 @@ export function buildRound(level, rand = Math.random) {
     const board = [];
     const fair = (h) => {
       const next = [...board, h];
-      return next.every((home) => HOMES[home].walkers.every((w) => matchesOnBoard(w, next) === 1));
+      return next.every((home) => onlyHere(home, next).length);
     };
     // Hard mixes in farm homes: at least one, at most three.
     const pool = cfg.farm ? [pick(FARM, rand), ...shuffled([...WILD, ...FARM], rand)] : shuffled(WILD, rand);
@@ -143,7 +147,7 @@ export function buildRound(level, rand = Math.random) {
     }
     if (board.length < cfg.homes) continue;
     const order = shuffled(board, rand);
-    const walkerFor = (home) => ({ id: pick(HOMES[home].walkers, rand), home });
+    const walkerFor = (home) => ({ id: pick(onlyHere(home, order), rand), home });
     const walkers = order.map(walkerFor);
     while (walkers.length < cfg.walkers) walkers.push(walkerFor(pick(order, rand)));
     // Never the same home twice in a row when it can be helped, so the switches keep moving.
