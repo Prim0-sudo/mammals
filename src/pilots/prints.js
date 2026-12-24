@@ -47,7 +47,11 @@ export function print(id, g, fill, hind = true) {
     for (const [x, y, r] of [[-28, -26, 7], [-15, -33, 8], [0, -36, 8.5], [15, -34, 9], [29, -27, 10]]) { o(x, y, r, r + 1.5); s("path", { d: `M${x - 3} ${y - 13}L${x} ${y - 25}L${x + 3} ${y - 13}Z`, fill }, g); }
     p("M-34 -8Q0 -28 36 -10Q40 10 26 28Q18 52 0 52Q-18 50 -24 26Q-38 8 -34 -8Z");
   }
-  if (id === "rabbit") hind ? o(0, 0, 15, 46) : o(0, 0, 11, 17);
+  if (id === "rabbit") {
+    const [w, top] = hind ? [15, -30] : [11, -8];
+    hind ? o(0, 10, 15, 38) : o(0, 6, 11, 12);
+    for (const [x, y] of [[-0.9, 2], [-0.32, -7], [0.32, -7], [0.9, 2]]) o(x * w, top + y, w * 0.32, w * 0.5, x * 14);
+  }
 }
 // Where the feet fall for a stretch of trail: [along, to the side, hind foot].
 export function steps(id, length) {
@@ -55,6 +59,21 @@ export function steps(id, length) {
   if (id === "rabbit") { for (let d = 30; d < length - 40; d += 132) out.push([d, -4, false], [d + 27, 5, false], [d + 62, -17, true], [d + 66, 17, true]); return { list: out, k: 0.42 }; }
   for (let d = 26, i = 0; d < length - 20; d += gait[0], i++) out.push([d, i % 2 ? gait[1] : -gait[1], true]);
   return { list: out, k: gait[2] };
+}
+// A small drawing for each answer, so that a child can choose without reading.
+export const ICONS = {
+  hoof: [["deer", 0, 0, 0.8]], paw: [["cat", 0, 0, 0.9]], one: [["horse", 0, 0, 0.85]], two: [["deer", 0, 0, 0.85]], claws: [["fox", 0, 6, 0.95]], "no claws": [["cat", 0, 0, 0.9]],
+  big: [["bear", -20, 4, 0.72], ["mitten", 32, 6, 0.42]], small: [["cat", -24, 14, 0.26], ["mitten", 26, 6, 0.55]],
+  walks: [["cat", -14, 34, 0.3], ["cat", 14, 11, 0.3], ["cat", -14, -12, 0.3], ["cat", 14, -35, 0.3]], hops: [["rabbit", -17, 24, 0.4], ["rabbit", 17, 24, 0.4], ["rabbit", -17, -28, 0.4], ["rabbit", 17, -28, 0.4]],
+};
+function mitten(g) {
+  s("path", { d: "M-24 34V-18Q-24 -50 4 -50Q30 -50 30 -18V34ZM-20 10Q-46 6 -44 -14Q-34 -28 -20 -10Z", fill: "#e0452f", stroke: "#8e2415", "stroke-width": 4, "stroke-linejoin": "round" }, g);
+  s("rect", { x: -29, y: 30, width: 64, height: 20, rx: 8, fill: "#fff", stroke: "#8e2415", "stroke-width": 4 }, g);
+}
+function icon(v) {
+  const svg = s("svg", { viewBox: "-54 -54 108 108", width: 58, height: 58, "aria-hidden": "true" });
+  for (const [id, x, y, k] of ICONS[v]) { const g = s("g", { transform: `translate(${x} ${y}) scale(${k})` }, svg); id === "mitten" ? mitten(g) : print(id, g, "#5f86a3"); }
+  return svg.outerHTML;
 }
 const REAL = { deer: 0.5, horse: 1.02, fox: 0.4, cat: 0.31, bear: 1.62, rabbit: 0.62 }; // beside a mitten 100 tall
 
@@ -103,7 +122,11 @@ export class Game extends Pilot {
     this.from(this.trail.childNodes, { opacity: 0, duration: 0.2, stagger: 0.05 });
     // Look at a real print each time: the nearest one to a third, a half and most of the way.
     const feet = list.filter((q) => q[2]);
-    this.stops = [0.24, 0.5, 0.74].map((f) => this.spot(feet.reduce((m, q) => (Math.abs(q[0] - f * length) < Math.abs(m[0] - f * length) ? q : m))[0]));
+    this.stops = [0.24, 0.5, 0.74].map((f) => {
+      const [d, side] = feet.reduce((m, q) => (Math.abs(q[0] - f * length) < Math.abs(m[0] - f * length) ? q : m)), p = this.spot(d), a = (p.turn * Math.PI) / 180;
+      return { x: p.x + Math.cos(a) * side, y: p.y + Math.sin(a) * side };
+    });
+    this.marker.setAttribute("r", Math.max(38, 56 * k + 14));
     this.look();
   }
   look() {
@@ -116,10 +139,10 @@ export class Game extends Pilot {
     if (hop) {
       for (const [x, y, hind] of [[-13, 142, false], [15, 112, false], [-32, 62, true], [32, 58, true], [-13, -42, false], [15, -72, false], [-32, -122, true], [32, -126, true]]) print("rabbit", s("g", { transform: `translate(${x} ${y}) scale(0.72)` }, g), ink, hind);
     } else print(this.id, s("g", { transform: size ? `translate(${this.id === "bear" ? -72 : -66} ${this.id === "bear" ? 0 : 20}) scale(${REAL[this.id] * 1.25})` : "translate(0 6) scale(2.5)" }, g), ink);
-    if (size) { const m = s("g", { transform: "translate(82 14) scale(1.25)" }, g); s("path", { d: "M-24 34V-18Q-24 -50 4 -50Q30 -50 30 -18V34ZM-20 10Q-46 6 -44 -14Q-34 -28 -20 -10Z", fill: "#e0452f", stroke: "#8e2415", "stroke-width": 4, "stroke-linejoin": "round" }, m); s("rect", { x: -29, y: 30, width: 64, height: 20, rx: 8, fill: "#fff", stroke: "#8e2415", "stroke-width": 4 }, m); }
+    if (size) mitten(s("g", { transform: "translate(82 14) scale(1.25)" }, g));
     this.from(g, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(1.8)" });
     this.say(ask.say);
-    this.choices(ask.picks.map((v) => ({ v, html: capital(v), label: capital(v) })), (c, el) => {
+    this.choices(ask.picks.map((v) => ({ v, cls: "is-tall", html: icon(v) + capital(v), label: capital(v) })), (c, el) => {
       if (this.busy) return;
       if (c.v !== answer) { this.bad(); this.shake(el); this.say(ask.no[answer]); return; }
       this.busy = true;
@@ -133,8 +156,8 @@ export class Game extends Pilot {
   guess() {
     this.busy = false;
     this.to(this.marker, { opacity: 0, duration: 0.3 });
-    const { foot, size, last } = ANIMALS[this.id], tail = { one: "with one part", two: "with two parts", claws: "with claws", "no claws": "with no claw marks", hops: "that hops" }[last];
-    this.say(`A ${size} ${foot} ${tail}. Who is behind the tree?`);
+    const { foot, size, last } = ANIMALS[this.id], tail = { one: "with one part", two: "with two parts", claws: "with claws", "no claws": "with no claw marks" }[last];
+    this.say(`${last === "hops" ? "It has small paws and it hops" : `A ${size} ${foot} ${tail}`}. Who is behind the tree?`);
     this.choices(suspects(this.id).map((id) => ({ id, cls: "is-tall", label: capital(ANIMALS[id].name), html: `<img src="${this.env.art(id)}" alt="">${capital(ANIMALS[id].name)}` })), (c, el) => {
       if (this.busy) return;
       if (c.id !== this.id) {
