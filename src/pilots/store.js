@@ -12,11 +12,15 @@ const THINGS = ["stump", "rock", "bush", "flower", "toadstool", "log", "fern", "
 
 export class Game extends Pilot {
   setup() {
-    s("rect", { width: 1000, height: 600, fill: "#7fb95a" }, this.svg);
+    // An upright phone: two spots across and more rows.
+    this.w = this.narrow ? 640 : 1000;
+    this.h = this.narrow ? 860 : 600;
+    this.view(0, 0, this.w, this.h);
+    s("rect", { width: 1000, height: this.h, fill: "#7fb95a" }, this.svg);
     s("rect", { width: 1000, height: 130, fill: this.gradient("sky", [[0, "#ffe0b0"], [1, "#fff4dc"]]) }, this.svg);
     for (let x = 20; x < 1000; x += 96) { s("rect", { x: x - 7, y: 90, width: 14, height: 44, fill: "#7a4a26" }, this.svg); s("circle", { cx: x, cy: 66, r: 44, fill: x % 5 ? "#d98a2b" : "#c4602a" }, this.svg); }
     this.snow = s("g", { opacity: 0 }, this.svg);
-    s("rect", { width: 1000, height: 600, y: 118, fill: "#f3f9ff" }, this.snow);
+    s("rect", { width: 1000, height: this.h, y: 118, fill: "#f3f9ff" }, this.snow);
     for (let x = 20; x < 1000; x += 96) s("ellipse", { cx: x, cy: 32, rx: 34, ry: 15, fill: "#fff" }, this.snow);
     this.ground = s("g", {}, this.svg);
     this.flakes = s("g", { "pointer-events": "none" }, this.svg);
@@ -39,7 +43,7 @@ export class Game extends Pilot {
     if (kind === "post") { s("rect", { x: -10, y: -70, width: 20, height: 74, fill: "#a97a48" }, g); s("path", { d: "M-42 -62H34L50 -48L34 -34H-42Z", fill: "#d9a565", stroke: "#7a4f22", "stroke-width": 4 }, g); white("M-42 -62Q0 -80 34 -62Z"); }
   }
   round() {
-    const r = (this.now = ROUNDS[this.done]), places = PLACES[r.spots], things = shuffled(THINGS);
+    const r = (this.now = ROUNDS[this.done]), places = this.narrow ? PLACES[r.spots].map((_, i) => [165 + (i % 2) * 300, 245 + Math.floor(i / 2) * (r.spots > 6 ? 170 : 220)]) : PLACES[r.spots], things = shuffled(THINGS);
     this.turn = (this.turn || 0) + 1;
     this.count(`Winter ${this.done + 1} of ${ROUNDS.length}`);
     this.ground.replaceChildren();
@@ -81,14 +85,14 @@ export class Game extends Pilot {
       from = to;
     }
     if (!live()) return;
-    await this.hop(from, { x: 1100, y: 330 });
+    await this.hop(from, { x: this.w + 100, y: 330 });
     if (!live()) return;
     this.say("Winter comes. Snow covers the ground.");
     this.to(this.snow, { opacity: 1, duration: 1.2 });
     this.spots.forEach((p) => { this.to([p.drift, p.cap], { opacity: 1, duration: 1.2 }); });
     for (let i = 0; i < 26 && !this.reduced; i++) {
-      const f = s("circle", { cx: rand(0, 1000), cy: -20, r: rand(5, 9), fill: "#fff", stroke: "#c9dcec" }, this.flakes);
-      this.to(f, { y: 660, x: rand(-60, 60), duration: rand(1.1, 2), delay: rand(0, 0.7), ease: "none", onComplete: () => f.remove() });
+      const f = s("circle", { cx: rand(0, this.w), cy: -20, r: rand(5, 9), fill: "#fff", stroke: "#c9dcec" }, this.flakes);
+      this.to(f, { y: this.h + 60, x: rand(-60, 60), duration: rand(1.1, 2), delay: rand(0, 0.7), ease: "none", onComplete: () => f.remove() });
     }
     await this.wait(2300);
     if (!live()) return;
@@ -138,7 +142,7 @@ export class Game extends Pilot {
     if (left) { this.say(`You found one! ${capital(plural(left, "nut"))} to go.`); this.refocus(); return; }
     this.finding = false;
     this.say("All the nuts are found. She has a winter feast!");
-    this.gsap.set(this.squirrel, { x: 500, y: 400 });
+    this.gsap.set(this.squirrel, { x: this.w / 2, y: 400 });
     this.from(this.squirrel, { y: 700, duration: 0.5, ease: "back.out(1.6)" });
     this.done++;
     this.after(2500, () => (this.done === ROUNDS.length ? this.finish({ title: "A full store!", stars: this.slips === 0 ? 3 : this.slips <= 3 ? 2 : 1, lines: ["Squirrels bury nuts in autumn and dig them up in winter.", "A nut they forget may grow into a tree."] }) : this.round()));

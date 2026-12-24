@@ -49,7 +49,7 @@ export class Pilot {
     this.over = false;
     this.slips = 0;
     this.shaking = new Set();
-    this.host.innerHTML = `<div class="pl pl--${this.meta.id}"><div class="pl-dock"><p class="pl-say" role="status" aria-live="polite"></p><span class="pl-count"></span></div><div class="pl-stage"></div><div class="pl-tray" hidden></div></div>`;
+    this.host.innerHTML = `<div class="pl pl--${this.meta.id}"><div class="pl-dock"><p class="pl-say" role="status" aria-live="polite"></p><span class="pl-turn">Turn your phone upright for a bigger picture</span><span class="pl-count"></span></div><div class="pl-stage"></div><div class="pl-tray" hidden></div></div>`;
     this.frame = this.host.firstElementChild;
     this.sayEl = this.host.querySelector(".pl-say");
     this.countEl = this.host.querySelector(".pl-count");
@@ -57,6 +57,11 @@ export class Pilot {
     this.tray = this.host.querySelector(".pl-tray");
     this.svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": this.meta.title }, this.stage);
     this.defs = s("defs", {}, this.svg);
+    // An upright phone gets a picture of its own shape, so that things to tap are big enough. Chosen as a round starts.
+    const upright = matchMedia("(max-width: 640px) and (orientation: portrait)"), began = Date.now();
+    this.narrow = upright.matches;
+    // Turned just after the start: lay it out again. Later on the picture stays as it is, so nothing is lost.
+    this.on(upright, "change", () => { if (!this.over && Date.now() - began < 12000) this.start(); });
     this.where = null;
     this.on(this.frame, "focusin", (e) => { this.where = this.tray.contains(e.target) ? this.tray : this.stage.contains(e.target) ? this.svg : null; });
     this.setup();
@@ -109,6 +114,11 @@ export class Pilot {
   stopLoop() { if (this.tick) this.gsap?.ticker.remove(this.tick); this.tick = null; }
 
   /* ---- Drawing ---- */
+  // Which part of the drawing fills the stage.
+  view(x, y, w, h) {
+    this.svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+    this.stage.style.setProperty("--shape", w / h);
+  }
   group(x = 0, y = 0, parent = this.svg) {
     const outer = s("g", { transform: `translate(${x} ${y})` }, parent);
     const inner = s("g", {}, outer);

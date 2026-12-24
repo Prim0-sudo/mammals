@@ -8,6 +8,7 @@ import { PILOTS } from "../src/pilots/index.js";
 import { GAPS, WIDE, ways } from "../src/pilots/dam.js";
 import { ROUNDS, hide } from "../src/pilots/store.js";
 import { area, closed, inside, starsFor } from "../src/pilots/net.js";
+import { ANIMALS, ASK, ORDER, YES, clues, steps, suspects } from "../src/pilots/prints.js";
 
 test("every pilot has a picture the app already has and an id of its own", () => {
   assert.equal(new Set([...PILOTS, ...TOPIC_GAMES].map((g) => g.id)).size, PILOTS.length + TOPIC_GAMES.length);
@@ -37,4 +38,15 @@ test("Bubble Net: only a real ring closes, and it holds what is inside", () => {
   assert.ok(inside({ x: 300, y: 300 }, ring));
   assert.ok(!inside({ x: 420, y: 300 }, ring));
   assert.deepEqual([starsFor(0), starsFor(18), starsFor(36)], [1, 2, 3]);
+});
+test("Whose Footprints?: the three clues together point to one animal only", () => {
+  const key = (id) => clues(id).map((c) => c[1]).join();
+  assert.equal(new Set(ORDER.map(key)).size, ORDER.length);
+  for (const id of ORDER) {
+    assert.ok(topic.items.find((x) => x.id === id)?.image, id);
+    for (const [kind, answer] of clues(id)) { assert.ok(ASK[kind].picks.includes(answer)); assert.ok(ASK[kind].no[answer] && YES[answer]); }
+    for (let i = 0; i < 50; i++) { const three = suspects(id); assert.equal(new Set(three).size, 3); assert.ok(three.includes(id)); }
+    assert.ok(steps(id, 900).list.length > 6);
+    assert.ok(ANIMALS[id].name);
+  }
 });

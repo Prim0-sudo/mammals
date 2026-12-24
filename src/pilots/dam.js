@@ -23,6 +23,7 @@ const list = (nums) => nums.map(number).join(" and ");
 
 export class Game extends Pilot {
   setup() {
+    if (this.narrow) this.view(110, 130, 660, 460);
     s("rect", { width: 1000, height: 600, fill: this.gradient("sky", [[0, "#bfe6fb"], [1, "#eef9e4"]]) }, this.svg);
     s("path", { d: "M0 250Q160 170 330 240T680 220T1000 240V600H0Z", fill: "#8fc26a" }, this.svg);
     for (const [x, h] of [[60, 150], [140, 110], [860, 140], [945, 170]]) {
@@ -35,7 +36,7 @@ export class Game extends Pilot {
     s("path", { d: `M0 300Q150 280 ${LEFT} 300V322Q150 302 0 322ZM1000 300Q880 280 ${LEFT + STEP * WIDE} 300V322Q880 302 1000 322Z`, fill: "#6fae4c" }, this.svg);
     s("rect", { x: LEFT, y: FLOOR, width: STEP * WIDE, height: 60, fill: "#8a5d33" }, this.svg);
     this.rows = s("g", {}, this.svg);
-    this.beaver = this.group(130, 235);
+    this.beaver = this.group(this.narrow ? 190 : 130, 235);
     this.pic(this.env.art("beaver"), 0, 0, 190, this.beaver);
     this.done = 0;
     this.changed = false;
@@ -74,6 +75,7 @@ export class Game extends Pilot {
     }
     const x = LEFT + (this.now.n - room) * STEP, g = this.group(0, 0, this.inRow), p = { i, n, g };
     this.log(n, g);
+    s("rect", { y: -22, width: n * STEP, height: HIGH + 44, fill: "#fff", opacity: 0.01 }, g);
     this.gsap.set(g, { x, y: this.y });
     this.from(g, { y: this.y - 160, duration: 0.4, ease: "bounce.out" });
     this.placed.push(p);

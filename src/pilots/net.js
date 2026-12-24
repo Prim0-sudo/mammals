@@ -31,23 +31,25 @@ const COLOURS = ["#ffb23e", "#ff7d6b", "#ffe26a"];
 export class Game extends Pilot {
   setup() {
     this.stage.classList.add("is-drawing");
-    s("rect", { width: 1000, height: 600, fill: this.gradient("sea", [[0, "#5cc3e8"], [0.5, "#2583b8"], [1, "#0f4a7a"]]) }, this.svg);
-    for (let i = 0; i < 5; i++) s("path", { d: `M${80 + i * 210} 0L${20 + i * 210} 600L${110 + i * 210} 600L${150 + i * 210} 0Z`, fill: "#fff", opacity: 0.08 }, this.svg);
-    s("path", { d: "M0 600V560Q120 530 260 556T560 550T820 556T1000 540V600Z", fill: "#0b355a" }, this.svg);
+    const wide = (this.wide = this.narrow ? 620 : 1000), high = (this.high = this.narrow ? 760 : 600);
+    this.view(0, 0, wide, high);
+    s("rect", { width: 1000, height: high, fill: this.gradient("sea", [[0, "#5cc3e8"], [0.5, "#2583b8"], [1, "#0f4a7a"]]) }, this.svg);
+    for (let i = 0; i < 5; i++) s("path", { d: `M${80 + i * 210} 0L${20 + i * 210} ${high}L${110 + i * 210} ${high}L${150 + i * 210} 0Z`, fill: "#fff", opacity: 0.08 }, this.svg);
+    s("path", { transform: `translate(0 ${high - 600})`, d: "M0 600V560Q120 530 260 556T560 550T820 556T1000 540V600Z", fill: "#0b355a" }, this.svg);
     this.trailG = s("g", {}, this.svg);
     this.fishG = s("g", {}, this.svg);
     this.whale = s("g", {}, this.svg);
     this.drawWhale(this.whale);
     this.svg.setAttribute("tabindex", "0");
     this.svg.setAttribute("aria-label", "The sea. Drag, or use the arrow keys, to steer the whale.");
-    this.w = { x: 500, y: 300, a: 0 };
+    this.w = { x: wide / 2, y: high / 2, a: 0 };
     this.target = null;
     this.lunging = this.drag = this.wasKeys = false;
     this.keys = new Set();
     this.trail = [];
     this.time = 0;
     this.fed = 0;
-    this.shoals = Array.from({ length: SHOALS }, (_, i) => this.shoal(200 + i * 300, i % 2 ? 150 : 430));
+    this.shoals = Array.from({ length: SHOALS }, (_, i) => (this.narrow ? this.shoal(i % 2 ? 420 : 200, 170 + i * 200) : this.shoal(200 + i * 300, i % 2 ? 150 : 430)));
     this.on(this.svg, "pointerdown", (e) => { this.drag = true; this.target = this.point(e); try { this.svg.setPointerCapture(e.pointerId); } catch { /* a scripted tap */ } });
     this.on(this.svg, "pointermove", (e) => { if (this.drag || e.pointerType === "mouse") this.target = this.point(e); });
     const up = () => { this.drag = false; };
@@ -94,8 +96,8 @@ export class Game extends Pilot {
       const dx = this.target.x - w.x, dy = this.target.y - w.y, d = Math.hypot(dx, dy);
       if (d > 6) {
         const step = Math.min(d, SPEED * dt);
-        w.x = clamp(w.x + (dx / d) * step, 50, 950);
-        w.y = clamp(w.y + (dy / d) * step, 40, 560);
+        w.x = clamp(w.x + (dx / d) * step, 50, this.wide - 50);
+        w.y = clamp(w.y + (dy / d) * step, 40, this.high - 40);
         w.a = Math.atan2(dy, dx);
       }
     }
@@ -121,8 +123,8 @@ export class Game extends Pilot {
     if (near) { p.x += (dx / (Math.hypot(dx, dy) || 1)) * 34 * dt; p.y += (dy / (Math.hypot(dx, dy) || 1)) * 34 * dt; }
     p.x += Math.cos(p.a) * 30 * dt;
     p.y += Math.sin(p.a) * 30 * dt;
-    if (p.x < 170 || p.x > 830) { p.a = Math.PI - p.a; p.x += Math.sign(500 - p.x) * 60 * dt; }
-    if (p.y < 150 || p.y > 430) { p.a = -p.a; p.y += Math.sign(290 - p.y) * 60 * dt; }
+    if (p.x < 170 || p.x > this.wide - 170) { p.a = Math.PI - p.a; p.x += Math.sign(this.wide / 2 - p.x) * 60 * dt; }
+    if (p.y < 150 || p.y > this.high - 170) { p.a = -p.a; p.y += Math.sign(this.high / 2 - 10 - p.y) * 60 * dt; }
     for (const f of p.fish) {
       f.a += p.turn * dt;
       f.x = p.x + Math.cos(f.a) * f.r;
@@ -154,10 +156,10 @@ export class Game extends Pilot {
     this.shoals.forEach((p, i) => {
       if (p.fish.length > 1) return;
       p.fish.forEach((f) => f.node.remove());
-      this.shoals[i] = this.shoal(pick([190, 810]), rand(170, 410));
+      this.shoals[i] = this.shoal(pick([190, this.wide - 190]), rand(170, this.high - 190));
     });
     this.after(750, () => {
-      Object.assign(this.w, { x: clamp(mid.x, 50, 950), y: clamp(mid.y, 40, 560) });
+      Object.assign(this.w, { x: clamp(mid.x, 50, this.wide - 50), y: clamp(mid.y, 40, this.high - 40) });
       if (!this.drag) this.target = null;
       clear();
       this.lunging = false;
