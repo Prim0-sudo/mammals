@@ -435,7 +435,7 @@ export function openRoute(game, r) {
       const pixelLevel = r.arts === "pixels" && r.item ? pixelPicture(r.item)?.level : null;
       const prefs = { ...(game.drawTracePrefs || {}), tab, ...(level ? { level } : {}), ...(pixelLevel ? { pixelLevel } : {}) };
       game.drawTracePrefs = prefs;
-      if (game.artsState) game.artsState.drawTrace = prefs;
+      (game.artsState ||= {}).drawTrace = prefs;
       game.arts("trace");
       if (r.item) {
         app.querySelector(`[data-trace-picture="${r.item}"],[data-colour-picture="${r.item}"],[data-pixel-picture="${r.item}"]`)?.click();
