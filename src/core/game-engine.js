@@ -29,6 +29,7 @@ import { WordPlayView } from "./literacy.js";
 import { MediaView, openStartHere } from "./media-view.js";
 import { introPresentation } from "../topics/presentation.js";
 import { TOPIC_GAMES } from "../topics/topic-games.js";
+import { PILOTS, PilotView } from "../pilots/index.js";
 import { PlaceholderGameView } from "./placeholder-game-view.js";
 import { View as CheckupView } from "./games/checkup-view.js";
 import { View as HomesView } from "./games/homes-view.js";
@@ -402,6 +403,7 @@ export class GameEngine {
     else if (id === "games") this.games();
     else if (id === "arts") this.arts();
     else if (TOPIC_GAMES.some((g) => g.id === id)) this.games(id);
+    else if (PILOTS.some((g) => g.id === id)) this.pilots(id);
     else if (this.topic.modes.some((x) => x.id === id)) this.start(id);
     else this.hub(id);
   }
@@ -489,6 +491,8 @@ export class GameEngine {
     if (!id) {
       this.state = { screen: "topic-games" };
       this.chooser("Mammal Games", TOPIC_GAMES.map((g) => ({ data: `data-game="${g.id}"`, title: g.title, line: g.line, art: painted(`games/card-${g.id}`) || this.topic.items.find((x) => x.id === g.image)?.image || "" })));
+      this.app.querySelector(".card-heading").insertAdjacentHTML("beforeend", '<button type="button" class="pl-open">Try new ideas</button>');
+      this.app.querySelector(".pl-open").onclick = () => this.pilots();
       this.bind("back", () => this.menu("games"));
       this.app.querySelectorAll("[data-game]").forEach((el) => (el.onclick = () => this.games(el.dataset.game)));
       this.focus(focusId ? `[data-game="${focusId}"]` : "h1");
@@ -500,6 +504,27 @@ export class GameEngine {
     this.app.querySelector(".game-card").classList.add("ig-card", `ig-card--${id}`);
     const View = GAME_VIEWS[id] || PlaceholderGameView;
     this.view = new View(this, this.app.querySelector(".ig-root"), g);
+    this.focus();
+  }
+  // New ideas: one-level pilots of new games (docs/GAME-PITCHES.md), beside the finished games until the owner picks.
+  pilots(id = null, focusId = null) {
+    this.returnUnplayed();
+    this.clean();
+    document.getElementById("home").hidden = false;
+    const g = PILOTS.find((x) => x.id === id);
+    if (!g) {
+      this.state = { screen: "pilots" };
+      this.chooser("New ideas", PILOTS.map((x) => ({ data: `data-pilot="${x.id}"`, title: x.title, line: x.line, art: this.topic.items.find((i) => i.id === x.image)?.image || "" })));
+      this.bind("back", () => this.games());
+      this.app.querySelector('[data-action="back"]').lastChild.textContent = "Mammal Games";
+      this.app.querySelectorAll("[data-pilot]").forEach((el) => (el.onclick = () => this.pilots(el.dataset.pilot)));
+      this.focus(focusId ? `[data-pilot="${focusId}"]` : "h1");
+      return;
+    }
+    this.state = { screen: "game", mode: "pilot", game: id, stage: "play", score: 0 };
+    this.shell(g.title, "", '<div class="pl-root"></div>', 0, 0, { setup: true, label: g.kind, listen: false });
+    this.app.querySelector(".game-card").classList.add("ig-card", "is-playing");
+    this.view = new PilotView(this, this.app.querySelector(".pl-root"), g);
     this.focus();
   }
   // Arts & Crafts: the folder of three sections (Worksheets, Draw, Trace & Colour, Crafts), or one section.
@@ -626,6 +651,7 @@ export class GameEngine {
     if (s.mode === "wordplay") return this.view?.backLabel?.() || "Games";
     if (s.mode === "media") return "Games";
     if (s.mode === "games") return this.view?.backLabel?.() || "Mammal Games";
+    if (s.mode === "pilot") return "New ideas";
     if (s.mode === "arts") return this.view?.backLabel?.() || "Arts & Sheets";
     if (s.stage === "play" && COUNT_OPTIONS[s.mode]) return "Word count";
     if (s.mode === "flip" && s.stage === "groups") return "Matching game";
@@ -642,6 +668,10 @@ export class GameEngine {
   back() {
     const s = this.state;
     if (s.mode === "lessons") return this.lessons.back();
+    if (s.mode === "pilot") {
+      this.pilots(null, s.game);
+      return;
+    }
     if (s.mode === "games") {
       if (this.view?.back?.()) return;
       this.games(null, s.game);
@@ -1973,6 +2003,7 @@ export class GameEngine {
       if (["game", "results", "reading", "hub"].includes(s.screen)) this.back();
       else if (s.screen === "activities") this.menu("activities");
       else if (s.screen === "topic-games") this.menu("games");
+      else if (s.screen === "pilots") this.games();
       else if (s.screen === "arts-folder") this.menu("arts");
       else if (s.screen === "menu") this.launch();
       return;

@@ -1,0 +1,40 @@
+// The rules behind the new-idea pilots (src/pilots). The drawing is checked in the browser.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { topic } from "../src/topics/mammals.js";
+import { TOPIC_GAMES } from "../src/topics/topic-games.js";
+import { PILOTS } from "../src/pilots/index.js";
+import { GAPS, WIDE, ways } from "../src/pilots/dam.js";
+import { ROUNDS, hide } from "../src/pilots/store.js";
+import { area, closed, inside, starsFor } from "../src/pilots/net.js";
+
+test("every pilot has a picture the app already has and an id of its own", () => {
+  assert.equal(new Set([...PILOTS, ...TOPIC_GAMES].map((g) => g.id)).size, PILOTS.length + TOPIC_GAMES.length);
+  for (const id of [...PILOTS.map((p) => p.image), "nuts"]) assert.ok(existsSync(new URL(`../${topic.items.find((x) => x.id === id)?.image}`, import.meta.url)), id);
+});
+test("Beaver Dam: every gap can be filled, and never by one log", () => {
+  for (const gap of GAPS) {
+    assert.ok(gap.n <= WIDE);
+    assert.ok(gap.logs.every((n) => n < gap.n));
+    assert.ok(ways(gap).length >= 1);
+    assert.ok(ways(gap).every((w) => w.length >= 2));
+  }
+});
+test("Squirrel's Secret Store: a different spot for every nut", () => {
+  for (const r of ROUNDS) for (let i = 0; i < 50; i++) {
+    const spots = hide(r);
+    assert.equal(new Set(spots).size, r.nuts);
+    assert.ok(spots.every((n) => n >= 0 && n < r.spots));
+  }
+});
+test("Bubble Net: only a real ring closes, and it holds what is inside", () => {
+  const ring = Array.from({ length: 40 }, (_, i) => ({ x: 300 + Math.cos((i / 39) * 2 * Math.PI) * 100, y: 300 + Math.sin((i / 39) * 2 * Math.PI) * 100 }));
+  assert.ok(closed(ring));
+  assert.equal(closed(ring.slice(0, 28)), null);
+  assert.equal(closed(Array.from({ length: 30 }, (_, i) => ({ x: 300 + (i < 15 ? i : 30 - i) * 20, y: 300 }))), null);
+  assert.ok(Math.abs(area(ring) - Math.PI * 10000) < 400);
+  assert.ok(inside({ x: 300, y: 300 }, ring));
+  assert.ok(!inside({ x: 420, y: 300 }, ring));
+  assert.deepEqual([starsFor(0), starsFor(18), starsFor(36)], [1, 2, 3]);
+});

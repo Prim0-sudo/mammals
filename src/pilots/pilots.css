@@ -1,0 +1,47 @@
+/* Pilots: the shared frame for new game ideas (src/pilots/kit.js). */
+.pl { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; color: #173c33; }
+.pl-dock { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.pl-say { flex: 1; margin: 0; font-size: 21px; line-height: 1.3; font-weight: 800; }
+.pl-count { flex: none; padding: 8px 16px; border-radius: 999px; background: #fff1a8; color: #5c4600; font-size: 18px; font-weight: 900; }
+.pl-count:empty { display: none; }
+#app .ig-card:has(.pl-root) #feedback { display: none; }
+.pl-stage { flex: 1; min-height: 0; display: grid; place-items: center; container-type: size; }
+.pl-stage svg { display: block; width: min(100cqw, 100cqh * 5 / 3); aspect-ratio: 5 / 3; border-radius: 22px; touch-action: manipulation; user-select: none; }
+.pl-stage.is-drawing svg { touch-action: none; }
+.pl-stage svg:focus { outline: none; }
+.pl-stage svg:focus-visible { outline: 4px solid #0b57d0; outline-offset: -4px; }
+.pl-words { font-family: inherit; pointer-events: none; }
+.pl-tap { cursor: pointer; }
+.pl-tap[aria-disabled="true"] { cursor: default; }
+.pl-tap:focus { outline: none; }
+.pl-tap:focus-visible { outline: 5px solid #0b57d0; outline-offset: 4px; border-radius: 12px; }
+.pl-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pl-tray[hidden] { display: none; }
+.pl-choice, .pl-button { min-width: 64px; min-height: 64px; padding: 8px 16px; border: 3px solid #fff; border-radius: 18px; background: #fffdf2; color: #173c33; font: inherit; font-size: 20px; font-weight: 900; box-shadow: 0 5px 0 rgba(11, 51, 31, .22); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.pl-choice[aria-pressed="true"] { border-color: #173c33; background: #fff1a8; }
+.pl-choice:disabled { opacity: .4; cursor: default; }
+.pl-choice:focus-visible, .pl-button:focus-visible { outline: 4px solid #0b57d0; outline-offset: 3px; }
+.pl-choice img { width: 76px; height: 76px; object-fit: contain; display: block; }
+.pl-choice.is-tall { flex-direction: column; gap: 2px; padding: 6px 10px; font-size: 17px; }
+.pl-end { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 12px; background: rgba(23, 60, 51, .4); border-radius: 22px; }
+.pl-end section { width: min(520px, 100%); max-height: 100%; overflow: auto; padding: 20px 24px; text-align: center; background: #fffdf2; border: 2px solid #86a26b; border-radius: 22px; box-shadow: 0 16px 60px rgba(21, 60, 49, .35); }
+.pl-end h2 { margin: 0; font-family: inherit; font-size: 30px; font-weight: 800; }
+.pl-end p { margin: 6px 0; font-size: 18px; line-height: 1.4; }
+.pl-end .pl-stars { font-size: 52px; letter-spacing: 6px; color: #e8a500; line-height: 1.1; }
+.pl-stars span { color: #d9d6c4; }
+.pl-end__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 14px; }
+.pl-button { background: #1f7a4d; color: #fff; }
+.pl-button--plain { background: #fff; color: #173c33; border-color: #86a26b; }
+.pl-root { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* The way in from the games folder: a pill beside the heading. */
+.pl-open { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 20px; border: 0; border-radius: 999px; background: #ffe08a; color: #4c3900; font: inherit; font-size: 18px; font-weight: 900; box-shadow: 0 4px 0 rgba(76, 57, 0, .25); cursor: pointer; }
+.pl-open:focus-visible { outline: 4px solid #0b57d0; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .pl { gap: 8px; }
+  .pl-say { font-size: 17px; }
+  .pl-count { font-size: 15px; padding: 6px 12px; }
+  .pl-stage { flex: 0 0 62vw; }
+  .pl-stage svg { border-radius: 14px; }
+  .pl-choice { padding: 6px 10px; font-size: 17px; }
+  .pl-choice img { width: 54px; height: 54px; }
+}

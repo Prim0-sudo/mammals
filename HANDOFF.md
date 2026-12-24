@@ -1,5 +1,7 @@
 # Continue here — 9 December 2026
 
+NEXT: the owner picks which pilots to keep (25 Dec 2026). Mammal Games has a "Try new ideas" button: Beaver Dam, Squirrel's Secret Store and Bubble Net, one level each, drawn in code with the pictures the app has, no new narration. Code in `src/pilots/` (shared frame `kit.js`, the same file in all five apps), rules tested in `tests/pilots.test.js`, ideas in `docs/GAME-PITCHES.md`. The finished games are untouched. To drop a pilot, take it out of `src/pilots/index.js`.
+
 RELEASE, 24 Dec 2026: the owner asked for everything to go to main today. This commit is the one to push; if `git status` shows main ahead of origin, the push is still waiting for the owner's yes. Pushing main is the release (ludimi.org's auto-release picks it up); never deploy by hand. Lines below that say "not pushed" were true when written.
 
 SHARED FAULTS FIXED, 24 Dec 2026, morning (on this PC, not pushed), from the list in Reptiles' `docs/SISTER-FIXES-TODO.md`. One commit each. 89 tests, check, 30/30 in the browser.
