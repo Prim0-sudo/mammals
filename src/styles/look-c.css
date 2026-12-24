@@ -348,3 +348,10 @@
   #app .game-panel[data-game="knowledge"] .answer { min-height: 58px; padding: 3px 14px; }
   #app .game-panel[data-game="knowledge"] .answer .answer-art { flex: 0 0 48px; width: 48px; height: 48px; }
 }
+/* Laptops and tablets held sideways, under 800 px high: three answers were taller than the room and ran under the explanation. */
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  #app .game-panel[data-game="knowledge"] .answers { gap: 12px; }
+  #app .game-panel[data-game="knowledge"] .answer { min-height: 92px; padding: 6px 20px; }
+  #app .game-panel[data-game="knowledge"] .sort-clue--scene { flex: 0 1 480px; max-height: calc(100% - 20px); }
+  #app .game-panel[data-game="knowledge"] .answer .answer-art { flex: 0 0 72px; width: 72px; height: 72px; }
+}
