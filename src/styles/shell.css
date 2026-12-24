@@ -799,6 +799,12 @@ a { text-decoration: none; color: inherit; }
 #app .flip-pick .category-card { position: relative; }
 #app .flip-pick .category-card[aria-pressed="true"] { border-color: #e0a800; box-shadow: 0 0 0 3px #f2c94c, 0 5px 0 #b88a00; background: #fff8d6; }
 #app .flip-pick .category-card[aria-pressed="true"]::after { content: "\2713"; position: absolute; top: 6px; left: 8px; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #2b7a4b; color: #fff; font-weight: 900; font-size: 17px; }
+/* Two rows of families with no pages: the cards shrink to leave room for the Play bar; phones scroll instead. */
+#app .picker-layout:not(.is-paged):has(+ .flip-pick-bar) { min-height: 0; }
+@media (max-width: 760px) {
+  #app .picker-layout:not(.is-paged):has(+ .flip-pick-bar) { height: auto; min-height: auto; flex: none; }
+  #app #content:has(> .picker-layout:not(.is-paged) + .flip-pick-bar) { justify-content: flex-start; height: auto; flex: 0 0 auto; }
+}
 #app .flip-pick-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 14px; margin-top: 12px; }
 #app .flip-pick-count { margin: 0 auto 0 0; font-size: 18px; font-weight: 800; color: var(--dark-accent); }
 #app .flip-pick-bar .button { min-width: 120px; }
