@@ -158,8 +158,10 @@ export class View extends TopicGameView {
       this.alongEnd = hx - hs * 0.42;
     } else {
       const pad = 8, sky = 34, bottom = 6;
+      const short = H < 300; // a phone held sideways: smaller homes, and the start up beside the stars
       const spacing = (W - 2 * pad) / n;
       hs = stagger ? Math.max(48, Math.min(92, spacing * 1.5)) : Math.max(48, Math.min(120, spacing * 0.86));
+      if (short) hs = Math.min(hs, stagger ? Math.max(40, (H - 140) / 2) : H * 0.36);
       const rowH = hs + this.font + 10;
       const lowY = H - bottom - rowH + hs / 2; // centre of the pictures in the bottom row
       const rowY = (i) => (stagger && i % 2 ? lowY - rowH : lowY);
@@ -167,7 +169,7 @@ export class View extends TopicGameView {
       entry = (i) => [leafC(i), rowY(i) - hs * 0.42];
       P = (a, c) => [c, a];
       this.homeLayout = (i) => ({ cx: leafC(i), cy: rowY(i), label: [leafC(i), rowY(i) + hs / 2 + this.font * 0.9], anchor: "middle" });
-      this.startPos = [0, sky + Math.min(60, W * 0.13)];
+      this.startPos = [0, short ? 42 : sky + Math.min(60, W * 0.13)];
       // Paths to the bottom row drop straight down between the homes of the upper row.
       this.dropTo = stagger ? (i) => (i % 2 ? null : lowY - rowH - hs / 2 - 6) : () => null;
       this.alongEnd = (stagger ? lowY - rowH : lowY) - hs * 0.42;

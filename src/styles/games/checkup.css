@@ -4,7 +4,7 @@
   background: linear-gradient(#e4f4f0 0 68%, #c6e2da 68% 100%);
 }
 .ig-card--checkup .cu-room.is-layered { background: none; }
-.ig-card--checkup .cu-room.is-layered > :not(.layered-scene) { position: relative; z-index: 1; }
+.ig-card--checkup .cu-room.is-layered > :not(.layered-scene, .ig-results-wrap) { position: relative; z-index: 1; }
 .ig-card--checkup .cu-visitor { position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0 3%; }
 .ig-card--checkup .cu-pic { position: relative; z-index: 1; flex: 0 1 400px; min-height: 0; width: 100%; max-width: 520px; }
 /* The rug is drawn under each visitor (owner, 14 Dec 2026: the animals floated above it). Its middle sits on the

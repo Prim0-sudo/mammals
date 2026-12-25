@@ -2,11 +2,11 @@
    logo. Game cards keep room for a picture and a name (they were squashed to a strip with no name), a word keeps its
    picture, and lessons show their first step sooner. These pages scroll here if they must. As in Dinosaurs. */
 @media (max-height: 500px) and (min-aspect-ratio: 5/4) {
-  body:is(.in-lesson-step, :has(.chooser-card, .lessons-card, .learn-layout, .picker-layout)) #brand-name { display: none; }
-  body:is(.in-lesson-step, :has(.chooser-card, .lessons-card, .learn-layout, .picker-layout)) .brand { width: 62px; min-width: 0; padding-inline: 8px; justify-content: center; }
-  :is(.in-lesson-step #app, #app:has(.chooser-card, .lessons-card, .learn-layout, .picker-layout)) { padding: 12px 12px 8px; gap: 6px; }
+  body:is(.in-lesson-step, :has(.chooser-card, .lessons-card, .learn-layout, .picker-layout, .ig-card)) #brand-name { display: none; }
+  body:is(.in-lesson-step, :has(.chooser-card, .lessons-card, .learn-layout, .picker-layout, .ig-card)) .brand { width: 62px; min-width: 0; padding-inline: 8px; justify-content: center; }
+  :is(.in-lesson-step #app, #app:has(.chooser-card, .lessons-card, .learn-layout, .picker-layout, .ig-card)) { padding: 12px 12px 8px; gap: 6px; }
   body.in-lesson-step #app { padding-bottom: 70px; }
-  :is(.in-lesson-step #app, #app:has(.chooser-card, .lessons-card, .learn-layout, .picker-layout)) .game-toolbar { margin: 0 206px 0 72px; }
+  :is(.in-lesson-step #app, #app:has(.chooser-card, .lessons-card, .learn-layout, .picker-layout, .ig-card)) .game-toolbar { margin: 0 206px 0 72px; }
 
   #app .chooser-card { padding: 8px 14px 12px; gap: 6px; overflow-y: auto; }
   #app .chooser-card .card-heading { flex: none; display: flex; align-items: center; gap: 16px; }
@@ -20,7 +20,7 @@
   #app .lessons-card h1 { font-size: 22px; }
 
   /* Meet the Words: the picture beside its word */
-  #app .game-card:has(.learn-layout, .picker-layout) { padding: 10px 16px; overflow-y: auto; }
+  #app .game-card:has(.learn-layout, .picker-layout, .ig-card) { padding: 10px 16px; overflow-y: auto; }
   #app .game-card .learn-layout { grid-template-columns: minmax(150px, 38%) minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 16px; }
   #app .game-card .learn-layout .word-picture { width: 100%; height: auto; max-height: none; max-width: 260px; aspect-ratio: 1; align-self: center; justify-self: center; }
   #app .game-card .learn-layout .learn-copy { min-height: 0; }
@@ -35,4 +35,95 @@
   #app .picker-layout .category-card .category-icon { min-height: 56px; }
   #app .picker-layout .family-pages, #app .picker-layout .family-page { flex: none; }
   #app .picker-layout .family-nav__btn { width: 48px; height: 48px; font-size: 34px; }
+}
+
+/* Topic games, phones held sideways: the answers were out of reach and the stages a strip. The words, points and
+   Start keep to one line, and a visitor stands beside its checks. From Dinosaurs (26 Dec 2026). */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  #app .ig-card { padding: 8px 14px; }
+  #app .ig-card h2 { margin: 0; font-size: 22px; }
+  #app .ig-levels { gap: 6px; }
+  #app .ig-card .card-heading { margin: 0; }
+  #app .ig-levels__top { flex-wrap: nowrap; }
+  #app .ig-levels__top .ig-rules-open { align-self: flex-end; margin-top: -30px; } /* beside the title */
+  #app .ig-levels__top .ig-intro { margin: 0; font-size: 16px; line-height: 1.25; }
+  #app .ig-level-grid:nth-child(n) { grid-auto-rows: minmax(min-content, 1fr); gap: 10px; }
+  #app .ig-level-grid > .ig-level:nth-child(n) { gap: 2px; padding: 6px 10px; justify-content: center; }
+  #app .ig-level .ig-level__note { line-height: 1.2; }
+  .ig-level__art { width: 84px; height: clamp(40px, 7.4vw, 62px); }
+  #app .ig-card.is-playing { padding: 8px 10px; }
+  #app .is-playing .ig-play { gap: 6px; }
+  #app .is-playing .ig-dock { padding: 4px 12px; }
+  #app .is-playing .ig-dock p { min-height: 0; font-size: 16px; line-height: 1.25; }
+
+  /* The arcade games: points, lives and time on one line; the start card fits its stage. */
+  #app .is-playing [class$="-bar"]:has(> [class$="-hud"]) { padding: 4px 8px; }
+  #app .is-playing [class$="-bar"] > [class$="-hud"] { flex-wrap: nowrap; }
+  #app .is-playing [class$="-hud"] > [class*="-meter"] { flex: 1 1 0; padding-inline: 10px; }
+  #app .is-playing [class$="-hud"] > [class*="-chip"] { min-height: 36px; }
+  #app .is-playing [class$="-bar"] .button { min-width: 0; min-height: 44px; padding: 4px 22px; }
+  #app .is-playing [class$="-intro-wrap"] { padding: 4px; }
+  #app .is-playing [class$="-intro-wrap"] > [class$="-intro"] { width: min(660px, 100%); padding: 6px 18px 8px; }
+  #app .is-playing [class$="-intro__art"] { display: none; }
+  #app .is-playing [class$="-intro"] p { margin: 2px 0; line-height: 1.3; }
+
+  /* The check-up games: the visitor beside the checks and the two answers, not above them. */
+  #app .is-playing .cu-room { grid-template: minmax(0, 1fr) / minmax(150px, 27%) minmax(0, 1fr); gap: 10px; padding: 6px 10px; }
+  #app .is-playing .cu-room .layered-scene .layered-scene__plane { background-size: cover; background-position: 50% 78%; }
+  #app .is-playing .cu-visitor { padding: 0 0 14px; }
+  #app .is-playing .cu-pic { flex: 1 1 auto; }
+  #app .is-playing .cu-name { margin-bottom: 2px; padding: 2px 10px; font-size: 17px; line-height: 1.2; text-align: center; }
+  #app .is-playing .cu-stamp { font-size: 24px; }
+  #app .is-playing .cu-panel { gap: 8px; }
+  #app .is-playing .cu-checks { flex-direction: row; gap: 8px; }
+  #app .is-playing .cu-check { flex: 1 1 0; grid-template: auto 1fr / minmax(0, 1fr); justify-items: center; align-items: center; gap: 2px; min-height: 0; padding: 4px 4px 6px; text-align: center; }
+  #app .is-playing .cu-check__art { width: 62px; height: 62px; }
+  #app .is-playing .cu-check__answer { min-height: 0; font-size: 16px; }
+  #app .is-playing .cu-check :is(strong, .cu-check__answer) { font-size: 16px; line-height: 1.15; }
+  #app .is-playing .cu-check kbd { display: none; }
+  #app .is-playing .cu-check.is-done { grid-template-rows: auto; align-content: center; }
+  #app .is-playing .cu-check.is-done .cu-check__art { display: none; } /* its answer takes that room */
+  #app .is-playing .cu-guess { width: 100%; }
+  #app .is-playing .cu-guess__btn { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 4px 8px; }
+  #app .is-playing .cu-stamp-btn { min-height: 46px; padding: 4px 8px; font-size: 17px; }
+
+  /* The matching games: one row to match and one row of answers under it. */
+  #app .is-playing :is(.nu-stage, .gr-stage) { padding: 5px 8px 9px; gap: 5px; }
+  #app .is-playing :is(.nu-meadow, .gr-meadow) { --cols: 3; gap: 6px; padding: 7px 0 0; }
+  #app .is-playing :is(.nu-stage--5, .nu-stage--6, .gr-stage--5, .gr-stage--6) :is(.nu-meadow, .gr-meadow) { --cols: 5; }
+  #app .is-playing :is(.nu-stage--6, .gr-stage--6) :is(.nu-meadow, .gr-meadow) { --cols: 6; }
+  #app .is-playing .gr-stage--y4 .gr-meadow { --cols: 4; }
+  #app .is-playing :is(.nu-spot, .gr-spot) { --jk: 0; padding: 0; }
+  #app .is-playing :is(.nu-baby, .gr-baby) { min-height: 0; }
+  #app .is-playing :is(.nu-baby__bob, .gr-baby__bob):has(.nu-baby__art, .gr-baby__art) { padding: 3px 4px 4px; border-radius: 16px; }
+  #app .is-playing :is(.nu-baby__name, .gr-baby__name) { font-size: 16px; line-height: 1.1; }
+  #app .is-playing :is(.nu-baby__card, .gr-baby__card) { min-width: 0; min-height: 44px; padding: 2px 10px 4px; font-size: 17px; line-height: 1.05; }
+  #app .is-playing :is(.nu-stage--5 .nu-mothers) { --mums: 5; }
+  #app .is-playing :is(.nu-stage--6 .nu-mothers) { --mums: 6; }
+  /* Hard's six name cards: one up, one down, so long names have room. */
+  #app .is-playing .nu-stage--6 .nu-spot { grid-template-columns: minmax(0, 1fr); }
+  #app .is-playing .nu-stage--6 .nu-spot:nth-child(odd) { align-items: start; }
+  #app .is-playing .nu-stage--6 .nu-spot:nth-child(even) { align-items: end; }
+  #app .is-playing .nu-stage--6 .nu-baby { width: 150px; height: auto; margin: 0 -40px; }
+  #app .is-playing .nu-stage--6 .nu-spot:first-child .nu-baby { justify-self: start; margin: 0; }
+  #app .is-playing .nu-stage--6 .nu-spot:last-child .nu-baby { justify-self: end; margin: 0; }
+  #app .is-playing .nu-stage--6 .nu-spot:first-child .nu-baby__bob { align-items: flex-start; }
+  #app .is-playing .nu-stage--6 .nu-spot:last-child .nu-baby__bob { align-items: flex-end; }
+  #app .is-playing .nu-mothers { gap: 6px; }
+  #app .is-playing .gr-grownups { --gap: 6px; }
+  #app .is-playing .gr-stage--g5 .gr-grown { --per: 5; }
+  #app .is-playing .gr-grown__art { height: 58px; }
+  #app .is-playing :is(.nu-mother, .gr-grown) { --art: 58px; padding: 3px 4px 4px; border-radius: 16px; gap: 0; }
+  #app .is-playing :is(.nu-mother__name, .gr-grown__name) { font-size: 16px; line-height: 1.15; }
+
+  .ig-results-wrap { position: fixed; z-index: 40; padding: 8px; }
+  .ig-results { padding: 10px 18px; }
+  .ig-results h2 { font-size: 24px; }
+  .ig-results .ig-stars { font-size: 38px; margin: 0 0 2px; }
+  .ig-results p { margin: 3px 0; font-size: 16px; line-height: 1.3; }
+  .ig-results .ig-results__actions { margin-top: 8px; }
+
+  /* Picture Pick: the top of the reel was cut off, where no scrolling could reach it. */
+  #app .pick-play, #app .reel-stage { flex: 1 0 auto; gap: 8px; }
+  .reel-window { --reel-card: 150px; height: 180px; }
 }
