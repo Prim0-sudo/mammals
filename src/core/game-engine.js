@@ -2001,6 +2001,7 @@ export class GameEngine {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const s = this.state;
     if (document.querySelector("dialog[open]")) return;
+    if (e.key === "Escape" && e.defaultPrevented) return; // it closed the rules or put a card down, so the game stays open
     if (e.key === "Escape") {
       e.preventDefault();
       if (["game", "results", "reading", "hub"].includes(s.screen)) this.back();
