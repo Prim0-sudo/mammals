@@ -3,6 +3,7 @@
 // topic-game mechanics and voice. Anything Mammals has no content for yet shows an honest
 // "coming soon" placeholder in the same place (see docs/UPGRADE-PLAN.md for the gap list).
 import { groupRows, groupOf, wordOrder, categoryOrder } from "./word-order.js";
+import { small } from "../core/small-pictures.js";
 import { wordRows } from "./mammals-words.js";
 import { knowledgeBank } from "./knowledge-bank.js";
 import { trailAssets } from "../core/skins/homeward-assets.js";
@@ -110,7 +111,7 @@ export const topic = {
   itemNoun: "mammal word",
   description: `A teacher-led Mammals adventure with ${vocabulary.length} illustrated words, games, phonics and crafts.`,
   launch: {
-    logoImage: badge,
+    logoImage: small(badge),
     logoAlt: "The Mammal Discovery Club badge with a rabbit",
     buttonImage: badge,
     // The Explore button on the savanna landing: a meerkat, an animal the landing scene does not show.
@@ -169,7 +170,7 @@ export const topic = {
     id,
     label,
     description,
-    image: visual.startsWith("menu:") ? menuArt(visual.slice(5)) : word(visual),
+    image: visual.startsWith("menu:") ? menuArt(visual.slice(5)) : small(word(visual)),
   })),
   knowledgeSafetyImage: scene("staying-safe"),
   pickAllImage: menuArt("wheel"),

@@ -259,7 +259,7 @@ export class View extends TopicGameView {
     if (!c || this.root.querySelector(".cu-zoom")) return;
     const pop = document.createElement("div");
     pop.className = "cu-zoom";
-    pop.innerHTML = `<div class="cu-zoom__box" role="dialog" aria-label="${esc(c.label)}"><img src="${esc(this.art(c.art))}" alt=""><strong>${esc(c.label)}</strong><button class="cu-zoom__close" type="button" aria-label="Close">×</button></div>`;
+    pop.innerHTML = `<div class="cu-zoom__box" role="dialog" aria-label="${esc(c.label)}"><img src="${esc(this.item(c.art)?.image || this.art(c.art))}" alt=""><strong>${esc(c.label)}</strong><button class="cu-zoom__close" type="button" aria-label="Close">×</button></div>`;
     pop.onclick = () => pop.remove();
     this.root.querySelector(".cu-play").append(pop);
     pop.querySelector(".cu-zoom__close").focus({ preventScroll: true });

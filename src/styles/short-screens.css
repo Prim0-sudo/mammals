@@ -1,0 +1,14 @@
+/* Phones held sideways: the games and crafts pages move Back into the top bar, and the cards keep room for a picture
+   and a name (they were squashed to a strip with no name). The page scrolls here if it must. As in Dinosaurs. */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  body:has(.chooser-card) #brand-name { display: none; }
+  body:has(.chooser-card) .brand { width: 62px; min-width: 0; padding-inline: 8px; justify-content: center; }
+  #app:has(.chooser-card) { padding: 12px 12px 8px; gap: 6px; }
+  #app:has(.chooser-card) .game-toolbar { margin: 0 206px 0 72px; }
+  #app .chooser-card { padding: 8px 14px 12px; gap: 6px; overflow-y: auto; }
+  #app .chooser-card .card-heading { flex: none; display: flex; align-items: center; gap: 16px; }
+  #app .chooser-card h1 { font-size: 22px; }
+  #app .chooser-card .pl-open { margin-top: 0; min-height: 40px; padding: 4px 16px; font-size: 16px; }
+  #app .chooser-card .choice-cards { flex: 1 0 auto; grid-auto-rows: minmax(116px, 1fr); gap: 10px; }
+  #app .chooser-card .choice-card strong { font-size: 17px; }
+}

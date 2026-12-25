@@ -3,6 +3,7 @@ import { LEVELS } from "../topics/topic-games.js";
 import { GAME_RULES } from "../topics/topic-games-rules.js";
 import { painted } from "../topics/painted-art.js";
 import { mountScene } from "./layered-scene.js";
+import { small } from "./small-pictures.js";
 
 export { painted };
 
@@ -57,7 +58,7 @@ export class TopicGameView {
     return this.words.get(id);
   }
   art(id) {
-    return this.item(id)?.image || "";
+    return small(this.item(id)?.image);
   }
   // A layered parallax background for this stage (null until its painted planes are in).
   layered(host, key, options = {}) {

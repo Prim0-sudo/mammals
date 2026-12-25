@@ -39,6 +39,7 @@ import { View as DashView } from "./games/dash-view.js";
 import { View as BatView } from "./games/bat-view.js";
 const GAME_VIEWS = { checkup: CheckupView, homes: HomesView, nursery: NurseryView, otter: OtterView, dash: DashView, bat: BatView };
 import { painted } from "../topics/painted-art.js";
+import { small } from "./small-pictures.js";
 import { mountScene } from "./layered-scene.js";
 import { installPictureZoom, zoomButton } from "./picture-zoom.js";
 import { ARTS_SECTIONS, ArtsSectionView } from "./arts-crafts-view.js";
@@ -514,7 +515,7 @@ export class GameEngine {
     const g = PILOTS.find((x) => x.id === id);
     if (!g) {
       this.state = { screen: "pilots" };
-      this.chooser("New ideas", PILOTS.map((x) => ({ data: `data-pilot="${x.id}"`, title: x.title, line: x.line, art: this.topic.items.find((i) => i.id === x.image)?.image || "" })));
+      this.chooser("New ideas", PILOTS.map((x) => ({ data: `data-pilot="${x.id}"`, title: x.title, line: x.line, art: small(this.topic.items.find((i) => i.id === x.image)?.image) })));
       this.bind("back", () => this.games());
       this.app.querySelector('[data-action="back"]').lastChild.textContent = "Mammal Games";
       this.app.querySelectorAll("[data-pilot]").forEach((el) => (el.onclick = () => this.pilots(el.dataset.pilot)));

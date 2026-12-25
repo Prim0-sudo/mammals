@@ -40,7 +40,10 @@ for (const png of Object.keys(twinRecord)) {
   const data = await readFile(new URL("../" + png, import.meta.url));
   const size = webpSize(await readFile(new URL("../" + twin(png), import.meta.url)));
   if (twinRecord[png] !== sha(data)) throw Error("WebP twin is stale; run python -I tools/art/png-to-webp.py: " + png);
-  if (!size || size[0] !== data.readUInt32BE(16) || size[1] !== data.readUInt32BE(20)) throw Error("WebP twin size differs from its PNG: " + png);
+  // The twin may be smaller than its PNG (25 Dec 2026: full-size pictures on small cards held up a first visit), but
+  // it must be the same shape, never larger and never under 320 px wide.
+  const [w, h] = [data.readUInt32BE(16), data.readUInt32BE(20)];
+  if (!size || size[0] > w || size[0] < Math.min(320, w) || Math.abs(size[1] - (size[0] * h) / w) > 1.5) throw Error("WebP twin does not match its PNG: " + png);
 }
 
 // Homeward Trail: every frame the scene draws is a real WebP of the recorded size.
