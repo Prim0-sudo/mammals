@@ -1,5 +1,7 @@
 # Continue here — 9 December 2026
 
+A PHONE HELD SIDEWAYS, THE REST, 26 Dec 2026 (saved here, not pushed): the earlier sideways fix missed some pages. In Knowledge & Safety the answers lay over the question, a slide in Media was out of sight, and Activities were squashed. They now fit at 844x390 and 667x375 (last block of `src/styles/short-screens.css`; the same block is in all eight sister apps, change it in all). `layoutFlip` in `src/core/game-engine.js` picks the columns that make the biggest tiles there. Tablet and PC are unchanged.
+
 TRIAL GAMES SPEAK AND SHOW, 26 Dec 2026 (saved here, not pushed): Beaver Dam, Squirrel's Secret Store, Bubble Net and Whose Footprints?. Every line the child reads is now also spoken (list in `src/pilots/voice-lines.js`, recorded; a test checks that each spoken line is on the list), and a pointing hand shows the first move as a round opens and again if the child waits (`teach()` in `src/pilots/kit.js`, `src/pilots/hand.js`). After a change to a spoken line: record again with `node tools/voice/build.mjs --make`.
 
 GAME PICTURES THAT MAKE SENSE, 26 Dec 2026 (saved here, not pushed): in Burrow Dash the food grows on a clover plant or lies on the ground; nothing hangs in the sky.

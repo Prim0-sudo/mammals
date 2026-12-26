@@ -127,3 +127,172 @@
   #app .pick-play, #app .reel-stage { flex: 1 0 auto; gap: 8px; }
   .reel-window { --reel-card: 150px; height: 180px; }
 }
+
+/* Questions, activities and Media, phones held sideways (26 Dec 2026): the answers lay over the question, and a slide
+   was out of sight. The top bar is one line here too, and what the app says to an answer lies over the picture. */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  body:has(.game-panel) #brand-name { display: none; }
+  body:has(.game-panel) .brand { width: 62px; min-width: 0; padding-inline: 8px; justify-content: center; }
+  #app:has(.game-panel) { padding: 12px 12px 8px; gap: 6px; }
+  #app:has(.game-panel) .game-toolbar { margin: 0 206px 0 72px; }
+  #app .game-panel:not(.ig-card) { padding: 8px 14px; }
+  #app .game-panel > .game-heading { min-height: 0; margin: 0; }
+  #app .game-panel > .game-heading > h1 { min-height: 0; font-size: 20px; line-height: 1.15; }
+
+  #app .game-panel .teacher-tools--heading:has(.toggle + .toggle) { flex-direction: row; width: 236px; }
+  #app .game-panel .teacher-tools--heading > .toggle:nth-child(n) { flex: 1 1 0; min-width: 0; }
+  #app .game-panel .teacher-tools--heading:has(.toggle + .toggle) > .toggle { padding: 2px 6px; font-size: 14px; line-height: 1.1; white-space: normal; }
+
+  #app .game-panel[data-game="knowledge"] { position: relative; gap: 6px; overflow: hidden; }
+  #app .game-panel[data-game="knowledge"] > #content:nth-child(n) { flex: 1 1 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 14px; width: 100%; height: auto; min-height: 0; }
+  #app .game-panel[data-game="knowledge"] > #content:has(> .sort-clue) { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+  #app .game-panel[data-game="knowledge"] > #content > .sort-clue:nth-child(n) { grid-area: 1 / 1; width: 100%; max-width: none; height: 100%; min-height: 0; max-height: none; aspect-ratio: auto; }
+  #app .game-panel[data-game="knowledge"] > #content > .sort-clue .clue-art { max-height: 100%; min-height: 0; }
+  #app .game-panel[data-game="knowledge"] > #content > .answers:nth-child(n) { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; align-content: safe center; align-self: stretch; gap: 7px; width: 100%; max-width: none; height: auto; min-height: 0; }
+  #app .game-panel[data-game="knowledge"] > #content > .sort-clue ~ .answers { grid-area: 1 / 2; }
+  #app .game-panel[data-game="knowledge"] .answers > .answer:nth-child(n) { min-height: 48px; padding: 4px 12px; font-size: 18px; line-height: 1.15; }
+  /* Answers with pictures, or a question with no picture: side by side. */
+  #app .game-panel[data-game="knowledge"] > #content > .answers:is(:has(.answer-art):not(.conceal-answers), :not(.sort-clue ~ .answers)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #app .game-panel[data-game="knowledge"] > #content > .answers:not(.sort-clue ~ .answers) { align-content: start; padding-top: 14px; }
+  #app .game-panel[data-game="knowledge"] > #content > .answers:not(.sort-clue ~ .answers) > .answer { min-height: 92px; }
+  #app .game-panel[data-game="knowledge"] > #content > .answers:has(.answer-art):not(.conceal-answers) { grid-template-rows: minmax(0, 1fr); padding-bottom: 6px; }
+  #app .game-panel[data-game="knowledge"] .answers:not(.conceal-answers) > .answer:has(.answer-art) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100%; min-height: 0; padding: 4px; }
+  #app .game-panel[data-game="knowledge"] .answers:not(.conceal-answers) > .answer .answer-art { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-height: 100%; object-fit: contain; }
+  #app .game-panel[data-game="knowledge"] > .feedback { position: absolute; z-index: 4; left: 10px; bottom: 10px; width: 34%; height: fit-content; min-height: 0 !important; margin: 0; padding: 8px 10px; box-sizing: border-box; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.2; text-align: center; box-shadow: 0 2px 10px #0003; }
+  #app .game-panel[data-game="knowledge"]:not(:has(.sort-clue)) > .feedback { left: 14px; right: 14px; width: auto; flex-flow: row nowrap; }
+  #app .game-panel[data-game="knowledge"]:not(:has(.sort-clue)):has(> .feedback:not(:empty)) > #content > .answers:has(.answer-art) { padding-bottom: 60px; }
+  #app .game-panel[data-game="knowledge"] > .feedback:empty { display: none; }
+
+  /* Media: the tabs name the page. The slide is as tall as the card, its buttons on the right, the notes open over it. */
+  #app .media-card > .game-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #app .media-card > .feedback:empty { display: none; }
+  #app .media-card .media-sections { padding: 3px; }
+  #app .media-card .media-sections > button { min-height: 44px; }
+  #app .media-card .media-body video { max-height: calc(100dvh - 210px); }
+  #app .media-card:has(.media-presentation) > #content { flex: 1 1 0; min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  #app .media-root:has(.media-presentation) { height: 100%; min-height: 0; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); gap: 6px; }
+  #app .media-body:has(> .media-presentation) { min-height: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  #app .media-body > .media-presentation { container-type: size; min-height: 0; height: 100%; box-sizing: border-box; display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 224px; grid-template-areas: "stage header" "stage controls" "stage notes"; gap: 6px 12px; align-items: start; padding: 6px 8px; }
+  #app .media-presentation > .presentation-player:not(:fullscreen) { display: contents; }
+  #app .media-presentation > .presentation-player:not(:fullscreen) > .presentation-stage { grid-area: stage; align-self: center; justify-self: center; width: min(100%, calc((100cqh - 16px) * 16 / 9)); }
+  #app .media-presentation > .presentation-header { grid-area: header; display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin: 0; }
+  #app .media-presentation > .presentation-header > div { display: none; }
+  #app .media-presentation > .presentation-header label { display: grid; gap: 2px; min-width: 0; font-size: 14px; }
+  #app .media-presentation > .presentation-header select { width: 100%; min-width: 0; min-height: 36px; max-width: none; padding: 2px 4px; font-size: 15px; }
+  #app .media-presentation > .presentation-player:not(:fullscreen) > .presentation-controls { grid-area: controls; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
+  #app .presentation-player:not(:fullscreen) > .presentation-controls > button { min-width: 0; min-height: 44px; padding: 4px 8px; font-size: 15px; }
+  #app .presentation-player:not(:fullscreen) > .presentation-controls > .presentation-count { grid-area: 2 / 1; min-width: 0; align-self: center; }
+  #app .presentation-player:not(:fullscreen) > .presentation-controls > .presentation-fullscreen { grid-area: 2 / 2; margin: 0; }
+  #app .media-presentation > .presentation-notes { grid-area: notes; margin: 0; }
+  #app .media-presentation > .presentation-notes > summary { min-height: 28px; font-size: 15px; }
+  #app .media-presentation > .presentation-notes[open] { grid-area: 1 / 1 / -1 / 2; align-self: stretch; z-index: 5; min-height: 0; max-height: 100%; padding: 0 14px 10px; overflow: auto; background: #fffbed; border-radius: 14px; }
+
+  /* Activities: a title beside Listen, and what the app says keeps to one line. */
+  #app .game-panel > .game-heading.has-listen:not(.title-hidden) { min-height: 44px; display: flex; align-items: center; }
+  #app .game-panel > .game-heading.has-listen > .listen-button { top: 0; }
+  #app .game-panel > .has-listen:not(.title-hidden) + #content { padding-top: 6px; box-sizing: border-box; }
+  #app .game-panel:not([data-game="knowledge"]) > .feedback:empty { display: none; }
+  #app .game-panel:not([data-game="knowledge"]) > .feedback:not(:empty) { min-height: 48px !important; margin-top: 6px; padding: 2px 12px; flex-wrap: nowrap; font-size: 16px; line-height: 1.2; }
+  #app .game-panel > .feedback .button:nth-child(n) { min-height: 44px; padding: 4px 18px; font-size: 17px; }
+
+  /* Sorting rules: the two pictures on the left, the question and its count beside them. */
+  #app .sort-rules { height: 100%; grid-auto-rows: minmax(0, 1fr); gap: 10px; }
+  #app .sort-rules .sort-card__play:nth-child(n) { display: grid; grid-template: minmax(0, 1fr) minmax(0, 1fr) / 50px minmax(0, 1fr); gap: 2px 8px; padding: 4px 6px; justify-items: start; text-align: left; }
+  #app .sort-rules .sort-card__pair { display: contents; }
+  #app .sort-rules .sort-card__side { grid-area: 1 / 1; width: 100%; height: 100%; }
+  #app .sort-rules .sort-card__side:last-child { grid-area: 2 / 1; }
+  #app .sort-rules :is(.sort-card__or, .sort-card__label) { display: none; }
+  #app .sort-rules .sort-card__play strong { grid-area: 1 / 2; align-self: center; padding-right: 48px; font-size: 16px; }
+  #app .sort-rules .sort-card__play .count-pill { grid-area: 2 / 2; align-self: center; }
+
+  /* How many words?, How shall we match?: the little cards beside the words. */
+  #app .count-options:not(.ig-level-grid) { height: 100%; grid-auto-rows: minmax(0, 130px); align-content: center; gap: 12px; }
+  #app .count-options:not(.ig-level-grid) .count-card { display: grid; grid-template: auto auto / 92px minmax(0, 1fr); align-content: center; justify-items: start; gap: 2px 8px; padding: 4px 8px; text-align: left; }
+  #app .count-options:not(.ig-level-grid) .count-card > .count-art:nth-child(n) { grid-row: 1 / span 2; align-self: center; width: 140px; height: 124px; margin: 0; zoom: .62; }
+  #app .count-options:not(.ig-level-grid) .count-card strong { align-self: end; font-size: 18px; line-height: 1.15; }
+  #app .count-options:not(.ig-level-grid) .count-card strong:last-child { grid-row: 1 / span 2; align-self: center; }
+  #app .count-options:not(.ig-level-grid) .count-card > span:last-child { align-self: start; font-size: 16px; line-height: 1.15; }
+
+  /* Worksheets with four kinds or more: the page beside its name. */
+  #app .ws-grid:not(.ws-grid--packs):has(> :nth-child(4)) > .ws-card { grid-template: 1fr auto auto 1fr / 64px minmax(0, 1fr); gap: 2px 10px; padding: 6px 10px; }
+  #app .ws-grid:not(.ws-grid--packs):has(> :nth-child(4)) > .ws-card > :nth-child(n) { grid-column: 2; }
+  #app .ws-grid:not(.ws-grid--packs):has(> :nth-child(4)) > .ws-card > .ws-card__page { grid-area: 1 / 1 / -1 / 2; height: 100%; margin: 0; }
+  #app .ws-grid:not(.ws-grid--packs):has(> :nth-child(4)) > .ws-card > strong { grid-row: 2; }
+  #app .ws-grid:not(.ws-grid--packs):has(> :nth-child(4)) > .ws-card > .ws-card__detail { grid-row: 3; }
+
+  #app .ws-grid:not(.ws-grid--packs) > :nth-child(4):last-child { grid-column: 3 / span 2; }
+
+  /* A clue in words keeps clear of the card's edge. */
+  #app .spelling-clue-card:has(.spelling-clue--words) { flex: 0 0 420px; }
+  #app .spelling-clue-card > .spelling-clue--words { max-height: 100%; margin: 0; padding: 4px 10px; font-size: 15px; line-height: 1.15; }
+
+  /* Sort It: the picture on the left, its answers on the right. */
+  #app .game-panel .sort-play:nth-child(n) { width: 100%; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 210px) minmax(0, 480px); justify-content: center; align-items: center; gap: 16px; }
+  #app .sort-play > .sort-picture:nth-child(n) { width: 100%; max-width: none; height: auto; max-height: 100%; aspect-ratio: 1; margin: 0; }
+  #app .sort-play > .sort-picture { grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; }
+  #app .sort-play > .sort-picture > img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  #app .sort-play > .answers:nth-child(n) { flex-direction: row; width: 100%; gap: 10px; }
+  #app .sort-play > .answers > .answer:nth-child(n) { flex: 1 1 0; min-width: 0; height: 128px; padding: 6px; font-size: 18px; }
+
+  /* Detective: the picture as tall as the card, its buttons on the right. */
+  #app .game-panel > #content:has(> .detective-workspace) { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.15fr) minmax(0, 1fr); gap: 6px 16px; height: 100%; }
+  #app #content > .detective-settings--play { grid-area: 1 / 2; margin: 0; gap: 8px; flex-wrap: nowrap; }
+  #app .detective-settings--play label { gap: 4px; font-size: 15px; }
+  #app .detective-settings--play select { min-width: 0; }
+  #app #content > .detective-workspace { display: contents; }
+  #app .detective-workspace > .detective-stage { grid-area: 1 / 1 / -1 / 2; width: auto; height: 100%; max-width: 100%; margin: 0 auto; }
+  #app .detective-workspace > .detective-controls { grid-area: 2 / 2; width: 100%; min-height: 0; justify-content: center; gap: 6px; }
+  #app .detective-controls :is(.detective-actions, .detective-answers) { gap: 8px; }
+  #app .detective-controls .detective-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app .detective-controls .detective-answers { grid-template-columns: minmax(0, 1fr); }
+  #app .detective-controls :is(.detective-actions, .detective-answers) > :nth-child(n) { min-height: 46px; padding: 4px 6px; font-size: 17px; }
+
+  /* Which One Is It?: the picture to match on the left, three pictures on the right. */
+  #app .game-panel[data-game="identify"] { overflow: hidden; }
+  #app .game-panel[data-game="identify"] > #content:has(> .identify-target) { flex: 1 1 0; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 190px) minmax(0, 1fr); gap: 6px 16px; min-height: 0; }
+  #app .game-panel[data-game="identify"] > #content > .teacher-tools { grid-area: 1 / 2; margin: 0; }
+  #app .game-panel[data-game="identify"] > #content > .identify-target:nth-child(n) { grid-area: 1 / 1 / -1 / 2; align-self: center; width: 100%; max-width: none; height: auto; min-height: 0; max-height: 100%; aspect-ratio: 1; margin: 0; }
+  #app .game-panel[data-game="identify"] > #content > .answers:nth-child(n) { grid-area: 2 / 2; width: 100%; height: 100%; min-height: 0; margin: 0; padding-bottom: 6px; gap: 10px; grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); }
+  #app .game-panel[data-game="identify"] .answers > .answer:nth-child(n) { width: 100%; height: 100%; min-height: 0; padding: 4px; gap: 4px; font-size: 17px; line-height: 1.1; }
+  #app .game-panel[data-game="identify"] .answers > .answer > .answer-art:nth-child(n) { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-height: none; object-fit: contain; }
+
+  /* The tiles, and Picture Pick: the reel and its Start button both fit. */
+  #app .flip-turns { margin-top: 4px; }
+  #app .flip-board .tile-front { padding: 1px; border-width: 2px; }
+  #app .pick-play, #app .reel-stage { flex: 1 1 0; min-height: 0; gap: 6px; }
+  #app .reel-window { --reel-card: 128px; height: 152px; }
+  #app .reel-stage .pick-go { min-height: 46px; padding-block: 4px; }
+  #app .game-panel .pick-card:nth-child(n) { width: 100%; height: 100%; min-height: 0; padding: 8px 14px; gap: 4px 18px; }
+  #app .pick-card > .pick-card__picture { grid-area: 1 / 1 / -1 / 2; width: 100%; height: 100%; min-height: 0; }
+  #app .pick-card > .pick-card__picture img { width: 100%; height: 100%; max-height: 100%; object-fit: contain; }
+  #app .pick-card > .pick-word { font-size: 28px; line-height: 1.1; }
+  #app .pick-card > .kind-of-tag { font-size: 15px; }
+  #app .pick-card > .definition { margin: 0; padding: 8px 12px; font-size: 16px; line-height: 1.25; border-width: 2px; border-radius: 14px; }
+  #app .pick-card > .pick-actions .button { min-height: 46px; padding-block: 4px; }
+}
+
+/* The smallest phones held sideways: Settings is its wheel alone, and the round, Start over and the star share the bar. */
+@media (max-height: 500px) and (min-aspect-ratio: 5/4) and (max-width: 740px) {
+  body:has(.game-panel) .settings-button { width: 54px; min-width: 0; padding: 0; gap: 0; justify-content: center; font-size: 0; }
+  body:has(.game-panel) .settings-button > span:not(.ui-icon) { font-size: 0; }
+  #app:has(.game-panel) .game-toolbar { gap: 8px; margin-right: 132px; }
+  #app:has(.game-panel) .game-toolbar > * { margin-inline: 0; }
+  #app:has(.game-panel) .game-toolbar > .progress { display: none; }
+  #app:has(.game-panel) .game-toolbar > .round-pill { margin-right: auto; padding-inline: 10px; font-size: 14px; }
+  #app:has(.game-panel) .game-toolbar > .start-over { min-width: 0; padding: 4px 10px; font-size: 15px; white-space: nowrap; }
+  #app:has(.game-panel) .game-toolbar > .score { min-width: 0; width: 72px; padding-inline: 8px; }
+  #app:has(.game-panel) .game-toolbar > .back-button { white-space: nowrap; font-size: 15px; }
+  #app .game-panel > #content:has(> .detective-workspace) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  #app .detective-settings--play label { font-size: 14px; }
+  #app .detective-settings--play select { width: 84px; padding-inline: 6px 2px; font-size: 14px; }
+  #app .detective-settings--play label:last-child select { width: 104px; }
+  #app .spelling-layout { grid-template-rows: minmax(64px, 1fr) auto; gap: 6px; }
+  #app .spelling-layout > .spelling-right { gap: 6px; }
+  #app .reel-window { --reel-card: 116px; height: 138px; }
+  #app .game-panel .pick-card:nth-child(n) { display: grid; grid-template: 1fr auto auto auto 1fr / minmax(0, 1.05fr) minmax(0, 1fr); justify-items: start; text-align: left; }
+  #app .pick-card > :not(.pick-card__picture) { grid-column: 2; }
+  #app .pick-card > .pick-word { grid-row: 2; font-size: 24px; }
+  #app .pick-card > .kind-of-tag { grid-row: 3; }
+  #app .pick-card > .definition { grid-row: 4; }
+  #app .pick-card > .pick-actions { grid-row: 5; align-self: start; margin: 0; }
+}

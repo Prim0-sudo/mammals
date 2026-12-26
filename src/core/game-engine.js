@@ -1698,6 +1698,9 @@ export class GameEngine {
     const target = Math.sqrt(n * (w >= h ? 1.4 : 0.7));
     let cols = 1;
     for (let c = 1; c <= n; c++) if (n % c === 0 && Math.abs(c - target) < Math.abs(cols - target)) cols = c;
+    // A phone held sideways: the columns that make the biggest tiles.
+    const size = (c) => Math.min((w - (c - 1) * gap) / c, (h - (n / c - 1) * gap) / (n / c) / ratio);
+    if (h < 300 && w > h) for (let c = 1; c <= n; c++) if (n % c === 0 && size(c) > size(cols)) cols = c;
     const rows = n / cols;
     const width = Math.floor(Math.min(190, (w - (cols - 1) * gap) / cols, (h - (rows - 1) * gap) / rows / ratio));
     board.style.setProperty("--cols", cols);
