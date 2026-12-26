@@ -59,6 +59,11 @@ export class Game extends Pilot {
     this.on(this.svg, "keyup", (e) => this.keys.delete(e.key));
     this.on(this.svg, "blur", () => this.keys.clear());
     this.say("Swim in a ring round the fish. Close the ring of bubbles!");
+    // Once round the nearest shoal and back to the start.
+    this.teach(() => {
+      const p = [...this.shoals].sort((a, b) => Math.hypot(a.x - this.w.x, a.y - this.w.y) - Math.hypot(b.x - this.w.x, b.y - this.w.y))[0], from = Math.atan2(this.w.y - p.y, this.w.x - p.x);
+      return { drag: Array.from({ length: 9 }, (_, i) => [clamp(p.x + Math.cos(from + (i * Math.PI) / 4) * 115, 60, wide - 60), clamp(p.y + Math.sin(from + (i * Math.PI) / 4) * 105, 45, high - 45)]) };
+    });
     this.loop((dt) => this.update(dt));
   }
   drawWhale(g) {
@@ -147,7 +152,8 @@ export class Game extends Pilot {
     this.lunging = true;
     this.fed += hit.length;
     this.good();
-    this.say(`${hit.length >= 5 ? "What a net! " : ""}You caught ${hit.length} fish.`);
+    const caught = `You caught ${hit.length} fish.`;
+    this.say(hit.length >= 5 ? `What a net! ${caught}` : caught, { voice: hit.length >= 5 ? ["What a net!", caught] : caught });
     const back = Math.cos(this.w.a) < 0;
     // Up from below, mouth first.
     this.whale.setAttribute("transform", `translate(${mid.x.toFixed(1)} ${mid.y.toFixed(1)}) rotate(-90) scale(0.95 ${back ? -0.95 : 0.95})`);

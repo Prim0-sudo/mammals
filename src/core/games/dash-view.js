@@ -21,7 +21,7 @@ const CROP = {
   rabbit: [0.05, 0.02, 0.88, 0.96],
   eagle: [0.08, 0.01, 0.84, 0.97],
   fox: [0.02, 0.1, 0.97, 0.8],
-  leaf: [0.04, 0.02, 0.92, 0.96],
+  leaf: [0, 0, 1, 1],
   warren: [0, 0.1, 1, 0.82],
 };
 // The rabbit's hop frames (owner approved the pilot, 24 November 2026): one row of four 512 px cells,
@@ -91,13 +91,13 @@ export class View extends TopicGameView {
   play() {
     this.setStage("play");
     this.cfg = SETTINGS[this.level];
-    this.img = Object.fromEntries(["rabbit", "eagle", "fox", "leaf", "warren"].map((id) => [id, loadImage(this.art(id))]));
+    this.img = Object.fromEntries(["rabbit", "eagle", "fox", "warren"].map((id) => [id, loadImage(this.art(id))]));
     this.img.hop = loadImage(HOP.src);
     for (const name of ["rabbit-run", "fox-trot", "eagle-fly"]) this.img[name] = loadSheet(name);
     const scene = (n) => loadImage(`${SCENE}${n}.webp`);
     Object.assign(this.img, {
       back: BACK.map((b) => scene(b.name)), ground: scene("ground"), stones: STONES.map((st) => scene(st.name)),
-      log: scene("log"), burrow: scene("burrow"), clouds: CLOUDS.map((c) => scene(c.name)),
+      leaf: scene("clover"), log: scene("log"), burrow: scene("burrow"), clouds: CLOUDS.map((c) => scene(c.name)),
     });
     this.root.innerHTML = `<div class="ig-play dash-play">
       <div class="dash-bar">
@@ -679,13 +679,13 @@ export class View extends TopicGameView {
   drawLeaf(t) {
     const img = this.img.leaf;
     if (!ready(img)) return;
+    // A clover plant that grows out of the grass and sways a little from its foot.
     const { ctx, gh } = this;
-    const s = 0.075 * gh;
-    const x = this.sx(t.x), y = this.sy(t.y);
+    const s = 0.1 * gh;
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(this.reduced ? -0.4 : -0.4 + Math.sin((this.time || 0) * 2.5 + t.id) * 0.15);
-    this.crop(img, CROP.leaf, -s / 2, -s / 2, s);
+    ctx.translate(this.sx(t.x), this.sy(0) + 0.008 * gh);
+    ctx.rotate(this.reduced ? 0 : Math.sin((this.time || 0) * 2 + t.id) * 0.05);
+    this.crop(img, CROP.leaf, -s / 2, -s, s);
     ctx.restore();
   }
   drawWarren() {

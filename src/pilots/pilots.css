@@ -1,5 +1,5 @@
 /* Pilots: the shared frame for new game ideas (src/pilots/kit.js). */
-.pl { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; color: #173c33; }
+.pl { position: relative; user-select: none; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; color: #173c33; }
 .pl-dock { flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; }
 .pl-say { flex: 1; margin: 0; font-size: 21px; line-height: 1.3; font-weight: 800; }
 .pl-count { flex: none; padding: 8px 16px; border-radius: 999px; background: #fff1a8; color: #5c4600; font-size: 18px; font-weight: 900; }
@@ -23,6 +23,10 @@
 .pl-choice:focus-visible, .pl-button:focus-visible { outline: 4px solid #0b57d0; outline-offset: 3px; }
 .pl-choice img { width: 76px; height: 76px; object-fit: contain; display: block; }
 .pl-choice.is-tall { flex-direction: column; gap: 2px; padding: 6px 10px; font-size: 17px; }
+/* The pointing hand that shows the first move (src/pilots/hand.js). Its fingertip is at the point. */
+.pl-hand { position: absolute; left: 0; top: 0; z-index: 4; width: 0; height: 0; pointer-events: none; }
+.pl-hand svg { position: absolute; left: -31px; top: -5px; width: 84px; height: 91px; max-width: none; transform-origin: 37% 6%; filter: drop-shadow(0 4px 4px rgba(11, 51, 31, .35)); }
+.pl-hand i { position: absolute; width: 60px; height: 60px; border: 6px solid #ffcf3f; border-radius: 50%; box-sizing: border-box; }
 .pl-end { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 12px; background: rgba(23, 60, 51, .4); border-radius: 22px; }
 .pl-end section { width: min(520px, 100%); max-height: 100%; overflow: auto; padding: 20px 24px; text-align: center; background: #fffdf2; border: 2px solid #86a26b; border-radius: 22px; box-shadow: 0 16px 60px rgba(21, 60, 49, .35); }
 .pl-end h2 { margin: 0; font-family: inherit; font-size: 30px; font-weight: 800; }

@@ -67,7 +67,7 @@ export class Game extends Pilot {
   async watch() {
     const turn = this.turn, live = () => turn === this.turn && !this.dead && !this.over;
     this.finding = false;
-    this.say(`Watch where the squirrel hides her ${number(this.order.length)} nuts.`);
+    this.say(`Watch where the squirrel hides her ${number(this.order.length)} nuts.`, { next: true });
     let from = { x: -90, y: 330 };
     this.gsap.set(this.squirrel, { ...from, opacity: 1 });
     await this.wait(700);
@@ -87,7 +87,7 @@ export class Game extends Pilot {
     if (!live()) return;
     await this.hop(from, { x: this.w + 100, y: 330 });
     if (!live()) return;
-    this.say("Winter comes. Snow covers the ground.");
+    this.say("Winter comes. Snow covers the ground.", { next: true });
     this.to(this.snow, { opacity: 1, duration: 1.2 });
     this.spots.forEach((p) => { this.to([p.drift, p.cap], { opacity: 1, duration: 1.2 }); });
     for (let i = 0; i < 26 && !this.reduced; i++) {
@@ -99,7 +99,9 @@ export class Game extends Pilot {
     this.found = this.found?.turn === turn ? this.found : Object.assign(new Set(), { turn });
     this.spots.forEach((p) => this.off(p.node, false));
     this.finding = true;
-    this.say(`She is hungry. Where are the ${number(this.order.length)} nuts?`);
+    this.say(`She is hungry. Where are the ${number(this.order.length)} nuts?`, { next: true });
+    // The first winter shows how to dig, at the first nut's place.
+    if (!this.done) this.teach(() => { const p = !this.done && this.finding && !this.found.size && this.spots[this.order[0]]; return p ? { tap: [[p.x + 40, p.y + 16]] } : null; });
     this.refocus();
   }
   nut(spot) {

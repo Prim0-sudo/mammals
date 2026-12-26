@@ -19,6 +19,7 @@ export class PilotView {
       held: () => game.paused || document.hidden,
       tone: (f, d) => game.audio.tone(f, d),
       speak: (text) => game.audio.speak(text),
+      say: (text) => game.audio.say(text),
       art: (id) => game.topic.items.find((x) => x.id === id)?.image || "",
       confetti: (stars, from) => game.confetti([0, 40, 75, 120][stars], { from }),
       leave: () => game.pilots(null, meta.id),

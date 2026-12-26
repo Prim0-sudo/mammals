@@ -32,8 +32,8 @@ export const SIM_VIEW = 1.8;
 // stones: the share of stretches with a stone (or a log) to hop.
 export const SETTINGS = {
   easy: { speed: 0.42, warning: 3, gap: 4, fox: false, time: 60, stones: 0.28, logs: false, dangerEvery: 7, stars: [150, 400, 700] },
-  medium: { speed: 0.42, warning: 2.2, gap: 5, fox: true, time: 75, stones: 0.3, logs: true, dangerEvery: 7, stars: [200, 550, 900] },
-  hard: { speed: 0.5, warning: 1.6, gap: 6, fox: true, time: 90, stones: 0.3, logs: true, dangerEvery: 6.5, stars: [350, 800, 1300] },
+  medium: { speed: 0.42, warning: 2.2, gap: 5, fox: true, time: 75, stones: 0.3, logs: true, dangerEvery: 7, stars: [250, 550, 950] },
+  hard: { speed: 0.5, warning: 1.6, gap: 6, fox: true, time: 90, stones: 0.3, logs: true, dangerEvery: 6.5, stars: [350, 800, 1350] },
 };
 
 export function createRun(level, { seed = 1 } = {}) {
@@ -51,7 +51,7 @@ export function createRun(level, { seed = 1 } = {}) {
 }
 
 // Lay the course out ahead: burrows about `gap` seconds apart, and between them beats of leaves,
-// stones (logs on Medium and Hard) with leaves over them, or a quiet stretch. Stones keep clear of
+// stones (logs on Medium and Hard) with clover on the grass before and after them, or a quiet stretch. Stones keep clear of
 // burrows, so the ground round a hole is always safe to hide on.
 function layOut(run) {
   const { rand, cfg } = run;
@@ -70,8 +70,8 @@ function layOut(run) {
       const log = cfg.logs && rand() < 0.3;
       const w = log ? 0.1 : 0.065;
       add({ type: log ? "log" : "stone", x: x + 0.2, w, h: log ? 0.05 : 0.06, hit: false });
-      // Leaves along the hop over it
-      for (let i = -1; i <= 1; i++) add({ type: "leaf", x: x + 0.2 + i * 0.09, y: 0.14 + (i ? 0.05 : 0.12), taken: false });
+      // Clover on the grass: one plant before the hop and two where the rabbit lands
+      for (const at of [0.02, 0.38, 0.45]) add({ type: "leaf", x: x + at, y: 0.05, taken: false });
       run.genX = x + 0.5;
     } else if (roll < cfg.stones + 0.4) {
       const n = 2 + Math.floor(rand() * 3);

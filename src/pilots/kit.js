@@ -1,7 +1,10 @@
 // Pilots (25 Dec 2026): new game ideas from docs/GAME-PITCHES.md, one level each, beside the finished games until
 // the owner picks. This is their small shared frame: a message line, a drawn stage, a tray of choices and a result
-// card. A pilot has no recorded lines of its own; it only plays word recordings the app already has.
+// card. Every line is on the screen and said aloud (voice-lines.js lists them for the recordings), and a pointing hand
+// shows the first move until the child makes one.
 // Everything moves through GSAP here, so a Teacher dialog or hidden tab holds it and leaving clears it.
+import { showHand } from "./hand.js";
+
 const NS = "http://www.w3.org/2000/svg";
 export const W = 1000, H = 600;
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -30,7 +33,7 @@ export function s(tag, attrs = {}, parent = null, text = "") {
 }
 
 export class Pilot {
-  // env: { reduced(), held(), tone(f, d), speak(text), art(id), confetti(stars, node), leave() }
+  // env: { reduced(), held(), tone(f, d), speak(text), say(text), art(id), confetti(stars, node), leave() }
   constructor(host, env, meta) {
     this.host = host;
     this.env = env;
@@ -49,6 +52,8 @@ export class Pilot {
     this.over = false;
     this.slips = 0;
     this.shaking = new Set();
+    this.said = "";
+    this.lesson = null;
     this.host.innerHTML = `<div class="pl pl--${this.meta.id}"><div class="pl-dock"><p class="pl-say" role="status" aria-live="polite"></p><span class="pl-turn">Turn your phone upright for a bigger picture</span><span class="pl-count"></span></div><div class="pl-stage"></div><div class="pl-tray" hidden></div></div>`;
     this.frame = this.host.firstElementChild;
     this.sayEl = this.host.querySelector(".pl-say");
@@ -64,9 +69,15 @@ export class Pilot {
     this.on(upright, "change", () => { if (!this.over && Date.now() - began < 12000) this.start(); });
     this.where = null;
     this.on(this.frame, "focusin", (e) => { this.where = this.tray.contains(e.target) ? this.tray : this.stage.contains(e.target) ? this.svg : null; });
+    this.on(this.frame, "pointerdown", () => this.touched(), { capture: true });
+    this.on(this.frame, "keydown", () => this.touched(), { capture: true });
+    // A mouse can lead without a press: then nobody is waiting.
+    this.on(this.frame, "pointermove", () => { if (this.shows && !this.hand) this.nudge?.restart(true); });
     this.setup();
   }
   clear() {
+    this.hand?.stop();
+    this.hand = this.nudge = null;
     this.stopLoop();
     this.events?.abort();
     for (const t of this.live) t.kill();
@@ -182,7 +193,47 @@ export class Pilot {
   }
 
   /* ---- Words, sounds, marks ---- */
-  say(text) { this.sayEl.textContent = text; }
+  // next: a line that follows on waits for the one being said; any other line is said at once, as it answers the child.
+  // voice: what is said when the line on the screen holds a number that changes all the time.
+  say(text, { next = false, voice = text } = {}) {
+    this.sayEl.textContent = text;
+    const said = [voice].flat(), key = said.join(" "), now = performance.now();
+    if (key === this.said && now - this.saidAt < 4000) return; // the same slip again and again
+    this.said = key;
+    this.saidAt = now;
+    if (next) this.env.say(said);
+    else this.env.speak(said);
+  }
+  // Shows the first move: fn gives { tap: [...] } or { drag: [...] }, each a node or [x, y] in the drawing, or null for
+  // nothing to show now. It plays as the round opens and again if the child waits; a touch sends it away.
+  teach(fn) {
+    this.lesson = fn;
+    this.shows = 0;
+    this.waitThenShow(1.4);
+  }
+  touched() {
+    this.hand?.stop();
+    this.hand = null;
+    if (this.lesson) this.waitThenShow(12);
+  }
+  waitThenShow(seconds) {
+    this.nudge?.kill();
+    this.nudge = this.shows < 3 ? this.after(seconds * 1000, () => this.showMove()) : null;
+  }
+  showMove() {
+    const move = !this.over && this.lesson?.();
+    if (move) {
+      const box = this.frame.getBoundingClientRect(), m = this.svg.getScreenCTM();
+      const at = (p) => {
+        const r = Array.isArray(p) ? null : p.getBoundingClientRect(), q = r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : new DOMPoint(...p).matrixTransform(m);
+        return { x: q.x - box.left, y: q.y - box.top };
+      };
+      this.shows++;
+      this.hand?.stop();
+      this.hand = showHand(this.frame, (move.tap || move.drag).map(at), { gsap: this.gsap, track: (t) => this.track(t), reduced: this.reduced, drag: Boolean(move.drag) });
+    }
+    this.waitThenShow(12);
+  }
   count(text) { this.countEl.textContent = text; }
   good() { this.env.tone(880, 0.14); }
   bad() { this.slips++; this.env.tone(230, 0.16); }
@@ -202,7 +253,11 @@ export class Pilot {
   finish({ title, lines = [], stars = this.slips === 0 ? 3 : this.slips <= 2 ? 2 : 1 }) {
     if (this.over) return;
     this.over = true;
+    this.touched();
+    this.lesson = null;
     this.stopLoop();
+    // The stars show how it went; the voice says the title and what the game teaches.
+    this.env.say([title, lines.at(-1)]);
     const wrap = document.createElement("div");
     wrap.className = "pl-end";
     wrap.innerHTML = `<section role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p class="pl-stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}<span>${"★".repeat(3 - stars)}</span></p>${lines.map((l) => `<p>${esc(l)}</p>`).join("")}<div class="pl-end__row"><button type="button" class="pl-button" data-again>Play again</button><button type="button" class="pl-button pl-button--plain" data-leave>New ideas</button></div></section>`;

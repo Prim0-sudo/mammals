@@ -23,6 +23,17 @@ ASK.one = ASK.two;
 ASK["no claws"] = ASK.claws;
 export const clues = (id) => [["foot", ANIMALS[id].foot], ["size", ANIMALS[id].size], [ANIMALS[id].last, ANIMALS[id].last]];
 export const YES = { hoof: "Yes, a hard hoof.", paw: "Yes, a soft paw with toes.", big: "Yes, a big foot!", small: "Yes, a small foot.", one: "Yes, one part.", two: "Yes, two parts.", claws: "Yes, sharp claws.", "no claws": "Yes, no claw marks. Its claws are tucked in.", hops: "Yes, it hops along." };
+export function guessLine(id) {
+  const { foot, size, last } = ANIMALS[id], tail = { one: "with one part", two: "with two parts", claws: "with claws", "no claws": "with no claw marks" }[last];
+  return `${last === "hops" ? "It has small paws and it hops" : `A ${size} ${foot} ${tail}`}. Who is behind the tree?`;
+}
+// Why the animal on this card did not make these prints.
+export function wrongLine(card, id) {
+  const a = ANIMALS[card], { foot, size } = ANIMALS[id];
+  if (a.foot !== foot) return `A ${a.name} has a ${a.foot}. We found a ${foot}.`;
+  if (a.size !== size) return `A ${a.name} has ${a.size} feet. These prints are ${size}.`;
+  return { claws: `A ${a.name}'s print shows claws. These don't fit.`, "no claws": `A ${a.name} tucks its claws in. Look at the clues again.`, hops: `A ${a.name} hops. This one walked.` }[a.last];
+}
 const fits = (id, want) => clues(id).filter(([, v], i) => v === clues(want)[i][1]).length;
 // The other two cards are the ones most like the answer, so the clues have to be used together.
 export function suspects(id, rnd = Math.random) {
@@ -141,7 +152,7 @@ export class Game extends Pilot {
     } else print(this.id, s("g", { transform: size ? `translate(${this.id === "bear" ? -72 : -66} ${this.id === "bear" ? 0 : 20}) scale(${REAL[this.id] * 1.25})` : "translate(0 6) scale(2.5)" }, g), ink);
     if (size) mitten(s("g", { transform: "translate(82 14) scale(1.25)" }, g));
     this.from(g, { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(1.8)" });
-    this.say(ask.say);
+    this.say(ask.say, { next: true });
     this.choices(ask.picks.map((v) => ({ v, cls: "is-tall", html: icon(v) + capital(v), label: capital(v) })), (c, el) => {
       if (this.busy) return;
       if (c.v !== answer) { this.bad(); this.shake(el); this.say(ask.no[answer]); return; }
@@ -152,24 +163,22 @@ export class Game extends Pilot {
       this.after(1500, () => (this.clue < 3 ? this.look() : this.guess()));
     });
     this.refocus();
+    if (!this.done && first) this.teach(() => (this.done || this.clue || this.busy ? null : { tap: [this.tray.children[ask.picks.indexOf(answer)]] }));
   }
   guess() {
     this.busy = false;
     this.to(this.marker, { opacity: 0, duration: 0.3 });
-    const { foot, size, last } = ANIMALS[this.id], tail = { one: "with one part", two: "with two parts", claws: "with claws", "no claws": "with no claw marks" }[last];
-    this.say(`${last === "hops" ? "It has small paws and it hops" : `A ${size} ${foot} ${tail}`}. Who is behind the tree?`);
+    this.say(guessLine(this.id), { next: true });
     this.choices(suspects(this.id).map((id) => ({ id, cls: "is-tall", label: capital(ANIMALS[id].name), html: `<img src="${this.env.art(id)}" alt="">${capital(ANIMALS[id].name)}` })), (c, el) => {
       if (this.busy) return;
       if (c.id !== this.id) {
         this.bad();
         this.shake(el);
-        const a = ANIMALS[c.id];
-        this.say(a.foot !== foot ? `A ${a.name} has a ${a.foot}. We found a ${foot}.` : a.size !== size ? `A ${a.name} has ${a.size} feet. These prints are ${size}.` : { claws: `A ${a.name}'s print shows claws. These don't fit.`, "no claws": `A ${a.name} tucks its claws in. Look at the clues again.`, hops: `A ${a.name} hops. This one walked.` }[a.last]);
+        this.say(wrongLine(c.id, this.id));
         return;
       }
       this.busy = true;
       this.good();
-      this.env.speak(this.id);
       const [x, y] = this.at.tree, wide = this.narrow ? 210 : 270, out = this.group(x - (this.narrow ? 150 : 190), y - (this.narrow ? 40 : 30), this.hider);
       this.pic(this.env.art(this.id), 0, 0, wide, out);
       this.from(out, { x: this.narrow ? 150 : 190, duration: 0.8, ease: "back.out(1.3)" });

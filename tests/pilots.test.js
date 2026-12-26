@@ -9,6 +9,8 @@ import { GAPS, WIDE, ways } from "../src/pilots/dam.js";
 import { ROUNDS, hide } from "../src/pilots/store.js";
 import { area, closed, inside, starsFor } from "../src/pilots/net.js";
 import { ANIMALS, ASK, ORDER, YES, clues, steps, suspects } from "../src/pilots/prints.js";
+import { pilotLines } from "../src/pilots/voice-lines.js";
+import * as files from "node:fs";
 
 test("every pilot has a picture the app already has and an id of its own", () => {
   assert.equal(new Set([...PILOTS, ...TOPIC_GAMES].map((g) => g.id)).size, PILOTS.length + TOPIC_GAMES.length);
@@ -48,5 +50,24 @@ test("Whose Footprints?: the three clues together point to one animal only", () 
     for (let i = 0; i < 50; i++) { const three = suspects(id); assert.equal(new Set(three).size, 3); assert.ok(three.includes(id)); }
     assert.ok(steps(id, 900).list.length > 6);
     assert.ok(ANIMALS[id].name);
+  }
+});
+test("every line that a new game says is in the list for the recordings", () => {
+  const bank = new Set(pilotLines()), folder = new URL("../src/pilots/", import.meta.url);
+  assert.ok([...bank].every((l) => l && !/undefined|NaN/.test(l)));
+  for (const file of files.readdirSync(folder).filter((f) => f.endsWith(".js") && f !== "voice-lines.js")) {
+    const code = files.readFileSync(new URL(file, folder), "utf8");
+    for (const m of code.matchAll(/\b(?:say|tell)\(/g)) {
+      // The words between the brackets of this call, up to the bracket that closes it.
+      let i = m.index + m[0].length, deep = 1, quote = "";
+      const from = i;
+      for (; i < code.length && deep; i++) {
+        const c = code[i];
+        if (quote) quote = c === quote ? "" : quote;
+        else if (c === '"' || c === "`") quote = c;
+        else deep += c === "(" ? 1 : c === ")" ? -1 : 0;
+      }
+      for (const [, line] of code.slice(from, i).matchAll(/"([A-Z][^"]*[.!?])"/g)) assert.ok(bank.has(line), `${file}: ${line}`);
+    }
   }
 });

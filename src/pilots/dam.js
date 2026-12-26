@@ -19,7 +19,7 @@ export function ways({ n, logs }) {
   return out;
 }
 const STEP = 84, LEFT = 248, FLOOR = 540, HIGH = 49;
-const list = (nums) => nums.map(number).join(" and ");
+export const list = (nums) => nums.map(number).join(" and ");
 
 export class Game extends Pilot {
   setup() {
@@ -61,7 +61,12 @@ export class Game extends Pilot {
     this.nodes = this.choices(gap.logs.map((n, i) => ({ n, i, label: `Log ${number(n)} long`, html: `<svg class="pl-log" viewBox="0 0 ${n * STEP} ${HIGH}" style="width:${n * 34}px;height:26px" aria-hidden="true"></svg>` })), (c) => this.put(c.i));
     this.nodes.forEach((el, i) => this.log(gap.logs[i], el.firstElementChild));
     this.refocus();
-    this.say(`This gap is ${number(gap.n)} steps long. Which logs fill it exactly?`);
+    this.say(`This gap is ${number(gap.n)} steps long. Which logs fill it exactly?`, { next: true });
+    // The first gap shows how: the next log of a way that fits.
+    if (!this.done) this.teach(() => {
+      const way = !this.done && !this.busy && ways(this.now).find((w) => this.placed.every((p) => w.includes(p.i)));
+      return way ? { tap: way.filter((i) => !this.placed.some((p) => p.i === i)).map((i) => this.nodes[i]) } : null;
+    });
   }
   left() { return this.now.n - this.placed.reduce((sum, p) => sum + p.n, 0); }
   put(i) {
@@ -86,7 +91,8 @@ export class Game extends Pilot {
     const now = this.left();
     if (now) {
       const stuck = !ways(this.now).some((w) => this.placed.every((q) => w.includes(q.i)));
-      this.say(`${capital(number(now))} more ${now === 1 ? "step" : "steps"} to fill.${stuck ? " No log fits? Tap one in the dam to take it out." : ""}`);
+      const more = `${capital(number(now))} more ${now === 1 ? "step" : "steps"} to fill.`, help = "No log fits? Tap one in the dam to take it out.";
+      this.say(stuck ? `${more} ${help}` : more, { voice: stuck ? [more, help] : more });
       return;
     }
     this.full();

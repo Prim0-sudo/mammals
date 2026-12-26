@@ -1,6 +1,7 @@
 // Every line Mammal Discovery Club says out loud, in one list, so the af_heart narration bank
 // (tools/voice/build.mjs) records exactly what the app speaks, and a test can check nothing is missing.
 // Lines must match the engine's text exactly: the clip is found by its text.
+import { pilotLines } from "../pilots/voice-lines.js";
 import { topic } from "./mammals.js";
 import { sortingRules, sortingPool } from "./sorting.js";
 import { knowledgeBank } from "./knowledge-bank.js";
@@ -53,6 +54,8 @@ export function narrationLines() {
   for (const text of checkupLines(gameName)) add(text, "game:checkup");
   for (const text of homesLines()) add(text, "game:homes");
   for (const text of nurseryLines()) add(text, "game:nursery");
+  // The newer games (src/pilots) say every line on their screens.
+  for (const text of pilotLines()) add(text, "pilots");
   // Weekly sight words and Word Play are not here: their lines and clips are in the shared literacy pack
   // (ludimi-literacy), which the voice player asks after this app's own bank.
   return [...lines].map(([text, sources]) => ({ text, sources }));
